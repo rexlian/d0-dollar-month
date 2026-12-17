@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>1 美元用 D0 一个月</title>
 <meta name="description" content="新用户限时专享：往 Donut 钱包转入至少 5 USDC/USDT，再付 1 美元开通 D0 一个月。" />
-<link rel="stylesheet" href="./styles.css?v=52" />
+<link rel="stylesheet" href="./styles.css?v=53" />
 </head>
 <body>
   <div class="bg-tint" id="bgTint" aria-hidden="true"></div>
@@ -23,9 +23,9 @@
   <div class="pet-actor" id="petActor" aria-hidden="true">
     <div class="pet-halo" id="petHalo"></div>
     <div class="pet-rig" id="petRig">
-      <img class="pet-poster" id="petPoster" src="./assets/pet-idle.png?v=52" alt="" />
-      <video class="pet-video" id="petVideo" muted playsinline loop autoplay poster="./assets/pet-idle.png?v=52">
-        <source src="./assets/pet-idle.webm?v=52" type="video/webm" />
+      <img class="pet-poster" id="petPoster" src="./assets/pet-idle.png?v=53" alt="" />
+      <video class="pet-video" id="petVideo" muted playsinline loop autoplay poster="./assets/pet-idle.png?v=53">
+        <source src="./assets/pet-idle.webm?v=53" type="video/webm" />
       </video>
     </div>
   </div>
@@ -34,19 +34,20 @@
     <!-- 01 HERO — pet DEAD CENTER -->
     <section class="screen screen-hero layout-center" id="overview" data-screen="0">
       <div class="hero-stack">
-        <p class="stamp">新用户限时专享 · 2027/1/8 — 1/22 · 北京时间</p>
-        <h1 class="hero-title">
-          <span class="price">$1</span>
-          <span class="hero-zh">用 D0 一个月</span>
-        </h1>
-        <div class="hero-pet-slot" aria-hidden="true"></div>
-        <p class="lead">
-          往自己的 Donut 钱包单笔转入至少 <em>5 USDC 或 USDT</em>，再付 <em>1 美元</em>。转入的钱仍在自己钱包里。
-        </p>
-        <div class="cta-row">
+        <div class="hero-top">
+          <p class="stamp">新用户限时专享 · 2027/1/8 — 1/22 · 北京时间</p>
+          <h1 class="hero-title">
+            <span class="price">$1</span>
+            <span class="hero-zh">用 D0 一个月</span>
+          </h1>
+        </div>
+        <div class="hero-pet-slot" id="heroPetSlot" aria-hidden="true"></div>
+        <div class="hero-bottom">
+          <p class="lead">
+            往自己的 Donut 钱包单笔转入至少 <em>5 USDC 或 USDT</em>，再付 <em>1 美元</em>。转入的钱仍在自己钱包里。
+          </p>
           <a class="btn-primary" href="#how">立即参加 <span aria-hidden="true">↗</span></a>
-          <p class="cta-note">仅限加密货币 · 到期不续费</p>
-          <p class="cta-sub">注册后 72 小时内转入并下单。</p>
+          <p class="cta-note">仅限加密货币 · 到期不续费 · 注册后 72 小时内转入并下单</p>
         </div>
       </div>
     </section>
@@ -153,13 +154,17 @@
     <!-- 06 CTA finale — pet CENTER -->
     <section class="screen screen-cta layout-center" id="cta" data-screen="5">
       <div class="finale">
-        <p class="chapter-code">06 · LAUNCH</p>
-        <p class="finale-price">$1</p>
-        <h2 class="finale-title">1 美元用 D0 一个月</h2>
-        <div class="cta-pet-slot" aria-hidden="true"></div>
-        <a class="btn-primary btn-finale" href="#how">立即参加 <span aria-hidden="true">↗</span></a>
-        <p class="cta-note">仅限加密货币 · 到期不续费</p>
-        <p class="finale-foot">DONUT LABS · D0 DESKTOP PET · LIMITED PASS 2027</p>
+        <div class="finale-top">
+          <p class="chapter-code">06 · LAUNCH</p>
+          <p class="finale-price">$1</p>
+          <h2 class="finale-title">1 美元用 D0 一个月</h2>
+        </div>
+        <div class="cta-pet-slot" id="ctaPetSlot" aria-hidden="true"></div>
+        <div class="finale-bottom">
+          <a class="btn-primary btn-finale" href="#how">立即参加 <span aria-hidden="true">↗</span></a>
+          <p class="cta-note">仅限加密货币 · 到期不续费</p>
+          <p class="finale-foot">DONUT LABS · D0 DESKTOP PET · LIMITED PASS 2027</p>
+        </div>
       </div>
     </section>
   </main>
@@ -184,6 +189,6 @@
     </div>
   </div>
 
-  <script src="./campaign.js?v=52"></script>
+  <script src="./campaign.js?v=53"></script>
 </body>
 </html>

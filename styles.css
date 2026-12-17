@@ -49,7 +49,7 @@ em { font-style: normal; color: #fff; font-weight: 600; }
   position: fixed; inset: -8%;
   z-index: 1;
   background:
-    url("./assets/retro-galaxy.jpg?v=52") center / cover no-repeat;
+    url("./assets/retro-galaxy.jpg?v=53") center / cover no-repeat;
   opacity: 0.48;
   mix-blend-mode: screen;
   pointer-events: none;
@@ -599,4 +599,106 @@ em { font-style: normal; color: #fff; font-weight: 600; }
     transition: none !important;
   }
   html { scroll-behavior: auto; }
+}
+
+/* ========== v10.1 centered screens: 3-zone layout ========== */
+.screen-hero,
+.screen-cta {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 100vh;
+  align-items: stretch;
+  justify-content: center;
+  padding: 64px 40px 88px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.screen-hero .hero-stack,
+.screen-cta .finale {
+  width: min(760px, 94vw);
+  height: 100%;
+  justify-content: space-between;
+  gap: 0;
+}
+.hero-top,
+.hero-bottom,
+.finale-top,
+.finale-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 22;
+}
+.hero-top .stamp { margin: 0 0 10px; }
+.screen-hero .hero-title {
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: center;
+  gap: 14px;
+}
+.screen-hero .price {
+  font-size: clamp(64px, 7.4vw, 96px);
+  line-height: 0.92;
+}
+.screen-hero .hero-zh {
+  font-size: clamp(26px, 2.8vw, 40px);
+  letter-spacing: 0.06em;
+}
+.screen-hero .hero-pet-slot {
+  width: min(46vw, 420px);
+  height: clamp(270px, 34vh, 330px);
+  margin: 0;
+  flex: 0 0 auto;
+}
+.screen-hero .lead {
+  margin: 0 0 14px;
+  font-size: 15px;
+}
+.screen-hero .hero-bottom .btn-primary { margin: 0 0 10px; }
+.screen-hero .cta-note { margin: 0; }
+
+.screen-cta .finale-top .chapter-code { margin: 0 0 6px; }
+.screen-cta .finale-price {
+  font-size: clamp(56px, 6.6vw, 84px);
+  line-height: 0.9;
+}
+.screen-cta .finale-title {
+  margin: 6px 0 0;
+  font-size: clamp(22px, 2.4vw, 32px);
+}
+.screen-cta .cta-pet-slot {
+  width: min(40vw, 380px);
+  height: clamp(260px, 32vh, 310px);
+  margin: 0;
+  flex: 0 0 auto;
+}
+.screen-cta .finale-bottom { gap: 10px; }
+.screen-cta .btn-finale { margin-top: 0; }
+.screen-cta .finale-foot { margin: 2px 0 0; }
+
+@media (max-width: 860px) {
+  .screen-hero,
+  .screen-cta {
+    padding: 72px 20px 84px;
+    align-items: stretch;
+  }
+  .screen-hero .hero-title {
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .screen-hero .price { font-size: clamp(64px, 20vw, 84px); }
+  .screen-hero .hero-zh { font-size: clamp(22px, 6.4vw, 28px); }
+  .screen-hero .hero-pet-slot {
+    width: min(70vw, 250px);
+    height: clamp(220px, 28vh, 250px);
+  }
+  .screen-cta .cta-pet-slot {
+    width: min(70vw, 250px);
+    height: clamp(210px, 27vh, 240px);
+  }
+  .screen-hero .lead { font-size: 14px; margin-bottom: 12px; }
+  .screen-cta .finale-price { font-size: clamp(52px, 16vw, 72px); }
 }

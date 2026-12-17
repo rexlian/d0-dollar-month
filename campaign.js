@@ -293,11 +293,42 @@
   let freezeIdx = 0;
   let lastTs = performance.now();
 
+  function slotAnchor(selector, fallback) {
+    const el = document.querySelector(selector);
+    if (!el) return { x: fallback.x, y: fallback.y, slotH: 0 };
+    const r = el.getBoundingClientRect();
+    const w = window.innerWidth || 1;
+    const h = window.innerHeight || 1;
+    return {
+      x: (r.left + r.width / 2) / w,
+      y: (r.top + r.height / 2) / h,
+      slotH: r.height
+    };
+  }
+
+  function poseForScreen(idx) {
+    const kf = KEYFRAMES[idx];
+    const narrow = window.innerWidth <= 860;
+    if (idx === 0) {
+      const a = slotAnchor("#heroPetSlot", kf);
+      const base = narrow ? Math.min(window.innerWidth * 0.62, 300) : Math.min(window.innerWidth * 0.44, 500);
+      const fit = a.slotH ? (a.slotH * 0.92) / base : (narrow ? 0.78 : 0.82);
+      return { ...kf, x: a.x, y: a.y, scale: Math.min(narrow ? 0.95 : 0.86, Math.max(0.62, fit)) };
+    }
+    if (idx === 5) {
+      const a = slotAnchor("#ctaPetSlot", kf);
+      const base = narrow ? Math.min(window.innerWidth * 0.62, 300) : Math.min(window.innerWidth * 0.44, 500);
+      const fit = a.slotH ? (a.slotH * 0.90) / base : (narrow ? 0.76 : 0.80);
+      return { ...kf, x: 0.5, y: a.y, scale: Math.min(narrow ? 0.92 : 0.82, Math.max(0.58, fit)) };
+    }
+    return { ...kf };
+  }
+
   function setTargetFromProgress(p) {
     const i = Math.floor(p);
     const f = p - i;
-    const a = KEYFRAMES[Math.min(i, KEYFRAMES.length - 1)];
-    const b = KEYFRAMES[Math.min(i + 1, KEYFRAMES.length - 1)];
+    const a = poseForScreen(Math.min(i, KEYFRAMES.length - 1));
+    const b = poseForScreen(Math.min(i + 1, KEYFRAMES.length - 1));
     target = lerpPose(a, b, f);
   }
 
@@ -308,14 +339,15 @@
     // On mobile: keep pet more centered / slightly lower so content isn't crushed
     const idx = frozen ? freezeIdx : activeIndex(getProgress());
     if (idx === 0 || idx === 5) {
+      const anchored = poseForScreen(idx);
       target.x = 0.5;
-      target.y = idx === 0 ? 0.46 : 0.42;
-      target.scale = Math.min(target.scale, 1.05);
+      target.y = anchored.y;
+      target.scale = anchored.scale;
     } else {
       // still alternate but less extreme
-      target.x = KEYFRAMES[idx].x > 0.5 ? 0.68 : 0.32;
-      target.y = 0.28;
-      target.scale = Math.min(target.scale, 0.78);
+      target.x = KEYFRAMES[idx].x > 0.5 ? 0.70 : 0.30;
+      target.y = 0.78;
+      target.scale = 0.52;
       target.ry *= 0.6;
     }
   }
@@ -405,7 +437,7 @@
   function freezePet(idx) {
     frozen = true;
     freezeIdx = Math.max(0, Math.min(KEYFRAMES.length - 1, idx | 0));
-    target = { ...KEYFRAMES[freezeIdx] };
+    target = poseForScreen(freezeIdx);
     Object.assign(spring, {
       x: target.x, y: target.y, scale: target.scale,
       rx: target.rx, ry: target.ry, rz: target.rz,
