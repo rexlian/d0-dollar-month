@@ -45,7 +45,203 @@
     ]
   ];
 
+  const STAGE_LABELS = [
+    "STAGE 01 // IDLE",
+    "STAGE 02 // GUIDE",
+    "STAGE 03 // LISTEN",
+    "STAGE 04 // AUDIT",
+    "STAGE 05 // PEEK",
+    "STAGE 06 // LAUNCH"
+  ];
+
+  const CHAPTER_IDS = ["overview", "how", "try", "rules", "faq", "cta"];
+  const NAV_IDS = ["overview", "how", "try", "rules", "faq"];
+
+  const POSES = [
+    { scale: 1.0,  x: 0,   y: 0,   rx: 0,   ry: 0,   rz: 0 },
+    { scale: 1.08, x: -18, y: -10, rx: 6,   ry: -18, rz: -4 },
+    { scale: 1.22, x: -8,  y: 6,   rx: -8,  ry: 10,  rz: 3 },
+    { scale: 0.94, x: 12,  y: -18, rx: 22,  ry: -8,  rz: 0 },
+    { scale: 1.18, x: 36,  y: 14,  rx: -12, ry: 22,  rz: 18 },
+    { scale: 1.14, x: -10, y: -6,  rx: -16, ry: -6,  rz: -2 }
+  ];
+
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- Cosmic canvas: retro milky way + stars + dither ---- */
+  const canvas = document.getElementById("cosmos");
+  const ctx = canvas ? canvas.getContext("2d", { alpha: false }) : null;
+  let stars = [];
+  let dustSeed = 1;
+  let scrollP = 0;
+  let cosmosRaf = 0;
+  let cosmosDirty = true;
+  let dpr = 1;
+
+  function mulberry32(a) {
+    return function () {
+      let t = (a += 0x6d2b79f5);
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function buildStars(w, h) {
+    const rand = mulberry32(0xd0c05);
+    const count = Math.floor((w * h) / 14000);
+    stars = [];
+    for (let i = 0; i < count; i++) {
+      stars.push({
+        x: rand(),
+        y: rand(),
+        r: 0.55 + rand() * 1.25,
+        a: 0.25 + rand() * 0.55,
+        warm: rand() > 0.62,
+        layer: rand() > 0.55 ? 1 : 0
+      });
+    }
+  }
+
+  function resizeCosmos() {
+    if (!canvas || !ctx) return;
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    canvas.style.width = w + "px";
+    canvas.style.height = h + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    buildStars(w, h);
+    dustSeed = (w * 13 + h * 7) % 9973;
+    cosmosDirty = true;
+  }
+
+  function drawHalftoneBand(w, h, offsetY, rot) {
+    if (!ctx) return;
+    const rand = mulberry32(dustSeed + 17);
+    ctx.save();
+    ctx.translate(w * 0.68, h * 0.48 + offsetY);
+    ctx.rotate((-18 + rot) * Math.PI / 180);
+    const bw = w * 1.15;
+    const bh = h * 0.42;
+
+    // soft recessed dust cloud
+    const g = ctx.createLinearGradient(-bw / 2, 0, bw / 2, 0);
+    g.addColorStop(0, "rgba(24, 17, 51, 0)");
+    g.addColorStop(0.25, "rgba(24, 17, 51, 0.55)");
+    g.addColorStop(0.5, "rgba(47, 27, 73, 0.62)");
+    g.addColorStop(0.72, "rgba(24, 17, 51, 0.4)");
+    g.addColorStop(1, "rgba(24, 17, 51, 0)");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, bw / 2, bh / 2, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // sepia stardust mist
+    const mist = ctx.createRadialGradient(0, 0, 10, 0, 0, bw * 0.35);
+    mist.addColorStop(0, "rgba(232, 200, 150, 0.075)");
+    mist.addColorStop(0.55, "rgba(183, 148, 255, 0.035)");
+    mist.addColorStop(1, "rgba(232, 200, 150, 0)");
+    ctx.fillStyle = mist;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, bw * 0.38, bh * 0.42, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // risograph / dithered dot screen
+    ctx.globalAlpha = 0.14;
+    const step = 5;
+    for (let y = -bh / 2; y < bh / 2; y += step) {
+      for (let x = -bw / 2; x < bw / 2; x += step) {
+        const nx = x / (bw / 2);
+        const ny = y / (bh / 2);
+        const fall = Math.max(0, 1 - (nx * nx * 0.7 + ny * ny));
+        if (fall < 0.12) continue;
+        if (rand() > fall * 0.85) continue;
+        const rr = 0.5 + rand() * 0.9 * fall;
+        ctx.fillStyle = rand() > 0.7 ? "rgba(232,200,150,0.9)" : "rgba(180,160,220,0.75)";
+        ctx.beginPath();
+        ctx.arc(x + rand() * 1.5, y + rand() * 1.5, rr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  function paintCosmos() {
+    if (!canvas || !ctx) return;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    ctx.fillStyle = "#07060b";
+    ctx.fillRect(0, 0, w, h);
+
+    const parallax = scrollP * 40;
+    const rot = scrollP * 8;
+
+    // deep indigo wash on right (behind pet)
+    const wash = ctx.createRadialGradient(w * 0.72, h * 0.45, 20, w * 0.72, h * 0.45, w * 0.42);
+    wash.addColorStop(0, "rgba(40, 24, 70, 0.35)");
+    wash.addColorStop(0.55, "rgba(24, 17, 51, 0.18)");
+    wash.addColorStop(1, "rgba(7, 6, 11, 0)");
+    ctx.fillStyle = wash;
+    ctx.fillRect(0, 0, w, h);
+
+    drawHalftoneBand(w, h, -parallax * 0.35, rot);
+
+    // stars with layered parallax
+    for (let i = 0; i < stars.length; i++) {
+      const s = stars[i];
+      const py = (s.y * h + (s.layer ? -parallax * 0.55 : -parallax * 0.25) + h * 4) % h;
+      const px = (s.x * w + (s.layer ? scrollP * 12 : scrollP * 5) + w * 4) % w;
+      ctx.beginPath();
+      ctx.fillStyle = s.warm
+        ? `rgba(243, 232, 210, ${s.a})`
+        : `rgba(190, 210, 245, ${s.a * 0.9})`;
+      ctx.arc(px, py, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // faint celestial crosshair near pet stage (desktop)
+    if (w >= 960) {
+      const cx = w * 0.74;
+      const cy = h * 0.48;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate((scrollP * 60) * Math.PI / 180);
+      ctx.strokeStyle = "rgba(232, 213, 176, 0.12)";
+      ctx.lineWidth = 0.6;
+      ctx.beginPath();
+      ctx.moveTo(-28, 0); ctx.lineTo(28, 0);
+      ctx.moveTo(0, -28); ctx.lineTo(0, 28);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(0, 0, 46, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    cosmosDirty = false;
+  }
+
+  function requestCosmos() {
+    cosmosDirty = true;
+    if (!cosmosRaf) {
+      cosmosRaf = requestAnimationFrame(() => {
+        cosmosRaf = 0;
+        if (cosmosDirty) paintCosmos();
+      });
+    }
+  }
+
+  if (canvas && ctx) {
+    resizeCosmos();
+    paintCosmos();
+    window.addEventListener("resize", () => {
+      resizeCosmos();
+      requestCosmos();
+    });
+  }
 
   /* ---- Pet video / still ---- */
   const video = document.getElementById("petVideo");
@@ -55,7 +251,6 @@
     video.addEventListener("loadeddata", markReady);
     video.addEventListener("playing", markReady);
     video.play().catch(() => {
-      /* autoplay blocked — keep poster/still visible */
       if (still) still.style.opacity = "1";
     });
   }
@@ -79,6 +274,10 @@
       btn.className = "faq-q";
       btn.setAttribute("aria-expanded", openFaq === i ? "true" : "false");
 
+      const idx = document.createElement("span");
+      idx.className = "faq-idx";
+      idx.textContent = String(i + 1).padStart(2, "0");
+
       const text = document.createElement("span");
       text.className = "faq-q-text";
       text.textContent = item[0];
@@ -86,8 +285,9 @@
       const plus = document.createElement("span");
       plus.className = "faq-toggle";
       plus.setAttribute("aria-hidden", "true");
-      plus.textContent = openFaq === i ? "−" : "+";
+      plus.textContent = "+";
 
+      btn.appendChild(idx);
       btn.appendChild(text);
       btn.appendChild(plus);
 
@@ -112,43 +312,37 @@
   const fullRules = document.getElementById("fullRules");
   if (fullRules) {
     FULL_RULES.forEach((rule) => {
-      const wrap = document.createElement("div");
-      wrap.className = "full-rule";
+      const block = document.createElement("div");
+      block.className = "modal-rule";
       const h = document.createElement("h3");
       h.textContent = rule[0];
       const p = document.createElement("p");
       p.textContent = rule[1];
-      wrap.appendChild(h);
-      wrap.appendChild(p);
-      fullRules.appendChild(wrap);
+      block.appendChild(h);
+      block.appendChild(p);
+      fullRules.appendChild(block);
     });
   }
 
-  const modal = document.getElementById("rulesModal");
-  const openRulesBtn = document.getElementById("openRules");
-  const closeRulesBtn = document.getElementById("closeRules");
-
-  function openModal() {
-    if (!modal) return;
-    modal.hidden = false;
-    document.body.style.overflow = "hidden";
+  const rulesModal = document.getElementById("rulesModal");
+  const openRules = document.getElementById("openRules");
+  const closeRules = document.getElementById("closeRules");
+  function setModal(open) {
+    if (!rulesModal) return;
+    rulesModal.hidden = !open;
   }
-  function closeModal() {
-    if (!modal) return;
-    modal.hidden = true;
-    document.body.style.overflow = "";
-  }
-  openRulesBtn && openRulesBtn.addEventListener("click", openModal);
-  closeRulesBtn && closeRulesBtn.addEventListener("click", closeModal);
-  modal &&
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) closeModal();
+  if (openRules) openRules.addEventListener("click", () => setModal(true));
+  if (closeRules) closeRules.addEventListener("click", () => setModal(false));
+  if (rulesModal) {
+    rulesModal.addEventListener("click", (e) => {
+      if (e.target === rulesModal) setModal(false);
     });
-  window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeModal();
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setModal(false);
   });
 
-  /* ---- Prompt copy ---- */
+  /* ---- Prompt / slip copy ---- */
   const toast = document.getElementById("toast");
   let toastTimer = 0;
   function showToast(msg) {
@@ -161,29 +355,25 @@
     }, 1400);
   }
 
-  document.querySelectorAll(".prompt").forEach((btn) => {
+  document.querySelectorAll(".slip").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const text = btn.getAttribute("data-copy") || "";
       try {
         await navigator.clipboard.writeText(text);
-      } catch (_) {
-        /* ignore */
-      }
-      const hint = btn.querySelector(".prompt-hint");
+      } catch (_) {}
+      const hint = btn.querySelector(".slip-copy");
       if (hint) hint.textContent = "已复制";
       btn.classList.add("is-copied");
       showToast("已复制");
       setTimeout(() => {
         btn.classList.remove("is-copied");
-        if (hint) hint.textContent = "点击复制";
+        if (hint) hint.textContent = "复制 ↗";
       }, 1600);
     });
   });
 
-  /* ---- Chapter bar + smooth scroll into focus band ---- */
-  const chapters = ["overview", "how", "try", "rules", "faq"];
+  /* ---- Chapter bar ---- */
   const bar = document.getElementById("chapterBar");
-
   function focusBandY() {
     return window.innerHeight * (window.innerWidth < 960 ? 0.48 : 0.495);
   }
@@ -208,9 +398,9 @@
   function updateActiveChapter() {
     if (!bar) return;
     const band = focusBandY();
-    let best = chapters[0];
+    let best = NAV_IDS[0];
     let bestDist = Infinity;
-    chapters.forEach((id) => {
+    NAV_IDS.forEach((id) => {
       const el = document.getElementById(id);
       if (!el) return;
       const r = el.getBoundingClientRect();
@@ -226,7 +416,7 @@
     });
   }
 
-  /* ---- Focus-band depth-of-field engine ---- */
+  /* ---- Focus-band DOF ---- */
   let lines = [];
   let raf = 0;
   let needsPass = true;
@@ -244,8 +434,8 @@
     const narrow = window.innerWidth < 960;
     const focal = vh * (narrow ? 0.48 : 0.495);
     const bandHalf = narrow ? 168 : 180;
-    const maxBlur = narrow ? 3.8 : 6.5;
-    const minOpacity = narrow ? 0.3 : 0.22;
+    const maxBlur = narrow ? 3.6 : 6.2;
+    const minOpacity = narrow ? 0.32 : 0.24;
     const falloff = narrow ? vh * 0.4 : vh * 0.38;
 
     if (reduceMotion) {
@@ -264,7 +454,6 @@
         el.style.setProperty("--focus-opacity", String(minOpacity));
         continue;
       }
-      // Distance from the focal line to the block's box (0 when the focal line crosses it)
       const mid = r.top + r.height * 0.5;
       const dy = narrow
         ? Math.abs(mid - focal)
@@ -274,10 +463,8 @@
         t = Math.min(1, (dy - bandHalf) / falloff);
         t = easeOutCubic(t);
       }
-      const blur = maxBlur * t;
-      const opacity = 1 - (1 - minOpacity) * t;
-      el.style.setProperty("--focus-blur", blur.toFixed(2) + "px");
-      el.style.setProperty("--focus-opacity", opacity.toFixed(3));
+      el.style.setProperty("--focus-blur", (maxBlur * t).toFixed(2) + "px");
+      el.style.setProperty("--focus-opacity", (1 - (1 - minOpacity) * t).toFixed(3));
     }
   }
 
@@ -298,42 +485,12 @@
   collectLines();
   requestFocusPass();
 
-  window.addEventListener(
-    "scroll",
-    () => {
-      requestFocusPass();
-    },
-    { passive: true }
-  );
-  window.addEventListener("resize", () => {
-    collectLines();
-    requestFocusPass();
-  });
-
-  // Recollect after fonts settle / FAQ re-render
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(() => {
-      collectLines();
-      requestFocusPass();
-    });
-  }
-
-
-  /* ---- Pet scroll-scrubbed 3D morph choreography ---- */
-  const CHAPTER_IDS = ["overview", "how", "try", "rules", "faq", "cta"];
+  /* ---- Pet choreography ---- */
   const petLayers = [...document.querySelectorAll(".pet-layer")];
   const petRig = document.getElementById("petRig");
-  const petWrap = document.getElementById("petWrap");
-
-  // Per-chapter stage composition: scale + translate + base 3D tilt personality
-  const POSES = [
-    { scale: 1.0,  x: 0,   y: 0,   rx: 0,   ry: 0,   rz: 0 },      // hero idle
-    { scale: 1.08, x: -18, y: -10, rx: 6,   ry: -18, rz: -4 },     // how guide
-    { scale: 1.22, x: -8,  y: 6,   rx: -8,  ry: 10,  rz: 3 },      // try macro
-    { scale: 0.94, x: 12,  y: -18, rx: 22,  ry: -8,  rz: 0 },      // rules high-angle
-    { scale: 1.18, x: 36,  y: 14,  rx: -12, ry: 22,  rz: 18 },     // faq peek
-    { scale: 1.14, x: -10, y: -6,  rx: -16, ry: -6,  rz: -2 }      // cta heroic
-  ];
+  const orbital = document.getElementById("orbital");
+  const stageStamp = document.getElementById("stageStamp");
+  const scrollDeg = document.getElementById("scrollDeg");
 
   function easeInOutCubic(t) {
     return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -358,11 +515,13 @@
   let mouseY = 0;
   let breath = 0;
   let lastP = 0;
+  let petRaf = 0;
+  let petFrozen = false;
 
   function chapterProgress() {
     const narrow = window.matchMedia("(max-width: 959px)").matches;
     if (narrow) {
-      // On narrow: pick nearest chapter by viewport center, no continuous morph scrub
+      if (window.scrollY < 48) return 0;
       const mid = window.scrollY + window.innerHeight * 0.42;
       let best = 0;
       let bestDist = Infinity;
@@ -382,7 +541,6 @@
     const chapters = CHAPTER_IDS.map((id) => document.getElementById(id)).filter(Boolean);
     if (!chapters.length) return 0;
     const focal = window.scrollY + window.innerHeight * 0.48;
-    // progress across chapter centers
     const centers = chapters.map((el) => el.offsetTop + Math.min(el.offsetHeight, window.innerHeight) * 0.45);
     if (focal <= centers[0]) return 0;
     if (focal >= centers[centers.length - 1]) return centers.length - 1;
@@ -398,131 +556,152 @@
   function applyPetChoreography(p) {
     if (!petLayers.length || !petRig) return;
     const narrow = window.matchMedia("(max-width: 959px)").matches;
-    lastP = p;
+    const i0 = Math.floor(p);
+    const i1 = Math.min(POSES.length - 1, i0 + 1);
+    const local = easeInOutCubic(p - i0);
+    const pose = lerpPose(POSES[i0], POSES[i1], local);
 
-    const i = Math.floor(p);
-    const j = Math.min(POSES.length - 1, i + 1);
-    const local = Math.min(1, Math.max(0, p - i));
-    const t = easeInOutCubic(local);
-
-    // Cross-morph opacities with mid blur pulse
-    petLayers.forEach((layer, idx) => {
+    // morph layers with blur pulse at mid-crossfade
+    petLayers.forEach((layer) => {
+      const idx = Number(layer.getAttribute("data-pet") || "-1");
       let opacity = 0;
-      if (idx === i) opacity = 1 - t;
-      if (idx === j && j !== i) opacity = t;
-      if (idx === i && i === j) opacity = 1;
-
-      // On narrow: snap to nearest, only show idle on hero; show angle stills on other chapters
-      if (narrow) {
-        const nearest = Math.round(p);
-        opacity = idx === nearest ? 1 : 0;
-        // Prefer real video only on hero
-        if (nearest === 0 && idx === 0) opacity = 1;
+      let blur = 8;
+      let sc = 0.94;
+      if (idx === i0 && idx === i1) {
+        opacity = 1; blur = 0; sc = 1;
+      } else if (idx === i0) {
+        opacity = 1 - local;
+        blur = local * 12;
+        sc = 1 - local * 0.06;
+      } else if (idx === i1) {
+        opacity = local;
+        blur = (1 - local) * 12;
+        sc = 0.94 + local * 0.06;
       }
-
+      const active = opacity > 0.45;
+      layer.classList.toggle("is-active", active);
       layer.style.opacity = String(opacity);
-      layer.classList.toggle("is-active", opacity > 0.55);
-
-      // Mid-transition sculptural blur (desktop only)
-      let blur = 0;
-      if (!narrow && !reduceMotion && i !== j && (idx === i || idx === j)) {
-        const pulse = Math.sin(t * Math.PI); // 0 -> 1 -> 0
-        blur = pulse * 6;
-      }
-      layer.style.filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : "none";
-
-      // Subtle opposing rotate during crossfade for morph feel
-      if (!narrow && !reduceMotion && (idx === i || idx === j) && i !== j) {
-        const dir = idx === i ? -1 : 1;
-        const turn = (1 - Math.abs(0.5 - t) * 2) * 8 * dir;
-        layer.style.transform = `rotateY(${turn.toFixed(2)}deg) scale(${(1 + pulseScale(t) * (idx === j ? 0.04 : -0.02)).toFixed(3)})`;
-      } else {
-        layer.style.transform = "none";
-      }
+      layer.style.filter = `blur(${blur.toFixed(2)}px)`;
+      layer.style.transform = `scale(${sc.toFixed(3)})`;
     });
 
-    function pulseScale(tt) {
-      return Math.sin(tt * Math.PI);
+    const stageIdx = Math.round(p);
+    if (stageStamp) stageStamp.textContent = STAGE_LABELS[stageIdx] || STAGE_LABELS[0];
+
+    if (orbital) {
+      const rot = p * 60;
+      orbital.style.transform = `rotate(${rot.toFixed(2)}deg)`;
+      if (stageStamp) stageStamp.style.transform = `translateX(-50%) rotate(${(-rot).toFixed(2)}deg)`;
     }
 
-    const pose = i === j ? POSES[i] : lerpPose(POSES[i], POSES[j], t);
+    if (scrollDeg) {
+      const deg = Math.round((p / Math.max(1, POSES.length - 1)) * 360);
+      scrollDeg.textContent = String(deg).padStart(2, "0") + "°";
+    }
 
-    // Ambient breath + mouse parallax (desktop)
-    const b = reduceMotion ? 0 : Math.sin(breath) * 6;
-    const bx = reduceMotion ? 0 : Math.cos(breath * 0.85) * 3;
-    const parallaxX = narrow || reduceMotion ? 0 : mouseX * 10;
-    const parallaxY = narrow || reduceMotion ? 0 : mouseY * 8;
-    const tiltY = narrow || reduceMotion ? 0 : mouseX * 8;
-    const tiltX = narrow || reduceMotion ? 0 : -mouseY * 6;
-
-    const scale = narrow ? (Math.round(p) === 0 ? 1 : 0.92) : pose.scale;
-    const tx = narrow ? 0 : pose.x + bx + parallaxX;
-    const ty = narrow ? 0 : pose.y + b + parallaxY;
-    const rx = narrow ? 0 : pose.rx + tiltX;
-    const ry = narrow ? 0 : pose.ry + tiltY;
-    const rz = narrow ? 0 : pose.rz;
-
-    petRig.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
-  }
-
-  let petRaf = 0;
-  let needsPet = true;
-  function petTick(now) {
-    petRaf = 0;
-    breath = (now || performance.now()) / 900;
+    // ambient float + mouse parallax
+    breath += 0.016;
     mouseX += (mouseTX - mouseX) * 0.08;
     mouseY += (mouseTY - mouseY) * 0.08;
-    if (needsPet) {
-      needsPet = false;
-      applyPetChoreography(chapterProgress());
+    const floatY = Math.sin(breath) * 6;
+    const floatX = Math.cos(breath * 0.7) * 3;
+
+    if (!narrow) {
+      const mx = mouseX * 10;
+      const my = mouseY * 8;
+      petRig.style.transform =
+        `translate3d(${(pose.x + floatX + mx).toFixed(2)}px, ${(pose.y + floatY + my).toFixed(2)}px, 0) ` +
+        `rotateX(${(pose.rx - mouseY * 4).toFixed(2)}deg) ` +
+        `rotateY(${(pose.ry + mouseX * 6).toFixed(2)}deg) ` +
+        `rotateZ(${pose.rz.toFixed(2)}deg) ` +
+        `scale(${pose.scale.toFixed(3)})`;
     } else {
-      // keep ambient breath updating
-      applyPetChoreography(lastP);
+      petRig.style.transform =
+        `translate3d(${floatX.toFixed(2)}px, ${floatY.toFixed(2)}px, 0) scale(1)`;
     }
+
+    lastP = p;
+    scrollP = p / Math.max(1, POSES.length - 1);
+    requestCosmos();
+  }
+
+  function petTick() {
+    petRaf = 0;
+    if (petFrozen) return;
+    const p = chapterProgress();
+    applyPetChoreography(p);
     petRaf = requestAnimationFrame(petTick);
   }
 
-  function requestPetPass() {
-    needsPet = true;
+  if (!reduceMotion) {
+    petRaf = requestAnimationFrame(petTick);
+  } else {
+    applyPetChoreography(0);
   }
+
+  window.addEventListener(
+    "mousemove",
+    (e) => {
+      const cx = window.innerWidth * 0.72;
+      const cy = window.innerHeight * 0.5;
+      mouseTX = (e.clientX - cx) / Math.max(220, window.innerWidth * 0.25);
+      mouseTY = (e.clientY - cy) / Math.max(180, window.innerHeight * 0.35);
+      mouseTX = Math.max(-1, Math.min(1, mouseTX));
+      mouseTY = Math.max(-1, Math.min(1, mouseTY));
+    },
+    { passive: true }
+  );
 
   window.addEventListener(
     "scroll",
     () => {
-      requestPetPass();
+      requestFocusPass();
     },
     { passive: true }
   );
-  window.addEventListener("resize", requestPetPass);
-  window.addEventListener(
-    "mousemove",
-    (e) => {
-      if (window.matchMedia("(max-width: 959px)").matches) return;
-      const nx = (e.clientX / window.innerWidth) * 2 - 1;
-      const ny = (e.clientY / window.innerHeight) * 2 - 1;
-      mouseTX = Math.max(-1, Math.min(1, nx));
-      mouseTY = Math.max(-1, Math.min(1, ny));
-    },
-    { passive: true }
-  );
+  window.addEventListener("resize", () => {
+    collectLines();
+    requestFocusPass();
+  });
 
-  requestPetPass();
-  if (!petRaf) petRaf = requestAnimationFrame(petTick);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      collectLines();
+      requestFocusPass();
+    });
+  }
 
-  // Expose for capture tooling
-  window.__v8 = {
+  // Smooth-scroll anchors for in-page CTAs
+  document.querySelectorAll('a[href^="#"]').forEach((a) => {
+    a.addEventListener("click", (e) => {
+      const id = a.getAttribute("href").slice(1);
+      if (!id) return;
+      const el = document.getElementById(id);
+      if (!el) return;
+      e.preventDefault();
+      scrollChapterIntoFocus(id);
+    });
+  });
+
+  window.__v9 = {
     collectLines,
     requestFocusPass,
-    scrollChapterIntoFocus,
-    requestPetPass,
-    chapterProgress,
     applyPetChoreography,
     openFaq: (i) => {
       openFaq = i;
       renderFaq();
-      collectLines();
       requestFocusPass();
-      requestPetPass();
+    },
+    chapterProgress,
+    freezePet(p) {
+      petFrozen = true;
+      if (petRaf) cancelAnimationFrame(petRaf);
+      petRaf = 0;
+      applyPetChoreography(typeof p === "number" ? p : 0);
+    },
+    unfreezePet() {
+      petFrozen = false;
+      if (!petRaf && !reduceMotion) petRaf = requestAnimationFrame(petTick);
     }
   };
 })();

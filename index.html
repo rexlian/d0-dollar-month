@@ -4,54 +4,60 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>1 美元用 D0 一个月</title>
-<link rel="stylesheet" href="./styles.css?v=50" />
+<link rel="stylesheet" href="./styles.css?v=51" />
 </head>
 <body>
-  <div class="top-dash" aria-hidden="true"></div>
+  <canvas id="cosmos" class="cosmos" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
   <div class="fade-top" aria-hidden="true"></div>
   <div class="fade-bottom" aria-hidden="true"></div>
 
-  <header class="site-bar">
-    <a class="brand" href="#overview" aria-label="Donut">
-      <span class="brand-dot" aria-hidden="true"></span>
-      <span>Donut</span>
+  <header class="masthead">
+    <a class="brand" href="#overview" aria-label="Donut D0">
+      <span class="brand-star" aria-hidden="true">✦</span>
+      <span class="brand-text">DONUT <span class="slash">//</span> D0</span>
     </a>
-    <a class="bar-cta" href="#how">立即参加</a>
+    <div class="mast-center" aria-hidden="true">
+      <span class="mast-rule"></span>
+      <span class="mast-deg" id="scrollDeg">00°</span>
+      <span class="mast-rule"></span>
+    </div>
+    <a class="mast-cta" href="#how">立即参加 <span aria-hidden="true">↗</span></a>
   </header>
 
   <div class="stage">
     <aside class="pet-stage" aria-hidden="true">
+      <div class="orbital" id="orbital">
+        <svg class="orbital-ring" viewBox="0 0 400 400" aria-hidden="true">
+          <circle cx="200" cy="200" r="168" fill="none" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 6" opacity="0.55"/>
+          <circle cx="200" cy="200" r="188" fill="none" stroke="currentColor" stroke-width="0.4" opacity="0.35"/>
+          <g class="ticks" stroke="currentColor" stroke-width="0.7" opacity="0.7">
+            <line x1="200" y1="8" x2="200" y2="22"/>
+            <line x1="200" y1="378" x2="200" y2="392"/>
+            <line x1="8" y1="200" x2="22" y2="200"/>
+            <line x1="378" y1="200" x2="392" y2="200"/>
+          </g>
+          <g class="cross" stroke="currentColor" stroke-width="0.5" opacity="0.45">
+            <line x1="188" y1="200" x2="212" y2="200"/>
+            <line x1="200" y1="188" x2="200" y2="212"/>
+          </g>
+        </svg>
+        <div class="stage-stamp" id="stageStamp">STAGE 01 // IDLE</div>
+      </div>
       <div class="pet-rig" id="petRig">
         <div class="pet-wrap" id="petWrap">
           <div class="pet-layer is-active" data-pet="0">
-            <video
-              class="pet-video"
-              id="petVideo"
-              muted
-              playsinline
-              loop
-              autoplay
-              poster="./assets/pet-idle.png"
-            >
-              <source src="./assets/pet-idle.webm" type="video/webm" />
+            <video class="pet-video" id="petVideo" muted playsinline loop autoplay poster="./assets/pet-idle.png?v=51">
+              <source src="./assets/pet-idle.webm?v=51" type="video/webm" />
             </video>
-            <img class="pet-still" id="petStill" src="./assets/pet-idle.png" alt="" />
+            <img class="pet-still" id="petStill" src="./assets/pet-idle.png?v=51" alt="" />
           </div>
-          <div class="pet-layer" data-pet="1">
-            <img src="./assets/pet-angle-how.png" alt="" />
-          </div>
-          <div class="pet-layer" data-pet="2">
-            <img src="./assets/pet-angle-try.png" alt="" />
-          </div>
-          <div class="pet-layer" data-pet="3">
-            <img src="./assets/pet-angle-rules.png" alt="" />
-          </div>
-          <div class="pet-layer" data-pet="4">
-            <img src="./assets/pet-angle-faq.png" alt="" />
-          </div>
-          <div class="pet-layer" data-pet="5">
-            <img src="./assets/pet-angle-cta.png" alt="" />
-          </div>
+          <div class="pet-layer" data-pet="1"><img src="./assets/pet-angle-how.png?v=51" alt="" /></div>
+          <div class="pet-layer" data-pet="2"><img src="./assets/pet-angle-try.png?v=51" alt="" /></div>
+          <div class="pet-layer" data-pet="3"><img src="./assets/pet-angle-rules.png?v=51" alt="" /></div>
+          <div class="pet-layer" data-pet="4"><img src="./assets/pet-angle-faq.png?v=51" alt="" /></div>
+          <div class="pet-layer" data-pet="5"><img src="./assets/pet-angle-cta.png?v=51" alt="" /></div>
         </div>
       </div>
     </aside>
@@ -59,114 +65,128 @@
     <main class="editorial" id="editorial">
       <section class="chapter hero" id="overview" data-chapter="overview">
         <div class="hero-block">
-          <p class="eyebrow" data-focus-line>
-            <span class="mute">新用户限时专享 · </span><span class="em">2027/1/8 — 1/22</span><span class="mute"> · 北京时间</span>
+          <p class="issue-stamp" data-focus-line>
+            <span class="mono">LIMITED PASS</span>
+            <span class="dot">·</span>
+            <span class="mono">2027.01.08 — 01.22</span>
+            <span class="dot">·</span>
+            <span class="mono">UTC+8</span>
           </p>
           <h1 class="hero-title" data-focus-line>
-            <span class="em price">$1</span>
-            <span class="em">用 D0 一个月</span>
+            <span class="price serif">$1</span>
+            <span class="hero-rest">用 D0 一个月</span>
           </h1>
           <p class="lead" data-focus-line>
             <span class="mute">往自己的 Donut 钱包单笔转入至少 </span><span class="em">5 USDC 或 USDT</span><span class="mute">，再付 </span><span class="em">1 美元</span><span class="mute">。转入的钱仍在自己钱包里。</span>
           </p>
           <div class="cta-row" data-focus-line>
-            <a class="btn-primary" href="#how">立即参加</a>
-            <span class="cta-note mute">仅限加密货币 · 到期不续费</span>
+            <a class="btn-primary" href="#how">立即参加 <span aria-hidden="true">↗</span></a>
+            <span class="cta-meta mono">仅限加密货币 · 到期不续费</span>
           </div>
-          <p class="risk mute" data-focus-line>注册后 72 小时内转入并下单。</p>
+          <p class="risk mono" data-focus-line>注册后 72 小时内转入并下单。</p>
         </div>
       </section>
 
       <section class="chapter" id="how" data-chapter="how">
-        <p class="kicker mute" data-focus-line>参加方式</p>
-        <h2 class="section-title" data-focus-line><span class="em">如何参加</span></h2>
+        <p class="kicker mono" data-focus-line>CHAPTER 02 // PATH</p>
+        <h2 class="section-title" data-focus-line>如何参加</h2>
         <p class="section-lead" data-focus-line>
           <span class="mute">三步完成：登录看资格，转入自己的钱包，再另付 </span><span class="em">1 美元</span><span class="mute">开通。</span>
         </p>
 
-        <div class="step" data-focus-line>
-          <span class="step-num mute">01</span>
-          <div class="step-body">
-            <h3 class="em">注册或登录 Donut</h3>
-            <p class="mute">先登录查看能否参加和下单截止时间。</p>
-          </div>
-        </div>
-        <div class="step" data-focus-line>
-          <span class="step-num mute">02</span>
-          <div class="step-body">
-            <h3 class="em">转入自己的钱包</h3>
-            <p class="mute">从外部转入，单笔实际到账至少 <span class="em">5 USDC 或 5 USDT</span>，网络费另算。到账和下单都要在下单截止时间前完成。</p>
-          </div>
-        </div>
-        <div class="step" data-focus-line>
-          <span class="step-num mute">03</span>
-          <div class="step-body">
-            <h3 class="em">另付 1 美元</h3>
-            <p class="mute">在 Infini 用加密货币付款，付款确认后开通 D0。</p>
-          </div>
-        </div>
+        <ol class="ledger">
+          <li class="ledger-row" data-focus-line>
+            <span class="ledger-num serif">01</span>
+            <div class="ledger-body">
+              <h3>注册或登录 Donut</h3>
+              <p class="mute">先登录查看能否参加和下单截止时间。</p>
+            </div>
+          </li>
+          <li class="ledger-row" data-focus-line>
+            <span class="ledger-num serif">02</span>
+            <div class="ledger-body">
+              <h3>转入自己的钱包</h3>
+              <p class="mute">从外部转入，单笔实际到账至少 <span class="em">5 USDC 或 5 USDT</span>，网络费另算。到账和下单都要在下单截止时间前完成。</p>
+            </div>
+          </li>
+          <li class="ledger-row" data-focus-line>
+            <span class="ledger-num serif">03</span>
+            <div class="ledger-body">
+              <h3>另付 1 美元</h3>
+              <p class="mute">在 Infini 用加密货币付款，付款确认后开通 D0。</p>
+            </div>
+          </li>
+        </ol>
       </section>
 
       <section class="chapter" id="try" data-chapter="try">
-        <p class="kicker mute" data-focus-line>开通之后</p>
-        <h2 class="section-title" data-focus-line><span class="em">试试这样问 D0</span></h2>
+        <p class="kicker mono" data-focus-line>CHAPTER 03 // PROMPTS</p>
+        <h2 class="section-title" data-focus-line>试试这样问 D0</h2>
         <p class="section-lead" data-focus-line>
           <span class="mute">行情、提醒、简报——用真实交易场景试一轮。</span>
         </p>
 
-        <button type="button" class="prompt" data-focus-line data-copy="过去 24 小时，哪些消息影响了 BTC 的价格？">
-          <span class="prompt-tag mute">行情研究</span>
-          <span class="prompt-text"><span class="em">过去 24 小时</span><span class="mute">，哪些消息影响了 </span><span class="em">BTC</span><span class="mute"> 的价格？</span></span>
-          <span class="prompt-hint mute" aria-hidden="true">点击复制</span>
-        </button>
-        <button type="button" class="prompt" data-focus-line data-copy="如果 ETH 一小时内下跌 3%，提醒我。">
-          <span class="prompt-tag mute">价格提醒</span>
-          <span class="prompt-text"><span class="mute">如果 </span><span class="em">ETH</span><span class="mute"> 一小时内下跌 </span><span class="em">3%</span><span class="mute">，提醒我。</span></span>
-          <span class="prompt-hint mute" aria-hidden="true">点击复制</span>
-        </button>
-        <button type="button" class="prompt" data-focus-line data-copy="每天早上 9 点，发我一份 BTC 和 ETH 的隔夜简报。">
-          <span class="prompt-tag mute">每日简报</span>
-          <span class="prompt-text"><span class="mute">每天早上 </span><span class="em">9 点</span><span class="mute">，发我一份 </span><span class="em">BTC</span><span class="mute"> 和 </span><span class="em">ETH</span><span class="mute"> 的隔夜简报。</span></span>
-          <span class="prompt-hint mute" aria-hidden="true">点击复制</span>
-        </button>
+        <div class="slips">
+          <button type="button" class="slip" data-focus-line data-copy="过去 24 小时，哪些消息影响了 BTC 的价格？">
+            <span class="slip-tag mono">Q.01 · 行情研究</span>
+            <span class="slip-rule" aria-hidden="true"></span>
+            <span class="slip-text"><span class="em">过去 24 小时</span><span class="mute">，哪些消息影响了 </span><span class="em">BTC</span><span class="mute"> 的价格？</span></span>
+            <span class="slip-copy mono" aria-hidden="true">复制 ↗</span>
+          </button>
+          <button type="button" class="slip" data-focus-line data-copy="如果 ETH 一小时内下跌 3%，提醒我。">
+            <span class="slip-tag mono">Q.02 · 价格提醒</span>
+            <span class="slip-rule" aria-hidden="true"></span>
+            <span class="slip-text"><span class="mute">如果 </span><span class="em">ETH</span><span class="mute"> 一小时内下跌 </span><span class="em">3%</span><span class="mute">，提醒我。</span></span>
+            <span class="slip-copy mono" aria-hidden="true">复制 ↗</span>
+          </button>
+          <button type="button" class="slip" data-focus-line data-copy="每天早上 9 点，发我一份 BTC 和 ETH 的隔夜简报。">
+            <span class="slip-tag mono">Q.03 · 每日简报</span>
+            <span class="slip-rule" aria-hidden="true"></span>
+            <span class="slip-text"><span class="mute">每天早上 </span><span class="em">9 点</span><span class="mute">，发我一份 </span><span class="em">BTC</span><span class="mute"> 和 </span><span class="em">ETH</span><span class="mute"> 的隔夜简报。</span></span>
+            <span class="slip-copy mono" aria-hidden="true">复制 ↗</span>
+          </button>
+        </div>
       </section>
 
       <section class="chapter" id="rules" data-chapter="rules">
-        <p class="kicker mute" data-focus-line>规则摘要</p>
-        <h2 class="section-title" data-focus-line><span class="em">活动规则</span></h2>
+        <p class="kicker mono" data-focus-line>CHAPTER 04 // SPEC</p>
+        <h2 class="section-title" data-focus-line>活动规则</h2>
 
-        <article class="rule" data-focus-line>
-          <h3 class="em">谁能参加</h3>
-          <p class="mute">报名期间注册的新用户。持有 Pro、曾付费或用过 7 天试用的账号除外。</p>
-        </article>
-        <article class="rule" data-focus-line>
-          <h3 class="em">有效入金</h3>
-          <p class="mute">从外部钱包或交易所转入，单笔到账至少 <span class="em">5 USDC 或 5 USDT</span>，多笔不合并。</p>
-        </article>
-        <article class="rule" data-focus-line>
-          <h3 class="em">数量有限</h3>
-          <p class="mute">入金后也可能售罄。售罄时入金仍在你的钱包里，不扣会员费。</p>
-        </article>
-        <button type="button" class="link-more mute" id="openRules" data-focus-line>查看完整规则 →</button>
+        <div class="spec-plate">
+          <article class="spec-row" data-focus-line>
+            <span class="spec-idx mono">A01</span>
+            <h3 class="spec-label">谁能参加</h3>
+            <p class="spec-desc mute">报名期间注册的新用户。持有 Pro、曾付费或用过 7 天试用的账号除外。</p>
+          </article>
+          <article class="spec-row" data-focus-line>
+            <span class="spec-idx mono">A02</span>
+            <h3 class="spec-label">有效入金</h3>
+            <p class="spec-desc mute">从外部钱包或交易所转入，单笔到账至少 <span class="em">5 USDC 或 5 USDT</span>，多笔不合并。</p>
+          </article>
+          <article class="spec-row" data-focus-line>
+            <span class="spec-idx mono">A03</span>
+            <h3 class="spec-label">数量有限</h3>
+            <p class="spec-desc mute">入金后也可能售罄。售罄时入金仍在你的钱包里，不扣会员费。</p>
+          </article>
+        </div>
+        <button type="button" class="link-more mono" id="openRules" data-focus-line>查看完整规则 ↗</button>
       </section>
 
       <section class="chapter" id="faq" data-chapter="faq">
-        <p class="kicker mute" data-focus-line>答疑</p>
-        <h2 class="section-title" data-focus-line><span class="em">常见问题</span></h2>
-
-        <div class="faq-list" id="faqList">
-          <!-- filled by JS to keep answers collapsed by default -->
-        </div>
+        <p class="kicker mono" data-focus-line>CHAPTER 05 // INDEX</p>
+        <h2 class="section-title" data-focus-line>常见问题</h2>
+        <div class="faq-list" id="faqList"></div>
       </section>
 
       <section class="chapter finale" id="cta" data-chapter="cta">
-        <h2 class="finale-title" data-focus-line>
-          <span class="em">1 美元用 D0 一个月</span>
-        </h2>
+        <div class="finale-mark serif" aria-hidden="true" data-focus-line>$1</div>
+        <p class="kicker mono" data-focus-line>CHAPTER 06 // LAUNCH</p>
+        <h2 class="finale-title" data-focus-line>1 美元用 D0 一个月</h2>
         <div class="cta-row" data-focus-line>
-          <a class="btn-primary" href="#overview">立即参加</a>
-          <span class="cta-note mute">仅限加密货币 · 到期不续费</span>
+          <a class="btn-primary" href="#overview">立即参加 <span aria-hidden="true">↗</span></a>
+          <span class="cta-meta mono">仅限加密货币 · 到期不续费</span>
         </div>
+        <p class="colophon mono" data-focus-line>DONUT LABS · D0 DESKTOP PET · LIMITED PASS 2027</p>
       </section>
 
       <div class="scroll-end" aria-hidden="true"></div>
@@ -174,11 +194,11 @@
   </div>
 
   <nav class="chapter-bar" id="chapterBar" aria-label="章节">
-    <button type="button" data-goto="overview" class="is-active">概览</button>
-    <button type="button" data-goto="how">如何参加</button>
-    <button type="button" data-goto="try">这样问 D0</button>
-    <button type="button" data-goto="rules">活动规则</button>
-    <button type="button" data-goto="faq">常见问题</button>
+    <button type="button" data-goto="overview" class="is-active"><span class="bar-num">01</span> 概览</button>
+    <button type="button" data-goto="how"><span class="bar-num">02</span> 如何参加</button>
+    <button type="button" data-goto="try"><span class="bar-num">03</span> 这样问 D0</button>
+    <button type="button" data-goto="rules"><span class="bar-num">04</span> 活动规则</button>
+    <button type="button" data-goto="faq"><span class="bar-num">05</span> 常见问题</button>
   </nav>
 
   <div class="modal-backdrop" id="rulesModal" hidden>
@@ -192,7 +212,6 @@
   </div>
 
   <div class="toast" id="toast" hidden>已复制</div>
-
-  <script src="./campaign.js?v=50"></script>
+  <script src="./campaign.js?v=51"></script>
 </body>
 </html>
