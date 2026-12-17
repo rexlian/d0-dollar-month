@@ -645,7 +645,7 @@
           '<button type="button" class="faq-q" aria-expanded="false">' +
             "<span>" + pair[0] + '</span><span class="faq-icon" aria-hidden="true">+</span>' +
           "</button>" +
-          '<div class="faq-a">' + pair[1] + "</div>" +
+          '<div class="faq-a"><div class="faq-a-inner"><p>' + pair[1] + "</p></div></div>" +
         "</div>"
       );
     }).join("");
@@ -687,14 +687,34 @@
     }, 1400);
   }
 
-  document.getElementById("openRules") && document.getElementById("openRules").addEventListener("click", function() {
-    if (rulesModal) rulesModal.hidden = false;
-  });
-  document.getElementById("closeRules") && document.getElementById("closeRules").addEventListener("click", function() {
-    if (rulesModal) rulesModal.hidden = true;
-  });
+  var modalLastFocus = null;
+  var modalCloseTimer = 0;
+  function openModal() {
+    if (!rulesModal) return;
+    clearTimeout(modalCloseTimer);
+    modalLastFocus = document.activeElement;
+    rulesModal.hidden = false;
+    rulesModal.setAttribute("aria-hidden", "false");
+    void rulesModal.offsetWidth;
+    rulesModal.classList.add("is-open");
+    var c = document.getElementById("closeRules");
+    if (c) c.focus({ preventScroll: true });
+  }
+  function closeModal() {
+    if (!rulesModal || rulesModal.hidden) return;
+    rulesModal.classList.remove("is-open");
+    rulesModal.setAttribute("aria-hidden", "true");
+    clearTimeout(modalCloseTimer);
+    modalCloseTimer = setTimeout(function() { rulesModal.hidden = true; }, 280);
+    if (modalLastFocus && modalLastFocus.focus) modalLastFocus.focus({ preventScroll: true });
+  }
+  document.getElementById("openRules") && document.getElementById("openRules").addEventListener("click", openModal);
+  document.getElementById("closeRules") && document.getElementById("closeRules").addEventListener("click", closeModal);
   rulesModal && rulesModal.addEventListener("click", function(e) {
-    if (e.target === rulesModal) rulesModal.hidden = true;
+    if (e.target === rulesModal) closeModal();
+  });
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") closeModal();
   });
 
   document.querySelectorAll(".prompt").forEach(function(btn) {

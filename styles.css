@@ -739,3 +739,219 @@ em { font-style: normal; }
   .spec { grid-template-columns: 40px 1fr; gap: 8px; padding: 12px 12px; }
   .spec p { font-size: 13px; }
 }
+
+
+/* ============================================================
+   v61 — craft elevation (impeccable polish + oil-ui):
+   finale bottom lock, glass row craft, sticker tags, copy pills,
+   FAQ accordion motion, button + modal micro-interactions, type rhythm
+   ============================================================ */
+
+/* 1. Screen 6 stays locked at the very bottom of the page */
+.screen.screen-cta { min-height: 100vh; min-height: 100svh; }
+
+/* 2. Glass row cards (screens 2–5) */
+.punk-row,
+.faq-item {
+  background:
+    linear-gradient(180deg, rgba(255, 251, 242, 0.075) 0%, rgba(255, 251, 242, 0.018) 38%, rgba(10, 8, 20, 0.30) 100%),
+    rgba(10, 8, 20, 0.22);
+  -webkit-backdrop-filter: blur(12px) saturate(1.15);
+  backdrop-filter: blur(12px) saturate(1.15);
+  border: 1px solid rgba(255, 251, 242, 0.18);
+  border-radius: 4px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 1px 0 rgba(8, 6, 18, 0.10);
+  transition: border-color 0.24s ease, background-color 0.24s ease, box-shadow 0.24s ease;
+}
+.punk-row:hover,
+.faq-item:hover {
+  border-color: rgba(255, 251, 242, 0.40);
+  background:
+    linear-gradient(180deg, rgba(255, 251, 242, 0.13) 0%, rgba(255, 246, 232, 0.05) 40%, rgba(10, 8, 20, 0.26) 100%),
+    rgba(10, 8, 20, 0.20);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 26px -14px rgba(8, 6, 18, 0.55);
+  transform: none;
+}
+.corner { border-color: rgba(255, 251, 242, 0.42); }
+.corner.tl, .corner.tr, .corner.bl, .corner.br { border-top-width: 1px; border-bottom-width: 1px; }
+.corner.tl, .corner.bl { border-left-width: 1px; }
+.corner.tr, .corner.br { border-right-width: 1px; }
+.corner.tl { border-bottom-width: 0; border-right-width: 0; }
+.corner.tr { border-bottom-width: 0; border-left-width: 0; }
+.corner.bl { border-top-width: 0; border-right-width: 0; }
+.corner.br { border-top-width: 0; border-left-width: 0; }
+
+/* index numbers + optical alignment */
+.ladder { gap: 8px; }
+.ladder li { grid-template-columns: 56px 1fr; gap: 16px; padding: 15px 20px 15px 18px; }
+.ladder .num {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  font-size: 34px; letter-spacing: -0.01em;
+  color: rgba(255, 251, 242, 0.92);
+  padding-right: 14px;
+  border-right: 1px solid rgba(255, 251, 242, 0.16);
+  text-align: left;
+}
+.ladder li > div { padding-left: 2px; }
+.ladder strong { font-size: 17px; letter-spacing: 0.02em; margin-bottom: 3px; line-height: 1.35; }
+.ladder span { font-size: 13.5px; line-height: 1.55; color: rgba(255, 251, 242, 0.86); }
+
+.specs { gap: 8px; }
+.spec { grid-template-columns: 52px 1fr; gap: 16px; padding: 15px 20px 15px 18px; align-items: baseline; }
+.spec-k {
+  font-family: var(--cn); font-size: 13px; letter-spacing: 0.14em;
+  color: rgba(255, 251, 242, 0.96); padding-top: 0;
+  border-right: 1px solid rgba(255, 251, 242, 0.16);
+  align-self: stretch; display: flex; align-items: center;
+}
+.spec p { font-size: 14.5px; line-height: 1.6; color: rgba(255, 251, 242, 0.88); }
+
+/* 3. Copy pills on screen 3 */
+.prompts { gap: 8px; }
+.prompt { padding: 15px 16px 15px 20px; cursor: pointer; }
+.prompt-q { font-size: 15px; color: rgba(255, 251, 242, 0.92); letter-spacing: 0.01em; }
+.prompt-a {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 58px; height: 28px; padding: 0 12px;
+  border-radius: 999px;
+  font-size: 12px; letter-spacing: 0.06em; font-weight: 600;
+  color: var(--ink);
+  background: rgba(255, 251, 242, 0.08);
+  border: 1px solid rgba(255, 251, 242, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.16s ease;
+}
+.prompt:hover .prompt-a { background: #FFFFFF; color: #14101C; border-color: #FFFFFF; }
+.prompt:active .prompt-a { transform: scale(0.96); }
+.prompt.is-copied .prompt-a,
+.prompt.is-copied:hover .prompt-a { background: #D9FFE9; color: #0E3B24; border-color: #D9FFE9; }
+.prompt:focus-visible { outline: 2px solid rgba(255, 251, 242, 0.8); outline-offset: 3px; }
+
+/* 4. Printed-sticker tags */
+.stamp {
+  height: 22px; padding: 1px 9px 0 10px;
+  line-height: 1;
+  font-size: 10.5px; font-weight: 800; letter-spacing: 0.15em;
+  border: 1px solid #16111F;
+  border-radius: 2px;
+  box-shadow: 1.5px 1.5px 0 #16111F, inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.stamp-yellow { box-shadow: 1.5px 1.5px 0 #16111F, inset 0 1px 0 rgba(255, 255, 255, 0.6); }
+.stamp-mint { box-shadow: 1.5px 1.5px 0 #16111F, inset 0 1px 0 rgba(255, 255, 255, 0.7); }
+.stamp-coral { box-shadow: 1.5px 1.5px 0 #16111F, inset 0 1px 0 rgba(255, 255, 255, 0.7); }
+.stamps-inline { margin-bottom: 12px; }
+
+/* 5. Typography rhythm */
+.display { letter-spacing: 0.03em; margin-bottom: 26px; text-wrap: balance; }
+.hero-zh, .finale-title {
+  letter-spacing: 0.10em;
+  text-indent: 0.10em;
+  margin-top: 8px;
+  line-height: 1.25;
+}
+.price, .finale-price { letter-spacing: -0.025em; }
+.eyebrow { letter-spacing: 0.24em; margin-bottom: 16px; color: rgba(255, 251, 242, 0.82); }
+.lead { letter-spacing: 0.02em; }
+.micro { letter-spacing: 0.10em; }
+.finale-bottom .micro { margin-top: 12px; }
+
+.linkish {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding-bottom: 3px; border-bottom-color: rgba(255, 251, 242, 0.42);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.linkish span { display: inline-block; transition: transform 0.22s cubic-bezier(.2,.7,.2,1); }
+.linkish:hover { color: #FFFFFF; border-color: rgba(255, 251, 242, 0.9); }
+.linkish:hover span { transform: translate(2px, -2px); }
+
+/* 6. FAQ accordion — smooth grid-rows reveal */
+.faq-list { gap: 8px; }
+.faq-item { transition: border-color 0.24s ease, background-color 0.24s ease, box-shadow 0.24s ease; }
+.faq-q { padding: 15px 18px; letter-spacing: 0.01em; }
+.faq-q:focus-visible { outline: 2px solid rgba(255, 251, 242, 0.8); outline-offset: -2px; }
+.faq-icon {
+  position: relative; width: 22px; height: 22px;
+  display: inline-grid; place-items: center;
+  font-family: var(--sans); font-size: 18px; font-weight: 400; line-height: 1;
+  color: rgba(255, 251, 242, 0.86);
+  transition: transform 0.36s cubic-bezier(.2,.8,.2,1), color 0.24s ease;
+}
+.faq-a {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  padding: 0 18px;
+  transition: grid-template-rows 0.40s cubic-bezier(.2,.8,.2,1), opacity 0.30s ease;
+}
+.faq-a-inner { overflow: hidden; min-height: 0; }
+.faq-a-inner p { margin: 0; padding: 0 0 16px; }
+.faq-item.is-open .faq-a { display: grid; grid-template-rows: 1fr; opacity: 1; }
+.faq-item.is-open .faq-icon { transform: rotate(45deg); color: #FFFFFF; }
+.faq-item.is-open {
+  border-color: rgba(255, 251, 242, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 12px 28px -16px rgba(8, 6, 18, 0.6);
+}
+
+/* 7. Button micro-interactions */
+.top-cta, .btn-primary { transition: transform 0.22s cubic-bezier(.2,.7,.2,1), box-shadow 0.22s ease, background-color 0.2s ease; }
+.top-cta span[aria-hidden], .btn-primary span[aria-hidden] {
+  display: inline-block;
+  transition: transform 0.24s cubic-bezier(.2,.7,.2,1);
+}
+.top-cta:hover, .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(10, 6, 20, 0.30); }
+.top-cta:hover span[aria-hidden], .btn-primary:hover span[aria-hidden] { transform: translate(2px, -2px); }
+.top-cta:active, .btn-primary:active { transform: scale(0.98); box-shadow: 0 4px 14px rgba(10, 6, 20, 0.22); }
+.top-cta:focus-visible, .btn-primary:focus-visible, .linkish:focus-visible, .brand:focus-visible {
+  outline: 2px solid rgba(255, 251, 242, 0.9); outline-offset: 3px;
+}
+
+/* 8. Modal open/close */
+.modal-backdrop {
+  background: rgba(5, 7, 16, 0.62);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: opacity 0.26s ease;
+}
+.modal-backdrop.is-open { opacity: 1; }
+.modal {
+  border-radius: 6px;
+  border: 1px solid rgba(255, 251, 242, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 30px 80px -24px rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  transform: translateY(10px) scale(0.97);
+  transition: opacity 0.26s ease, transform 0.32s cubic-bezier(.2,.8,.2,1);
+}
+.modal-backdrop.is-open .modal { opacity: 1; transform: none; }
+.modal-close { transition: color 0.2s ease, transform 0.2s ease; border-radius: 50%; width: 32px; height: 32px; }
+.modal-close:hover { color: #FFFFFF; transform: rotate(90deg); }
+.modal-close:focus-visible { outline: 2px solid rgba(255, 251, 242, 0.9); outline-offset: 2px; }
+
+.toast {
+  border-radius: 999px;
+  box-shadow: 0 10px 28px rgba(10, 6, 20, 0.30);
+  border: 1px solid rgba(20, 16, 28, 0.08);
+}
+
+/* mobile */
+@media (max-width: 860px) {
+  .ladder li { grid-template-columns: 44px 1fr; gap: 12px; padding: 12px 14px 12px 14px; }
+  .ladder .num { font-size: 27px; padding-right: 10px; }
+  .spec { grid-template-columns: 44px 1fr; gap: 12px; padding: 12px 14px; }
+  .spec-k { font-size: 12.5px; }
+  .spec p { font-size: 13px; }
+  .prompt { padding: 13px 12px 13px 14px; gap: 10px; }
+  .prompt-a { min-width: 52px; height: 26px; padding: 0 10px; font-size: 11.5px; }
+  .stamp { height: 21px; font-size: 10px; padding: 1px 8px 0 9px; }
+  .display { margin-bottom: 16px; }
+  .faq-q { padding: 13px 14px; }
+  .faq-a { padding: 0 14px; }
+  .hero-zh, .finale-title { letter-spacing: 0.08em; text-indent: 0.08em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-a, .faq-icon, .modal, .modal-backdrop, .top-cta, .btn-primary,
+  .top-cta span[aria-hidden], .btn-primary span[aria-hidden], .prompt-a, .punk-row, .faq-item { transition: none !important; }
+}
+
