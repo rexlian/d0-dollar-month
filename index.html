@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="./styles.css?v=57" />
+<link rel="stylesheet" href="./styles.css?v=58" />
 </head>
 <body>
   <canvas id="nebula" class="layer-nebula" aria-hidden="true"></canvas>
@@ -29,11 +29,6 @@
   <!-- Vertical barcode strip -->
   <div class="barcode" aria-hidden="true">|||| ||| || |||| ||| ||||</div>
 
-  <!-- Limited pass badge -->
-  <div class="pass-badge" aria-hidden="true">
-    <span class="pass-no">PASS NO. 0001 // 2027.01</span>
-    <span class="pass-live"><i></i> LIVE</span>
-  </div>
 
   <div class="telemetry" aria-hidden="true">
     <span class="tel-l">DONUT // D0</span>
@@ -43,7 +38,7 @@
 
   <header class="topbar">
     <a class="brand" href="#hero" aria-label="D0">
-      <img class="brand-mark" src="./assets/d0-logomark.svg?v=57" width="28" height="28" alt="" />
+      <img class="brand-mark" src="./assets/d0-logomark.svg?v=58" width="34" height="34" alt="" />
       <span class="brand-word">D0</span>
     </a>
     <a class="top-cta" href="#how">立即参加 <span aria-hidden="true">↗</span></a>
@@ -66,11 +61,106 @@
       <span class="orb-diamond"></span>
     </div>
     <div class="pet-rig" id="petRig">
-      <img class="pet-poster" id="petPoster" src="./assets/pet-idle.png?v=57" alt="" />
-      <video class="pet-video" id="petVideo" muted playsinline loop autoplay poster="./assets/pet-idle.png?v=57">
-        <source src="./assets/pet-idle.webm?v=57" type="video/webm" />
+      <img class="pet-poster" id="petPoster" src="./assets/pet-idle.png?v=58" alt="" />
+      <video class="pet-video" id="petVideo" muted playsinline loop autoplay poster="./assets/pet-idle.png?v=58">
+        <source src="./assets/pet-idle.webm?v=58" type="video/webm" />
       </video>
     </div>
+
+    <div class="pet-face-overlay" id="petFace" aria-hidden="true">
+      <div class="pet-face-back"></div>
+      <svg class="pet-expr" viewBox="0 0 384 384" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="faceGlow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="2.2" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <!-- 0 Hero: happy sparkling -->
+        <g class="expr expr-0"><g transform="translate(199 197) scale(1.26) translate(-199 -197)" filter="url(#faceGlow)">
+          <ellipse class="blush" cx="160" cy="204" rx="9" ry="5.2" fill="#FF7EB6" opacity="0.92"/>
+          <ellipse class="blush" cx="236" cy="205" rx="9" ry="5.2" fill="#FF7EB6" opacity="0.92"/>
+          <ellipse cx="177" cy="192" rx="7.6" ry="9.6" fill="#FFFFFF"/>
+          <ellipse cx="222" cy="194" rx="7.6" ry="9.6" fill="#FFFFFF"/>
+          <circle cx="179.6" cy="188.6" r="2.7" fill="#FFFFFF"/>
+          <circle cx="224.6" cy="190.6" r="2.7" fill="#FFFFFF"/>
+          <path class="tw" d="M174.2 195.5 l1.3 2.6 2.6 1.3 -2.6 1.3 -1.3 2.6 -1.3 -2.6 -2.6 -1.3 2.6 -1.3z" fill="#FFE566"/>
+          <path d="M189 203 q10 9 20 0" stroke="#FFFFFF" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+        </g>
+        </g>
+        <!-- 1 How: star eyes excited -->
+        <g class="expr expr-1"><g transform="translate(199 197) scale(1.26) translate(-199 -197)" filter="url(#faceGlow)">
+          <ellipse class="blush" cx="159" cy="205" rx="9.5" ry="5.4" fill="#FF7EB6" opacity="0.95"/>
+          <ellipse class="blush" cx="237" cy="206" rx="9.5" ry="5.4" fill="#FF7EB6" opacity="0.95"/>
+          <path class="star-eye" d="M177 179 L181.2 188.6 L191.5 192 L181.2 195.4 L177 205 L172.8 195.4 L162.5 192 L172.8 188.6 Z" fill="#FFE566" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"/>
+          <path class="star-eye" d="M222 181 L226.2 190.6 L236.5 194 L226.2 197.4 L222 207 L217.8 197.4 L207.5 194 L217.8 190.6 Z" fill="#FFE566" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M189 201 L209 201 Q208 214 199 214 Q190 214 189 201 Z" fill="#FFFFFF"/>
+          <path d="M193.5 209.5 Q199 206.5 204.5 209.5 Q199 213.5 193.5 209.5 Z" fill="#FF7EB6"/>
+        </g>
+        </g>
+        <!-- 2 Try: cool visor -->
+        <g class="expr expr-2"><g transform="translate(199 197) scale(1.26) translate(-199 -197)" filter="url(#faceGlow)">
+          <path d="M156 186 L243 188" stroke="#B8FFF0" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M160 185 h34 v9 q0 9 -9 9 h-16 q-9 0 -9 -9 z" fill="#7DF9FF" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M204 186 h34 v9 q0 9 -9 9 h-16 q-9 0 -9 -9 z" fill="#7DF9FF" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M194 189 h10" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M166 189 l7 -2" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.95"/>
+          <path d="M210 190 l7 -2" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.95"/>
+          <path d="M191 209 q8 5 16 0" stroke="#FFFFFF" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          <path class="tw" d="M236 172 l1.8 4 4 1.8 -4 1.8 -1.8 4 -1.8 -4 -4 -1.8 4 -1.8z" fill="#FFFFFF"/>
+        </g>
+        </g>
+        <!-- 3 Rules: confident wink -->
+        <g class="expr expr-3"><g transform="translate(199 197) scale(1.26) translate(-199 -197)" filter="url(#faceGlow)">
+          <ellipse class="blush" cx="160" cy="205" rx="9" ry="5.2" fill="#FF7EB6" opacity="0.95"/>
+          <ellipse class="blush" cx="236" cy="206" rx="9" ry="5.2" fill="#FF7EB6" opacity="0.95"/>
+          <ellipse cx="177" cy="192" rx="8.2" ry="10" fill="#FFFFFF"/>
+          <circle cx="179.8" cy="188.4" r="2.8" fill="#5A3D8C"/>
+          <circle cx="179.8" cy="188.4" r="1.4" fill="#FFFFFF"/>
+          <path d="M213 197 q9 -11 18 0" stroke="#FFFFFF" stroke-width="3.8" fill="none" stroke-linecap="round"/>
+          <path d="M231 194 l4 -3" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M189 203 q10 8 20 0" stroke="#FFFFFF" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+        </g>
+        </g>
+        <!-- 4 FAQ: curious wide eyes -->
+        <g class="expr expr-4"><g transform="translate(199 197) scale(1.26) translate(-199 -197)" filter="url(#faceGlow)">
+          <ellipse class="blush" cx="160" cy="206" rx="8" ry="4.8" fill="#FF7EB6" opacity="0.9"/>
+          <ellipse class="blush" cx="236" cy="207" rx="8" ry="4.8" fill="#FF7EB6" opacity="0.9"/>
+          <ellipse cx="176" cy="192" rx="8.4" ry="11" fill="#FFFFFF"/>
+          <ellipse cx="223" cy="193" rx="8.4" ry="11" fill="#FFFFFF"/>
+          <circle cx="178" cy="194" r="4.2" fill="#3A265E"/>
+          <circle cx="225" cy="195" r="4.2" fill="#3A265E"/>
+          <circle cx="179.6" cy="191.8" r="1.8" fill="#FFFFFF"/>
+          <circle cx="226.6" cy="192.8" r="1.8" fill="#FFFFFF"/>
+          <path d="M171 178 q6 -4 12 -1" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <path d="M195 205 q2.5 -3 5 0 q2.5 3 5 0" stroke="#FFFFFF" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+        </g>
+        </g>
+        <!-- 5 CTA: laughing cheer -->
+        <g class="expr expr-5"><g transform="translate(199 197) scale(1.26) translate(-199 -197)" filter="url(#faceGlow)">
+          <ellipse class="blush" cx="159" cy="204" rx="10" ry="5.6" fill="#FF7EB6" opacity="0.98"/>
+          <ellipse class="blush" cx="237" cy="205" rx="10" ry="5.6" fill="#FF7EB6" opacity="0.98"/>
+          <path d="M166 195 q11 -13 22 0" stroke="#FFFFFF" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+          <path d="M211 196 q11 -13 22 0" stroke="#FFFFFF" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+          <path d="M188 201 L211 201 Q210 216 199.5 216 Q189 216 188 201 Z" fill="#FFFFFF"/>
+          <path d="M193 210 Q199.5 206.5 206 210 Q199.5 215 193 210 Z" fill="#FF7EB6"/>
+        </g>
+        </g>
+      </svg>
+    </div>
+    <canvas class="pet-paws" id="petPaws" width="384" height="384" aria-hidden="true"></canvas>
+    <svg class="pet-marks" id="petMarks" viewBox="0 0 384 384" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <g class="mark-q">
+        <circle cx="300" cy="150" r="5" fill="#FFF3C4"/>
+        <circle cx="314" cy="132" r="8" fill="#FFF3C4"/>
+        <text x="330" y="118" font-family="Georgia, serif" font-size="54" font-weight="700" fill="#FFF3C4" stroke="#3A265E" stroke-width="1.5" paint-order="stroke">?</text>
+      </g>
+      <g class="mark-cheer" fill="#FFFFFF">
+        <path class="tw" d="M92 120 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z"/>
+        <path class="tw" d="M300 112 l3.4 7.6 7.6 3.4 -7.6 3.4 -3.4 7.6 -3.4 -7.6 -7.6 -3.4 7.6 -3.4z" fill="#FFE566"/>
+        <path d="M78 160 l2.4 5.4 5.4 2.4 -5.4 2.4 -2.4 5.4 -2.4 -5.4 -5.4 -2.4 5.4 -2.4z" fill="#FF9ED0"/>
+      </g>
+    </svg>
   </div>
 
   <main class="scroll" id="scrollRoot">
@@ -81,10 +171,6 @@
         <div class="sparkles" aria-hidden="true"><span>✦</span><span>✸</span><span>✴</span></div>
         <div class="hero-grid">
           <div class="hero-top reveal">
-            <div class="stamps">
-              <span class="stamp tilt-n">$1 ONLY</span>
-              <span class="stamp tilt-p">72H WINDOW</span>
-            </div>
             <p class="eyebrow">新用户限时 · 2027.01.08 – 01.22</p>
             <h1 class="hero-title">
               <span class="price" data-split>$1</span>
@@ -98,12 +184,6 @@
             <p class="micro">仅限加密货币 · 72h 内完成 · 到期不续费</p>
           </div>
         </div>
-        <div class="ticker" aria-hidden="true">
-          <div class="ticker-track">
-            <span>★ $1 FOR 30 DAYS ★ DONUT D0 PASS ★ 5 USDC/USDT STAYS IN YOUR WALLET ★ NO AUTO-RENEW ★ </span>
-            <span>★ $1 FOR 30 DAYS ★ DONUT D0 PASS ★ 5 USDC/USDT STAYS IN YOUR WALLET ★ NO AUTO-RENEW ★ </span>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -113,7 +193,8 @@
         <div class="ghost-num" aria-hidden="true">02</div>
         <div class="panel reveal">
           <div class="stamps stamps-inline">
-            <span class="stamp tilt-p">5U STILL YOURS</span>
+            <span class="stamp stamp-yellow tilt-n">5U STILL YOURS</span>
+            <span class="stamp stamp-white tilt-p">3 STEPS · 2 MIN</span>
           </div>
           <p class="eyebrow">01 / PATH</p>
           <h2 class="display">三步开通</h2>
@@ -152,6 +233,9 @@
       <div class="stage">
         <div class="ghost-num" aria-hidden="true">03</div>
         <div class="panel reveal">
+          <div class="stamps stamps-inline">
+            <span class="stamp stamp-mint tilt-n">24/7 AI DESK</span>
+          </div>
           <p class="eyebrow">02 / PROMPTS</p>
           <h2 class="display">直接问 D0</h2>
           <div class="prompts">
@@ -181,7 +265,7 @@
         <div class="ghost-num" aria-hidden="true">04</div>
         <div class="panel reveal">
           <div class="stamps stamps-inline">
-            <span class="stamp tilt-n">ZERO AUTO-RENEW</span>
+            <span class="stamp stamp-coral tilt-n">ZERO AUTO-RENEW</span>
           </div>
           <p class="eyebrow">03 / RULES</p>
           <h2 class="display">核心规则</h2>
@@ -212,6 +296,9 @@
       <div class="stage">
         <div class="ghost-num" aria-hidden="true">05</div>
         <div class="panel reveal">
+          <div class="stamps stamps-inline">
+            <span class="stamp stamp-sky tilt-p">FAQ · 4 ANSWERS</span>
+          </div>
           <p class="eyebrow">04 / FAQ</p>
           <h2 class="display">常见问题</h2>
           <div class="faq-list" id="faqList"></div>
@@ -264,6 +351,6 @@
 
   <script src="./assets/gsap.min.js"></script>
   <script src="./assets/ScrollTrigger.min.js"></script>
-  <script src="./campaign.js?v=57"></script>
+  <script src="./campaign.js?v=58"></script>
 </body>
 </html>

@@ -627,3 +627,114 @@ em { font-style: normal; }
   /* keep 05 / LAUNCH + $1 clear of the header PASS badge */
   .screen-cta .finale-top { margin-top: 36px; }
 }
+
+
+/* ============================================================
+   v58 — clean hero, normal buttons, bigger logo, bright tags,
+   pet expressions, richer film grain
+   ============================================================ */
+.layer-grain {
+  opacity: 0.50;
+  mix-blend-mode: overlay;
+  background-size: 180px 180px;
+  animation: grainShift 0.42s steps(4) infinite;
+}
+
+/* Bigger D0 logo */
+.brand { gap: 10px; }
+.brand-mark { width: 34px; height: 34px; }
+.brand-word {
+  font-size: 20px; font-weight: 700; color: #FFFFFF;
+  letter-spacing: 0.08em; line-height: 1;
+}
+
+/* Normal clean buttons — no pink/purple offset backing */
+.top-cta, .btn-primary {
+  background: #FFFFFF;
+  border: 1px solid rgba(20, 16, 28, 0.08);
+  color: #14101C;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(10, 6, 20, 0.22);
+  transition: transform 0.22s cubic-bezier(.2,.7,.2,1), box-shadow 0.22s ease, background 0.2s ease;
+}
+.top-cta { height: 36px; }
+.top-cta:hover, .btn-primary:hover {
+  transform: translateY(-2px);
+  background: #FFFFFF;
+  box-shadow: 0 12px 30px rgba(10, 6, 20, 0.30);
+}
+.top-cta:active, .btn-primary:active { transform: translateY(0); box-shadow: 0 6px 18px rgba(10, 6, 20, 0.22); }
+
+/* Bright retro-punk tags (screens 2–5) */
+.stamp {
+  border: 1.5px solid #120E1A;
+  color: #120E1A;
+  background: #FFE566;
+  font-weight: 800;
+  padding: 5px 11px;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  border-radius: 3px;
+  box-shadow: 2px 2px 0 #120E1A;
+}
+.stamp.tilt-n, .stamp.tilt-p { border-color: #120E1A; color: #120E1A; }
+.stamp-yellow { background: #FFE566; box-shadow: 2px 2px 0 #120E1A; }
+.stamp-white { background: #FFFFFF; box-shadow: 2px 2px 0 #120E1A; }
+.stamp-mint { background: #B8FFF0; box-shadow: 2px 2px 0 #120E1A; }
+.stamp-coral { background: #FFE0C2; box-shadow: 2px 2px 0 #120E1A; }
+.stamp-sky { background: #DCEEFF; box-shadow: 2px 2px 0 #120E1A; }
+.stamps-inline { gap: 10px; }
+
+/* Pet expressions */
+.pet-face-overlay, .pet-paws, .pet-marks {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  transform-origin: 50% 50%;
+}
+.pet-face-overlay {
+  z-index: 3;
+  -webkit-mask-image: url("./assets/pet-face-mask.png?v=58");
+  mask-image: url("./assets/pet-face-mask.png?v=58");
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+}
+.pet-face-back {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 15% 12% at 51.5% 49%, #7A58B4 0%, #64479C 45%, #4A3278 100%);
+}
+.pet-expr { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.pet-expr .expr { opacity: 0; transition: none; }
+.pet-expr .expr-0 { opacity: 1; }
+.pet-paws {
+  z-index: 4;
+  filter: brightness(1.30) saturate(1.24) contrast(1.06);
+  mix-blend-mode: screen;
+}
+.pet-marks { z-index: 5; overflow: visible; }
+.pet-marks .mark-q, .pet-marks .mark-cheer { opacity: 0; transition: opacity 0.35s; }
+.pet-actor[data-form="4"] .pet-marks .mark-q { opacity: 1; animation: thinkBob 3.2s ease-in-out infinite; }
+.pet-actor[data-form="5"] .pet-marks .mark-cheer { opacity: 1; }
+.pet-rig { filter: brightness(1.26) saturate(1.18) contrast(1.04); }
+
+.tw { transform-box: fill-box; transform-origin: center; animation: twinkleMark 1.8s ease-in-out infinite; }
+.star-eye { transform-box: fill-box; transform-origin: center; animation: starPulse 1.6s ease-in-out infinite; }
+@keyframes twinkleMark { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.55; transform: scale(0.78); } }
+@keyframes starPulse { 0%,100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.12) rotate(8deg); } }
+
+/* Hero rebalance (clean, airy) */
+@media (min-width: 861px) {
+  .screen-hero .stage { padding-top: 76px; padding-bottom: 64px; }
+  .screen-cta .finale-top { margin-top: 0; }
+}
+.screen-hero .hero-grid { height: calc(100% - 8px); }
+
+@media (max-width: 860px) {
+  .brand-mark { width: 28px; height: 28px; }
+  .brand-word { font-size: 17px; letter-spacing: 0.06em; }
+  .brand { gap: 8px; }
+  .top-cta { height: 32px; box-shadow: 0 6px 18px rgba(10, 6, 20, 0.22); }
+  .stamp { font-size: 10px; padding: 4px 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tw, .star-eye, .pet-marks .mark-q { animation: none !important; }
+}

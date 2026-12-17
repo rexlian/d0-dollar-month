@@ -172,7 +172,7 @@
     "  col = mix(col, col * vec3(1.08, 1.00, 0.92), 0.22);\n" +
     "  col *= 1.18;\n" +
     "\n" +
-    "  float grain = (hash(uv * u_res + fract(u_time * 23.0)) - 0.5) * 0.11;\n" +
+    "  float grain = (hash(uv * u_res + fract(u_time * 23.0)) - 0.5) * 0.17;\n" +
     "  col += grain;\n" +
     "  float dither = (hash(uv * u_res * 1.7 + 3.1) - 0.5) * 0.035;\n" +
     "  col += dither;\n" +
@@ -612,6 +612,7 @@
     }
     petPrev.x = petPos.x;
     petPrev.y = petPos.y;
+    syncPetFace();
   }
 
   function triggerBounce() {
@@ -753,6 +754,131 @@
     } else {
       document.querySelectorAll(".reveal").forEach(function(el) { el.classList.add("is-shown"); });
     }
+  }
+
+
+  /* ---- v58 pet expression overlay + paw restore + face tracking ---- */
+  var petFace = document.getElementById("petFace");
+  var petPaws = document.getElementById("petPaws");
+  var petMarks = document.getElementById("petMarks");
+  var exprGroups = Array.prototype.slice.call(document.querySelectorAll(".pet-expr .expr"));
+  var faceTrack = { dx: 0, dy: 0 };
+  var trackCanvas = document.createElement("canvas");
+  trackCanvas.width = 384; trackCanvas.height = 384;
+  var trackCtx = trackCanvas.getContext("2d", { willReadFrequently: true });
+  var pawsCtx = petPaws ? petPaws.getContext("2d", { willReadFrequently: true }) : null;
+  var refGray = null;
+  var lastVideoTime = -1;
+  var posterMode = false;
+
+  function petSource() {
+    if (posterMode && petPoster && petPoster.complete && petPoster.naturalWidth) return petPoster;
+    if (petVideo && petVideo.readyState >= 2 && petVideo.style.opacity !== "0") return petVideo;
+    if (petPoster && petPoster.complete && petPoster.naturalWidth) return petPoster;
+    return null;
+  }
+  function toGray(data) {
+    var g = new Float32Array(384 * 384);
+    for (var i = 0, p = 0; i < g.length; i++, p += 4) {
+      var a = data[p + 3] / 255;
+      g[i] = (data[p] * 0.3 + data[p + 1] * 0.5 + data[p + 2] * 0.2) * a;
+    }
+    return g;
+  }
+  function ensureRef() {
+    if (refGray || !petPoster || !petPoster.complete || !petPoster.naturalWidth) return;
+    trackCtx.clearRect(0, 0, 384, 384);
+    trackCtx.drawImage(petPoster, 0, 0, 384, 384);
+    refGray = toGray(trackCtx.getImageData(0, 0, 384, 384).data);
+  }
+  function trackFace(src) {
+    ensureRef();
+    if (!refGray) return;
+    if (src === petPoster) { faceTrack.dx = 0; faceTrack.dy = 0; return; }
+    trackCtx.clearRect(0, 0, 384, 384);
+    try { trackCtx.drawImage(src, 0, 0, 384, 384); } catch (e) { return; }
+    var cur = toGray(trackCtx.getImageData(0, 0, 384, 384).data);
+    var best = Infinity, bx = 0, by = 0;
+    var cx = Math.round(faceTrack.dx), cy = Math.round(faceTrack.dy);
+    for (var dy = cy - 3; dy <= cy + 3; dy++) {
+      if (dy < -14 || dy > 4) continue;
+      for (var dx = cx - 3; dx <= cx + 3; dx++) {
+        if (dx < -3 || dx > 6) continue;
+        var ssd = 0;
+        for (var y = 150; y < 236; y += 2) {
+          var ro = y * 384, co = (y + dy) * 384 + dx;
+          for (var x = 136; x < 266; x += 2) {
+            var d = refGray[ro + x] - cur[co + x];
+            ssd += d * d;
+          }
+        }
+        if (ssd < best) { best = ssd; bx = dx; by = dy; }
+      }
+    }
+    faceTrack.dx = bx; faceTrack.dy = by;
+  }
+  function drawPaws(src) {
+    if (!pawsCtx) return;
+    pawsCtx.clearRect(0, 0, 384, 384);
+    try { pawsCtx.drawImage(src, 0, 0, 384, 384); } catch (e) { return; }
+    var img = pawsCtx.getImageData(0, 0, 384, 384);
+    var d = img.data;
+    var cand = new Uint8Array(384 * 384);
+    for (var y = 196; y < 266; y++) {
+      for (var x = 122; x < 280; x++) {
+        var k = y * 384 + x, p = k * 4;
+        var R = d[p], G = d[p + 1], B = d[p + 2], A = d[p + 3];
+        if (A > 90 && R > 100 && G > 78 && R >= G - 8 && B > R + 20) cand[k] = 1;
+      }
+    }
+    // dilate 2px to include antialiased paw edges
+    var keep = new Uint8Array(384 * 384);
+    for (var y2 = 196; y2 < 266; y2++) {
+      for (var x2 = 122; x2 < 280; x2++) {
+        if (!cand[y2 * 384 + x2]) continue;
+        for (var oy = -2; oy <= 2; oy++) {
+          for (var ox = -2; ox <= 2; ox++) {
+            var ny = y2 + oy, nx = x2 + ox;
+            if (ny >= 0 && ny < 384 && nx >= 0 && nx < 384) keep[ny * 384 + nx] = 1;
+          }
+        }
+      }
+    }
+    for (var q = 0; q < keep.length; q++) {
+      if (!keep[q]) { d[q * 4 + 3] = 0; continue; }
+      // inside the dilation ring, drop dark face pixels so no dark halo shows over the overlay
+      var pp = q * 4;
+      var lum = (d[pp] + d[pp + 1] + d[pp + 2]) / 3;
+      if (lum < 70) d[pp + 3] = 0;
+    }
+    pawsCtx.putImageData(img, 0, 0);
+  }
+  function updateExpressions() {
+    var p = frozen ? freezeIdx : scrollProgress;
+    for (var i = 0; i < exprGroups.length; i++) {
+      var dist = Math.abs(p - i);
+      var o = Math.max(0, Math.min(1, 1 - (dist - 0.12) / 0.5));
+      exprGroups[i].style.opacity = o.toFixed(3);
+    }
+  }
+  function syncPetFace() {
+    if (!petFace) return;
+    posterMode = !!(petPoster && petPoster.style.opacity === "1");
+    var src = petSource();
+    var tf = petRig ? petRig.style.transform : "";
+    if (src) {
+      var vt = src === petVideo ? petVideo.currentTime : -2;
+      if (vt !== lastVideoTime) {
+        lastVideoTime = vt;
+        trackFace(src);
+        drawPaws(src);
+      }
+    }
+    var shift = " translate(" + (faceTrack.dx / 384 * 100).toFixed(3) + "%," + (faceTrack.dy / 384 * 100).toFixed(3) + "%)";
+    petFace.style.transform = tf + shift;
+    if (petMarks) petMarks.style.transform = tf + shift;
+    if (petPaws) petPaws.style.transform = tf;
+    updateExpressions();
   }
 
   /* ---- Freeze API for screenshots ---- */
