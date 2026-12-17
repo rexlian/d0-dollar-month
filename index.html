@@ -4,180 +4,178 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>1 美元用 D0 一个月</title>
-<meta name="description" content="新用户限时专享：往 Donut 钱包转入至少 5 USDC/USDT，再付 1 美元开通 D0 一个月。" />
-<link rel="stylesheet" href="./styles.css?v=53" />
+<meta name="description" content="新用户限时专享：转入 5 USDC/USDT 至自己钱包，再付 $1 开通 D0 一个月。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./styles.css?v=54" />
 </head>
 <body>
-  <div class="bg-tint" id="bgTint" aria-hidden="true"></div>
-  <div class="galaxy" id="galaxy" aria-hidden="true"></div>
-  <canvas id="stars" class="stars" aria-hidden="true"></canvas>
-  <div class="grain" aria-hidden="true"></div>
-  <div class="vignette" aria-hidden="true"></div>
+  <!-- Layer stack: WebGL nebula → starfield → grain → vignette → UI -->
+  <canvas id="nebula" class="layer-nebula" aria-hidden="true"></canvas>
+  <canvas id="stars" class="layer-stars" aria-hidden="true"></canvas>
+  <canvas id="trail" class="layer-trail" aria-hidden="true"></canvas>
+  <div class="layer-grain" aria-hidden="true"></div>
+  <div class="layer-vignette" aria-hidden="true"></div>
+
+  <!-- Observatory telemetry -->
+  <div class="telemetry" aria-hidden="true">
+    <span class="tel-l">DONUT // D0</span>
+    <span class="tel-c" id="telDepth">DEPTH 00.0%</span>
+    <span class="tel-r">RA 17h 45m · DEC −29°00' · EPOCH 2027.01</span>
+  </div>
 
   <header class="topbar">
-    <a class="brand" href="#overview">DONUT <span>//</span> D0</a>
+    <a class="brand" href="#hero">DONUT <span>//</span> D0</a>
     <a class="top-cta" href="#how">立即参加 <span aria-hidden="true">↗</span></a>
   </header>
 
-  <!-- Living pet actor — one persistent video across all screens -->
+  <!-- Persistent living pet -->
   <div class="pet-actor" id="petActor" aria-hidden="true">
     <div class="pet-halo" id="petHalo"></div>
+    <div class="pet-orbit" id="petOrbit"></div>
     <div class="pet-rig" id="petRig">
-      <img class="pet-poster" id="petPoster" src="./assets/pet-idle.png?v=53" alt="" />
-      <video class="pet-video" id="petVideo" muted playsinline loop autoplay poster="./assets/pet-idle.png?v=53">
-        <source src="./assets/pet-idle.webm?v=53" type="video/webm" />
+      <img class="pet-poster" id="petPoster" src="./assets/pet-idle.png?v=54" alt="" />
+      <video class="pet-video" id="petVideo" muted playsinline loop autoplay poster="./assets/pet-idle.png?v=54">
+        <source src="./assets/pet-idle.webm?v=54" type="video/webm" />
       </video>
     </div>
   </div>
 
   <main class="scroll" id="scrollRoot">
     <!-- 01 HERO — pet DEAD CENTER -->
-    <section class="screen screen-hero layout-center" id="overview" data-screen="0">
-      <div class="hero-stack">
-        <div class="hero-top">
-          <p class="stamp">新用户限时专享 · 2027/1/8 — 1/22 · 北京时间</p>
+    <section class="screen screen-hero" id="hero" data-screen="0">
+      <div class="hero-grid">
+        <div class="hero-top reveal">
+          <p class="eyebrow">新用户限时 · 2027.01.08 – 01.22</p>
           <h1 class="hero-title">
-            <span class="price">$1</span>
+            <span class="price" data-split>$1</span>
             <span class="hero-zh">用 D0 一个月</span>
           </h1>
         </div>
-        <div class="hero-pet-slot" id="heroPetSlot" aria-hidden="true"></div>
-        <div class="hero-bottom">
-          <p class="lead">
-            往自己的 Donut 钱包单笔转入至少 <em>5 USDC 或 USDT</em>，再付 <em>1 美元</em>。转入的钱仍在自己钱包里。
-          </p>
+        <div class="hero-slot" id="heroSlot" aria-hidden="true"></div>
+        <div class="hero-bottom reveal">
+          <p class="lead">转入 5 USDC/USDT 至自己钱包 · 再付 $1 开通</p>
           <a class="btn-primary" href="#how">立即参加 <span aria-hidden="true">↗</span></a>
-          <p class="cta-note">仅限加密货币 · 到期不续费 · 注册后 72 小时内转入并下单</p>
+          <p class="micro">仅限加密货币 · 72h 内完成 · 到期不续费</p>
         </div>
       </div>
     </section>
 
-    <!-- 02 如何参加 — pet RIGHT, content LEFT -->
+    <!-- 02 如何参加 — pet RIGHT -->
     <section class="screen screen-how layout-left" id="how" data-screen="1">
-      <div class="panel">
-        <p class="chapter-code">02 · PATH</p>
-        <h2 class="display">如何参加</h2>
-        <p class="deck">三步完成：登录看资格，转入自己的钱包，再另付 1 美元开通。</p>
-        <ol class="steps">
+      <div class="panel reveal">
+        <p class="eyebrow">01 / PATH</p>
+        <h2 class="display">三步开通</h2>
+        <ol class="ladder">
           <li>
-            <span class="step-num">01</span>
+            <span class="num">01</span>
             <div>
-              <h3>注册或登录 Donut</h3>
-              <p>先登录查看能否参加和下单截止时间。</p>
+              <strong>登录 Donut</strong>
+              <span>查资格与 72h 截止时间</span>
             </div>
           </li>
           <li>
-            <span class="step-num">02</span>
+            <span class="num">02</span>
             <div>
-              <h3>转入自己的钱包</h3>
-              <p>从外部转入，单笔实际到账至少 <em>5 USDC 或 5 USDT</em>，网络费另算。到账和下单都要在下单截止时间前完成。</p>
+              <strong>转入 5U</strong>
+              <span>外部单笔 ≥5 USDC/USDT（仍在你钱包）</span>
             </div>
           </li>
           <li>
-            <span class="step-num">03</span>
+            <span class="num">03</span>
             <div>
-              <h3>另付 1 美元</h3>
-              <p>在 Infini 用加密货币付款，付款确认后开通 D0。</p>
+              <strong>付 $1 开通</strong>
+              <span>Infini 加密支付，即刻生效</span>
             </div>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- 03 试试这样问 — pet LEFT, content RIGHT -->
+    <!-- 03 试试这样问 — pet LEFT -->
     <section class="screen screen-try layout-right" id="try" data-screen="2">
-      <div class="panel">
-        <p class="chapter-code">03 · PROMPTS</p>
-        <h2 class="display">试试这样问 D0</h2>
-        <p class="deck">行情、提醒、简报——用真实交易场景试一轮。</p>
+      <div class="panel reveal">
+        <p class="eyebrow">02 / PROMPTS</p>
+        <h2 class="display">直接问 D0</h2>
         <div class="prompts">
-          <button type="button" class="prompt" data-copy="过去 24 小时，哪些消息影响了 BTC 的价格？">
-            <span class="prompt-tag">Q.01 · 行情研究</span>
-            <span class="prompt-text">过去 24 小时，哪些消息影响了 BTC 的价格？</span>
-            <span class="prompt-action">复制 ↗</span>
+          <button type="button" class="prompt" data-copy="过去 24 小时，哪些消息影响了 BTC？">
+            <span class="prompt-q">过去 24 小时，哪些消息影响了 BTC？</span>
+            <span class="prompt-a">复制</span>
           </button>
-          <button type="button" class="prompt" data-copy="如果 ETH 一小时内下跌 3%，提醒我。">
-            <span class="prompt-tag">Q.02 · 价格提醒</span>
-            <span class="prompt-text">如果 ETH 一小时内下跌 3%，提醒我。</span>
-            <span class="prompt-action">复制 ↗</span>
+          <button type="button" class="prompt" data-copy="ETH 一小时跌 3% 时提醒我">
+            <span class="prompt-q">ETH 一小时跌 3% 时提醒我</span>
+            <span class="prompt-a">复制</span>
           </button>
-          <button type="button" class="prompt" data-copy="每天早上 9 点，发我一份 BTC 和 ETH 的隔夜简报。">
-            <span class="prompt-tag">Q.03 · 每日简报</span>
-            <span class="prompt-text">每天早上 9 点，发我一份 BTC 和 ETH 的隔夜简报。</span>
-            <span class="prompt-action">复制 ↗</span>
+          <button type="button" class="prompt" data-copy="每天早 9 点发 BTC / ETH 隔夜简报">
+            <span class="prompt-q">每天早 9 点发 BTC / ETH 隔夜简报</span>
+            <span class="prompt-a">复制</span>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- 04 活动规则 — pet RIGHT, content LEFT -->
+    <!-- 04 活动规则 — pet RIGHT -->
     <section class="screen screen-rules layout-left" id="rules" data-screen="3">
-      <div class="panel">
-        <p class="chapter-code">04 · SPEC</p>
-        <h2 class="display">活动规则</h2>
-        <div class="rules">
-          <article class="rule">
-            <span class="rule-code">A01</span>
-            <div>
-              <h3>谁能参加</h3>
-              <p>报名期间注册的新用户。持有 Pro、曾付费或用过 7 天试用的账号除外。</p>
-            </div>
+      <div class="panel reveal">
+        <p class="eyebrow">03 / RULES</p>
+        <h2 class="display">核心规则</h2>
+        <div class="specs">
+          <article class="spec">
+            <span class="spec-k">资格</span>
+            <p>活动期新注册用户（不含 Pro / 曾付费 / 7天试用）</p>
           </article>
-          <article class="rule">
-            <span class="rule-code">A02</span>
-            <div>
-              <h3>有效入金</h3>
-              <p>从外部钱包或交易所转入，单笔到账至少 <em>5 USDC 或 5 USDT</em>，多笔不合并。</p>
-            </div>
+          <article class="spec">
+            <span class="spec-k">入金</span>
+            <p>外部单笔到账 ≥5 USDC 或 USDT，多笔不合并</p>
           </article>
-          <article class="rule">
-            <span class="rule-code">A03</span>
-            <div>
-              <h3>数量有限</h3>
-              <p>入金后也可能售罄。售罄时入金仍在你的钱包里，不扣会员费。</p>
-            </div>
+          <article class="spec">
+            <span class="spec-k">名额</span>
+            <p>限量发售，售罄不扣会员费、入金仍在钱包</p>
           </article>
         </div>
         <button type="button" class="linkish" id="openRules">查看完整规则 <span aria-hidden="true">↗</span></button>
       </div>
     </section>
 
-    <!-- 05 常见问题 — pet LEFT, content RIGHT -->
+    <!-- 05 FAQ — pet LEFT -->
     <section class="screen screen-faq layout-right" id="faq" data-screen="4">
-      <div class="panel">
-        <p class="chapter-code">05 · INDEX</p>
+      <div class="panel reveal">
+        <p class="eyebrow">04 / FAQ</p>
         <h2 class="display">常见问题</h2>
         <div class="faq-list" id="faqList"></div>
       </div>
     </section>
 
-    <!-- 06 CTA finale — pet CENTER -->
-    <section class="screen screen-cta layout-center" id="cta" data-screen="5">
+    <!-- 06 CTA — pet DEAD CENTER -->
+    <section class="screen screen-cta" id="cta" data-screen="5">
       <div class="finale">
-        <div class="finale-top">
-          <p class="chapter-code">06 · LAUNCH</p>
+        <div class="finale-top reveal">
+          <p class="eyebrow">05 / LAUNCH</p>
           <p class="finale-price">$1</p>
-          <h2 class="finale-title">1 美元用 D0 一个月</h2>
+          <h2 class="finale-title">开启你的 D0</h2>
         </div>
-        <div class="cta-pet-slot" id="ctaPetSlot" aria-hidden="true"></div>
-        <div class="finale-bottom">
+        <div class="cta-slot" id="ctaSlot" aria-hidden="true"></div>
+        <div class="finale-bottom reveal">
           <a class="btn-primary btn-finale" href="#how">立即参加 <span aria-hidden="true">↗</span></a>
-          <p class="cta-note">仅限加密货币 · 到期不续费</p>
-          <p class="finale-foot">DONUT LABS · D0 DESKTOP PET · LIMITED PASS 2027</p>
+          <p class="micro">仅限加密货币 · 到期不续费</p>
         </div>
       </div>
     </section>
   </main>
 
-  <nav class="chapters" aria-label="章节">
-    <a href="#overview" data-nav="overview"><span>01</span> 概览</a>
-    <a href="#how" data-nav="how"><span>02</span> 参加</a>
-    <a href="#try" data-nav="try"><span>03</span> 提问</a>
-    <a href="#rules" data-nav="rules"><span>04</span> 规则</a>
-    <a href="#faq" data-nav="faq"><span>05</span> 常见问题</a>
+  <!-- Chapter rail -->
+  <nav class="rail" aria-label="章节">
+    <div class="rail-track"><div class="rail-fill" id="railFill"></div></div>
+    <a href="#hero" data-nav="0"><span>01</span></a>
+    <a href="#how" data-nav="1"><span>02</span></a>
+    <a href="#try" data-nav="2"><span>03</span></a>
+    <a href="#rules" data-nav="3"><span>04</span></a>
+    <a href="#faq" data-nav="4"><span>05</span></a>
+    <a href="#cta" data-nav="5"><span>06</span></a>
   </nav>
 
-  <div class="toast" id="toast" hidden>已复制</div>
+  <div class="toast" id="toast" hidden>已复制 ✓</div>
 
   <div class="modal-backdrop" id="rulesModal" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
@@ -189,6 +187,8 @@
     </div>
   </div>
 
-  <script src="./campaign.js?v=53"></script>
+  <script src="./assets/gsap.min.js"></script>
+  <script src="./assets/ScrollTrigger.min.js"></script>
+  <script src="./campaign.js?v=54"></script>
 </body>
 </html>
