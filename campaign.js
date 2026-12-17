@@ -965,7 +965,7 @@
   });
 
 
-  /* ---- v66 opening intro: black starry curtain + peek ---- */
+  /* ---- v67 opening intro: organic starry-sky aperture ---- */
   var introEl = document.getElementById("intro");
   var introDone = false;
   var introRaf = 0;
@@ -978,90 +978,304 @@
     if (introEl) {
       introEl.classList.add("is-done");
       introEl.style.display = "none";
+      introEl.style.pointerEvents = "none";
     }
+    var petImg = document.getElementById("introPetClip");
+    if (petImg) { petImg.style.opacity = "0"; petImg.style.display = "none"; }
     setPetClip(0, { instant: true });
-    setTimeout(function () { document.body.classList.remove("is-revealing"); }, 700);
+    setTimeout(function () { document.body.classList.remove("is-revealing"); }, 600);
   }
 
   function runIntro() {
     if (!introEl || reduceMotion) { skipIntro(true); return; }
-    var stars = document.getElementById("introStars");
-    var left = document.getElementById("introCurtainL");
-    var right = document.getElementById("introCurtainR");
-    var pet = document.getElementById("introPet");
-    if (stars) {
-      var dpr = Math.min(1.5, window.devicePixelRatio || 1);
-      var w = window.innerWidth, h = window.innerHeight;
-      stars.width = Math.floor(w * dpr);
-      stars.height = Math.floor(h * dpr);
-      stars.style.width = w + "px";
-      stars.style.height = h + "px";
-      var ctx = stars.getContext("2d");
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var pts = [];
-      for (var i = 0; i < 90; i++) {
-        pts.push({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.4 + 0.3, a: Math.random() * 0.7 + 0.15, p: Math.random() * Math.PI * 2, s: 0.8 + Math.random() * 1.6 });
-      }
-      introEl._drawStars = function (t) {
-        ctx.fillStyle = "#040308";
-        ctx.fillRect(0, 0, w, h);
-        for (var j = 0; j < pts.length; j++) {
-          var sp = pts[j];
-          var tw = 0.55 + 0.45 * Math.sin(t * 0.002 * sp.s + sp.p);
+    var canvas = document.getElementById("introCanvas");
+    var petImg = document.getElementById("introPetClip");
+    if (!canvas) { skipIntro(true); return; }
+
+    var dpr = Math.min(1.75, window.devicePixelRatio || 1);
+    var w = window.innerWidth, h = window.innerHeight;
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    canvas.style.width = w + "px";
+    canvas.style.height = h + "px";
+    var ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // Multi-layer starfield (~200) — crisp & visible in screenshots
+    var stars = [];
+    for (var i = 0; i < 188; i++) {
+      var kind = Math.random();
+      stars.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: kind > 0.82 ? (1.7 + Math.random() * 0.9) : (0.9 + Math.random() * 1.3),
+        a: 0.40 + Math.random() * 0.60,
+        p: Math.random() * Math.PI * 2,
+        s: 0.7 + Math.random() * 1.8,
+        cool: Math.random() > 0.55,
+        spark: false
+      });
+    }
+    for (var k = 0; k < 14; k++) {
+      stars.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 2.0 + Math.random() * 0.8,
+        a: 0.70 + Math.random() * 0.30,
+        p: Math.random() * Math.PI * 2,
+        s: 1.0 + Math.random() * 1.4,
+        cool: false,
+        spark: true
+      });
+    }
+
+    function easeOutQuart(u) {
+      u = Math.max(0, Math.min(1, u));
+      return 1 - Math.pow(1 - u, 4);
+    }
+    function easeOutCubic(u) {
+      u = Math.max(0, Math.min(1, u));
+      return 1 - Math.pow(1 - u, 3);
+    }
+
+    function drawSpark(x, y, r, a) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.globalAlpha = a;
+      ctx.strokeStyle = "rgba(255,252,245,0.95)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(-r, 0); ctx.lineTo(r, 0);
+      ctx.moveTo(0, -r); ctx.lineTo(0, r);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.fillStyle = "rgba(255,252,245,0.9)";
+      ctx.arc(0, 0, Math.max(0.6, r * 0.22), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawStarfield(t) {
+      ctx.fillStyle = "#05040b";
+      ctx.fillRect(0, 0, w, h);
+      // subtle deep nebula wash so sky isn't flat
+      var g = ctx.createRadialGradient(w * 0.5, h * 0.48, 0, w * 0.5, h * 0.48, Math.max(w, h) * 0.72);
+      g.addColorStop(0, "rgba(48, 28, 92, 0.22)");
+      g.addColorStop(0.55, "rgba(20, 12, 40, 0.12)");
+      g.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+
+      for (var j = 0; j < stars.length; j++) {
+        var sp = stars[j];
+        var tw = 0.55 + 0.45 * Math.sin(t * 0.0022 * sp.s + sp.p);
+        var alpha = sp.a * tw;
+        if (sp.spark) {
+          drawSpark(sp.x, sp.y, sp.r * (0.85 + 0.25 * tw), alpha);
+        } else {
           ctx.beginPath();
-          ctx.fillStyle = "rgba(255,251,242," + (sp.a * tw) + ")";
+          ctx.fillStyle = sp.cool
+            ? ("rgba(200,220,255," + alpha + ")")
+            : ("rgba(255,251,242," + alpha + ")");
           ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
           ctx.fill();
         }
-      };
+      }
     }
+
+    // Aperture half-width in px (organic oval opening)
+    var targetHalf = Math.min(w, h) <= 860 ? 125 : 170; // ~250 / ~340 diameter
+
+    function apertureHalfAt(t) {
+      // 0-0.35: closed; 0.35-0.95: open to target; 0.95-1.70: hold; 1.70-2.35: expand past corners
+      if (t < 0.35) return 0;
+      if (t < 0.95) {
+        var u = (t - 0.35) / 0.60;
+        return targetHalf * easeOutCubic(u);
+      }
+      if (t < 1.70) return targetHalf;
+      var u2 = (t - 1.70) / 0.65;
+      var corner = Math.hypot(w * 0.5, h * 0.5) + 80;
+      return targetHalf + (corner - targetHalf) * easeOutQuart(u2);
+    }
+
+    function veilAlphaAt(t) {
+      if (t < 1.70) return 1;
+      var u = (t - 1.70) / 0.65;
+      return 1 - easeOutQuart(u);
+    }
+
+    function drawApertureMask(halfW) {
+      if (halfW <= 0.5) return;
+      var cx = w * 0.5, cy = h * 0.48;
+      var rx = halfW;
+      var ry = halfW * 0.78; // almond/oval
+      // Soft feather via destination-out with blur-ish layered ellipses
+      ctx.save();
+      ctx.globalCompositeOperation = "destination-out";
+      // outer soft violet-tinted erase layers
+      for (var i = 0; i < 6; i++) {
+        var f = 1 + (5 - i) * 0.045;
+        var a = 0.12 + i * 0.14;
+        ctx.beginPath();
+        ctx.fillStyle = "rgba(0,0,0," + a + ")";
+        ctx.ellipse(cx, cy, rx * f, ry * f, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.beginPath();
+      ctx.fillStyle = "rgba(0,0,0,1)";
+      ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Soft violet rim glow around aperture (source-over, low alpha)
+      if (halfW > 4 && halfW < Math.min(w, h) * 0.55) {
+        ctx.save();
+        ctx.globalCompositeOperation = "source-over";
+        ctx.strokeStyle = "rgba(140, 110, 220, 0.22)";
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rx + 2, ry + 2, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.strokeStyle = "rgba(180, 150, 255, 0.12)";
+        ctx.lineWidth = 18;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rx + 6, ry + 6, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    function updatePet(t) {
+      if (!petImg) return;
+      var lookX = 0, lookRot = 0, scale = 0.72, op = 0;
+      if (t < 0.35) {
+        op = 0; scale = 0.72;
+      } else if (t < 0.95) {
+        var pe = easeOutCubic((t - 0.35) / 0.60);
+        op = pe;
+        // spring 0.72 → 1.02 → 1.0
+        if (pe < 0.75) scale = 0.72 + (1.02 - 0.72) * (pe / 0.75);
+        else scale = 1.02 + (1.0 - 1.02) * ((pe - 0.75) / 0.25);
+      } else if (t < 1.70) {
+        op = 1; scale = 1;
+        // left then right peek
+        if (t < 1.15) {
+          var u = (t - 0.95) / 0.20;
+          lookX = -14 * easeOutCubic(u);
+          lookRot = -6 * easeOutCubic(u);
+        } else if (t < 1.30) {
+          lookX = -14; lookRot = -6;
+        } else if (t < 1.50) {
+          var u2 = (t - 1.30) / 0.20;
+          lookX = -14 + 28 * easeOutCubic(u2);
+          lookRot = -6 + 12 * easeOutCubic(u2);
+        } else if (t < 1.60) {
+          lookX = 14; lookRot = 6;
+        } else {
+          var u3 = (t - 1.60) / 0.10;
+          lookX = 14 * (1 - easeOutCubic(u3));
+          lookRot = 6 * (1 - easeOutCubic(u3));
+        }
+      } else {
+        // fade intro pet as veil dissolves; main pet-actor takes over
+        var fade = Math.max(0, 1 - (t - 1.70) / 0.40);
+        op = fade;
+        scale = 1;
+      }
+      petImg.style.opacity = String(op);
+      petImg.style.transform =
+        "translate(calc(-50% + " + lookX + "px), -50%) rotate(" + lookRot + "deg) scale(" + scale + ")";
+    }
+
+    // Prefetch idle for seamless handoff
+    setPetClip(0, { instant: true });
+    if (petImg) {
+      petImg.style.opacity = "0";
+      petImg.style.transform = "translate(-50%, -50%) scale(0.72)";
+      petImg.style.display = "block";
+      try { petImg.decode && petImg.decode().catch(function(){}); } catch (e) {}
+    }
+
     var t0 = performance.now();
+    var handed = false;
     function frame(now) {
       if (introDone) return;
       var t = (now - t0) / 1000;
-      if (introEl._drawStars) introEl._drawStars(now);
-      var open = 0;
-      if (t < 0.4) open = 0;
-      else if (t < 1.1) { var u = (t - 0.4) / 0.7; u = 1 - Math.pow(1 - u, 3); open = u * 0.41; }
-      else if (t < 1.95) open = 0.41;
-      else { var u2 = Math.min(1, (t - 1.95) / 0.7); u2 = 1 - Math.pow(1 - u2, 3); open = 0.41 + u2 * 0.62; }
-      if (left) left.style.transform = "translate3d(" + (-open * 100) + "%,0,0)";
-      if (right) right.style.transform = "translate3d(" + (open * 100) + "%,0,0)";
-      if (pet) {
-        if (t < 0.35) pet.style.opacity = "0";
-        else if (t < 1.1) {
-          var pe = (t - 0.35) / 0.75; pe = 1 - Math.pow(1 - Math.min(1, pe), 3);
-          pet.style.opacity = String(pe);
-          pet.style.transform = "translate(-50%, -50%) scale(" + (0.86 + 0.14 * pe) + ")";
-        } else {
-          pet.style.opacity = "1";
-          var look = 0;
-          if (t < 1.35) look = -14 * Math.sin(((t - 1.1) / 0.25) * Math.PI * 0.5);
-          else if (t < 1.5) look = -14;
-          else if (t < 1.75) look = -14 + 28 * ((t - 1.5) / 0.25);
-          else if (t < 1.9) look = 14;
-          else look = 14 * Math.max(0, 1 - (t - 1.9) / 0.2);
-          pet.style.transform = "translate(calc(-50% + " + (look * 0.55) + "px), -50%) scale(1) rotateY(" + look + "deg)";
-        }
+      var half = apertureHalfAt(t);
+      var vAlpha = veilAlphaAt(t);
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = "source-over";
+      drawStarfield(now);
+      drawApertureMask(half);
+
+      // Fade whole canvas as aperture expands past corners
+      if (vAlpha < 1) {
+        // multiply canvas by fading via overlay of transparent black? better: set canvas style opacity
+        canvas.style.opacity = String(vAlpha);
+              } else {
+        canvas.style.opacity = "1";
       }
-      if (t >= 1.95) {
+
+      updatePet(t);
+
+      if (t >= 1.70 && !handed) {
+        handed = true;
         document.body.classList.add("is-revealing");
         document.body.classList.remove("is-intro");
-        if (pet) pet.style.opacity = String(Math.max(0, 1 - (t - 1.95) / 0.45));
+        setPetClip(0, { instant: true });
       }
-      if (t >= 2.65) { skipIntro(false); return; }
+
+      if (t >= 2.35) {
+        skipIntro(false);
+        return;
+      }
       introRaf = requestAnimationFrame(frame);
     }
-    function armSkip() { skipIntro(false); }
-    ["wheel", "touchmove", "keydown", "pointerdown"].forEach(function (ev) {
-      window.addEventListener(ev, armSkip, { once: true, passive: true });
-    });
-    introEl.addEventListener("click", armSkip, { once: true });
-    setPetClip(0, { instant: true });
-    introRaf = requestAnimationFrame(frame);
+
+    var snapMode = /(?:\?|&)introsnap=1/i.test(location.search);
+    if (!snapMode) {
+      function armSkip() { skipIntro(false); }
+      ["wheel", "touchmove", "keydown", "pointerdown"].forEach(function (ev) {
+        window.addEventListener(ev, armSkip, { once: true, passive: true });
+      });
+      introEl.addEventListener("click", armSkip, { once: true });
+      introRaf = requestAnimationFrame(frame);
+    } else {
+      window.__introSeek = function (sec) {
+        var t = Math.max(0, +sec || 0);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.globalAlpha = 1;
+        ctx.globalCompositeOperation = "source-over";
+        canvas.style.opacity = "1";
+        drawStarfield(performance.now());
+        var half = apertureHalfAt(t);
+        drawApertureMask(half);
+        var vAlpha = veilAlphaAt(t);
+        if (vAlpha < 1) canvas.style.opacity = String(vAlpha);
+        updatePet(t);
+        if (t >= 1.70) {
+          document.body.classList.add("is-revealing");
+          document.body.classList.remove("is-intro");
+          setPetClip(0, { instant: true });
+          if (petImg) petImg.style.opacity = "0";
+        } else {
+          document.body.classList.add("is-intro");
+          document.body.classList.remove("is-revealing");
+        }
+        if (t >= 2.35) {
+          skipIntro(false);
+        }
+      };
+      window.__introSeek(0);
+    }
   }
+
   var noIntro = /(?:\?|&)(?:nointro|freeze)=/i.test(location.search) || reduceMotion;
-  if (noIntro) skipIntro(true);
+  var snapModeBoot = /(?:\?|&)introsnap=1/i.test(location.search);
+  if (noIntro && !snapModeBoot) skipIntro(true);
   else requestAnimationFrame(function () { runIntro(); });
 
   window.__v11 = {
@@ -1071,6 +1285,7 @@
     skipIntro: skipIntro,
     KEYFRAMES: KEYFRAMES,
     SCREEN_IDS: SCREEN_IDS,
-    glOk: !!glState
+    glOk: !!glState,
+    introSeek: function (t) { if (window.__introSeek) window.__introSeek(t); }
   };
 })();

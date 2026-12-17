@@ -1403,11 +1403,7 @@ html, body {
 
 /* Crisp pet rendering */
 .pet-clip,
-.intro-pet-clip {
-  image-rendering: auto !important;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-}
+
 .pet-rig {
   transform-style: preserve-3d;
   will-change: transform;
@@ -1416,65 +1412,54 @@ html, body {
   transition: transform 0.2s cubic-bezier(0.22, 1.18, 0.36, 1), opacity 0.18s ease;
 }
 
-/* ---- Opening intro curtain ---- */
+/* ---- v67 Opening: organic starry-sky aperture (canvas only) ---- */
 .intro {
   position: fixed;
   inset: 0;
   z-index: 80;
   pointer-events: auto;
   overflow: hidden;
+  background: transparent;
 }
 .intro.is-done {
   display: none !important;
   pointer-events: none !important;
 }
-.intro-stars {
+.intro-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  background: #040308;
+  display: block;
+  z-index: 1;
 }
-.intro-curtain {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 52%;
-  background: #040308;
-  z-index: 2;
-  box-shadow: 0 0 48px 12px rgba(88, 64, 180, 0.28);
-  will-change: transform;
-}
-.intro-curtain-l {
-  left: 0;
-  transform-origin: left center;
-  box-shadow: 8px 0 40px 8px rgba(88, 64, 180, 0.22);
-}
-.intro-curtain-r {
-  right: 0;
-  transform-origin: right center;
-  box-shadow: -8px 0 40px 8px rgba(88, 64, 180, 0.22);
-}
-.intro-pet {
+.intro-pet-clip {
   position: absolute;
   left: 50%;
   top: 50%;
   width: min(42vw, 340px);
   height: min(42vw, 340px);
-  transform: translate(-50%, -50%) scale(0.86);
-  z-index: 3;
+  max-width: 340px;
+  max-height: 340px;
+  transform: translate(-50%, -50%) scale(0.72);
   opacity: 0;
+  z-index: 2;
   pointer-events: none;
-  will-change: transform, opacity;
-}
-.intro-pet-clip {
-  width: 100%;
-  height: 100%;
   object-fit: contain;
-  display: block;
+  will-change: transform, opacity;
+  background: transparent !important;
+  image-rendering: auto;
+}
+@media (max-width: 860px) {
+  .intro-pet-clip {
+    width: min(58vw, 260px);
+    height: min(58vw, 260px);
+    max-width: 260px;
+    max-height: 260px;
+  }
 }
 
-/* While intro plays, hush page chrome */
+/* While intro plays, hush page chrome — but keep nebula ready at full brightness underneath */
 body.is-intro .topbar,
 body.is-intro .rail,
 body.is-intro .cropmarks,
@@ -1485,32 +1470,29 @@ body.is-intro .scroll {
 }
 body.is-intro .pet-actor {
   opacity: 0 !important;
+  visibility: hidden !important;
   pointer-events: none !important;
 }
+/* Keep nebula layers at full opacity under the intro canvas so reveal never dims */
 body.is-intro .layer-nebula,
 body.is-intro .layer-stars,
 body.is-intro .layer-trail,
 body.is-intro .layer-grain,
 body.is-intro .layer-halftone,
 body.is-intro .layer-vignette {
-  opacity: 0;
+  opacity: 1;
 }
 
 body.is-revealing .topbar,
 body.is-revealing .rail,
 body.is-revealing .cropmarks,
-body.is-revealing .scroll,
-body.is-revealing .layer-nebula,
-body.is-revealing .layer-stars,
-body.is-revealing .layer-grain,
-body.is-revealing .layer-halftone,
-body.is-revealing .layer-vignette {
+body.is-revealing .scroll {
   opacity: 1;
-  transition: opacity 0.55s ease;
+  transition: opacity 0.45s ease;
 }
 body.is-revealing .pet-actor {
   opacity: 1 !important;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.3s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1519,10 +1501,7 @@ body.is-revealing .pet-actor {
   body.is-intro .rail,
   body.is-intro .cropmarks,
   body.is-intro .scroll,
-  body.is-intro .pet-actor,
-  body.is-intro .layer-nebula,
-  body.is-intro .layer-stars,
-  body.is-intro .layer-grain {
+  body.is-intro .pet-actor {
     opacity: 1 !important;
     pointer-events: auto !important;
   }
@@ -1530,4 +1509,4 @@ body.is-revealing .pet-actor {
 
 /* v66 pet-rig filter reset */
 .pet-rig { filter: none !important; }
-.pet-clip, .intro-pet-clip { background: transparent !important; }
+.pet-clip, 
