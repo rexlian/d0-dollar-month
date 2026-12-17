@@ -692,7 +692,14 @@
       a.classList.toggle("is-active", Number(a.getAttribute("data-nav")) === idx);
     });
     document.querySelectorAll(".screen").forEach(function(sec, n) {
-      sec.classList.toggle("is-inview", Math.abs(n - p) < 0.72);
+      const on = Math.abs(n - p) < 0.72;
+      sec.classList.toggle("is-inview", on);
+      if (on) {
+        sec.querySelectorAll(".reveal").forEach(function(el) {
+          el.classList.add("is-shown");
+          if (typeof gsap !== "undefined") gsap.set(el, { autoAlpha: 1, y: 0 });
+        });
+      }
     });
   }
 
@@ -732,6 +739,14 @@
     scrollVel = 0;
     bounce.active = false;
     updateHud(freezeIdx);
+    var sid = SCREEN_IDS[freezeIdx];
+    var sec = document.getElementById(sid);
+    if (sec) {
+      sec.querySelectorAll(".reveal").forEach(function(el) {
+        el.classList.add("is-shown");
+        if (typeof gsap !== "undefined") gsap.set(el, { autoAlpha: 1, y: 0 });
+      });
+    }
     renderPet();
     drawNebula(performance.now());
     drawStars(performance.now());
