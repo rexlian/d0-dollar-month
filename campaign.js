@@ -153,13 +153,13 @@
     "\n" +
     "  vec3 col = u_bg;\n" +
     "  col += u_dust * (milky * 0.75 + lanes * 0.35);\n" +
-    "  col += u_core * (knots * 0.9 + glow * 0.45);\n" +
+    "  col += u_core * (knots * 0.55 + glow * 0.28);\n" +
     "  col += u_accent * (glow * 0.25 + knots * 0.15);\n" +
     "  col = mix(col, col * vec3(0.55, 0.48, 0.62), lanes * 0.7);\n" +
-    "  col += vec3(0.95, 0.92, 0.85) * starField;\n" +
+    "  vec3 nebStars = vec3(0.95, 0.92, 0.85) * starField;\n" +
     "\n" +
     "  float bloom = pow(milky, 4.0) * 0.35;\n" +
-    "  col += u_core * bloom;\n" +
+    "  col += u_core * bloom * 0.6;\n" +
     "\n" +
     "  float vig = smoothstep(1.35, 0.25, length((uv - 0.5) * vec2(1.1, 1.0)));\n" +
     "  col *= 0.55 + 0.45 * vig;\n" +
@@ -169,6 +169,11 @@
     "  col += grain;\n" +
     "\n" +
     "  col = max(col, u_bg * 0.85);\n" +
+    "  vec3 lum = vec3(0.2126, 0.7152, 0.0722);\n" +
+    "  float L = dot(col, lum);\n" +
+    "  float Lc = 0.62 * (1.0 - exp(-L / 0.34));\n" +
+    "  col *= Lc / max(L, 0.0001);\n" +
+    "  col += nebStars;\n" +
     "  gl_FragColor = vec4(col, 1.0);\n" +
     "}\n";
 
@@ -380,9 +385,9 @@
         const sy = py - dy * streak * Math.sign(scrollVel || 1) - Math.sign(scrollVel || 1) * streak * 0.35;
         const g = ctx.createLinearGradient(sx, sy, px, py);
         g.addColorStop(0, "rgba(" + col[0] + "," + col[1] + "," + col[2] + ",0)");
-        g.addColorStop(1, "rgba(" + col[0] + "," + col[1] + "," + col[2] + "," + (alpha * 0.85) + ")");
+        g.addColorStop(1, "rgba(" + col[0] + "," + col[1] + "," + col[2] + "," + Math.min(0.75, alpha * 0.85) + ")");
         ctx.strokeStyle = g;
-        ctx.lineWidth = Math.max(0.6, size * 0.7);
+        ctx.lineWidth = Math.min(2.2, Math.max(0.6, size * 0.7));
         ctx.beginPath();
         ctx.moveTo(sx, sy);
         ctx.lineTo(px, py);

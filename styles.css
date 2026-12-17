@@ -704,3 +704,50 @@ em { font-style: normal; color: var(--ink); }
   .pet-orbit { animation: none; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ---- v55 contrast: soft scrim behind copy + text shadow ---- */
+.panel,
+.hero-top,
+.hero-bottom,
+.finale-top,
+.finale-bottom { position: relative; isolation: isolate; }
+.panel::before,
+.hero-top::before,
+.hero-bottom::before,
+.finale-top::before,
+.finale-bottom::before {
+  content: "";
+  position: absolute;
+  inset: -14% -16%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 62% 62% at 50% 50%,
+    rgba(5, 7, 16, 0.46) 0%,
+    rgba(5, 7, 16, 0.34) 38%,
+    rgba(5, 7, 16, 0.14) 64%,
+    transparent 82%);
+}
+.panel .display,
+.panel .eyebrow,
+.panel .ladder .num,
+.panel .ladder strong,
+.panel .ladder span,
+.panel .prompt-q,
+.panel .prompt-a,
+.panel .spec-k,
+.panel .spec p,
+.panel .linkish,
+.panel .faq-q,
+.panel .faq-a,
+.hero-top .eyebrow,
+.hero-zh,
+.hero-bottom .lead,
+.hero-bottom .micro,
+.finale-top .eyebrow,
+.finale-title,
+.finale-bottom .micro {
+  text-shadow: 0 2px 18px rgba(4, 5, 12, 0.65), 0 0 2px rgba(4, 5, 12, 0.35);
+}
+.price, .finale-price {
+  text-shadow: 0 2px 22px rgba(4, 5, 12, 0.6), 0 0 60px rgba(240, 201, 141, 0.18);
+}
