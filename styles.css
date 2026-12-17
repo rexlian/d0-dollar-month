@@ -693,8 +693,8 @@ em { font-style: normal; }
 }
 .pet-face-overlay {
   z-index: 3;
-  -webkit-mask-image: url("./assets/pet-face-mask.png?v=58");
-  mask-image: url("./assets/pet-face-mask.png?v=58");
+  -webkit-mask-image: url("./assets/pet-face-mask.png?v=59");
+  mask-image: url("./assets/pet-face-mask.png?v=59");
   -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
 }
@@ -737,4 +737,9 @@ em { font-style: normal; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tw, .star-eye, .pet-marks .mark-q { animation: none !important; }
+}
+
+@media (max-width: 860px) {
+  .spec { grid-template-columns: 40px 1fr; gap: 8px; padding: 12px 12px; }
+  .spec p { font-size: 13px; }
 }
