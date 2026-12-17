@@ -1583,3 +1583,168 @@ body.intro-instant .intro-stage {
 /* Hero pose already applies JS scale 0.84 (desktop) / 0.88 (mobile) on #petRig; compensate so net = 0.78 like hero-clean-lastframe */
 .pet-rig .pet-clip { transform: scale(0.9286); transform-origin: 50% 50%; }
 @media (max-width: 860px) { .pet-rig .pet-clip { transform: scale(0.8864); transform-origin: 50% 50%; } }
+
+
+/* ============================================================
+   v71 — v69 cosmic-mist intro + silky 0.95s mist dissolve into Hero
+   ============================================================ */
+.intro-stage {
+  transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.intro-stage.is-done { opacity: 0; }
+.intro-video {
+  transform: scale(1);
+  filter: blur(0);
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), filter 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, filter, opacity;
+}
+.intro-stage.is-done .intro-video {
+  transform: scale(0.95);
+  filter: blur(8px);
+}
+body.is-hero-revealed header.topbar,
+body.is-hero-revealed .rail,
+body.is-hero-revealed .cropmarks,
+body.is-hero-revealed .screen-hero .hero-top,
+body.is-hero-revealed .screen-hero .hero-bottom,
+body.is-hero-revealed .screen-hero .sparkles {
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ============================================================
+   v71 — d0-ui Dialog (md 680) for 完整规则 + d0-ui Button guide CTAs on 3 steps
+   Tokens from d0-ui (dark): surface-stage #212121, ink #ececec, ink-secondary #b4b4b4,
+   scrim rgb(0 0 0 / 55%), radius-dialog 14, shadow-dialog, brand #7361ff
+   ============================================================ */
+.modal-backdrop {
+  background: rgb(0 0 0 / 55%) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  padding: 16px !important;
+  z-index: 1200;
+}
+.modal {
+  width: min(680px, calc(100% - 32px)) !important;
+  max-height: 68vh !important;
+  overflow: hidden !important;
+  display: flex;
+  flex-direction: column;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+  background: #212121 !important;
+  box-shadow: 0 30px 80px rgb(0 0 0 / 28%) !important;
+  color: #ececec;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Helvetica, Arial, sans-serif;
+}
+.modal-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; margin: 0 !important;
+  padding: 16px 16px 8px;
+  flex: none;
+}
+.modal-head h2 {
+  margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Helvetica, Arial, sans-serif !important;
+  font-size: 18px !important; line-height: 28.8px !important;
+  font-weight: 500 !important; letter-spacing: -0.01em;
+  color: #ececec !important;
+}
+.modal-close {
+  width: 32px !important; height: 32px !important;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0; border: 0; border-radius: 8px !important;
+  background: transparent; color: #b4b4b4 !important;
+  cursor: pointer; flex: none; line-height: 0;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+  transform: none !important;
+}
+.modal-close:hover { background: rgb(255 255 255 / 6%) !important; color: #b4b4b4 !important; transform: none !important; }
+.modal-close:active { background: rgb(255 255 255 / 8%) !important; color: #ececec !important; }
+.modal-close:focus-visible, .modal-ok:focus-visible, .step-guide:focus-visible { outline: none; box-shadow: 0 0 0 1px rgb(236 236 236 / 22%) !important; }
+.modal-body {
+  flex: 1 1 auto; min-height: 0; overflow: auto;
+  padding: 16px;
+  -webkit-overflow-scrolling: touch;
+}
+.modal-rules { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.modal-rule {
+  display: grid; grid-template-columns: 28px 1fr; gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid rgb(255 255 255 / 8%);
+}
+.modal-rule:first-child { border-top: 0; padding-top: 0; }
+.modal-rule:last-child { padding-bottom: 0; }
+.modal-rule-n {
+  font-size: 12px; line-height: 22.4px; font-weight: 500;
+  color: rgb(180 180 180 / 70%); font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+.modal-rule h3, .modal-body h3 {
+  margin: 0 0 4px !important;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Helvetica, Arial, sans-serif !important;
+  font-size: 14px !important; line-height: 22.4px !important;
+  font-weight: 500 !important; letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: #ececec !important;
+}
+.modal-rule p, .modal-body p {
+  margin: 0 !important;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Helvetica, Arial, sans-serif !important;
+  font-size: 14px !important; line-height: 22.4px !important;
+  font-weight: 400 !important;
+  color: #b4b4b4 !important;
+}
+.modal-foot {
+  flex: none; display: flex; gap: 8px;
+  padding: 8px 16px 16px;
+}
+.modal-ok {
+  flex: 1 1 0; min-width: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 40px; padding: 0 16px; border: 0; border-radius: 8px;
+  background: linear-gradient(180deg, color-mix(in srgb, #fff 14%, #7361ff), #7361ff);
+  color: #fff; font-family: inherit; font-size: 14px; font-weight: 500; line-height: 1;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 22%);
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+.modal-ok:hover { filter: brightness(1.05); }
+.modal-ok:active { transform: scale(0.97); filter: none; }
+
+/* 3-step guide buttons — d0-ui Button sm/md, secondary + primary */
+.ladder li { grid-template-columns: 56px minmax(0, 1fr) auto !important; align-items: center; }
+.ladder li > div { min-width: 0; }
+.step-guide {
+  justify-self: end;
+  display: inline-flex; align-items: center; justify-content: center;
+  box-sizing: border-box;
+  height: 32px; padding: 0 12px;
+  border: 0; border-radius: 8px;
+  background: rgb(255 255 255 / 8%);
+  color: #ececec !important;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Helvetica, Arial, sans-serif;
+  font-size: 13px !important; font-weight: 500 !important; line-height: 1 !important;
+  letter-spacing: 0 !important;
+  text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: background-color 0.15s ease, filter 0.15s ease, transform 0.15s ease;
+}
+.step-guide:hover { background: rgb(255 255 255 / 13%); }
+.step-guide:active { transform: scale(0.97); }
+.step-guide-primary {
+  padding: 0 14px;
+  background: linear-gradient(180deg, color-mix(in srgb, #fff 14%, #7361ff), #7361ff) !important;
+  color: #fff !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 22%);
+}
+.step-guide-primary:hover { filter: brightness(1.05); }
+@media (max-width: 860px) {
+  .ladder li { grid-template-columns: 44px minmax(0, 1fr) auto !important; }
+  .step-guide { height: 32px; padding: 0 10px; font-size: 12px !important; }
+  .step-guide-primary { padding: 0 12px; }
+  .modal { max-height: 80vh !important; }
+}
+
+/* v71: desktop tall viewports show all 6 rules without clipping (width stays md 680) */
+@media (min-width: 861px) and (min-height: 760px) {
+  .modal { max-height: 76vh !important; }
+}

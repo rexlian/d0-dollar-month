@@ -667,9 +667,10 @@
 
   function buildRules() {
     if (!fullRulesEl) return;
-    fullRulesEl.innerHTML = FULL_RULES.map(function(pair) {
-      return '<div class="modal-rule"><h3>' + pair[0] + "</h3><p>" + pair[1] + "</p></div>";
-    }).join("");
+    fullRulesEl.innerHTML = '<ol class="modal-rules">' + FULL_RULES.map(function(pair, i) {
+      var n = (i + 1 < 10 ? "0" : "") + (i + 1);
+      return '<li class="modal-rule"><span class="modal-rule-n" aria-hidden="true">' + n + '</span><div class="modal-rule-c"><h3>' + pair[0] + "</h3><p>" + pair[1] + "</p></div></li>";
+    }).join("") + '</ol>';
   }
 
   function openFaq(index) {
@@ -707,6 +708,8 @@
   }
   document.getElementById("openRules") && document.getElementById("openRules").addEventListener("click", openModal);
   document.getElementById("closeRules") && document.getElementById("closeRules").addEventListener("click", closeModal);
+  document.getElementById("okRules") && document.getElementById("okRules").addEventListener("click", closeModal);
+  document.querySelectorAll("[data-open-rules]").forEach(function(btn) { btn.addEventListener("click", openModal); });
   rulesModal && rulesModal.addEventListener("click", function(e) {
     if (e.target === rulesModal) closeModal();
   });
@@ -788,15 +791,25 @@
 
   /* ---- v62 official Animated WebP clip switcher ---- */
   var activeClip = -1;
+  var pendingClip = -1;
   var morphBusy = false;
   function setPetClip(idx, opts) {
     idx = Math.max(0, Math.min(5, idx | 0));
-    if (idx === activeClip) return;
     opts = opts || {};
+    /* v71: renderPet() calls this every frame. While the next clip is still
+       decoding, activeClip is the previous one, so re-entering here used to bump
+       clipToken on every frame and cancel the pending swap forever (expressions
+       got stuck, especially on slow networks). Ignore repeats of the in-flight clip. */
+    if (idx === pendingClip) return;
+    if (idx === activeClip) {
+      if (pendingClip >= 0) { clipToken++; pendingClip = -1; }
+      return;
+    }
     var next = petClips[idx];
     if (!next) return;
     if (!next.getAttribute("src")) next.setAttribute("src", next.getAttribute("data-src"));
     var token = ++clipToken;
+    pendingClip = idx;
     var doMorph = !opts.instant && !reduceMotion && activeClip >= 0 && petRig && !document.body.classList.contains("is-intro");
 
     function swap() {
@@ -808,6 +821,7 @@
         if (petClips[i].getAttribute("src")) petClips[i].removeAttribute("src");
       }
       activeClip = idx;
+      pendingClip = -1;
       warmNeighbors(idx);
     }
 
@@ -999,7 +1013,7 @@
         introStage.style.display = "none";
         if (introStage.parentNode) introStage.parentNode.removeChild(introStage);
       }
-    }, immediate ? 0 : 550);
+    }, immediate ? 0 : 1050);
     setTimeout(function () {
       b.classList.add("hero-reveal-done");
       b.classList.remove("intro-instant");
@@ -1010,7 +1024,7 @@
   function watchIntroTime() {
     if (introDone || !introVideo) return;
     var d = introVideo.duration;
-    if (d && isFinite(d) && introVideo.currentTime >= d - 0.45) { finishIntro(false, false); return; }
+    if (d && isFinite(d) && introVideo.currentTime >= d - 0.95) { finishIntro(false, false); return; }
     introRaf = requestAnimationFrame(watchIntroTime);
   }
 
@@ -1018,7 +1032,7 @@
     if (!introStage || !introVideo || reduceMotion) { finishIntro(true, true); return; }
     document.body.classList.add("is-intro-active");
     introVideo.addEventListener("timeupdate", function () {
-      if (introVideo.duration && introVideo.currentTime >= introVideo.duration - 0.45) finishIntro(false, false);
+      if (introVideo.duration && introVideo.currentTime >= introVideo.duration - 0.95) finishIntro(false, false);
     });
     introVideo.addEventListener("ended", function () { finishIntro(false, false); });
     introVideo.addEventListener("error", function () { finishIntro(false, false); });
@@ -1031,7 +1045,7 @@
     window.addEventListener("keydown", function (e) {
       if (!introDone && (e.key === "Escape" || e.key === " " || e.key === "Spacebar" || e.code === "Space")) finishIntro(true, true);
     });
-    introFallback = setTimeout(function () { finishIntro(false, false); }, 3800);
+    introFallback = setTimeout(function () { finishIntro(false, false); }, 4200);
     introRaf = requestAnimationFrame(watchIntroTime);
     try {
       var p = introVideo.play();
