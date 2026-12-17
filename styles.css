@@ -21,7 +21,7 @@
   --dark: #0B0914;
   --glass: rgba(10, 8, 20, 0.28);
   --serif: "Instrument Serif", "Noto Serif SC", "Songti SC", serif;
-  --sans: "SF Pro Text", "PingFang SC", "Helvetica Neue", system-ui, sans-serif;
+  --sans: "Noto Sans SC", "SF Pro Text", "PingFang SC", "Helvetica Neue", system-ui, sans-serif;
   --cn: "Noto Serif SC", "Songti SC", "PingFang SC", serif;
   --topbar-h: 56px;
   --safe-top: env(safe-area-inset-top, 0px);
@@ -282,16 +282,15 @@ em { font-style: normal; }
 
 .pet-rig {
   position: relative; z-index: 2; width: 100%; height: 100%;
-  transform-style: preserve-3d; will-change: transform;
-  filter: brightness(1.30) saturate(1.24) contrast(1.06);
-  mix-blend-mode: screen; opacity: 1;
+  will-change: transform;
 }
-.pet-poster, .pet-video {
+.pet-clip {
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: contain; pointer-events: none;
+  opacity: 0; transition: opacity 0.35s ease;
+  background: transparent;
 }
-.pet-poster { opacity: 0; z-index: 1; }
-.pet-video { opacity: 0.95; z-index: 2; }
+.pet-clip.is-active { opacity: 1; }
 
 /* ---- Screens / sticky stages ---- */
 .scroll { position: relative; z-index: 10; }
@@ -955,3 +954,250 @@ em { font-style: normal; }
   .top-cta span[aria-hidden], .btn-primary span[aria-hidden], .prompt-a, .punk-row, .faq-item { transition: none !important; }
 }
 
+
+/* ============================================================
+   v62 — official alpha WebP pets + P0–P2 visual overhaul
+   ============================================================ */
+
+.pet-rig {
+  mix-blend-mode: normal !important;
+  filter: none !important;
+  transform-style: flat !important;
+  opacity: 1 !important;
+  background: transparent !important;
+}
+.pet-clip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: transparent !important;
+  mix-blend-mode: normal !important;
+  filter: none !important;
+}
+.pet-clip.is-active { opacity: 1; }
+.pet-poster,
+.pet-video,
+.pet-face-overlay,
+.pet-paws,
+.pet-marks,
+.pet-face-back,
+.pet-expr { display: none !important; }
+
+.ghost-num,
+.ghost-dollar { display: none !important; }
+.orb-moon { display: none !important; opacity: 0 !important; }
+
+.orb-sparkle { opacity: 0 !important; }
+.pet-actor[data-form="0"] .orb-sparkle,
+.pet-actor[data-form="5"] .orb-sparkle { opacity: 0.4 !important; }
+.pet-actor[data-form="1"] .orb-moon { opacity: 0 !important; }
+.pet-actor[data-form="1"] .orb-r2 { opacity: 0.55; }
+.pet-actor[data-form="4"] .orb-q { opacity: 0.5 !important; }
+.orb-ring { border-color: rgba(255, 251, 242, 0.20); }
+.orb-r2 { border-color: rgba(200, 180, 255, 0.22); }
+
+.pet-halo {
+  background: radial-gradient(circle, rgba(180, 140, 255, 0.42) 0%, rgba(90, 70, 180, 0.16) 42%, transparent 70%) !important;
+  opacity: 0.85 !important;
+  filter: blur(22px) !important;
+}
+
+.punk-row,
+.faq-item {
+  background: rgba(8, 6, 16, 0.24) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(255, 251, 242, 0.14) !important;
+  box-shadow: none !important;
+  border-radius: 14px;
+}
+.punk-row:hover,
+.faq-item:hover {
+  background: rgba(8, 6, 16, 0.34) !important;
+  border-color: rgba(255, 251, 242, 0.26) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.faq-item.is-open {
+  border-color: rgba(255, 251, 242, 0.28) !important;
+  box-shadow: none !important;
+  background: rgba(8, 6, 16, 0.32) !important;
+}
+.punk-row .corner { display: none !important; }
+.punk-row .num {
+  font-family: var(--serif);
+  font-weight: 400;
+  color: rgba(255, 251, 242, 0.55);
+  border-right: 1px solid rgba(255, 251, 242, 0.12);
+}
+.punk-row strong,
+.faq-q {
+  font-family: var(--sans), "Noto Sans SC", system-ui, sans-serif !important;
+  font-weight: 500 !important;
+}
+.punk-row div > span,
+.faq-a,
+.faq-a-inner p,
+.prompt-q {
+  font-family: var(--sans), "Noto Sans SC", system-ui, sans-serif !important;
+  font-weight: 400 !important;
+}
+
+.eyebrow-tag {
+  margin: 0 0 12px !important;
+  color: rgba(255, 251, 242, 0.55) !important;
+  font-size: 11px !important;
+  letter-spacing: 0.22em !important;
+  text-transform: uppercase !important;
+  font-weight: 500 !important;
+  transform: none !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  display: block !important;
+}
+.stamp,
+.stamps { display: none !important; }
+
+.top-cta {
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, opacity 0.35s ease;
+}
+body.is-hero .top-cta {
+  background: transparent !important;
+  color: rgba(255, 251, 242, 0.78) !important;
+  border: 1px solid rgba(255, 251, 242, 0.32) !important;
+  box-shadow: none !important;
+}
+body.is-hero .top-cta:hover {
+  background: rgba(255, 251, 242, 0.08) !important;
+  color: #FFFBF2 !important;
+  border-color: rgba(255, 251, 242, 0.55) !important;
+}
+body:not(.is-hero) .top-cta {
+  background: var(--cream) !important;
+  color: var(--dark) !important;
+  border: 1.5px solid var(--cream) !important;
+}
+
+.screen-hero .hero-slot {
+  width: min(300px, 34vw);
+  height: min(220px, 26vh);
+}
+.screen-hero .hero-zh { margin-top: 10px; }
+.screen-hero .lead { margin-top: 4px; margin-bottom: 16px; }
+.screen-hero .micro { margin-top: 16px; }
+
+.layer-vignette {
+  background: radial-gradient(ellipse at 50% 42%, transparent 28%, rgba(6, 4, 18, 0.55) 72%, rgba(4, 2, 14, 0.82) 100%) !important;
+  opacity: 0.92;
+}
+
+.toast { display: none !important; }
+
+@media (max-width: 860px) {
+  .rail { display: none !important; }
+
+  .cropmarks {
+    inset: max(10px, env(safe-area-inset-top, 0px))
+           max(10px, env(safe-area-inset-right, 0px))
+           max(10px, env(safe-area-inset-bottom, 0px))
+           max(10px, env(safe-area-inset-left, 0px)) !important;
+  }
+
+  .screen-hero .hero-grid {
+    justify-content: flex-start;
+    padding-top: 8px;
+    gap: 0;
+  }
+  .screen-hero .hero-top { margin-bottom: 4px; }
+  .screen-hero .hero-slot {
+    width: min(240px, 62vw);
+    height: min(200px, 28vh);
+    margin: 8px auto 4px;
+  }
+  .screen-hero .hero-bottom { margin-top: 8px; }
+  .screen-hero .lead { margin-bottom: 14px; }
+  .screen-hero .micro { margin-top: 18px; margin-bottom: 4px; }
+
+  .stage {
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+  }
+}
+
+.screen-faq .panel { overflow: visible; }
+
+
+/* v62.1 hero orbit clearance */
+.screen-hero .pet-orbit {
+  inset: 4% !important;
+}
+.screen-hero .orb-r2 {
+  inset: -4% !important;
+}
+.screen-hero .hero-grid {
+  gap: 4px;
+}
+.screen-hero .hero-slot {
+  width: min(320px, 36vw) !important;
+  height: min(240px, 28vh) !important;
+}
+.screen-hero .lead {
+  margin-top: 10px !important;
+  margin-bottom: 18px !important;
+  position: relative;
+  z-index: 3;
+}
+.screen-hero .hero-zh {
+  margin-bottom: 4px;
+  position: relative;
+  z-index: 3;
+}
+@media (max-width: 860px) {
+  .screen-hero .pet-orbit { inset: 8% !important; }
+  .screen-hero .orb-r2 { inset: -2% !important; }
+  .screen-hero .hero-slot {
+    width: min(220px, 56vw) !important;
+    height: min(190px, 26vh) !important;
+    margin: 14px auto 10px !important;
+  }
+  .screen-hero .lead { margin-top: 12px !important; }
+}
+
+
+/* v62.2 — force ghost top CTA on hero (highest priority) */
+html body.is-hero header.topbar a.top-cta,
+html body.is-hero .top-cta {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: rgba(255, 251, 242, 0.82) !important;
+  border: 1px solid rgba(255, 251, 242, 0.34) !important;
+  box-shadow: none !important;
+}
+html body.is-hero header.topbar a.top-cta:hover,
+html body.is-hero .top-cta:hover {
+  background: rgba(255, 251, 242, 0.10) !important;
+  background-color: rgba(255, 251, 242, 0.10) !important;
+  color: #FFFBF2 !important;
+  border-color: rgba(255, 251, 242, 0.55) !important;
+}
+html body:not(.is-hero) header.topbar a.top-cta,
+html body:not(.is-hero) .top-cta {
+  background: #FFFBF2 !important;
+  background-color: #FFFBF2 !important;
+  color: #14101C !important;
+  border: 1px solid rgba(20, 16, 28, 0.08) !important;
+  box-shadow: 0 8px 24px rgba(10, 6, 20, 0.22) !important;
+  transition: transform 0.22s ease, box-shadow 0.22s ease !important;
+}
+html body.is-hero header.topbar a.top-cta,
+html body.is-hero .top-cta {
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease !important;
+}

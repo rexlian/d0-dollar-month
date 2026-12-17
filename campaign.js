@@ -20,18 +20,18 @@
   const SCREEN_IDS = ["hero", "how", "try", "rules", "faq", "cta"];
 
   const PALETTES = [
-    /* 0 hero — Kodachrome magenta-violet */
-    { bg: [0.035, 0.028, 0.095], core: [0.95, 0.72, 0.55], dust: [0.42, 0.22, 0.62], accent: [0.72, 0.48, 0.95] },
-    /* 1 how — Mars rose-coral */
-    { bg: [0.10, 0.032, 0.055], core: [0.98, 0.70, 0.52], dust: [0.72, 0.24, 0.32], accent: [0.92, 0.42, 0.48] },
-    /* 2 try — Voyager turquoise-teal */
-    { bg: [0.018, 0.095, 0.110], core: [0.55, 0.92, 0.95], dust: [0.10, 0.42, 0.50], accent: [0.35, 0.82, 0.88] },
-    /* 3 rules — warm golden ochre */
-    { bg: [0.085, 0.055, 0.028], core: [0.98, 0.90, 0.72], dust: [0.55, 0.36, 0.18], accent: [0.95, 0.72, 0.38] },
-    /* 4 faq — electric cobalt */
-    { bg: [0.028, 0.055, 0.155], core: [0.58, 0.55, 0.95], dust: [0.14, 0.32, 0.72], accent: [0.42, 0.58, 1.0] },
-    /* 5 cta — radiant supernova plum */
-    { bg: [0.078, 0.028, 0.135], core: [0.98, 0.82, 0.58], dust: [0.48, 0.18, 0.62], accent: [0.85, 0.42, 0.95] }
+    /* 0 hero — Deep D0 Violet */
+    { bg: [0.030, 0.022, 0.090], core: [0.78, 0.62, 0.98], dust: [0.28, 0.16, 0.55], accent: [0.62, 0.42, 0.95] },
+    /* 1 how — Indigo Dusk */
+    { bg: [0.025, 0.030, 0.100], core: [0.62, 0.58, 0.98], dust: [0.18, 0.22, 0.58], accent: [0.48, 0.52, 0.98] },
+    /* 2 try — Cool Nebula Teal-Blue */
+    { bg: [0.018, 0.055, 0.100], core: [0.48, 0.82, 0.95], dust: [0.10, 0.36, 0.52], accent: [0.32, 0.72, 0.90] },
+    /* 3 rules — Deep Obsidian-Plum */
+    { bg: [0.040, 0.022, 0.070], core: [0.82, 0.55, 0.92], dust: [0.32, 0.14, 0.42], accent: [0.70, 0.38, 0.88] },
+    /* 4 faq — Midnight Cobalt-Indigo */
+    { bg: [0.020, 0.035, 0.110], core: [0.52, 0.58, 0.98], dust: [0.12, 0.26, 0.62], accent: [0.38, 0.52, 1.0] },
+    /* 5 finale — Luminous D0 Amethyst */
+    { bg: [0.055, 0.025, 0.110], core: [0.92, 0.72, 0.98], dust: [0.42, 0.20, 0.62], accent: [0.78, 0.48, 0.98] }
   ];
 
   const KEYFRAMES = [
@@ -55,11 +55,11 @@
   const trailCanvas = document.getElementById("trail");
   const petActor = document.getElementById("petActor");
   const petRig = document.getElementById("petRig");
+  const petClips = Array.prototype.slice.call(document.querySelectorAll(".pet-clip"));
+  const petVideo = null;
+  const petPoster = null;
   const petHalo = document.getElementById("petHalo");
   const petOrbit = document.getElementById("petOrbit");
-  const petVideo = document.getElementById("petVideo");
-  const petPoster = document.getElementById("petPoster");
-  const toastEl = document.getElementById("toast");
   const faqList = document.getElementById("faqList");
   const fullRulesEl = document.getElementById("fullRules");
   const rulesModal = document.getElementById("rulesModal");
@@ -272,9 +272,9 @@
     gl.uniform1f(uniforms.u_time, time * 0.001);
     gl.uniform1f(uniforms.u_progress, scrollProgress);
     gl.uniform3fv(uniforms.u_bg, pal.bg);
-    gl.uniform3fv(uniforms.u_core, pal.core);
+    gl.uniform3fv(uniforms.u_core, pal.core.map(function(v){ return v * 0.82; }));
     gl.uniform3fv(uniforms.u_dust, pal.dust);
-    gl.uniform3fv(uniforms.u_accent, pal.accent);
+    gl.uniform3fv(uniforms.u_accent, pal.accent.map(function(v){ return v * 0.88; }));
     gl.uniform2f(uniforms.u_pan, panX, panY);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
@@ -614,6 +614,9 @@
     if (petActor) {
       const fi = (typeof petPos.form === "number") ? petPos.form : Math.round(scrollProgress);
       petActor.setAttribute("data-form", String(Math.max(0, Math.min(5, fi))));
+      var screenIdx = frozen ? freezeIdx : Math.round(scrollProgress);
+      setPetClip(Math.max(0, Math.min(5, screenIdx)));
+      document.body.classList.toggle("is-hero", screenIdx === 0);
     }
 
     // trail emission based on movement speed
@@ -624,6 +627,7 @@
     }
     petPrev.x = petPos.x;
     petPrev.y = petPos.y;
+    setPetClip(freezeIdx);
     syncPetFace();
   }
 
@@ -675,17 +679,7 @@
     });
   }
 
-  function showToast(msg) {
-    if (!toastEl) return;
-    toastEl.textContent = msg || "已复制 ✓";
-    toastEl.hidden = false;
-    toastEl.classList.add("is-on");
-    clearTimeout(showToast._t);
-    showToast._t = setTimeout(function() {
-      toastEl.classList.remove("is-on");
-      setTimeout(function() { toastEl.hidden = true; }, 250);
-    }, 1400);
-  }
+  function showToast(msg) { /* removed v62 — inline pill only */ }
 
   var modalLastFocus = null;
   var modalCloseTimer = 0;
@@ -724,7 +718,6 @@
         btn.classList.add("is-copied");
         const a = btn.querySelector(".prompt-a");
         if (a) a.textContent = "已复制 ✓";
-        showToast("已复制 ✓");
         setTimeout(function() {
           btn.classList.remove("is-copied");
           if (a) a.textContent = "复制";
@@ -789,128 +782,19 @@
   }
 
 
-  /* ---- v58 pet expression overlay + paw restore + face tracking ---- */
-  var petFace = document.getElementById("petFace");
-  var petPaws = document.getElementById("petPaws");
-  var petMarks = document.getElementById("petMarks");
-  var exprGroups = Array.prototype.slice.call(document.querySelectorAll(".pet-expr .expr"));
-  var faceTrack = { dx: 0, dy: 0 };
-  var trackCanvas = document.createElement("canvas");
-  trackCanvas.width = 384; trackCanvas.height = 384;
-  var trackCtx = trackCanvas.getContext("2d", { willReadFrequently: true });
-  var pawsCtx = petPaws ? petPaws.getContext("2d", { willReadFrequently: true }) : null;
-  var refGray = null;
-  var lastVideoTime = -1;
-  var posterMode = false;
 
-  function petSource() {
-    if (posterMode && petPoster && petPoster.complete && petPoster.naturalWidth) return petPoster;
-    if (petVideo && petVideo.readyState >= 2 && petVideo.style.opacity !== "0") return petVideo;
-    if (petPoster && petPoster.complete && petPoster.naturalWidth) return petPoster;
-    return null;
-  }
-  function toGray(data) {
-    var g = new Float32Array(384 * 384);
-    for (var i = 0, p = 0; i < g.length; i++, p += 4) {
-      var a = data[p + 3] / 255;
-      g[i] = (data[p] * 0.3 + data[p + 1] * 0.5 + data[p + 2] * 0.2) * a;
-    }
-    return g;
-  }
-  function ensureRef() {
-    if (refGray || !petPoster || !petPoster.complete || !petPoster.naturalWidth) return;
-    trackCtx.clearRect(0, 0, 384, 384);
-    trackCtx.drawImage(petPoster, 0, 0, 384, 384);
-    refGray = toGray(trackCtx.getImageData(0, 0, 384, 384).data);
-  }
-  function trackFace(src) {
-    ensureRef();
-    if (!refGray) return;
-    if (src === petPoster) { faceTrack.dx = 0; faceTrack.dy = 0; return; }
-    trackCtx.clearRect(0, 0, 384, 384);
-    try { trackCtx.drawImage(src, 0, 0, 384, 384); } catch (e) { return; }
-    var cur = toGray(trackCtx.getImageData(0, 0, 384, 384).data);
-    var best = Infinity, bx = 0, by = 0;
-    var cx = Math.round(faceTrack.dx), cy = Math.round(faceTrack.dy);
-    for (var dy = cy - 3; dy <= cy + 3; dy++) {
-      if (dy < -14 || dy > 4) continue;
-      for (var dx = cx - 3; dx <= cx + 3; dx++) {
-        if (dx < -3 || dx > 6) continue;
-        var ssd = 0;
-        for (var y = 150; y < 236; y += 2) {
-          var ro = y * 384, co = (y + dy) * 384 + dx;
-          for (var x = 136; x < 266; x += 2) {
-            var d = refGray[ro + x] - cur[co + x];
-            ssd += d * d;
-          }
-        }
-        if (ssd < best) { best = ssd; bx = dx; by = dy; }
-      }
-    }
-    faceTrack.dx = bx; faceTrack.dy = by;
-  }
-  function drawPaws(src) {
-    if (!pawsCtx) return;
-    pawsCtx.clearRect(0, 0, 384, 384);
-    try { pawsCtx.drawImage(src, 0, 0, 384, 384); } catch (e) { return; }
-    var img = pawsCtx.getImageData(0, 0, 384, 384);
-    var d = img.data;
-    var cand = new Uint8Array(384 * 384);
-    for (var y = 196; y < 266; y++) {
-      for (var x = 122; x < 280; x++) {
-        var k = y * 384 + x, p = k * 4;
-        var R = d[p], G = d[p + 1], B = d[p + 2], A = d[p + 3];
-        if (A > 90 && R > 100 && G > 78 && R >= G - 8 && B > R + 20) cand[k] = 1;
-      }
-    }
-    // dilate 2px to include antialiased paw edges
-    var keep = new Uint8Array(384 * 384);
-    for (var y2 = 196; y2 < 266; y2++) {
-      for (var x2 = 122; x2 < 280; x2++) {
-        if (!cand[y2 * 384 + x2]) continue;
-        for (var oy = -2; oy <= 2; oy++) {
-          for (var ox = -2; ox <= 2; ox++) {
-            var ny = y2 + oy, nx = x2 + ox;
-            if (ny >= 0 && ny < 384 && nx >= 0 && nx < 384) keep[ny * 384 + nx] = 1;
-          }
-        }
-      }
-    }
-    for (var q = 0; q < keep.length; q++) {
-      if (!keep[q]) { d[q * 4 + 3] = 0; continue; }
-      // inside the dilation ring, drop dark face pixels so no dark halo shows over the overlay
-      var pp = q * 4;
-      var lum = (d[pp] + d[pp + 1] + d[pp + 2]) / 3;
-      if (lum < 70) d[pp + 3] = 0;
-    }
-    pawsCtx.putImageData(img, 0, 0);
-  }
-  function updateExpressions() {
-    var p = frozen ? freezeIdx : scrollProgress;
-    for (var i = 0; i < exprGroups.length; i++) {
-      var dist = Math.abs(p - i);
-      var o = Math.max(0, Math.min(1, 1 - (dist - 0.12) / 0.5));
-      exprGroups[i].style.opacity = o.toFixed(3);
+  /* ---- v62 official Animated WebP clip switcher ---- */
+  var activeClip = -1;
+  function setPetClip(idx) {
+    idx = Math.max(0, Math.min(5, idx | 0));
+    if (idx === activeClip) return;
+    activeClip = idx;
+    for (var i = 0; i < petClips.length; i++) {
+      petClips[i].classList.toggle("is-active", i === idx);
     }
   }
   function syncPetFace() {
-    if (!petFace) return;
-    posterMode = !!(petPoster && petPoster.style.opacity === "1");
-    var src = petSource();
-    var tf = petRig ? petRig.style.transform : "";
-    if (src) {
-      var vt = src === petVideo ? petVideo.currentTime : -2;
-      if (vt !== lastVideoTime) {
-        lastVideoTime = vt;
-        trackFace(src);
-        drawPaws(src);
-      }
-    }
-    var shift = " translate(" + (faceTrack.dx / 384 * 100).toFixed(3) + "%," + (faceTrack.dy / 384 * 100).toFixed(3) + "%)";
-    petFace.style.transform = tf + shift;
-    if (petMarks) petMarks.style.transform = tf + shift;
-    if (petPaws) petPaws.style.transform = tf;
-    updateExpressions();
+    setPetClip(frozen ? freezeIdx : Math.round(scrollProgress));
   }
 
   /* ---- Freeze API for screenshots ---- */
@@ -934,22 +818,14 @@
     renderPet();
     drawNebula(performance.now());
     drawStars(performance.now());
-    if (petPoster) { petPoster.style.opacity = "1"; petPoster.style.filter = "none"; }
-    if (petVideo) {
-      try { petVideo.pause(); } catch (e) {}
-      petVideo.style.opacity = "0";
-    }
-    if (petRig) { petRig.style.mixBlendMode = "screen"; petRig.style.opacity = "1"; }
+    if (petRig) { petRig.style.mixBlendMode = "normal"; petRig.style.filter = "none"; petRig.style.opacity = "1"; }
+    setPetClip(freezeIdx);
+    document.body.classList.toggle("is-hero", freezeIdx === 0);
     syncPetFace();
   }
 
   function unfreezePet() {
     frozen = false;
-    if (petVideo) {
-      petVideo.style.opacity = "0.95";
-      petVideo.play && petVideo.play().catch(function(){});
-    }
-    if (petPoster) petPoster.style.opacity = "0";
   }
 
   /* ---- Main loop ---- */
@@ -997,14 +873,8 @@
   }
 
   function ensureVideo() {
-    if (!petVideo) return;
-    petVideo.muted = true;
-    petVideo.playsInline = true;
-    const play = function() { petVideo.play().catch(function(){}); };
-    play();
-    document.addEventListener("visibilitychange", function() {
-      if (!document.hidden) play();
-    });
+    /* v62: Animated WebP <img> clips — no <video> autoplay */
+    setPetClip(0);
   }
 
   window.addEventListener("pointermove", function(e) {
@@ -1023,6 +893,7 @@
   buildStars();
   resizeNebula();
   ensureVideo();
+  setPetClip(0);
   setupReveals();
   document.getElementById("hero") && document.getElementById("hero").classList.add("is-inview");
   Object.assign(petPos, poseForScreen(0));
