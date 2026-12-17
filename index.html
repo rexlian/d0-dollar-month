@@ -8,17 +8,33 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="./styles.css?v=55" />
+<link rel="stylesheet" href="./styles.css?v=56" />
 </head>
 <body>
-  <!-- Layer stack: WebGL nebula → starfield → grain → vignette → UI -->
   <canvas id="nebula" class="layer-nebula" aria-hidden="true"></canvas>
   <canvas id="stars" class="layer-stars" aria-hidden="true"></canvas>
   <canvas id="trail" class="layer-trail" aria-hidden="true"></canvas>
   <div class="layer-grain" aria-hidden="true"></div>
+  <div class="layer-halftone" aria-hidden="true"></div>
   <div class="layer-vignette" aria-hidden="true"></div>
 
-  <!-- Observatory telemetry -->
+  <!-- Observatory crop marks -->
+  <div class="cropmarks" aria-hidden="true">
+    <span class="cm cm-tl">+</span><span class="cm cm-tr">+</span>
+    <span class="cm cm-bl">+</span><span class="cm cm-br">+</span>
+    <span class="cm-bar cm-bar-t"></span><span class="cm-bar cm-bar-b"></span>
+    <span class="cm-bar cm-bar-l"></span><span class="cm-bar cm-bar-r"></span>
+  </div>
+
+  <!-- Vertical barcode strip -->
+  <div class="barcode" aria-hidden="true">|||| ||| || |||| ||| ||||</div>
+
+  <!-- Limited pass badge -->
+  <div class="pass-badge" aria-hidden="true">
+    <span class="pass-no">PASS NO. 0001 // 2027.01</span>
+    <span class="pass-live"><i></i> LIVE</span>
+  </div>
+
   <div class="telemetry" aria-hidden="true">
     <span class="tel-l">DONUT // D0</span>
     <span class="tel-c" id="telDepth">DEPTH 00.0%</span>
@@ -26,145 +42,204 @@
   </div>
 
   <header class="topbar">
-    <a class="brand" href="#hero">DONUT <span>//</span> D0</a>
+    <a class="brand" href="#hero" aria-label="D0">
+      <img class="brand-mark" src="./assets/d0-logomark.svg?v=56" width="28" height="28" alt="" />
+      <span class="brand-word">D0</span>
+    </a>
     <a class="top-cta" href="#how">立即参加 <span aria-hidden="true">↗</span></a>
   </header>
 
   <!-- Persistent living pet -->
-  <div class="pet-actor" id="petActor" aria-hidden="true">
+  <div class="pet-actor" id="petActor" aria-hidden="true" data-form="0">
     <div class="pet-halo" id="petHalo"></div>
-    <div class="pet-orbit" id="petOrbit"></div>
+    <div class="pet-orbit" id="petOrbit">
+      <span class="orb-ring orb-r1"></span>
+      <span class="orb-ring orb-r2"></span>
+      <span class="orb-sparkle s1">✦</span>
+      <span class="orb-sparkle s2">✸</span>
+      <span class="orb-sparkle s3">✴</span>
+      <span class="orb-moon m1">01</span>
+      <span class="orb-moon m2">02</span>
+      <span class="orb-moon m3">03</span>
+      <span class="orb-q q1">?</span>
+      <span class="orb-q q2">✦</span>
+      <span class="orb-diamond"></span>
+    </div>
     <div class="pet-rig" id="petRig">
-      <img class="pet-poster" id="petPoster" src="./assets/pet-idle.png?v=55" alt="" />
-      <video class="pet-video" id="petVideo" muted playsinline loop autoplay poster="./assets/pet-idle.png?v=55">
-        <source src="./assets/pet-idle.webm?v=55" type="video/webm" />
+      <img class="pet-poster" id="petPoster" src="./assets/pet-idle.png?v=56" alt="" />
+      <video class="pet-video" id="petVideo" muted playsinline loop autoplay poster="./assets/pet-idle.png?v=56">
+        <source src="./assets/pet-idle.webm?v=56" type="video/webm" />
       </video>
     </div>
   </div>
 
   <main class="scroll" id="scrollRoot">
-    <!-- 01 HERO — pet DEAD CENTER -->
+    <!-- 01 HERO -->
     <section class="screen screen-hero" id="hero" data-screen="0">
-      <div class="hero-grid">
-        <div class="hero-top reveal">
-          <p class="eyebrow">新用户限时 · 2027.01.08 – 01.22</p>
-          <h1 class="hero-title">
-            <span class="price" data-split>$1</span>
-            <span class="hero-zh">用 D0 一个月</span>
-          </h1>
+      <div class="stage">
+        <div class="ghost-num" aria-hidden="true">01</div>
+        <div class="sparkles" aria-hidden="true"><span>✦</span><span>✸</span><span>✴</span></div>
+        <div class="hero-grid">
+          <div class="hero-top reveal">
+            <div class="stamps">
+              <span class="stamp tilt-n">$1 ONLY</span>
+              <span class="stamp tilt-p">72H WINDOW</span>
+            </div>
+            <p class="eyebrow">新用户限时 · 2027.01.08 – 01.22</p>
+            <h1 class="hero-title">
+              <span class="price" data-split>$1</span>
+              <span class="hero-zh">用 D0 一个月</span>
+            </h1>
+          </div>
+          <div class="hero-slot" id="heroSlot" aria-hidden="true"></div>
+          <div class="hero-bottom reveal">
+            <p class="lead">转入 5 USDC/USDT 至自己钱包 · 再付 $1 开通</p>
+            <a class="btn-primary" href="#how">立即参加 <span aria-hidden="true">↗</span></a>
+            <p class="micro">仅限加密货币 · 72h 内完成 · 到期不续费</p>
+          </div>
         </div>
-        <div class="hero-slot" id="heroSlot" aria-hidden="true"></div>
-        <div class="hero-bottom reveal">
-          <p class="lead">转入 5 USDC/USDT 至自己钱包 · 再付 $1 开通</p>
-          <a class="btn-primary" href="#how">立即参加 <span aria-hidden="true">↗</span></a>
-          <p class="micro">仅限加密货币 · 72h 内完成 · 到期不续费</p>
+        <div class="ticker" aria-hidden="true">
+          <div class="ticker-track">
+            <span>★ $1 FOR 30 DAYS ★ DONUT D0 PASS ★ 5 USDC/USDT STAYS IN YOUR WALLET ★ NO AUTO-RENEW ★ </span>
+            <span>★ $1 FOR 30 DAYS ★ DONUT D0 PASS ★ 5 USDC/USDT STAYS IN YOUR WALLET ★ NO AUTO-RENEW ★ </span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 02 如何参加 — pet RIGHT -->
+    <!-- 02 HOW -->
     <section class="screen screen-how layout-left" id="how" data-screen="1">
-      <div class="panel reveal">
-        <p class="eyebrow">01 / PATH</p>
-        <h2 class="display">三步开通</h2>
-        <ol class="ladder">
-          <li>
-            <span class="num">01</span>
-            <div>
-              <strong>登录 Donut</strong>
-              <span>查资格与 72h 截止时间</span>
-            </div>
-          </li>
-          <li>
-            <span class="num">02</span>
-            <div>
-              <strong>转入 5U</strong>
-              <span>外部单笔 ≥5 USDC/USDT（仍在你钱包）</span>
-            </div>
-          </li>
-          <li>
-            <span class="num">03</span>
-            <div>
-              <strong>付 $1 开通</strong>
-              <span>Infini 加密支付，即刻生效</span>
-            </div>
-          </li>
-        </ol>
+      <div class="stage">
+        <div class="ghost-num" aria-hidden="true">02</div>
+        <div class="panel reveal">
+          <div class="stamps stamps-inline">
+            <span class="stamp tilt-p">5U STILL YOURS</span>
+          </div>
+          <p class="eyebrow">01 / PATH</p>
+          <h2 class="display">三步开通</h2>
+          <ol class="ladder">
+            <li class="punk-row">
+              <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+              <span class="num">01</span>
+              <div>
+                <strong>登录 Donut</strong>
+                <span>查资格与 72h 截止时间</span>
+              </div>
+            </li>
+            <li class="punk-row">
+              <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+              <span class="num">02</span>
+              <div>
+                <strong>转入 5U</strong>
+                <span>外部单笔 ≥5 USDC/USDT（仍在你钱包）</span>
+              </div>
+            </li>
+            <li class="punk-row">
+              <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+              <span class="num">03</span>
+              <div>
+                <strong>付 $1 开通</strong>
+                <span>Infini 加密支付，即刻生效</span>
+              </div>
+            </li>
+          </ol>
+        </div>
       </div>
     </section>
 
-    <!-- 03 试试这样问 — pet LEFT -->
+    <!-- 03 TRY -->
     <section class="screen screen-try layout-right" id="try" data-screen="2">
-      <div class="panel reveal">
-        <p class="eyebrow">02 / PROMPTS</p>
-        <h2 class="display">直接问 D0</h2>
-        <div class="prompts">
-          <button type="button" class="prompt" data-copy="过去 24 小时，哪些消息影响了 BTC？">
-            <span class="prompt-q">过去 24 小时，哪些消息影响了 BTC？</span>
-            <span class="prompt-a">复制</span>
-          </button>
-          <button type="button" class="prompt" data-copy="ETH 一小时跌 3% 时提醒我">
-            <span class="prompt-q">ETH 一小时跌 3% 时提醒我</span>
-            <span class="prompt-a">复制</span>
-          </button>
-          <button type="button" class="prompt" data-copy="每天早 9 点发 BTC / ETH 隔夜简报">
-            <span class="prompt-q">每天早 9 点发 BTC / ETH 隔夜简报</span>
-            <span class="prompt-a">复制</span>
-          </button>
+      <div class="stage">
+        <div class="ghost-num" aria-hidden="true">03</div>
+        <div class="panel reveal">
+          <p class="eyebrow">02 / PROMPTS</p>
+          <h2 class="display">直接问 D0</h2>
+          <div class="prompts">
+            <button type="button" class="prompt punk-row" data-copy="过去 24 小时，哪些消息影响了 BTC？">
+              <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+              <span class="prompt-q">过去 24 小时，哪些消息影响了 BTC？</span>
+              <span class="prompt-a">复制</span>
+            </button>
+            <button type="button" class="prompt punk-row" data-copy="ETH 一小时跌 3% 时提醒我">
+              <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+              <span class="prompt-q">ETH 一小时跌 3% 时提醒我</span>
+              <span class="prompt-a">复制</span>
+            </button>
+            <button type="button" class="prompt punk-row" data-copy="每天早 9 点发 BTC / ETH 隔夜简报">
+              <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+              <span class="prompt-q">每天早 9 点发 BTC / ETH 隔夜简报</span>
+              <span class="prompt-a">复制</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 04 活动规则 — pet RIGHT -->
+    <!-- 04 RULES -->
     <section class="screen screen-rules layout-left" id="rules" data-screen="3">
-      <div class="panel reveal">
-        <p class="eyebrow">03 / RULES</p>
-        <h2 class="display">核心规则</h2>
-        <div class="specs">
-          <article class="spec">
-            <span class="spec-k">资格</span>
-            <p>活动期新注册用户（不含 Pro / 曾付费 / 7天试用）</p>
-          </article>
-          <article class="spec">
-            <span class="spec-k">入金</span>
-            <p>外部单笔到账 ≥5 USDC 或 USDT，多笔不合并</p>
-          </article>
-          <article class="spec">
-            <span class="spec-k">名额</span>
-            <p>限量发售，售罄不扣会员费、入金仍在钱包</p>
-          </article>
+      <div class="stage">
+        <div class="ghost-num" aria-hidden="true">04</div>
+        <div class="panel reveal">
+          <div class="stamps stamps-inline">
+            <span class="stamp tilt-n">ZERO AUTO-RENEW</span>
+          </div>
+          <p class="eyebrow">03 / RULES</p>
+          <h2 class="display">核心规则</h2>
+          <div class="specs">
+            <article class="spec punk-row">
+              <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+              <span class="spec-k">资格</span>
+              <p>活动期新注册用户（不含 Pro / 曾付费 / 7天试用）</p>
+            </article>
+            <article class="spec punk-row">
+              <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+              <span class="spec-k">入金</span>
+              <p>外部单笔到账 ≥5 USDC 或 USDT，多笔不合并</p>
+            </article>
+            <article class="spec punk-row">
+              <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+              <span class="spec-k">名额</span>
+              <p>限量发售，售罄不扣会员费、入金仍在钱包</p>
+            </article>
+          </div>
+          <button type="button" class="linkish" id="openRules">查看完整规则 <span aria-hidden="true">↗</span></button>
         </div>
-        <button type="button" class="linkish" id="openRules">查看完整规则 <span aria-hidden="true">↗</span></button>
       </div>
     </section>
 
-    <!-- 05 FAQ — pet LEFT -->
+    <!-- 05 FAQ -->
     <section class="screen screen-faq layout-right" id="faq" data-screen="4">
-      <div class="panel reveal">
-        <p class="eyebrow">04 / FAQ</p>
-        <h2 class="display">常见问题</h2>
-        <div class="faq-list" id="faqList"></div>
+      <div class="stage">
+        <div class="ghost-num" aria-hidden="true">05</div>
+        <div class="panel reveal">
+          <p class="eyebrow">04 / FAQ</p>
+          <h2 class="display">常见问题</h2>
+          <div class="faq-list" id="faqList"></div>
+        </div>
       </div>
     </section>
 
-    <!-- 06 CTA — pet DEAD CENTER -->
+    <!-- 06 CTA -->
     <section class="screen screen-cta" id="cta" data-screen="5">
-      <div class="finale">
-        <div class="finale-top reveal">
-          <p class="eyebrow">05 / LAUNCH</p>
-          <p class="finale-price">$1</p>
-          <h2 class="finale-title">开启你的 D0</h2>
-        </div>
-        <div class="cta-slot" id="ctaSlot" aria-hidden="true"></div>
-        <div class="finale-bottom reveal">
-          <a class="btn-primary btn-finale" href="#how">立即参加 <span aria-hidden="true">↗</span></a>
-          <p class="micro">仅限加密货币 · 到期不续费</p>
+      <div class="stage">
+        <div class="ghost-num ghost-dollar" aria-hidden="true">$1</div>
+        <div class="sparkles" aria-hidden="true"><span>✦</span><span>✸</span><span>✴</span></div>
+        <div class="finale">
+          <div class="finale-top reveal">
+            <p class="eyebrow">05 / LAUNCH</p>
+            <p class="finale-price">$1</p>
+            <h2 class="finale-title">开启你的 D0</h2>
+          </div>
+          <div class="cta-slot" id="ctaSlot" aria-hidden="true"></div>
+          <div class="finale-bottom reveal">
+            <a class="btn-primary btn-finale" href="#how">立即参加 <span aria-hidden="true">↗</span></a>
+            <p class="micro">仅限加密货币 · 到期不续费</p>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Chapter rail -->
   <nav class="rail" aria-label="章节">
     <div class="rail-track"><div class="rail-fill" id="railFill"></div></div>
     <a href="#hero" data-nav="0"><span>01</span></a>
@@ -189,6 +264,6 @@
 
   <script src="./assets/gsap.min.js"></script>
   <script src="./assets/ScrollTrigger.min.js"></script>
-  <script src="./campaign.js?v=55"></script>
+  <script src="./campaign.js?v=56"></script>
 </body>
 </html>

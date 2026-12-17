@@ -20,21 +20,27 @@
   const SCREEN_IDS = ["hero", "how", "try", "rules", "faq", "cta"];
 
   const PALETTES = [
-    { bg: [0.020, 0.027, 0.071], core: [0.847, 0.608, 0.392], dust: [0.290, 0.153, 0.424], accent: [0.55, 0.42, 0.78] },
-    { bg: [0.078, 0.024, 0.051], core: [0.831, 0.631, 0.416], dust: [0.549, 0.176, 0.259], accent: [0.72, 0.35, 0.42] },
-    { bg: [0.016, 0.075, 0.094], core: [0.533, 0.773, 0.800], dust: [0.082, 0.329, 0.388], accent: [0.35, 0.65, 0.70] },
-    { bg: [0.067, 0.047, 0.027], core: [0.910, 0.831, 0.706], dust: [0.420, 0.278, 0.149], accent: [0.78, 0.58, 0.35] },
-    { bg: [0.024, 0.051, 0.129], core: [0.498, 0.427, 0.769], dust: [0.118, 0.247, 0.541], accent: [0.40, 0.48, 0.85] },
-    { bg: [0.059, 0.024, 0.110], core: [0.941, 0.788, 0.553], dust: [0.357, 0.133, 0.471], accent: [0.65, 0.35, 0.78] }
+    /* 0 hero — Kodachrome magenta-violet */
+    { bg: [0.035, 0.028, 0.095], core: [0.95, 0.72, 0.55], dust: [0.42, 0.22, 0.62], accent: [0.72, 0.48, 0.95] },
+    /* 1 how — Mars rose-coral */
+    { bg: [0.10, 0.032, 0.055], core: [0.98, 0.70, 0.52], dust: [0.72, 0.24, 0.32], accent: [0.92, 0.42, 0.48] },
+    /* 2 try — Voyager turquoise-teal */
+    { bg: [0.018, 0.095, 0.110], core: [0.55, 0.92, 0.95], dust: [0.10, 0.42, 0.50], accent: [0.35, 0.82, 0.88] },
+    /* 3 rules — warm golden ochre */
+    { bg: [0.085, 0.055, 0.028], core: [0.98, 0.90, 0.72], dust: [0.55, 0.36, 0.18], accent: [0.95, 0.72, 0.38] },
+    /* 4 faq — electric cobalt */
+    { bg: [0.028, 0.055, 0.155], core: [0.58, 0.55, 0.95], dust: [0.14, 0.32, 0.72], accent: [0.42, 0.58, 1.0] },
+    /* 5 cta — radiant supernova plum */
+    { bg: [0.078, 0.028, 0.135], core: [0.98, 0.82, 0.58], dust: [0.48, 0.18, 0.62], accent: [0.85, 0.42, 0.95] }
   ];
 
   const KEYFRAMES = [
-    { x: 0.50, y: 0.52, scale: 0.86, rx: 0,  ry: 0,   rz: 0,  halo: "rgba(170,150,255,0.40)" },
-    { x: 0.76, y: 0.50, scale: 1.10, rx: 6,  ry: -28, rz: -4, halo: "rgba(210,140,160,0.32)" },
-    { x: 0.24, y: 0.50, scale: 1.10, rx: -5, ry: 28,  rz: 4,  halo: "rgba(120,210,220,0.30)" },
-    { x: 0.76, y: 0.48, scale: 1.04, rx: 8,  ry: -22, rz: -3, halo: "rgba(232,212,180,0.28)" },
-    { x: 0.24, y: 0.52, scale: 1.08, rx: -6, ry: 24,  rz: 5,  halo: "rgba(130,170,255,0.32)" },
-    { x: 0.50, y: 0.54, scale: 0.90, rx: -3, ry: 0,   rz: 0,  halo: "rgba(240,201,141,0.36)" }
+    /* 0 Hero orb */      { x: 0.50, y: 0.52, scale: 1.00, sx: 1.00, sy: 1.00, rx: 0,  ry: 0,   rz: 0,   halo: "rgba(200,150,255,0.62)" },
+    /* 1 Explorer */      { x: 0.76, y: 0.50, scale: 1.05, sx: 1.08, sy: 0.94, rx: 8,  ry: -24, rz: -9,  halo: "rgba(255,140,170,0.55)" },
+    /* 2 Listening */     { x: 0.24, y: 0.50, scale: 1.05, sx: 0.93, sy: 1.09, rx: -7, ry: 24,  rz: 12,  halo: "rgba(120,230,240,0.55)" },
+    /* 3 Sentinel */      { x: 0.76, y: 0.48, scale: 1.05, sx: 1.00, sy: 1.00, rx: 10, ry: -15, rz: 0,   halo: "rgba(255,220,160,0.52)" },
+    /* 4 Thinker */       { x: 0.24, y: 0.52, scale: 1.02, sx: 1.06, sy: 0.95, rx: -8, ry: 20,  rz: -14, halo: "rgba(140,180,255,0.55)" },
+    /* 5 Supernova */     { x: 0.50, y: 0.54, scale: 1.16, sx: 1.00, sy: 1.00, rx: 0,  ry: 0,   rz: 0,   halo: "rgba(255,180,220,0.70)" }
   ];
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -66,7 +72,7 @@
   let scrollVel = 0;
   let lastScrollY = window.scrollY || 0;
   let pointer = { x: 0.5, y: 0.5 };
-  let petPos = { x: 0.5, y: 0.5, scale: 1, rx: 0, ry: 0, rz: 0 };
+  let petPos = { x: 0.5, y: 0.5, scale: 1, sx: 1, sy: 1, rx: 0, ry: 0, rz: 0, form: 0 };
   let petPrev = { x: 0.5, y: 0.5 };
   let bounce = { active: false, t: 0, spin: 0 };
   let trailParts = [];
@@ -124,13 +130,13 @@
     "  p += u_pan * 0.08;\n" +
     "  p *= 1.15;\n" +
     "\n" +
-    "  float t = u_time * 0.018;\n" +
-    "  vec2 drift = vec2(sin(t * 0.7), cos(t * 0.55)) * 0.15;\n" +
+    "  float t = u_time * 0.008;\n" +
+    "  vec2 drift = vec2(sin(t * 0.35), cos(t * 0.28)) * 0.008;\n" +
     "\n" +
     "  vec2 q = p * 1.35 + drift;\n" +
-    "  float n1 = fbm(q + vec2(0.0, t * 0.4));\n" +
-    "  float n2 = fbm(q * 1.7 + vec2(n1 * 1.4 + t * 0.2, n1 * 0.8));\n" +
-    "  float n3 = fbm(q * 2.4 + vec2(n2 * 1.8, -n2 * 1.2 + t * 0.15));\n" +
+    "  float n1 = fbm(q + vec2(0.0, t * 0.08));\n" +
+    "  float n2 = fbm(q * 1.7 + vec2(n1 * 1.4 + t * 0.05, n1 * 0.8));\n" +
+    "  float n3 = fbm(q * 2.4 + vec2(n2 * 1.8, -n2 * 1.2 + t * 0.04));\n" +
     "\n" +
     "  float band = abs(p.x * 0.55 + p.y * 0.85 + (n2 - 0.5) * 0.55);\n" +
     "  float milky = smoothstep(0.95, 0.05, band);\n" +
@@ -152,26 +158,29 @@
     "  }\n" +
     "\n" +
     "  vec3 col = u_bg;\n" +
-    "  col += u_dust * (milky * 0.75 + lanes * 0.35);\n" +
-    "  col += u_core * (knots * 0.55 + glow * 0.28);\n" +
-    "  col += u_accent * (glow * 0.25 + knots * 0.15);\n" +
-    "  col = mix(col, col * vec3(0.55, 0.48, 0.62), lanes * 0.7);\n" +
-    "  vec3 nebStars = vec3(0.95, 0.92, 0.85) * starField;\n" +
+    "  col += u_dust * (milky * 0.95 + lanes * 0.45);\n" +
+    "  col += u_core * (knots * 0.48 + glow * 0.32);\n" +
+    "  col += u_accent * (glow * 0.32 + knots * 0.20);\n" +
+    "  col = mix(col, col * vec3(0.55, 0.48, 0.62), lanes * 0.55);\n" +
+    "  vec3 nebStars = vec3(0.98, 0.95, 0.88) * starField;\n" +
     "\n" +
-    "  float bloom = pow(milky, 4.0) * 0.35;\n" +
-    "  col += u_core * bloom * 0.6;\n" +
+    "  float bloom = pow(milky, 4.0) * 0.28;\n" +
+    "  col += u_core * bloom * 0.5;\n" +
     "\n" +
     "  float vig = smoothstep(1.35, 0.25, length((uv - 0.5) * vec2(1.1, 1.0)));\n" +
-    "  col *= 0.55 + 0.45 * vig;\n" +
-    "  col = mix(col, col * vec3(1.05, 0.98, 0.90), 0.18);\n" +
+    "  col *= 0.62 + 0.48 * vig;\n" +
+    "  col = mix(col, col * vec3(1.08, 1.00, 0.92), 0.22);\n" +
+    "  col *= 1.18;\n" +
     "\n" +
-    "  float grain = (hash(uv * u_res + fract(u_time * 17.0)) - 0.5) * 0.045;\n" +
+    "  float grain = (hash(uv * u_res + fract(u_time * 23.0)) - 0.5) * 0.11;\n" +
     "  col += grain;\n" +
+    "  float dither = (hash(uv * u_res * 1.7 + 3.1) - 0.5) * 0.035;\n" +
+    "  col += dither;\n" +
     "\n" +
-    "  col = max(col, u_bg * 0.85);\n" +
+    "  col = max(col, u_bg * 0.9);\n" +
     "  vec3 lum = vec3(0.2126, 0.7152, 0.0722);\n" +
     "  float L = dot(col, lum);\n" +
-    "  float Lc = 0.62 * (1.0 - exp(-L / 0.34));\n" +
+    "  float Lc = 0.60 * (1.0 - exp(-L / 0.38));\n" +
     "  col *= Lc / max(L, 0.0001);\n" +
     "  col += nebStars;\n" +
     "  gl_FragColor = vec4(col, 1.0);\n" +
@@ -348,7 +357,9 @@
         r: 0.4 + Math.random() * 1.6,
         tw: Math.random() * Math.PI * 2,
         c: c,
-        bright: 0.35 + Math.random() * 0.65
+        bright: 0.35 + Math.random() * 0.65,
+        vx: (Math.random() - 0.5) * 0.00035,
+        vy: (Math.random() - 0.5) * 0.00028
       });
     }
   }
@@ -361,42 +372,38 @@
     ctx.clearRect(0, 0, w, h);
     const warp = Math.min(1, Math.abs(scrollVel) * 0.012);
     const fov = Math.min(w, h) * 0.72;
-
     for (let i = 0; i < stars.length; i++) {
       const s = stars[i];
-      // slow drift + scroll pan
-      let x3 = s.x + Math.sin(time * 0.00005 + s.tw) * 0.002;
-      let y3 = s.y + scrollProgress * -0.01 * (1.1 - s.z);
+      s.x += s.vx; s.y += s.vy;
+      if (s.x > 1.15) s.x = -1.15;
+      if (s.x < -1.15) s.x = 1.15;
+      if (s.y > 1.15) s.y = -1.15;
+      if (s.y < -1.15) s.y = 1.15;
+      let x3 = s.x + Math.sin(time * 0.00012 + s.tw) * 0.004;
+      let y3 = s.y + scrollProgress * -0.018 * (1.15 - s.z);
       const z = s.z;
       const px = cx + (x3 / z) * fov;
       const py = cy + (y3 / z) * fov;
       if (px < -40 || py < -40 || px > w + 40 || py > h + 40) continue;
-
       const size = (s.r / z) * (0.7 + warp * 0.5);
-      const alpha = s.bright * (0.35 + 0.65 * (1 - z)) * (0.55 + 0.45 * Math.sin(time * 0.002 + s.tw));
+      const twinkle = 0.55 + 0.45 * Math.sin(time * 0.0035 + s.tw);
+      const alpha = s.bright * (0.35 + 0.65 * (1 - z)) * twinkle;
       const col = s.c;
-
       if (warp > 0.05) {
-        // radial/vertical warp streak
         const streak = warp * (18 / z);
         const dx = (px - cx) / Math.max(1, Math.hypot(px - cx, py - cy));
         const dy = (py - cy) / Math.max(1, Math.hypot(px - cx, py - cy));
-        const sx = px - dx * streak * Math.sign(scrollVel || 1);
-        const sy = py - dy * streak * Math.sign(scrollVel || 1) - Math.sign(scrollVel || 1) * streak * 0.35;
-        const g = ctx.createLinearGradient(sx, sy, px, py);
+        const sx0 = px - dx * streak * Math.sign(scrollVel || 1);
+        const sy0 = py - dy * streak * Math.sign(scrollVel || 1) - Math.sign(scrollVel || 1) * streak * 0.35;
+        const g = ctx.createLinearGradient(sx0, sy0, px, py);
         g.addColorStop(0, "rgba(" + col[0] + "," + col[1] + "," + col[2] + ",0)");
         g.addColorStop(1, "rgba(" + col[0] + "," + col[1] + "," + col[2] + "," + Math.min(0.75, alpha * 0.85) + ")");
         ctx.strokeStyle = g;
-        ctx.lineWidth = Math.min(2.2, Math.max(0.6, size * 0.7));
-        ctx.beginPath();
-        ctx.moveTo(sx, sy);
-        ctx.lineTo(px, py);
-        ctx.stroke();
+        ctx.lineWidth = Math.min(2.2, Math.max(0.55, size * 0.65));
+        ctx.beginPath(); ctx.moveTo(sx0, sy0); ctx.lineTo(px, py); ctx.stroke();
       } else {
-        ctx.fillStyle = "rgba(" + col[0] + "," + col[1] + "," + col[2] + "," + alpha + ")";
-        ctx.beginPath();
-        ctx.arc(px, py, size, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillStyle = "rgba(" + col[0] + "," + col[1] + "," + col[2] + "," + Math.min(0.95, alpha) + ")";
+        ctx.beginPath(); ctx.arc(px, py, size, 0, Math.PI * 2); ctx.fill();
       }
     }
   }
@@ -464,39 +471,44 @@
 
   function lerp(a, b, t) { return a + (b - a) * t; }
   function lerpPose(a, b, t) {
-    const e = t * t * (3 - 2 * t); // smoothstep
+    const e = t * t * (3 - 2 * t);
     return {
       x: lerp(a.x, b.x, e),
       y: lerp(a.y, b.y, e),
       scale: lerp(a.scale, b.scale, e),
+      sx: lerp(a.sx || 1, b.sx || 1, e),
+      sy: lerp(a.sy || 1, b.sy || 1, e),
       rx: lerp(a.rx, b.rx, e),
       ry: lerp(a.ry, b.ry, e),
       rz: lerp(a.rz, b.rz, e),
-      halo: t < 0.5 ? a.halo : b.halo
+      halo: t < 0.5 ? a.halo : b.halo,
+      form: t < 0.5 ? (a.form|0) : (b.form|0)
     };
   }
 
-  // Curved bezier between keyframes (control points bow outward)
+  // Curved bezier + mid-flight squash/stretch morph
   function bezierPose(a, b, t) {
-    const midX = (a.x + b.x) * 0.5;
-    const midY = (a.y + b.y) * 0.5 - 0.08; // arc upward
+    const midY = (a.y + b.y) * 0.5 - 0.08;
     const bow = (b.x - a.x) * 0.18;
-    const c1 = { x: a.x + bow, y: a.y - 0.06, scale: a.scale, rx: a.rx, ry: a.ry * 1.15, rz: a.rz - 2, halo: a.halo };
-    const c2 = { x: b.x - bow, y: midY, scale: (a.scale + b.scale) * 0.55, rx: (a.rx+b.rx)*0.5, ry: (a.ry+b.ry)*0.5, rz: (a.rz+b.rz)*0.5, halo: b.halo };
-    // cubic bezier on each field
+    const c1 = { x: a.x + bow, y: a.y - 0.06, scale: a.scale * 1.02, sx: (a.sx||1) * 1.06, sy: (a.sy||1) * 0.94, rx: a.rx, ry: a.ry * 1.15, rz: a.rz - 2, halo: a.halo };
+    const c2 = { x: b.x - bow, y: midY, scale: (a.scale + b.scale) * 0.52, sx: ((a.sx||1)+(b.sx||1))*0.55, sy: ((a.sy||1)+(b.sy||1))*0.55, rx: (a.rx+b.rx)*0.5, ry: (a.ry+b.ry)*0.5, rz: (a.rz+b.rz)*0.5, halo: b.halo };
     function bez(p0, p1, p2, p3, u) {
       const m = 1 - u;
       return m*m*m*p0 + 3*m*m*u*p1 + 3*m*u*u*p2 + u*u*u*p3;
     }
-    const u = t * t * (3 - 2 * t);
+    const u = t * t * t * (t * (t * 6 - 15) + 10);
+    const midSquash = Math.sin(u * Math.PI) * 0.08;
     return {
       x: bez(a.x, c1.x, c2.x, b.x, u),
       y: bez(a.y, c1.y, c2.y, b.y, u),
       scale: bez(a.scale, c1.scale, c2.scale, b.scale, u),
+      sx: bez(a.sx||1, c1.sx, c2.sx, b.sx||1, u) + midSquash,
+      sy: bez(a.sy||1, c1.sy, c2.sy, b.sy||1, u) - midSquash,
       rx: bez(a.rx, c1.rx, c2.rx, b.rx, u),
       ry: bez(a.ry, c1.ry, c2.ry, b.ry, u),
       rz: bez(a.rz, c1.rz, c2.rz, b.rz, u),
-      halo: u < 0.5 ? a.halo : b.halo
+      halo: u < 0.5 ? a.halo : b.halo,
+      form: u < 0.5 ? (a.form|0) : (b.form|0)
     };
   }
 
@@ -513,23 +525,25 @@
   function poseForScreen(idx) {
     const kf = KEYFRAMES[idx];
     const narrow = window.innerWidth <= 860;
+    const base = Object.assign({}, kf, { form: idx, sx: kf.sx || 1, sy: kf.sy || 1 });
     if (idx === 0) {
       const a = slotAnchor("#heroSlot", kf);
-      return Object.assign({}, kf, { x: 0.5, y: Math.min(0.56, Math.max(0.48, a.y + 0.02)), scale: narrow ? 0.82 : 0.86 });
+      return Object.assign({}, base, { x: 0.5, y: Math.min(0.56, Math.max(0.48, a.y + 0.02)), scale: narrow ? 0.88 : 1.0 });
     }
     if (idx === 5) {
       const a = slotAnchor("#ctaSlot", kf);
-      return Object.assign({}, kf, { x: 0.5, y: Math.min(0.60, Math.max(0.54, a.y + 0.04)), scale: narrow ? 0.78 : 0.82 });
+      return Object.assign({}, base, { x: 0.5, y: Math.min(0.60, Math.max(0.52, a.y + 0.02)), scale: narrow ? 0.92 : 1.10 });
     }
     if (narrow) {
-      return Object.assign({}, kf, {
-        x: kf.x > 0.5 ? 0.72 : 0.28,
-        y: 0.72,
-        scale: Math.min(0.78, kf.scale * 0.7),
-        ry: kf.ry * 0.55
+      return Object.assign({}, base, {
+        x: 0.5,
+        y: 0.78,
+        scale: Math.min(0.72, kf.scale * 0.62),
+        ry: kf.ry * 0.4,
+        rz: kf.rz * 0.5
       });
     }
-    return Object.assign({}, kf);
+    return base;
   }
 
   function targetFromProgress(p) {
@@ -574,13 +588,19 @@
     petActor.style.height = size + "px";
     petActor.style.transform = "translate3d(" + (px - size / 2) + "px," + (py - size / 2) + "px,0)";
 
+    const morphX = (petPos.sx || 1);
+    const morphY = (petPos.sy || 1);
     petRig.style.transform =
       "perspective(1000px) rotateX(" + (petPos.rx + gazeY) + "deg) rotateY(" +
       (petPos.ry + gazeX + extraSpin) + "deg) rotateZ(" + petPos.rz + "deg) scale(" +
-      (sc * sx) + "," + (sc * sy) + ")";
+      (sc * sx * morphX) + "," + (sc * sy * morphY) + ")";
 
     if (petHalo) {
       petHalo.style.background = "radial-gradient(circle, " + (petPos.halo || KEYFRAMES[0].halo) + " 0%, transparent 68%)";
+    }
+    if (petActor) {
+      const fi = (typeof petPos.form === "number") ? petPos.form : Math.round(scrollProgress);
+      petActor.setAttribute("data-form", String(Math.max(0, Math.min(5, fi))));
     }
 
     // trail emission based on movement speed
@@ -607,7 +627,7 @@
     if (!faqList) return;
     faqList.innerHTML = FAQ.map(function(pair, i) {
       return (
-        '<div class="faq-item" data-faq="' + i + '">' +
+        '<div class="faq-item punk-row" data-faq="' + i + '">' +
           '<button type="button" class="faq-q" aria-expanded="false">' +
             "<span>" + pair[0] + '</span><span class="faq-icon" aria-hidden="true">+</span>' +
           "</button>" +
@@ -786,14 +806,17 @@
       scrollProgress = getProgress();
       const target = targetFromProgress(scrollProgress);
       // soft follow (spring-ish)
-      const k = reduceMotion ? 1 : 1 - Math.exp(-10 * dt);
+      const k = reduceMotion ? 1 : 1 - Math.exp(-3.6 * dt);
       petPos.x += (target.x - petPos.x) * k;
       petPos.y += (target.y - petPos.y) * k;
       petPos.scale += (target.scale - petPos.scale) * k;
+      petPos.sx = (petPos.sx || 1) + ((target.sx || 1) - (petPos.sx || 1)) * k;
+      petPos.sy = (petPos.sy || 1) + ((target.sy || 1) - (petPos.sy || 1)) * k;
       petPos.rx += (target.rx - petPos.rx) * k;
       petPos.ry += (target.ry - petPos.ry) * k;
       petPos.rz += (target.rz - petPos.rz) * k;
       petPos.halo = target.halo;
+      petPos.form = target.form;
       updateHud(scrollProgress);
     }
 
