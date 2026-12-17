@@ -789,9 +789,43 @@
     idx = Math.max(0, Math.min(5, idx | 0));
     if (idx === activeClip) return;
     activeClip = idx;
-    for (var i = 0; i < petClips.length; i++) {
-      petClips[i].classList.toggle("is-active", i === idx);
+    var next = petClips[idx];
+    if (!next) return;
+    // v64: mount ONLY the target clip. The incoming clip is attached first and the
+    // outgoing one is detached only after the new animation has decoded, so the
+    // pet never blanks and two clips are never visible at the same time.
+    if (!next.getAttribute("src")) next.setAttribute("src", next.getAttribute("data-src"));
+    var token = ++clipToken;
+    function show() {
+      if (token !== clipToken) return;
+      next.classList.add("is-active");
+      for (var i = 0; i < petClips.length; i++) {
+        if (i === idx) continue;
+        petClips[i].classList.remove("is-active");
+        if (petClips[i].getAttribute("src")) petClips[i].removeAttribute("src");
+      }
+      warmNeighbors(idx);
     }
+    if (next.complete && next.naturalWidth > 0) {
+      show();
+    } else if (next.decode) {
+      next.decode().then(show, show);
+    } else {
+      next.addEventListener("load", show, { once: true });
+    }
+  }
+  var clipToken = 0;
+  var warmed = {};
+  function warmNeighbors(idx) {
+    [idx + 1, idx - 1].forEach(function (j) {
+      if (j < 0 || j > 5 || warmed[j]) return;
+      var el = petClips[j];
+      var url = el && (el.getAttribute("data-src") || el.getAttribute("src"));
+      if (!url) return;
+      warmed[j] = true;
+      // fetch into HTTP cache only; no <img> is mounted, so nothing animates/decodes
+      try { fetch(url, { credentials: "same-origin" }).then(function (r) { return r.blob(); }).catch(function () {}); } catch (e) {}
+    });
   }
   function syncPetFace() {
     setPetClip(frozen ? freezeIdx : Math.round(scrollProgress));

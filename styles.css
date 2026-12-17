@@ -1201,3 +1201,17 @@ html body.is-hero header.topbar a.top-cta,
 html body.is-hero .top-cta {
   transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease !important;
 }
+
+
+/* ============================================================
+   v64 — single active pet clip: no crossfade ghosting, inactive clips unmounted
+   ============================================================ */
+.pet-clip {
+  transition: none !important;
+  display: none !important;
+  opacity: 1 !important;
+}
+.pet-clip.is-active {
+  display: block !important;
+  opacity: 1 !important;
+}
