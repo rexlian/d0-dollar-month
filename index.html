@@ -8,15 +8,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="./styles.css?v=67" />
+<link rel="preload" as="image" href="assets/intro-poster.jpg" />
+<link rel="icon" href="./assets/d0-logomark-white.svg?v=68" type="image/svg+xml" />
+<link rel="stylesheet" href="./styles.css?v=68" />
 </head>
 <body class="is-hero is-intro">
 
-  <!-- v67 opening: organic starry-sky aperture -->
-  <div class="intro" id="intro" aria-hidden="true">
-    <canvas class="intro-canvas" id="introCanvas"></canvas>
-    <img class="intro-pet-clip" id="introPetClip" src="./assets/pet-intro.webp?v=67" width="384" height="384" alt="" decoding="async" />
-  </div>
+  <!-- v68 opening: 3D curtain video intro -->
+  <div class="intro-stage" id="introStage" aria-hidden="true">
+    <video id="introVideo" class="intro-video" muted playsinline webkit-playsinline autoplay preload="auto" poster="assets/intro-poster.jpg"><source src="assets/intro-3d.mp4" type="video/mp4"></video>
+    <button type="button" class="intro-skip" id="introSkip">跳过</button>
   </div>
   <canvas id="nebula" class="layer-nebula" aria-hidden="true"></canvas>
   <canvas id="stars" class="layer-stars" aria-hidden="true"></canvas>
@@ -40,7 +41,7 @@
 
   <header class="topbar">
     <a class="brand" href="#hero" aria-label="D0">
-      <img class="brand-mark" src="./assets/d0-logomark-white.svg?v=67" width="34" height="34" alt="" />
+      <img class="brand-mark" src="./assets/d0-logomark-white.svg?v=68" width="34" height="34" alt="" />
     </a>
     <a class="top-cta" href="#how">立即参加</a>
   </header>
@@ -61,12 +62,12 @@
       <span class="orb-diamond"></span>
     </div>
     <div class="pet-rig" id="petRig">
-      <img class="pet-clip pet-clip-0 is-active" data-clip="0" src="./assets/pet-s0.webp?v=67" width="384" height="384" alt="" decoding="async" loading="eager" />
-      <img class="pet-clip pet-clip-1" data-clip="1" data-src="./assets/pet-s1.webp?v=67" width="384" height="384" alt="" decoding="async" />
-      <img class="pet-clip pet-clip-2" data-clip="2" data-src="./assets/pet-s2.webp?v=67" width="384" height="384" alt="" decoding="async" />
-      <img class="pet-clip pet-clip-3" data-clip="3" data-src="./assets/pet-s3.webp?v=67" width="384" height="384" alt="" decoding="async" />
-      <img class="pet-clip pet-clip-4" data-clip="4" data-src="./assets/pet-s4.webp?v=67" width="384" height="384" alt="" decoding="async" />
-      <img class="pet-clip pet-clip-5" data-clip="5" data-src="./assets/pet-s5.webp?v=67" width="384" height="384" alt="" decoding="async" />
+      <img class="pet-clip pet-clip-0 is-active" data-clip="0" src="./assets/pet-s0.webp?v=68" width="384" height="384" alt="" decoding="async" loading="eager" />
+      <img class="pet-clip pet-clip-1" data-clip="1" data-src="./assets/pet-s1.webp?v=68" width="384" height="384" alt="" decoding="async" />
+      <img class="pet-clip pet-clip-2" data-clip="2" data-src="./assets/pet-s2.webp?v=68" width="384" height="384" alt="" decoding="async" />
+      <img class="pet-clip pet-clip-3" data-clip="3" data-src="./assets/pet-s3.webp?v=68" width="384" height="384" alt="" decoding="async" />
+      <img class="pet-clip pet-clip-4" data-clip="4" data-src="./assets/pet-s4.webp?v=68" width="384" height="384" alt="" decoding="async" />
+      <img class="pet-clip pet-clip-5" data-clip="5" data-src="./assets/pet-s5.webp?v=68" width="384" height="384" alt="" decoding="async" />
     </div>
 </div>
 
@@ -234,6 +235,6 @@
 
   <script src="./assets/gsap.min.js"></script>
   <script src="./assets/ScrollTrigger.min.js"></script>
-  <script src="./campaign.js?v=67"></script>
+  <script src="./campaign.js?v=68"></script>
 </body>
 </html>
