@@ -8,15 +8,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="preload" as="image" href="assets/intro-poster.jpg?v=72" />
-<link rel="icon" href="./assets/d0-logomark-white.svg?v=72" type="image/svg+xml" />
-<link rel="stylesheet" href="./styles.css?v=72" />
+<link rel="preload" as="image" href="assets/intro-poster.jpg?v=73" />
+<link rel="icon" href="./assets/d0-logomark-white.svg?v=73" type="image/svg+xml" />
+<link rel="stylesheet" href="./styles.css?v=73" />
 </head>
 <body class="is-hero is-intro is-intro-active">
 
   <!-- v70 opening: 3.0s refined 3D intro -->
   <div class="intro-stage" id="introStage" aria-hidden="true">
-    <video id="introVideo" class="intro-video" muted playsinline webkit-playsinline autoplay preload="auto" poster="assets/intro-poster.jpg?v=72"><source src="assets/intro-3d.mp4?v=72" type="video/mp4"></video>
+    <video id="introVideo" class="intro-video" muted playsinline webkit-playsinline autoplay preload="auto" poster="assets/intro-poster.jpg?v=73"><source src="assets/intro-3d.mp4?v=73" type="video/mp4"></video>
     <button type="button" class="intro-skip" id="introSkip">跳过</button>
   </div>
   <canvas id="nebula" class="layer-nebula" aria-hidden="true"></canvas>
@@ -41,7 +41,7 @@
 
   <header class="topbar">
     <a class="brand" href="#hero" aria-label="D0">
-      <img class="brand-mark" src="./assets/d0-logomark-white.svg?v=72" width="34" height="34" alt="" />
+      <img class="brand-mark" src="./assets/d0-logomark-white.svg?v=73" width="34" height="34" alt="" />
     </a>
     <a class="top-cta" href="#how">立即参加</a>
   </header>
@@ -62,12 +62,12 @@
       <span class="orb-diamond"></span>
     </div>
     <div class="pet-rig" id="petRig">
-      <img class="pet-clip pet-clip-0 is-active" data-clip="0" src="./assets/pet-s0.webp?v=72" width="384" height="384" alt="" decoding="async" loading="eager" />
-      <img class="pet-clip pet-clip-1" data-clip="1" data-src="./assets/pet-s1.webp?v=72" width="384" height="384" alt="" decoding="async" />
-      <img class="pet-clip pet-clip-2" data-clip="2" data-src="./assets/pet-s2.webp?v=72" width="384" height="384" alt="" decoding="async" />
-      <img class="pet-clip pet-clip-3" data-clip="3" data-src="./assets/pet-s3.webp?v=72" width="384" height="384" alt="" decoding="async" />
-      <img class="pet-clip pet-clip-4" data-clip="4" data-src="./assets/pet-s4.webp?v=72" width="384" height="384" alt="" decoding="async" />
-      <img class="pet-clip pet-clip-5" data-clip="5" data-src="./assets/pet-s5.webp?v=72" width="384" height="384" alt="" decoding="async" />
+      <img class="pet-clip pet-clip-0 is-active" data-clip="0" src="./assets/pet-s0.webp?v=73" width="384" height="384" alt="" decoding="async" loading="eager" />
+      <img class="pet-clip pet-clip-1" data-clip="1" data-src="./assets/pet-s1.webp?v=73" width="384" height="384" alt="" decoding="async" />
+      <img class="pet-clip pet-clip-2" data-clip="2" data-src="./assets/pet-s2.webp?v=73" width="384" height="384" alt="" decoding="async" />
+      <img class="pet-clip pet-clip-3" data-clip="3" data-src="./assets/pet-s3.webp?v=73" width="384" height="384" alt="" decoding="async" />
+      <img class="pet-clip pet-clip-4" data-clip="4" data-src="./assets/pet-s4.webp?v=73" width="384" height="384" alt="" decoding="async" />
+      <img class="pet-clip pet-clip-5" data-clip="5" data-src="./assets/pet-s5.webp?v=73" width="384" height="384" alt="" decoding="async" />
     </div>
 </div>
 
@@ -228,31 +228,28 @@
   </nav>
 <div class="modal-backdrop" id="rulesModal" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
-      <header class="modal-head">
-        <div class="modal-brand">
-          <span class="modal-mascot" aria-hidden="true"><img src="./assets/donut-badge.png?v=72" width="40" height="40" alt="" decoding="async" /></span>
-          <div class="modal-titles">
-            <h2 id="rulesTitle">完整活动规则</h2>
-            <p class="modal-sub">3 步 72 小时完成，到期不自动续费</p>
-          </div>
+      <aside class="modal-visual">
+        <div class="modal-donut" aria-hidden="true"><img class="modal-donut-img" data-src="./assets/pet-s1.webp?v=73" width="168" height="168" alt="" decoding="async" /></div>
+        <div class="modal-visual-copy">
+          <p class="modal-eyebrow">$1 · 30 DAYS</p>
+          <h2 id="rulesTitle">完整活动规则</h2>
+          <p class="modal-summary">单笔转入 ≥5U · 另付 $1 · 72h 内完成</p>
         </div>
+        <p class="modal-footnote">到期不自动续费</p>
+      </aside>
+      <div class="modal-main">
         <button type="button" class="modal-close" id="closeRules" aria-label="关闭"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
-      </header>
-      <div class="modal-metrics" aria-label="关键信息">
-        <div class="modal-metric"><strong>≥ 5U</strong><span>外部单笔入金，仍在钱包</span></div>
-        <div class="modal-metric"><strong>$1</strong><span>开通 30 天 D0 会员</span></div>
-        <div class="modal-metric"><strong>72h</strong><span>注册后限时完成</span></div>
+        <div class="modal-body" id="fullRules"></div>
+        <footer class="modal-foot">
+          <button type="button" class="modal-ok modal-secondary" id="okRules">我知道了</button>
+          <button type="button" class="modal-ok modal-go" id="goRules">去开通</button>
+        </footer>
       </div>
-      <div class="modal-body" id="fullRules"></div>
-      <footer class="modal-foot">
-        <button type="button" class="modal-ok modal-secondary" id="okRules">我知道了</button>
-        <button type="button" class="modal-ok modal-go" id="goRules">去开通</button>
-      </footer>
     </div>
   </div>
 
   <script src="./assets/gsap.min.js"></script>
   <script src="./assets/ScrollTrigger.min.js"></script>
-  <script src="./campaign.js?v=72"></script>
+  <script src="./campaign.js?v=73"></script>
 </body>
 </html>

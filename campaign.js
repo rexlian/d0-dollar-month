@@ -667,21 +667,17 @@
 
   function buildRules() {
     if (!fullRulesEl) return;
-    var RULE_PILLS = ["1/8–1/22","单笔 ≥5U","售罄不扣费","最晚 1/25","Infini 另付","不自动续费"];
-    var RULE_ICONS = [
-      '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/>',
-      '<path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
-      '<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 11v2"/><path d="M13 17v2"/>',
-      '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/>',
-      '<rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/>',
-      '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>'
-    ];
-    fullRulesEl.innerHTML = '<div class="modal-bento">' + FULL_RULES.map(function(pair, i) {
-      return '<article class="modal-card" style="--i:' + (i + 3) + '">' +
-        '<div class="modal-card-top"><span class="modal-card-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + RULE_ICONS[i] + '</svg></span>' +
-        '<h3>' + pair[0] + '</h3><span class="modal-card-pill">' + RULE_PILLS[i] + '</span></div>' +
-        '<p>' + pair[1] + '</p></article>';
-    }).join("") + '</div>';
+    /* v73: single-layer editorial list; key values emphasized by light text only */
+    var KEYS = ["2027/1/8 00:00 至 1/22 00:00", "5 USDC 或 5 USDT", "72 小时内", "2027/1/25 00:00", "1 美元", "30 天", "不自动续费"];
+    function emphasize(text) {
+      var out = text;
+      KEYS.forEach(function(k) { out = out.split(k).join("<b>" + k + "</b>"); });
+      return out;
+    }
+    fullRulesEl.innerHTML = '<ol class="modal-list">' + FULL_RULES.map(function(pair, i) {
+      var n = (i + 1 < 10 ? "0" : "") + (i + 1);
+      return '<li class="modal-item"><span class="modal-item-n" aria-hidden="true">' + n + '</span><div class="modal-item-c"><h3>' + pair[0] + "</h3><p>" + emphasize(pair[1]) + "</p></div></li>";
+    }).join("") + '</ol>';
   }
 
   function openFaq(index) {
@@ -706,6 +702,8 @@
     rulesModal.setAttribute("aria-hidden", "false");
     void rulesModal.offsetWidth;
     rulesModal.classList.add("is-open");
+    var dm = rulesModal.querySelector(".modal-donut-img");
+    if (dm && !dm.getAttribute("src")) dm.setAttribute("src", dm.getAttribute("data-src"));
     var c = document.getElementById("closeRules");
     if (c) c.focus({ preventScroll: true });
   }
