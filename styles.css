@@ -20,9 +20,9 @@
   --acid: #C8FF5A;
   --dark: #0B0914;
   --glass: rgba(10, 8, 20, 0.28);
-  --serif: "Instrument Serif", "Noto Serif SC", "Songti SC", serif;
-  --sans: "Noto Sans SC", "SF Pro Text", "PingFang SC", "Helvetica Neue", system-ui, sans-serif;
-  --cn: "Noto Serif SC", "Songti SC", "PingFang SC", serif;
+  --serif: "Instrument Serif", "Noto Serif SC", "Songti SC", "STSong", serif;
+  --sans: "Instrument Serif", "Noto Serif SC", "Songti SC", "STSong", serif;
+  --cn: "Instrument Serif", "Noto Serif SC", "Songti SC", "STSong", serif;
   --topbar-h: 56px;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bot: env(safe-area-inset-bottom, 0px);
@@ -296,7 +296,7 @@ em { font-style: normal; }
 .scroll { position: relative; z-index: 10; }
 .screen {
   position: relative;
-  min-height: 155vh;
+  min-height: 108vh;
   padding: 0;
 }
 .stage {
@@ -582,7 +582,7 @@ em { font-style: normal; }
   }
   .rail-track { display: none; }
   .rail > a { width: 26px; height: 22px; font-size: 10px; }
-  .screen { min-height: 140vh; }
+  .screen { min-height: 110vh; }
   .stage {
     padding: calc(var(--topbar-h) + 12px) 18px 78px;
     align-items: flex-start; justify-content: center !important;
@@ -1037,14 +1037,14 @@ em { font-style: normal; }
 }
 .punk-row strong,
 .faq-q {
-  font-family: var(--sans), "Noto Sans SC", system-ui, sans-serif !important;
+  font-family: var(--serif) !important;
   font-weight: 500 !important;
 }
 .punk-row div > span,
 .faq-a,
 .faq-a-inner p,
 .prompt-q {
-  font-family: var(--sans), "Noto Sans SC", system-ui, sans-serif !important;
+  font-family: var(--serif) !important;
   font-weight: 400 !important;
 }
 
@@ -1271,3 +1271,263 @@ header.topbar {
     padding: calc(var(--safe-top) + 28px) 36px 0 !important;
   }
 }
+
+/* ============================================================
+   v66 — white mark-only logo, Songti everywhere, snappy scroll,
+         quiet buttons (no arrows), pet morph, opening curtain
+   ============================================================ */
+
+:root {
+  --serif: "Instrument Serif", "Noto Serif SC", "Songti SC", "STSong", serif;
+  --sans: "Instrument Serif", "Noto Serif SC", "Songti SC", "STSong", serif;
+  --cn: "Instrument Serif", "Noto Serif SC", "Songti SC", "STSong", serif;
+}
+
+html, body {
+  font-family: var(--serif) !important;
+}
+
+.brand-word { display: none !important; }
+
+.brand-mark {
+  width: 34px !important;
+  height: 34px !important;
+  filter: none !important;
+}
+
+/* Unified pure-text pills */
+.top-cta,
+.btn-primary,
+.linkish {
+  font-family: var(--serif) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.08em !important;
+  border-radius: 999px !important;
+}
+.top-cta span[aria-hidden],
+.btn-primary span[aria-hidden],
+.linkish span[aria-hidden] {
+  display: none !important;
+}
+.top-cta,
+.btn-primary {
+  height: 40px !important;
+  padding: 0 22px !important;
+  font-size: 14px !important;
+  gap: 0 !important;
+  box-shadow: 0 8px 22px rgba(10, 6, 20, 0.28) !important;
+}
+.btn-finale {
+  height: 48px !important;
+  padding: 0 28px !important;
+  font-size: 15px !important;
+}
+.linkish {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 36px !important;
+  padding: 0 16px !important;
+  margin-top: 18px !important;
+  border: 1px solid rgba(255, 251, 242, 0.38) !important;
+  background: rgba(255, 251, 242, 0.04) !important;
+  color: rgba(255, 251, 242, 0.92) !important;
+  font-size: 13px !important;
+}
+.linkish:hover {
+  background: rgba(255, 251, 242, 0.1) !important;
+  border-color: rgba(255, 251, 242, 0.7) !important;
+  color: #fff !important;
+}
+
+/* Snappier section travel */
+.screen {
+  min-height: 108vh !important;
+  min-height: 108svh !important;
+}
+.screen.screen-cta {
+  min-height: 100vh !important;
+  min-height: 100svh !important;
+}
+@media (max-width: 860px) {
+  .screen {
+    min-height: 110vh !important;
+    min-height: 110svh !important;
+  }
+  .screen.screen-cta {
+    min-height: 100vh !important;
+    min-height: 100svh !important;
+  }
+  .top-cta, .btn-primary {
+    height: 36px !important;
+    padding: 0 16px !important;
+    font-size: 13px !important;
+  }
+  .brand-mark {
+    width: 28px !important;
+    height: 28px !important;
+  }
+}
+
+/* Songti everywhere that still pointed at sans */
+.eyebrow,
+.eyebrow-tag,
+.micro,
+.lead,
+.punk-row,
+.punk-row strong,
+.punk-row span,
+.faq-q,
+.faq-a,
+.faq-a-inner,
+.modal,
+.modal-head h2,
+.modal-body,
+.modal-body p,
+.prompt-q,
+.prompt-a,
+.rail > a,
+.rail > a span,
+.spec-k,
+.spec p,
+.display,
+.hero-zh,
+.hero-title,
+.finale-title,
+.finale-price,
+.price,
+.barcode,
+.cm {
+  font-family: var(--serif) !important;
+}
+
+/* Crisp pet rendering */
+.pet-clip,
+.intro-pet-clip {
+  image-rendering: auto !important;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.pet-rig {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.pet-rig.is-morphing {
+  transition: transform 0.2s cubic-bezier(0.22, 1.18, 0.36, 1), opacity 0.18s ease;
+}
+
+/* ---- Opening intro curtain ---- */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: auto;
+  overflow: hidden;
+}
+.intro.is-done {
+  display: none !important;
+  pointer-events: none !important;
+}
+.intro-stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #040308;
+}
+.intro-curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 52%;
+  background: #040308;
+  z-index: 2;
+  box-shadow: 0 0 48px 12px rgba(88, 64, 180, 0.28);
+  will-change: transform;
+}
+.intro-curtain-l {
+  left: 0;
+  transform-origin: left center;
+  box-shadow: 8px 0 40px 8px rgba(88, 64, 180, 0.22);
+}
+.intro-curtain-r {
+  right: 0;
+  transform-origin: right center;
+  box-shadow: -8px 0 40px 8px rgba(88, 64, 180, 0.22);
+}
+.intro-pet {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(42vw, 340px);
+  height: min(42vw, 340px);
+  transform: translate(-50%, -50%) scale(0.86);
+  z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.intro-pet-clip {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* While intro plays, hush page chrome */
+body.is-intro .topbar,
+body.is-intro .rail,
+body.is-intro .cropmarks,
+body.is-intro .barcode,
+body.is-intro .scroll {
+  opacity: 0;
+  pointer-events: none;
+}
+body.is-intro .pet-actor {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+body.is-intro .layer-nebula,
+body.is-intro .layer-stars,
+body.is-intro .layer-trail,
+body.is-intro .layer-grain,
+body.is-intro .layer-halftone,
+body.is-intro .layer-vignette {
+  opacity: 0;
+}
+
+body.is-revealing .topbar,
+body.is-revealing .rail,
+body.is-revealing .cropmarks,
+body.is-revealing .scroll,
+body.is-revealing .layer-nebula,
+body.is-revealing .layer-stars,
+body.is-revealing .layer-grain,
+body.is-revealing .layer-halftone,
+body.is-revealing .layer-vignette {
+  opacity: 1;
+  transition: opacity 0.55s ease;
+}
+body.is-revealing .pet-actor {
+  opacity: 1 !important;
+  transition: opacity 0.35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro { display: none !important; }
+  body.is-intro .topbar,
+  body.is-intro .rail,
+  body.is-intro .cropmarks,
+  body.is-intro .scroll,
+  body.is-intro .pet-actor,
+  body.is-intro .layer-nebula,
+  body.is-intro .layer-stars,
+  body.is-intro .layer-grain {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+}
+
+/* v66 pet-rig filter reset */
+.pet-rig { filter: none !important; }
+.pet-clip, .intro-pet-clip { background: transparent !important; }

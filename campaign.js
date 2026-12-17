@@ -603,10 +603,14 @@
 
     const morphX = (petPos.sx || 1);
     const morphY = (petPos.sy || 1);
+    var morphScale = 1, morphYaw = 0, morphOp = 1;
+    if (petRig.dataset.morphPhase === "in") { morphScale = 0.93; morphYaw = (Number(petRig.dataset.morphDir) || 1) * 6; morphOp = 0.85; }
+    else if (petRig.dataset.morphPhase === "out") { morphScale = 1.03; morphOp = 1; }
+    petRig.style.opacity = String(morphOp);
     petRig.style.transform =
       "perspective(1000px) rotateX(" + (petPos.rx + gazeY) + "deg) rotateY(" +
-      (petPos.ry + gazeX + extraSpin) + "deg) rotateZ(" + petPos.rz + "deg) scale(" +
-      (sc * sx * morphX) + "," + (sc * sy * morphY) + ")";
+      (petPos.ry + gazeX + extraSpin + morphYaw) + "deg) rotateZ(" + petPos.rz + "deg) scale(" +
+      (sc * sx * morphX * morphScale) + "," + (sc * sy * morphY * morphScale) + ")";
 
     if (petHalo) {
       petHalo.style.background = "radial-gradient(circle, " + (petPos.halo || KEYFRAMES[0].halo) + " 0%, transparent 68%)";
@@ -627,7 +631,6 @@
     }
     petPrev.x = petPos.x;
     petPrev.y = petPos.y;
-    setPetClip(freezeIdx);
     syncPetFace();
   }
 
@@ -785,18 +788,18 @@
 
   /* ---- v62 official Animated WebP clip switcher ---- */
   var activeClip = -1;
-  function setPetClip(idx) {
+  var morphBusy = false;
+  function setPetClip(idx, opts) {
     idx = Math.max(0, Math.min(5, idx | 0));
     if (idx === activeClip) return;
-    activeClip = idx;
+    opts = opts || {};
     var next = petClips[idx];
     if (!next) return;
-    // v64: mount ONLY the target clip. The incoming clip is attached first and the
-    // outgoing one is detached only after the new animation has decoded, so the
-    // pet never blanks and two clips are never visible at the same time.
     if (!next.getAttribute("src")) next.setAttribute("src", next.getAttribute("data-src"));
     var token = ++clipToken;
-    function show() {
+    var doMorph = !opts.instant && !reduceMotion && activeClip >= 0 && petRig && !document.body.classList.contains("is-intro");
+
+    function swap() {
       if (token !== clipToken) return;
       next.classList.add("is-active");
       for (var i = 0; i < petClips.length; i++) {
@@ -804,15 +807,33 @@
         petClips[i].classList.remove("is-active");
         if (petClips[i].getAttribute("src")) petClips[i].removeAttribute("src");
       }
+      activeClip = idx;
       warmNeighbors(idx);
     }
-    if (next.complete && next.naturalWidth > 0) {
-      show();
-    } else if (next.decode) {
-      next.decode().then(show, show);
-    } else {
-      next.addEventListener("load", show, { once: true });
+
+    function show() {
+      if (token !== clipToken) return;
+      if (!doMorph) { swap(); return; }
+      morphBusy = true;
+      petRig.classList.add("is-morphing");
+      petRig.dataset.morphPhase = "in";
+      petRig.dataset.morphDir = String(idx > activeClip ? 1 : -1);
+      setTimeout(function () {
+        if (token !== clipToken) return;
+        swap();
+        petRig.dataset.morphPhase = "out";
+        setTimeout(function () {
+          delete petRig.dataset.morphPhase;
+          delete petRig.dataset.morphDir;
+          morphBusy = false;
+          if (petRig) petRig.classList.remove("is-morphing");
+        }, 130);
+      }, 90);
     }
+
+    if (next.complete && next.naturalWidth > 0) show();
+    else if (next.decode) next.decode().then(show, show);
+    else next.addEventListener("load", show, { once: true });
   }
   var clipToken = 0;
   var warmed = {};
@@ -833,6 +854,7 @@
 
   /* ---- Freeze API for screenshots ---- */
   function freezePet(idx) {
+    if (typeof skipIntro === "function") skipIntro(true);
     frozen = true;
     freezeIdx = Math.max(0, Math.min(KEYFRAMES.length - 1, idx | 0));
     const pose = poseForScreen(freezeIdx);
@@ -853,7 +875,7 @@
     drawNebula(performance.now());
     drawStars(performance.now());
     if (petRig) { petRig.style.mixBlendMode = "normal"; petRig.style.filter = "none"; petRig.style.opacity = "1"; }
-    setPetClip(freezeIdx);
+    setPetClip(freezeIdx, { instant: true });
     document.body.classList.toggle("is-hero", freezeIdx === 0);
     syncPetFace();
   }
@@ -876,7 +898,7 @@
       scrollProgress = getProgress();
       const target = targetFromProgress(scrollProgress);
       // soft follow (spring-ish)
-      const k = reduceMotion ? 1 : 1 - Math.exp(-3.6 * dt);
+      const k = reduceMotion ? 1 : 1 - Math.exp(-6.4 * dt);
       petPos.x += (target.x - petPos.x) * k;
       petPos.y += (target.y - petPos.y) * k;
       petPos.scale += (target.scale - petPos.scale) * k;
@@ -942,10 +964,111 @@
     el.classList.add("is-shown");
   });
 
+
+  /* ---- v66 opening intro: black starry curtain + peek ---- */
+  var introEl = document.getElementById("intro");
+  var introDone = false;
+  var introRaf = 0;
+  function skipIntro(immediate) {
+    if (introDone) return;
+    introDone = true;
+    if (introRaf) cancelAnimationFrame(introRaf);
+    document.body.classList.remove("is-intro");
+    document.body.classList.add("is-revealing");
+    if (introEl) {
+      introEl.classList.add("is-done");
+      introEl.style.display = "none";
+    }
+    setPetClip(0, { instant: true });
+    setTimeout(function () { document.body.classList.remove("is-revealing"); }, 700);
+  }
+
+  function runIntro() {
+    if (!introEl || reduceMotion) { skipIntro(true); return; }
+    var stars = document.getElementById("introStars");
+    var left = document.getElementById("introCurtainL");
+    var right = document.getElementById("introCurtainR");
+    var pet = document.getElementById("introPet");
+    if (stars) {
+      var dpr = Math.min(1.5, window.devicePixelRatio || 1);
+      var w = window.innerWidth, h = window.innerHeight;
+      stars.width = Math.floor(w * dpr);
+      stars.height = Math.floor(h * dpr);
+      stars.style.width = w + "px";
+      stars.style.height = h + "px";
+      var ctx = stars.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var pts = [];
+      for (var i = 0; i < 90; i++) {
+        pts.push({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.4 + 0.3, a: Math.random() * 0.7 + 0.15, p: Math.random() * Math.PI * 2, s: 0.8 + Math.random() * 1.6 });
+      }
+      introEl._drawStars = function (t) {
+        ctx.fillStyle = "#040308";
+        ctx.fillRect(0, 0, w, h);
+        for (var j = 0; j < pts.length; j++) {
+          var sp = pts[j];
+          var tw = 0.55 + 0.45 * Math.sin(t * 0.002 * sp.s + sp.p);
+          ctx.beginPath();
+          ctx.fillStyle = "rgba(255,251,242," + (sp.a * tw) + ")";
+          ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      };
+    }
+    var t0 = performance.now();
+    function frame(now) {
+      if (introDone) return;
+      var t = (now - t0) / 1000;
+      if (introEl._drawStars) introEl._drawStars(now);
+      var open = 0;
+      if (t < 0.4) open = 0;
+      else if (t < 1.1) { var u = (t - 0.4) / 0.7; u = 1 - Math.pow(1 - u, 3); open = u * 0.41; }
+      else if (t < 1.95) open = 0.41;
+      else { var u2 = Math.min(1, (t - 1.95) / 0.7); u2 = 1 - Math.pow(1 - u2, 3); open = 0.41 + u2 * 0.62; }
+      if (left) left.style.transform = "translate3d(" + (-open * 100) + "%,0,0)";
+      if (right) right.style.transform = "translate3d(" + (open * 100) + "%,0,0)";
+      if (pet) {
+        if (t < 0.35) pet.style.opacity = "0";
+        else if (t < 1.1) {
+          var pe = (t - 0.35) / 0.75; pe = 1 - Math.pow(1 - Math.min(1, pe), 3);
+          pet.style.opacity = String(pe);
+          pet.style.transform = "translate(-50%, -50%) scale(" + (0.86 + 0.14 * pe) + ")";
+        } else {
+          pet.style.opacity = "1";
+          var look = 0;
+          if (t < 1.35) look = -14 * Math.sin(((t - 1.1) / 0.25) * Math.PI * 0.5);
+          else if (t < 1.5) look = -14;
+          else if (t < 1.75) look = -14 + 28 * ((t - 1.5) / 0.25);
+          else if (t < 1.9) look = 14;
+          else look = 14 * Math.max(0, 1 - (t - 1.9) / 0.2);
+          pet.style.transform = "translate(calc(-50% + " + (look * 0.55) + "px), -50%) scale(1) rotateY(" + look + "deg)";
+        }
+      }
+      if (t >= 1.95) {
+        document.body.classList.add("is-revealing");
+        document.body.classList.remove("is-intro");
+        if (pet) pet.style.opacity = String(Math.max(0, 1 - (t - 1.95) / 0.45));
+      }
+      if (t >= 2.65) { skipIntro(false); return; }
+      introRaf = requestAnimationFrame(frame);
+    }
+    function armSkip() { skipIntro(false); }
+    ["wheel", "touchmove", "keydown", "pointerdown"].forEach(function (ev) {
+      window.addEventListener(ev, armSkip, { once: true, passive: true });
+    });
+    introEl.addEventListener("click", armSkip, { once: true });
+    setPetClip(0, { instant: true });
+    introRaf = requestAnimationFrame(frame);
+  }
+  var noIntro = /(?:\?|&)(?:nointro|freeze)=/i.test(location.search) || reduceMotion;
+  if (noIntro) skipIntro(true);
+  else requestAnimationFrame(function () { runIntro(); });
+
   window.__v11 = {
     freezePet: freezePet,
     unfreezePet: unfreezePet,
     openFaq: openFaq,
+    skipIntro: skipIntro,
     KEYFRAMES: KEYFRAMES,
     SCREEN_IDS: SCREEN_IDS,
     glOk: !!glState
