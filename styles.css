@@ -1215,3 +1215,59 @@ html body.is-hero .top-cta {
   display: block !important;
   opacity: 1 !important;
 }
+
+/* ============================================================
+   v65 — top bar inside the wireframe + quiet editorial chapter rail
+   Desktop frame: top y=16, left x=16, right x=1423. Mobile: corner + marks only.
+   ============================================================ */
+.barcode { display: none !important; }
+
+header.topbar {
+  padding: calc(var(--safe-top) + 32px) 44px 0 !important;
+  height: auto !important;
+  align-items: flex-start !important;
+  background: none !important;
+}
+
+/* Rail: plain 01–06 stack, no spine, no ticks; short dash marks the active screen */
+.rail {
+  right: 44px !important;
+  align-items: flex-end !important;
+  gap: 4px !important;
+}
+.rail-track { display: none !important; }
+.rail > a {
+  position: relative;
+  width: auto !important;
+  min-width: 18px;
+  height: 20px !important;
+  padding: 0 !important;
+  font-family: var(--sans);
+  font-size: 10px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 251, 242, 0.34) !important;
+  transition: color 0.25s ease;
+}
+.rail > a:hover { color: rgba(255, 251, 242, 0.7) !important; }
+.rail > a.is-active { color: rgba(255, 251, 242, 0.96) !important; }
+.rail > a::before {
+  content: "";
+  position: absolute;
+  right: calc(100% + 8px);
+  top: 50%;
+  width: 12px;
+  height: 1px;
+  background: rgba(255, 251, 242, 0.96);
+  transform: translateY(-50%) scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.3s cubic-bezier(.2,.7,.2,1);
+}
+.rail > a.is-active::before { transform: translateY(-50%) scaleX(1); }
+
+@media (max-width: 860px) {
+  header.topbar {
+    padding: calc(var(--safe-top) + 28px) 36px 0 !important;
+  }
+}
