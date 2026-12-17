@@ -634,10 +634,10 @@ em { font-style: normal; }
    pet expressions, richer film grain
    ============================================================ */
 .layer-grain {
-  opacity: 0.50;
+  opacity: 0.33;
   mix-blend-mode: overlay;
-  background-size: 180px 180px;
-  animation: grainShift 0.42s steps(4) infinite;
+  background-size: 140px 140px;
+  animation: none;
 }
 
 /* Bigger D0 logo */
@@ -693,8 +693,8 @@ em { font-style: normal; }
 }
 .pet-face-overlay {
   z-index: 3;
-  -webkit-mask-image: url("./assets/pet-face-mask.png?v=59");
-  mask-image: url("./assets/pet-face-mask.png?v=59");
+  -webkit-mask-image: url("./assets/pet-face-mask.png?v=60");
+  mask-image: url("./assets/pet-face-mask.png?v=60");
   -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
 }
@@ -705,11 +705,7 @@ em { font-style: normal; }
 .pet-expr { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .pet-expr .expr { opacity: 0; transition: none; }
 .pet-expr .expr-0 { opacity: 1; }
-.pet-paws {
-  z-index: 4;
-  filter: brightness(1.30) saturate(1.24) contrast(1.06);
-  mix-blend-mode: screen;
-}
+.pet-paws { display: none; }
 .pet-marks { z-index: 5; overflow: visible; }
 .pet-marks .mark-q, .pet-marks .mark-cheer { opacity: 0; transition: opacity 0.35s; }
 .pet-actor[data-form="4"] .pet-marks .mark-q { opacity: 1; animation: thinkBob 3.2s ease-in-out infinite; }

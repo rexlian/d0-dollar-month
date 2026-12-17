@@ -172,7 +172,7 @@
     "  col = mix(col, col * vec3(1.08, 1.00, 0.92), 0.22);\n" +
     "  col *= 1.18;\n" +
     "\n" +
-    "  float grain = (hash(uv * u_res + fract(u_time * 23.0)) - 0.5) * 0.17;\n" +
+    "  float grain = (hash(uv * u_res + fract(u_time * 23.0)) - 0.5) * 0.125;\n" +
     "  col += grain;\n" +
     "  float dither = (hash(uv * u_res * 1.7 + 3.1) - 0.5) * 0.035;\n" +
     "  col += dither;\n" +
@@ -464,9 +464,21 @@
 
   /* ---- Progress / pose ---- */
   function getProgress() {
-    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     const y = window.scrollY || 0;
-    return Math.min(SCREEN_IDS.length - 1, Math.max(0, (y / max) * (SCREEN_IDS.length - 1)));
+    const last = SCREEN_IDS.length - 1;
+    const tops = SCREEN_IDS.map(function(id) {
+      const el = document.getElementById(id);
+      return el ? el.getBoundingClientRect().top + y : 0;
+    });
+    if (y <= tops[0]) return 0;
+    if (y >= tops[last]) return last;
+    for (let i = 0; i < last; i++) {
+      if (y >= tops[i] && y < tops[i + 1]) {
+        const span = Math.max(1, tops[i + 1] - tops[i]);
+        return i + (y - tops[i]) / span;
+      }
+    }
+    return last;
   }
 
   function lerp(a, b, t) { return a + (b - a) * t; }
@@ -908,6 +920,7 @@
       petVideo.style.opacity = "0";
     }
     if (petRig) { petRig.style.mixBlendMode = "screen"; petRig.style.opacity = "1"; }
+    syncPetFace();
   }
 
   function unfreezePet() {
