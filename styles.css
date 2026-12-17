@@ -1748,3 +1748,142 @@ body.is-hero-revealed .screen-hero .sparkles {
 @media (min-width: 861px) and (min-height: 760px) {
   .modal { max-height: 76vh !important; }
 }
+
+/* ============================================================
+   v72 — livelier 完整规则 dialog: Donut badge header, metric strip,
+   2-col bento rule cards, staggered entrance, dual d0-ui footer buttons
+   (keeps d0-ui Dialog md 680 / #212121 / r14 / shadow / 55% scrim)
+   ============================================================ */
+.modal {
+  opacity: 0;
+  transform: scale(0.96) !important;
+  transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.32s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.modal-backdrop.is-open .modal { opacity: 1; transform: scale(1) !important; }
+
+.modal-head { padding: 18px 16px 12px 20px !important; align-items: center !important; }
+.modal-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.modal-mascot {
+  position: relative; flex: none;
+  width: 44px; height: 44px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 12px;
+  background: radial-gradient(circle at 50% 40%, rgba(139, 116, 255, 0.30), rgba(115, 97, 255, 0.08) 70%, rgba(255, 255, 255, 0.03));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 18px rgba(139, 116, 255, 0.28);
+}
+.modal-mascot img { width: 40px; height: 40px; display: block; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(90, 70, 220, 0.35)); }
+.modal-titles { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.modal-sub {
+  margin: 0; font-size: 12.5px; line-height: 18px; font-weight: 400;
+  color: #a6a6a6; letter-spacing: 0;
+}
+
+.modal-metrics {
+  flex: none;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+  padding: 0 20px 4px;
+}
+.modal-metric {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(139, 116, 255, 0.14), rgba(139, 116, 255, 0.06));
+  box-shadow: inset 0 0 0 1px rgba(160, 140, 255, 0.16);
+  min-width: 0;
+}
+.modal-metric strong {
+  font-size: 20px; line-height: 24px; font-weight: 600; letter-spacing: -0.01em;
+  color: #f1ecff;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+.modal-metric span { font-size: 12px; line-height: 17px; color: #b4b4b4; }
+
+.modal-body { padding: 12px 20px 16px !important; }
+.modal-bento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.modal-card {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 14px;
+  border-radius: 10px;
+  background: #282828;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  min-width: 0;
+}
+.modal-card:hover { background: #2d2d2d; border-color: rgba(255, 255, 255, 0.13); }
+.modal-card-top { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.modal-card-ico {
+  flex: none; width: 28px; height: 28px; border-radius: 8px;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: #b9aaff;
+  background: rgba(139, 116, 255, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(160, 140, 255, 0.14);
+}
+.modal-card-ico svg { display: block; }
+.modal-card h3, .modal-body .modal-card h3 {
+  margin: 0 !important; flex: 1 1 auto; min-width: 0;
+  font-size: 14px !important; line-height: 20px !important; font-weight: 500 !important;
+  color: #ececec !important;
+}
+.modal-card-pill {
+  flex: none;
+  display: inline-flex; align-items: center;
+  height: 22px; padding: 0 8px; border-radius: 999px;
+  font-size: 12px; line-height: 1; font-weight: 500;
+  color: #d9d1ff;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.modal-card p, .modal-body .modal-card p {
+  margin: 0 !important;
+  font-size: 13px !important; line-height: 20px !important;
+  color: #b4b4b4 !important;
+}
+
+/* staggered entrance: metrics (0,1,2) then cards (--i 3..8), 35ms apart */
+@keyframes v72-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.modal-backdrop.is-open .modal-metric,
+.modal-backdrop.is-open .modal-card {
+  animation: v72-rise 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.modal-backdrop.is-open .modal-metric:nth-child(1) { animation-delay: 60ms; }
+.modal-backdrop.is-open .modal-metric:nth-child(2) { animation-delay: 95ms; }
+.modal-backdrop.is-open .modal-metric:nth-child(3) { animation-delay: 130ms; }
+.modal-backdrop.is-open .modal-card { animation-delay: calc(60ms + var(--i, 0) * 35ms); }
+
+.modal-foot { padding: 4px 20px 20px !important; justify-content: flex-end; gap: 8px !important; }
+.modal-foot .modal-ok { flex: 0 0 auto !important; min-width: 112px; height: 40px; }
+.modal-foot .modal-secondary {
+  background: #2e2e2e !important;
+  color: #ececec !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06) !important;
+  font-weight: 500;
+}
+.modal-foot .modal-secondary:hover { filter: brightness(1.12); }
+
+@media (max-width: 860px) {
+  .modal-head { padding: 16px 12px 10px 16px !important; }
+  .modal-mascot { width: 40px; height: 40px; border-radius: 11px; }
+  .modal-mascot img { width: 36px; height: 36px; }
+  .modal-metrics { padding: 0 16px 4px; gap: 6px; }
+  .modal-metric { padding: 8px 10px; }
+  .modal-metric strong { font-size: 17px; line-height: 22px; }
+  .modal-metric span { font-size: 11px; line-height: 15px; }
+  .modal-body { padding: 10px 16px 12px !important; }
+  .modal-bento { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .modal-card { padding: 12px; gap: 6px; }
+  .modal-foot { padding: 4px 16px 16px !important; }
+  .modal-foot .modal-ok { flex: 1 1 0 !important; min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .modal-backdrop.is-open .modal-metric,
+  .modal-backdrop.is-open .modal-card { animation: none; }
+}
+
+/* v72: mobile dialog = viewport - 32 (d0-ui), avoid double inset from backdrop padding */
+.modal { width: min(680px, calc(100vw - 32px)) !important; }
