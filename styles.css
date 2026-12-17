@@ -107,7 +107,7 @@ em { font-style: normal; }
 }
 
 .pass-badge {
-  position: fixed; top: calc(var(--topbar-h) + var(--safe-top) + 8px); left: 50%;
+  position: fixed; top: 20px; left: 50%;
   transform: translateX(-50%);
   z-index: 42; pointer-events: none;
   display: flex; align-items: center; gap: 10px;
@@ -618,4 +618,12 @@ em { font-style: normal; }
   .layer-grain, .pet-orbit, .ticker-track, .pass-live i,
   .orb-sparkle, .orb-moon, .orb-q, .orb-diamond, .orb-ring { animation: none !important; }
   .reveal { opacity: 1; transform: none; }
+}
+
+/* ---- v57: hero spacing (desktop only) ---- */
+@media (min-width: 861px) {
+  .screen-hero .stage { padding-top: 64px; }
+  .screen-hero .stamps { margin-bottom: 8px; }
+  /* keep 05 / LAUNCH + $1 clear of the header PASS badge */
+  .screen-cta .finale-top { margin-top: 36px; }
 }

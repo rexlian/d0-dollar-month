@@ -528,7 +528,8 @@
     const base = Object.assign({}, kf, { form: idx, sx: kf.sx || 1, sy: kf.sy || 1 });
     if (idx === 0) {
       const a = slotAnchor("#heroSlot", kf);
-      return Object.assign({}, base, { x: 0.5, y: Math.min(0.56, Math.max(0.48, a.y + 0.02)), scale: narrow ? 0.88 : 1.0 });
+      if (!narrow) return Object.assign({}, base, { x: 0.5, y: 0.556, scale: 0.84 });
+      return Object.assign({}, base, { x: 0.5, y: Math.min(0.56, Math.max(0.48, a.y + 0.02)), scale: 0.88 });
     }
     if (idx === 5) {
       const a = slotAnchor("#ctaSlot", kf);
