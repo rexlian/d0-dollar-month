@@ -1570,66 +1570,16 @@ body.intro-instant .intro-stage {
   transition-delay: 0ms !important;
 }
 
-/* Topbar actions: sound toggle + CTA */
-.topbar-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex: 0 0 auto;
-  pointer-events: auto;
-}
-.topbar-actions > * { pointer-events: auto; }
-#bgmToggle {
-  position: relative;
-  flex: 0 0 auto;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(12, 10, 24, 0.38);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  color: rgba(255, 251, 242, 0.82);
-  cursor: pointer;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-#bgmToggle:hover { border-color: rgba(255, 255, 255, 0.36); background: rgba(20, 16, 36, 0.5); }
-#bgmToggle:focus-visible { outline: 1px solid rgba(255, 251, 242, 0.6); outline-offset: 2px; }
-.eq-bars {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  height: 14px;
-}
-.eq-bars i {
-  display: block;
-  width: 2px;
-  height: 12px;
-  border-radius: 1px;
-  background: currentColor;
-  transform: scaleY(0.25);
-  transform-origin: center;
-  opacity: 0.55;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
-}
-#bgmToggle.is-playing .eq-bars i { opacity: 0.95; animation: eqDance 1.1s ease-in-out infinite; }
-#bgmToggle.is-playing .eq-bars i:nth-child(1) { animation-delay: 0s; }
-#bgmToggle.is-playing .eq-bars i:nth-child(2) { animation-delay: -0.37s; }
-#bgmToggle.is-playing .eq-bars i:nth-child(3) { animation-delay: -0.74s; }
-@keyframes eqDance {
-  0%, 100% { transform: scaleY(0.35); }
-  50% { transform: scaleY(1); }
-}
-@media (max-width: 860px) {
-  #bgmToggle { width: 32px; height: 32px; }
-  .topbar-actions { gap: 8px; }
-}
 @media (prefers-reduced-motion: reduce) {
-  #bgmToggle.is-playing .eq-bars i { animation: none; transform: scaleY(0.8); }
   .intro-stage { display: none !important; }
 }
+
+
+/* ============================================================
+   v70 — no BGM, ring-free Donut, compact refined scale (0.78)
+   ============================================================ */
+.pet-orbit .orb-ring { display: none !important; opacity: 0 !important; }
+/* JS writes inline transform on #petRig, so scale the clips instead (same center) */
+/* Hero pose already applies JS scale 0.84 (desktop) / 0.88 (mobile) on #petRig; compensate so net = 0.78 like hero-clean-lastframe */
+.pet-rig .pet-clip { transform: scale(0.9286); transform-origin: 50% 50%; }
+@media (max-width: 860px) { .pet-rig .pet-clip { transform: scale(0.8864); transform-origin: 50% 50%; } }
