@@ -4,478 +4,69 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>1 美元用 D0 一个月</title>
-<style>
-@font-face{
-  font-family:"Instrument Serif";
-  src:url("./assets/InstrumentSerif-Regular.ttf") format("truetype");
-  font-weight:400;font-style:normal;font-display:swap;
-}
-:root{
-  --bg:#05050a;
-  --surface:#12121c;
-  --surface-2:#181825;
-  --surface-3:#222233;
-  --ink:#f6f4fd;
-  --ink-soft:rgba(246,244,253,.76);
-  --ink-mute:rgba(246,244,253,.48);
-  --line:rgba(255,255,255,.09);
-  --line-strong:rgba(255,255,255,.16);
-  --a:#6ea8ff;
-  --b:#b07bff;
-  --c:#ff6eb4;
-  --cta:#f6f4fd;
-  --cta-ink:#090910;
-  --radius-pill:999px;
-  --radius-card:24px;
-  --radius-panel:28px;
-  --font-sans:system-ui,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Helvetica,Arial,"PingFang SC","Noto Sans SC",sans-serif;
-  --font-display:"Instrument Serif",ui-serif,Georgia,"Times New Roman",serif;
-  --max:1120px;
-  --pad:24px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;font-family:var(--font-sans);color:var(--ink);background:var(--bg);
-  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
-}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
-img,video{display:block;max-width:100%}
-.pet{display:block;object-fit:contain;pointer-events:none;user-select:none}
-
-.page{
-  position:relative;min-height:100vh;overflow-x:clip;
-  background:
-    radial-gradient(980px 560px at 6% -8%, rgba(110,168,255,.16), transparent 55%),
-    radial-gradient(720px 520px at 0% 22%, rgba(176,123,255,.10), transparent 58%),
-    radial-gradient(640px 420px at 100% 62%, rgba(255,110,180,.08), transparent 55%),
-    linear-gradient(180deg,#0d0d18 0%,#07070e 42%,#05050a 100%);
-}
-/* Hide page chrome completely while modal is open — no stray/blurred pets */
-.page.is-modal .wrap{visibility:hidden}
-.wrap{width:min(var(--max),calc(100% - 2*var(--pad)));margin:0 auto;position:relative;z-index:1}
-
-.site-header{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:18px 0 8px;gap:16px;
-}
-.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;letter-spacing:-.01em}
-.brand-mark{
-  width:42px;height:42px;border-radius:14px;overflow:hidden;flex:0 0 auto;
-  background:linear-gradient(145deg,rgba(110,168,255,.28),rgba(255,110,180,.18));
-  border:1px solid rgba(255,255,255,.18);
-}
-.brand-mark .pet{width:150%;height:150%;margin:-22% 0 0 -24%}
-.nav{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;justify-content:flex-end}
-.nav a{font-size:14px;line-height:22px;color:var(--ink-soft)}
-.nav a:hover{color:var(--ink)}
-.nav a.ext{display:inline-flex;align-items:center;gap:4px}
-.btn-ghost{
-  display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;
-  border:1px solid var(--line-strong);border-radius:var(--radius-pill);
-  background:rgba(255,255,255,.04);font-size:13px;color:var(--ink);
-}
-.btn-ghost:hover{background:rgba(255,255,255,.07)}
-.btn-ghost svg{width:14px;height:14px}
-.btn-primary{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  height:48px;padding:0 22px;border-radius:var(--radius-pill);
-  background:var(--cta);color:var(--cta-ink);font-size:14px;font-weight:600;
-  box-shadow:0 12px 32px rgba(0,0,0,.4);
-  transition:transform .15s ease,opacity .15s ease;
-}
-.btn-primary:hover{opacity:.92;transform:translateY(-1px)}
-.btn-primary svg{width:15px;height:15px}
-.btn-secondary{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  height:48px;padding:0 18px;border-radius:var(--radius-pill);
-  border:1px solid var(--line-strong);background:rgba(255,255,255,.03);
-  font-size:14px;font-weight:500;color:var(--ink);
-}
-.btn-secondary:hover{background:rgba(255,255,255,.06)}
-
-.hero{
-  display:grid;grid-template-columns:minmax(0,.92fr) minmax(320px,1.08fr);
-  gap:32px 48px;align-items:center;padding:36px 0 72px;
-}
-.eyebrow{
-  margin:0 0 16px;display:inline-flex;align-items:center;gap:8px;
-  font-size:13px;line-height:1.4;color:var(--ink-mute);letter-spacing:.02em;
-}
-.eyebrow::before{
-  content:"";width:8px;height:8px;border-radius:50%;
-  background:linear-gradient(135deg,var(--a),var(--c));
-  box-shadow:0 0 0 4px rgba(110,168,255,.18);
-}
-.price{
-  margin:2px 0 0;font-family:var(--font-display);
-  font-size:clamp(96px,14vw,152px);line-height:.82;letter-spacing:-.045em;
-  background:linear-gradient(118deg,#ffffff 0%,#e8f0ff 18%,#dcc8ff 48%,#ffb0d6 82%,#ffe0f0 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.title{
-  margin:4px 0 0;font-family:var(--font-display);
-  font-size:clamp(34px,4.2vw,48px);line-height:1.12;font-weight:400;letter-spacing:-.02em;
-  color:rgba(246,244,253,.92);
-}
-.lead{
-  margin:18px 0 0;max-width:34em;font-size:16px;line-height:1.65;color:var(--ink-soft);text-wrap:pretty;
-}
-.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:28px}
-.cta-note{font-size:13px;line-height:1.4;color:var(--ink-mute)}
-.risk{margin:14px 0 0;font-size:13px;line-height:1.5;color:var(--ink-mute)}
-.logged-panel{
-  margin-top:24px;padding:18px;border-radius:var(--radius-card);
-  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
-  border:1px solid var(--line);
-}
-.logged-panel .row{
-  display:flex;justify-content:space-between;gap:16px;padding:10px 0;
-  border-bottom:1px solid var(--line);font-size:14px;line-height:1.45;
-}
-.logged-panel .row:first-child{padding-top:2px}
-.logged-panel .row:last-of-type{border-bottom:0}
-.logged-panel .row span{color:var(--ink-mute);flex:0 0 auto}
-.logged-panel .row strong{font-weight:500;text-align:right}
-.logged-panel .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-
-.hero-visual{position:relative;display:flex;align-items:center;justify-content:center;min-height:460px}
-.pet-stage{
-  position:relative;width:min(100%,540px);aspect-ratio:1;
-  border-radius:0;border:0;
-  background:
-    radial-gradient(ellipse 58% 54% at 50% 52%, rgba(110,168,255,.28), transparent 68%),
-    radial-gradient(ellipse 48% 42% at 62% 58%, rgba(255,110,180,.16), transparent 70%),
-    radial-gradient(ellipse 42% 38% at 38% 42%, rgba(176,123,255,.14), transparent 72%);
-  box-shadow:none;
-}
-.pet-stage::before{content:none}
-.pet-stage .pet-still{
-  position:absolute;inset:4%;width:92%;height:92%;object-fit:contain;z-index:1;
-}
-.pet-stage .pet-live{display:none}
-
-.block{padding:88px 0;border-top:1px solid var(--line)}
-.section-kicker{
-  margin:0 0 12px;font-size:12px;line-height:1.4;letter-spacing:.12em;font-weight:700;
-  color:transparent;background:linear-gradient(90deg,var(--a),var(--b) 50%,var(--c));
-  -webkit-background-clip:text;background-clip:text;
-}
-.section-title{
-  margin:0;font-size:clamp(34px,4vw,46px);line-height:1.12;font-weight:700;letter-spacing:-.03em;
-}
-.section-lead{margin:14px 0 0;max-width:36em;font-size:15px;line-height:1.65;color:var(--ink-soft)}
-
-/* HOW — three full pets; differ by place / scale / color field, never chopped */
-#how{
-  background:
-    radial-gradient(700px 280px at 50% 0%, rgba(110,168,255,.07), transparent 70%),
-    transparent;
-}
-.how-head{max-width:40em;margin-bottom:8px}
-.steps{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:20px;margin-top:36px;align-items:stretch;
-}
-.step{
-  display:flex;flex-direction:column;
-  border-radius:var(--radius-card);
-  border:1px solid var(--line);
-  background:var(--surface);
-  overflow:hidden;min-height:100%;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
-}
-.step-portrait{
-  position:relative;flex:0 0 auto;
-  display:flex;
-  border-bottom:1px solid var(--line);
-  overflow:hidden;
-  padding:28px 28px 20px;
-}
-.step-portrait .pet{
-  position:relative;z-index:2;object-fit:contain;pointer-events:none;flex:0 0 auto;
-}
-/* quiet large numerals in the portrait — real font-size, never cover face/copy */
-.step-num{
-  position:absolute;z-index:1;
-  font-family:var(--font-display);
-  font-size:112px;font-weight:400;line-height:0.85;letter-spacing:-.04em;
-  border:0;background:none;width:auto;height:auto;padding:0;
-  pointer-events:none;user-select:none;
-  opacity:.16;color:var(--ink);
-}
-.step:nth-child(1) .step-num{color:rgba(110,168,255,.5);opacity:1;top:16px;right:32px}
-.step:nth-child(2) .step-num{color:rgba(176,123,255,.5);opacity:1;top:16px;left:22px}
-.step:nth-child(3) .step-num{color:rgba(255,110,180,.5);opacity:1;top:16px;left:22px}
-/* 1 — blue: large pet left-bottom; numeral top-right */
-.step:nth-child(1) .step-portrait{
-  height:248px;justify-content:flex-start;align-items:flex-end;
-  background:
-    radial-gradient(180px 150px at 28% 78%, rgba(110,168,255,.32), transparent 70%),
-    linear-gradient(155deg,rgba(110,168,255,.34) 0%,rgba(110,168,255,.08) 55%,rgba(18,18,28,.4) 100%);
-}
-.step:nth-child(1) .step-portrait .pet{width:210px;height:210px}
-/* 2 — purple: larger centered pet (not lost on the right); numeral top-left */
-.step:nth-child(2) .step-portrait{
-  height:264px;justify-content:center;align-items:flex-end;
-  background:
-    radial-gradient(190px 160px at 52% 70%, rgba(176,123,255,.34), transparent 70%),
-    linear-gradient(205deg,rgba(176,123,255,.34) 0%,rgba(120,70,180,.1) 52%,rgba(18,18,28,.42) 100%);
-}
-.step:nth-child(2) .step-portrait .pet{width:228px;height:228px}
-/* 3 — pink: largest centered pet; numeral top-left */
-.step:nth-child(3) .step-portrait{
-  height:280px;justify-content:center;align-items:flex-end;
-  background:
-    radial-gradient(210px 170px at 50% 68%, rgba(255,110,180,.32), transparent 68%),
-    linear-gradient(180deg,rgba(255,110,180,.32) 0%,rgba(176,123,255,.1) 50%,rgba(18,18,28,.42) 100%);
-}
-.step:nth-child(3) .step-portrait .pet{width:248px;height:248px}
-.step-body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1;position:relative;z-index:1;background:var(--surface)}
-.step h3{margin:0;font-size:17px;line-height:1.35;font-weight:700}
-.step p{margin:0;font-size:14px;line-height:1.65;color:var(--ink-soft);text-wrap:pretty}
-
-/* TRY */
-#try{
-  background:
-    radial-gradient(640px 260px at 18% 0%, rgba(176,123,255,.10), transparent 70%),
-    transparent;
-}
-.try-layout{
-  display:grid;grid-template-columns:minmax(200px,.4fr) minmax(0,1fr);
-  gap:24px 32px;align-items:stretch;margin-top:32px;
-}
-.try-host-panel{
-  border-radius:var(--radius-panel);
-  border:1px solid rgba(176,123,255,.28);
-  background:
-    radial-gradient(circle at 50% 35%, rgba(176,123,255,.22), transparent 60%),
-    linear-gradient(165deg,rgba(110,168,255,.12),rgba(255,110,180,.08) 70%,var(--surface));
-  padding:28px 18px;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
-  min-height:100%;
-}
-.try-host-panel .pet{width:228px;height:228px}
-.examples{display:flex;flex-direction:column;gap:12px}
-.example{
-  border-radius:var(--radius-card);border:1px solid var(--line);
-  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
-  padding:18px 20px;
-  display:flex;flex-direction:column;gap:10px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
-}
-.example .tag{
-  align-self:flex-start;font-size:12px;line-height:1;padding:7px 10px;
-  border-radius:var(--radius-pill);border:1px solid var(--line);
-  background:rgba(255,255,255,.04);color:var(--ink-soft);font-weight:600;
-}
-.example:nth-child(1) .tag{border-color:rgba(110,168,255,.4);color:#d7e6ff;background:rgba(110,168,255,.12)}
-.example:nth-child(2) .tag{border-color:rgba(176,123,255,.4);color:#eadfff;background:rgba(176,123,255,.12)}
-.example:nth-child(3) .tag{border-color:rgba(255,110,180,.4);color:#ffd6ea;background:rgba(255,110,180,.12)}
-.example p{margin:0;font-size:15px;line-height:1.55;color:var(--ink);text-wrap:pretty}
-
-/* RULES — seal panel */
-#rules{
-  background:
-    radial-gradient(620px 240px at 90% 10%, rgba(255,110,180,.09), transparent 70%),
-    transparent;
-}
-.rules-panel{
-  margin-top:32px;
-  display:grid;grid-template-columns:minmax(0,1fr) 260px;
-  gap:0;align-items:stretch;
-  border-radius:var(--radius-panel);border:1px solid rgba(255,110,180,.22);
-  background:
-    linear-gradient(135deg,rgba(255,255,255,.045),rgba(255,255,255,.015)),
-    var(--surface);
-  overflow:hidden;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
-}
-.rules-main{padding:28px 28px 24px;min-width:0}
-.rules-list{margin:8px 0 0}
-.rule-row{
-  display:grid;grid-template-columns:108px minmax(0,1fr);
-  gap:14px 20px;padding:16px 0;border-top:1px solid var(--line);
-}
-.rule-row:last-of-type{border-bottom:1px solid var(--line)}
-.rule-row dt{margin:0;font-size:14px;font-weight:700;line-height:1.5}
-.rule-row dd{margin:0;font-size:14px;line-height:1.65;color:var(--ink-soft);text-wrap:pretty}
-.link-more{
-  display:inline-flex;align-items:center;gap:6px;margin-top:18px;
-  font-size:14px;color:var(--ink);border-bottom:1px solid var(--line-strong);padding-bottom:2px;
-}
-.link-more:hover{border-color:var(--ink)}
-.rules-seal{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:10px;padding:24px 16px;
-  border-left:1px solid rgba(255,110,180,.18);
-  background:
-    radial-gradient(circle at 50% 42%, rgba(255,110,180,.22), transparent 62%),
-    linear-gradient(180deg,rgba(255,110,180,.14),rgba(176,123,255,.08));
-}
-.rules-seal .pet{width:236px;height:236px}
-
-/* FAQ — banner composed around a full pet; no empty shape decorations */
-#faq{
-  background:
-    radial-gradient(620px 240px at 20% 0%, rgba(110,168,255,.07), transparent 70%),
-    transparent;
-}
-.faq-stage{
-  margin-top:32px;
-  display:grid;grid-template-columns:minmax(240px,.42fr) minmax(0,1fr);
-  align-items:stretch;
-  border-radius:var(--radius-panel);border:1px solid rgba(110,168,255,.22);
-  background:var(--surface);overflow:hidden;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
-}
-.faq-rail{
-  display:flex;align-items:center;justify-content:center;
-  min-height:100%;overflow:hidden;
-  border-right:1px solid var(--line);border-bottom:0;
-  padding:36px 28px;
-  background:
-    radial-gradient(ellipse 70% 60% at 50% 55%, rgba(110,168,255,.28), transparent 65%),
-    linear-gradient(180deg,rgba(110,168,255,.16) 0%,rgba(18,18,28,.22) 100%);
-}
-.faq-rail .pet{
-  width:260px;height:260px;margin:0;position:relative;z-index:1;
-}
-.faq{padding:18px 22px 18px;min-width:0;display:flex;flex-direction:column;justify-content:center}
-.faq-item{border-bottom:1px solid var(--line)}
-.faq-item:last-child{border-bottom:0}
-.faq-q{
-  width:100%;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
-  padding:18px 14px;text-align:left;font-size:15px;line-height:1.45;font-weight:550;
-}
-.faq-q .plus{flex:0 0 auto;width:22px;text-align:center;color:var(--ink-mute);font-weight:400}
-.faq-a{padding:0 14px 18px;font-size:14px;line-height:1.65;color:var(--ink-soft);text-wrap:pretty}
-
-/* bottom CTA */
-.bottom-cta{
-  display:grid;grid-template-columns:132px minmax(0,1fr) auto;
-  gap:18px 24px;align-items:center;
-  margin:8px 0 0;padding:28px 30px;
-  border-radius:var(--radius-panel);border:1px solid rgba(176,123,255,.28);
-  background:
-    radial-gradient(420px 180px at 80% 50%, rgba(255,110,180,.18), transparent 70%),
-    linear-gradient(115deg,rgba(110,168,255,.22),rgba(176,123,255,.14) 40%,rgba(255,110,180,.16));
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.08),
-    0 24px 50px rgba(0,0,0,.28);
-}
-.bottom-cta .cta-pet{width:124px;height:124px}
-.bottom-cta h2{
-  margin:0;font-size:clamp(28px,3.4vw,38px);line-height:1.18;font-weight:700;letter-spacing:-.025em;
-}
-.bottom-cta .cta-cluster{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;justify-content:flex-end}
-
-.site-footer{
-  display:flex;align-items:center;justify-content:flex-start;
-  padding:28px 0 48px;margin-top:8px;
-  border-top:1px solid var(--line);
-}
-.footer-lockup{
-  display:inline-flex;align-items:center;gap:12px;
-  padding:0;border:0;background:none;border-radius:0;
-}
-.footer-lockup .pet{width:48px;height:48px;flex:0 0 auto}
-.footer-lockup div{font-size:13px;line-height:1.35;color:var(--ink-mute)}
-.footer-lockup strong{display:block;font-size:14px;font-weight:600;color:var(--ink-soft);margin-bottom:1px}
-
-.modal-backdrop{
-  position:fixed;inset:0;z-index:40;
-  background:rgba(2,2,6,.96);
-  display:flex;align-items:center;justify-content:center;padding:24px;
-}
-.modal{
-  width:min(560px,100%);max-height:min(80vh,720px);overflow:auto;
-  background:linear-gradient(180deg,#1c1c2c,#13131f);
-  border:1px solid var(--line-strong);border-radius:var(--radius-panel);
-  padding:20px 22px 18px;box-shadow:0 28px 70px rgba(0,0,0,.65);
-}
-.modal header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
-.modal-title{display:flex;align-items:center;gap:10px}
-.modal-title .pet{width:48px;height:48px}
-.modal h2{margin:0;font-size:20px;font-weight:700}
-.modal .close{
-  width:32px;height:32px;border-radius:999px;border:1px solid var(--line);
-  font-size:20px;line-height:1;color:var(--ink-soft);background:rgba(255,255,255,.03);
-}
-.modal .close:hover{background:rgba(255,255,255,.08)}
-.modal .full-rule{padding:14px 0;border-top:1px solid var(--line)}
-.modal .full-rule h3{margin:0 0 6px;font-size:14px;font-weight:700}
-.modal .full-rule p{margin:0;font-size:14px;line-height:1.65;color:var(--ink-soft)}
-
-@media (max-width:900px){
-  .hero{grid-template-columns:1fr;gap:22px;padding:22px 0 52px}
-  .hero-visual{order:-1;min-height:0}
-  .pet-stage{width:min(92vw,400px)}
-  .steps{grid-template-columns:1fr;gap:16px}
-  .step-portrait{padding:24px 24px 16px}
-  .step-num{font-size:104px}
-  .step:nth-child(1) .step-portrait{height:220px}
-  .step:nth-child(1) .step-portrait .pet{width:188px;height:188px}
-  .step:nth-child(2) .step-portrait{height:232px}
-  .step:nth-child(2) .step-portrait .pet{width:204px;height:204px}
-  .step:nth-child(3) .step-portrait{height:248px}
-  .step:nth-child(3) .step-portrait .pet{width:220px;height:220px}
-  .try-layout{grid-template-columns:1fr;gap:16px}
-  .try-host-panel{flex-direction:row;justify-content:center;padding:20px;min-height:0}
-  .try-host-panel .pet{width:168px;height:168px}
-  .rules-panel{grid-template-columns:1fr}
-  .rules-seal{border-left:0;border-top:1px solid rgba(255,110,180,.18);flex-direction:row;justify-content:center;padding:20px}
-  .rules-seal .pet{width:196px;height:196px}
-  .rule-row{grid-template-columns:1fr;gap:6px;padding:14px 0}
-  .faq-stage{grid-template-columns:1fr}
-  .faq-rail{
-    border-right:0;border-bottom:1px solid var(--line);
-    height:268px;min-height:0;padding:20px 16px 14px;
-    align-items:flex-end;justify-content:center;
-  }
-  .faq-rail .pet{width:248px;height:248px;margin:0 0 2px}
-  .bottom-cta{grid-template-columns:100px 1fr;padding:22px 18px}
-  .bottom-cta .cta-cluster{grid-column:1 / -1;justify-content:flex-start}
-  .bottom-cta .cta-pet{width:96px;height:96px}
-}
-@media (max-width:480px){
-  :root{--pad:18px}
-  .site-header{padding-top:14px}
-  .nav a:not(.ext){display:none}
-  .price{font-size:88px}
-  .title{font-size:32px}
-  .lead{font-size:15px}
-  .cta-row{flex-direction:column;align-items:flex-start}
-  .btn-primary,.btn-secondary{width:100%}
-  .logged-panel .row{flex-direction:column;gap:4px}
-  .logged-panel .row strong{text-align:left}
-  .block{padding:64px 0}
-  .rules-main{padding:22px 18px 18px}
-  .bottom-cta{grid-template-columns:1fr}
-  .site-footer{padding-bottom:40px}
-  .footer-lockup .pet{width:40px;height:40px}
-  .step-num{font-size:100px}
-  .step:nth-child(1) .step-portrait{height:236px}
-  .step:nth-child(1) .step-portrait .pet{width:208px;height:208px}
-  .step:nth-child(2) .step-portrait{height:248px}
-  .step:nth-child(2) .step-portrait .pet{width:220px;height:220px}
-  .step:nth-child(3) .step-portrait{height:264px}
-  .step:nth-child(3) .step-portrait .pet{width:236px;height:236px}
-  .faq-rail{height:248px}
-  .faq-rail .pet{width:228px;height:228px;margin:0 0 2px}
-}
-</style>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<link rel="stylesheet" href="./styles.css?v=49" />
 </head>
 <body>
+<div class="galaxy" id="galaxy" aria-hidden="true">
+  <canvas id="galaxyCanvas"></canvas>
+  
+  
+  
+  
+  
+  
+  
+  <div class="dust"></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
 <div class="page" x-data="campaign()" :class="{ 'is-modal': openRules }" x-cloak>
+  <div class="ribbon-layer" id="ribbonLayer" aria-hidden="true">
+    <svg id="ribbonSvg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#5eb0ff">
+            <animate attributeName="stop-color" values="#5eb0ff;#a66bff;#ff6ec7;#5eb0ff" dur="8s" repeatCount="indefinite"/>
+          </stop>
+          <stop offset="50%" stop-color="#a66bff">
+            <animate attributeName="stop-color" values="#a66bff;#ff6ec7;#5eb0ff;#a66bff" dur="8s" repeatCount="indefinite"/>
+          </stop>
+          <stop offset="100%" stop-color="#ff6ec7">
+            <animate attributeName="stop-color" values="#ff6ec7;#5eb0ff;#a66bff;#ff6ec7" dur="8s" repeatCount="indefinite"/>
+          </stop>
+        </linearGradient>
+        <linearGradient id="ribbonGradCore" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#dff1ff" stop-opacity=".9"/>
+          <stop offset="45%" stop-color="#e8d6ff" stop-opacity=".85"/>
+          <stop offset="100%" stop-color="#ffd6ef" stop-opacity=".9"/>
+        </linearGradient>
+        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="1.5" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <g id="halftone"></g>
+      <path id="ribbonPath" class="ribbon-stroke" d="" pathLength="1000"/>
+      <path id="ribbonCore" class="ribbon-core" d="" pathLength="1000"/>
+    </svg>
+  </div>
+
+  <div class="guide" id="guidePet" aria-hidden="true">
+    <div class="orb"></div>
+    <video class="face" id="guideVideo" muted playsinline loop autoplay poster="./assets/pet-idle.png">
+      <source src="./assets/pet-idle.webm" type="video/webm" />
+    </video>
+    <img class="face" id="guideStill" src="./assets/pet-idle.png" alt="" hidden />
+  </div>
+
   <div class="wrap">
     <header class="site-header">
       <a class="brand" href="#top" aria-label="Donut">
-        <span class="brand-mark" aria-hidden="true">
-          <img class="pet" src="./assets/pet-idle.png" alt="" width="40" height="40" />
-        </span>
+        <span class="brand-mark" aria-hidden="true"></span>
         <span>Donut</span>
       </a>
       <nav class="nav">
@@ -491,7 +82,7 @@ img,video{display:block;max-width:100%}
     </header>
 
     <main id="top">
-      <section class="hero">
+      <section class="hero" id="hero">
         <div class="hero-copy">
           <p class="eyebrow">新用户限时专享 · 2027/1/8 — 1/22 · 北京时间</p>
           <div class="price">$1</div>
@@ -526,130 +117,126 @@ img,video{display:block;max-width:100%}
           </template>
         </div>
 
-        <div class="hero-visual" aria-label="D0 桌面宠物">
-          <div class="pet-stage">
-            <img class="pet-still" src="./assets/pet-idle.png" alt="D0 桌面宠物" width="420" height="420" />
-          </div>
+        <div class="hero-stage" aria-label="D0 桌面宠物">
+          <div class="stage-glow"></div>
+          <div class="stage-ring"></div>
+          <div class="stage-pedestal"></div>
+          <div class="stage-slot" id="slotHero" data-slot="hero"></div>
         </div>
       </section>
 
-      <section class="block" id="how">
-        <div class="how-head">
+      <!-- HOW: zigzag staircase, not 3 cards -->
+      <section class="block block-how" id="how">
+        <div class="how-intro">
           <p class="section-kicker">参加方式</p>
           <h2 class="section-title">如何参加</h2>
           <p class="section-lead">三步完成：登录看资格，转入自己的钱包，再另付 1 美元开通。</p>
         </div>
-        <div class="steps">
-          <article class="step">
-            <div class="step-portrait" aria-hidden="true">
-              <span class="step-num">1</span>
-              <img class="pet" src="./assets/pet-idle.png" alt="" width="210" height="210" />
-            </div>
-            <div class="step-body">
+        <div class="stair" id="steps">
+          <article class="stair-step s1" data-step="0">
+            <div class="stair-num" aria-hidden="true">01</div>
+            <div class="stair-body">
               <h3>注册或登录 Donut</h3>
               <p>先登录查看能否参加和下单截止时间。</p>
             </div>
+            <div class="slot" id="slotHow1" data-slot="how1"></div>
           </article>
-          <article class="step">
-            <div class="step-portrait" aria-hidden="true">
-              <span class="step-num">2</span>
-              <img class="pet" src="./assets/pet-idle.png" alt="" width="228" height="228" />
-            </div>
-            <div class="step-body">
+          <article class="stair-step s2" data-step="1">
+            <div class="stair-num" aria-hidden="true">02</div>
+            <div class="stair-body">
               <h3>转入自己的钱包</h3>
               <p>从外部转入，单笔实际到账至少 5 USDC 或 5 USDT，网络费另算。到账和下单都要在下单截止时间前完成。</p>
             </div>
+            <div class="slot" id="slotHow2" data-slot="how2"></div>
           </article>
-          <article class="step">
-            <div class="step-portrait" aria-hidden="true">
-              <span class="step-num">3</span>
-              <img class="pet" src="./assets/pet-idle.png" alt="" width="248" height="248" />
-            </div>
-            <div class="step-body">
+          <article class="stair-step s3" data-step="2">
+            <div class="stair-num" aria-hidden="true">03</div>
+            <div class="stair-body">
               <h3>另付 1 美元</h3>
               <p>在 Infini 用加密货币付款，付款确认后开通 D0。</p>
             </div>
+            <div class="slot" id="slotHow3" data-slot="how3"></div>
           </article>
         </div>
       </section>
 
-      <section class="block" id="try">
-        <p class="section-kicker">开通之后</p>
-        <h2 class="section-title">试试这样问 D0</h2>
-        <p class="section-lead">行情、提醒、简报——用真实交易场景试一轮。</p>
-        <div class="try-layout">
-          <aside class="try-host-panel" aria-hidden="true">
-            <img class="pet" src="./assets/pet-idle.png" alt="" width="168" height="168" />
-          </aside>
-          <div class="examples">
-            <article class="example">
-              <span class="tag">行情研究</span>
-              <p>过去 24 小时，哪些消息影响了 BTC 的价格？</p>
-            </article>
-            <article class="example">
-              <span class="tag">价格提醒</span>
-              <p>如果 ETH 一小时内下跌 3%，提醒我。</p>
-            </article>
-            <article class="example">
-              <span class="tag">每日简报</span>
-              <p>每天早上 9 点，发我一份 BTC 和 ETH 的隔夜简报。</p>
-            </article>
-          </div>
+      <!-- TRY: floating constellation bubbles, not list rows -->
+      <section class="block block-try" id="try">
+        <div class="try-head">
+          <p class="section-kicker">开通之后</p>
+          <h2 class="section-title">试试这样问 D0</h2>
+          <p class="section-lead">行情、提醒、简报——用真实交易场景试一轮。</p>
+        </div>
+        <div id="slotTry" data-slot="try" class="slot-anchor slot-try"></div>
+        <div class="orbit" id="tryList">
+          <article class="bubble b1">
+            <span class="tag">行情研究</span>
+            <p>过去 24 小时，哪些消息影响了 BTC 的价格？</p>
+          </article>
+          <article class="bubble b2">
+            <span class="tag">价格提醒</span>
+            <p>如果 ETH 一小时内下跌 3%，提醒我。</p>
+          </article>
+          <article class="bubble b3">
+            <span class="tag">每日简报</span>
+            <p>每天早上 9 点，发我一份 BTC 和 ETH 的隔夜简报。</p>
+          </article>
         </div>
       </section>
 
-      <section class="block" id="rules">
-        <p class="section-kicker">规则摘要</p>
-        <h2 class="section-title">活动规则</h2>
-        <div class="rules-panel">
-          <div class="rules-main">
-            <dl class="rules-list">
-              <div class="rule-row">
-                <dt>谁能参加</dt>
-                <dd>报名期间注册的新用户。持有 Pro、曾付费或用过 7 天试用的账号除外。</dd>
-              </div>
-              <div class="rule-row">
-                <dt>有效入金</dt>
-                <dd>从外部钱包或交易所转入，单笔到账至少 5 USDC 或 5 USDT，多笔不合并。</dd>
-              </div>
-              <div class="rule-row">
-                <dt>数量有限</dt>
-                <dd>入金后也可能售罄。售罄时入金仍在你的钱包里，不扣会员费。</dd>
-              </div>
-            </dl>
-            <button class="link-more" type="button" @click="openRules = true">查看完整规则
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.5 2.5h5v5M9.2 2.8 2.8 9.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-            </button>
-          </div>
-          <aside class="rules-seal" aria-hidden="true">
-            <img class="pet" src="./assets/pet-idle.png" alt="" width="148" height="148" />
-          </aside>
+      <!-- RULES: giant keyword pillars, not dt/dd rows -->
+      <section class="block block-rules" id="rules">
+        <div class="rules-head">
+          <p class="section-kicker">规则摘要</p>
+          <h2 class="section-title">活动规则</h2>
+        </div>
+        <div id="slotRules" data-slot="rules" class="slot-anchor slot-rules"></div>
+        <div class="rule-stack">
+          <article class="rule-line r1">
+            <h3>谁能参加</h3>
+            <p>报名期间注册的新用户。持有 Pro、曾付费或用过 7 天试用的账号除外。</p>
+          </article>
+          <article class="rule-line r2">
+            <h3>有效入金</h3>
+            <p>从外部钱包或交易所转入，单笔到账至少 5 USDC 或 5 USDT，多笔不合并。</p>
+          </article>
+          <article class="rule-line r3">
+            <h3>数量有限</h3>
+            <p>入金后也可能售罄。售罄时入金仍在你的钱包里，不扣会员费。</p>
+          </article>
+        </div>
+        <button class="link-more" type="button" @click="openRules = true">查看完整规则
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4 2.5h5.5V8M9.3 2.7 2.7 9.3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </button>
+      </section>
+
+      <!-- FAQ: oversized numbered cascade -->
+      <section class="block block-faq" id="faq">
+        <div class="faq-head">
+          <p class="section-kicker">答疑</p>
+          <h2 class="section-title">常见问题</h2>
+        </div>
+        <div id="slotFaq" data-slot="faq" class="slot-anchor slot-faq"></div>
+        <div class="cascade">
+          <template x-for="(item, i) in faq" :key="i">
+            <div class="cascade-item" :class="'c' + (i+1)" :data-open="openFaq === i">
+              <button class="cascade-q" type="button" @click="openFaq = openFaq === i ? -1 : i" :aria-expanded="openFaq === i">
+                <span class="cascade-idx" x-text="String(i+1).padStart(2,'0')"></span>
+                <span class="cascade-text" x-text="item[0]"></span>
+                <span class="plus" aria-hidden="true" x-text="openFaq === i ? '−' : '+'"></span>
+              </button>
+              <div class="cascade-a" x-show="openFaq === i" x-cloak x-text="item[1]"></div>
+            </div>
+          </template>
         </div>
       </section>
 
-      <section class="block" id="faq">
-        <p class="section-kicker">答疑</p>
-        <h2 class="section-title">常见问题</h2>
-        <div class="faq-stage">
-          <div class="faq-rail" aria-hidden="true">
-            <img class="pet" src="./assets/pet-idle.png" alt="" width="260" height="260" />
-          </div>
-          <div class="faq">
-            <template x-for="(item, i) in faq" :key="i">
-              <div class="faq-item">
-                <button class="faq-q" type="button" @click="openFaq = openFaq === i ? -1 : i" :aria-expanded="openFaq === i">
-                  <span x-text="item[0]"></span>
-                  <span class="plus" x-text="openFaq === i ? '–' : '+'"></span>
-                </button>
-                <div class="faq-a" x-show="openFaq === i" x-cloak x-text="item[1]"></div>
-              </div>
-            </template>
-          </div>
-        </div>
-      </section>
-
-      <section class="bottom-cta" aria-label="再次参加">
-        <img class="pet cta-pet" src="./assets/pet-idle.png" alt="" width="112" height="112" aria-hidden="true" />
+      <!-- CTA: cosmic portal destination, not banner card -->
+      <section class="portal" id="cta" aria-label="再次参加">
+        <div class="portal-glow" aria-hidden="true"></div>
+        <div class="portal-ring" aria-hidden="true"></div>
+        <div class="arrive-slot" id="slotCta" data-slot="cta"></div>
+        <p class="portal-ghost" aria-hidden="true">$1</p>
         <h2>1 美元用 D0 一个月</h2>
         <div class="cta-cluster">
           <a class="btn-primary" href="#top">立即参加
@@ -662,7 +249,7 @@ img,video{display:block;max-width:100%}
 
     <footer class="site-footer">
       <div class="footer-lockup">
-        <img class="pet" src="./assets/pet-idle.png" alt="" width="48" height="48" aria-hidden="true" />
+        <span class="mini" aria-hidden="true"></span>
         <div>
           <strong>Donut</strong>
           1 美元用 D0 一个月
@@ -675,7 +262,6 @@ img,video{display:block;max-width:100%}
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rules-title">
       <header>
         <div class="modal-title">
-          <img class="pet" src="./assets/pet-idle.png" alt="" width="44" height="44" aria-hidden="true" />
           <h2 id="rules-title">完整活动规则</h2>
         </div>
         <button class="close" type="button" aria-label="关闭" @click="openRules = false">×</button>
@@ -689,33 +275,6 @@ img,video{display:block;max-width:100%}
     </div>
   </div>
 </div>
-
-<script defer src="./vendor/alpine.min.js"></script>
-<script>
-function campaign(){
-  const params = new URLSearchParams(location.search);
-  const initial = params.get('state') === 'eligible' ? 'eligible' : 'guest';
-  return {
-    state: initial,
-    openRules: false,
-    openFaq: -1,
-    faq: [
-      ["报名最后一天注册，还有完整的 72 小时吗？","有。北京时间 1 月 21 日 23:30 注册，截止时间是 1 月 24 日 23:30。"],
-      ["已经有 D0 会员，还能参加吗？","可以。会员还剩 10 天时，从原到期时间起再加 30 天；已到期的，从开通时起算 30 天。持有 Pro 不能参加。"],
-      ["付款后没有开通怎么办？","请用同一账号回到活动页查看原订单。显示「订单需处理」时，凭订单号联系支持，不要重新付款。"],
-      ["到期后会自动扣费吗？","不会。活动会员只收一次费用，每个账号限购一次。购买后不能再领取试用权益。"]
-    ],
-    fullRules: [
-      ["参加资格","仅限北京时间 2027/1/8 00:00 至 1/22 00:00 注册的新用户，每个账号限一次。持有 Pro、曾付费订阅或用过 7 天试用的账号不能参加。"],
-      ["有效入金","从外部钱包或交易所转入你的 Donut 钱包，单笔到账至少 5 USDC 或 5 USDT，多笔不合并。Donut 账号之间的转账不计入。转账可能产生网络费。"],
-      ["名额","数量有限，入金后也可能售罄；售罄时入金仍在你的钱包里，不扣会员费。"],
-      ["下单截止","注册后 72 小时内完成入金和下单，最晚北京时间 2027/1/25 00:00。"],
-      ["付款与开通","在 Infini 用加密货币另付 1 美元，付款确认后开通 30 天 D0 会员。"],
-      ["已有会员与到期","已有 D0 会员的，从原到期时间起再加 30 天；已到期的，从开通时起算。购买后不能再领取试用。到期不自动续费。"]
-    ]
-  }
-}
-</script>
-<style>[x-cloak]{display:none !important}</style>
+<script src="./campaign.js?v=49"></script>
 </body>
 </html>
