@@ -965,19 +965,25 @@
   });
 
 
-  /* ---- v68 opening intro: 3D curtain video ---- */
+  /* ---- v69 opening intro: 2.65s 3D mist video, pixel-locked handoff ---- */
   var introStage = document.getElementById("introStage");
   var introVideo = document.getElementById("introVideo");
   var introSkipBtn = document.getElementById("introSkip");
   var introDone = false;
   var introFallback = 0;
+  var introRaf = 0;
 
-  function finishIntro(immediate) {
+  function finishIntro(immediate, instantReveal) {
     if (introDone) return;
     introDone = true;
     if (introFallback) clearTimeout(introFallback);
-    document.body.classList.remove("is-intro");
-    document.body.classList.add("is-revealing");
+    if (introRaf) cancelAnimationFrame(introRaf);
+    var b = document.body;
+    if (instantReveal) b.classList.add("intro-instant");
+    b.classList.remove("is-intro");
+    b.classList.remove("is-intro-active");
+    b.classList.remove("is-revealing");
+    b.classList.add("is-hero-revealed");
     setPetClip(0, { instant: true });
     if (introStage) {
       if (immediate) {
@@ -993,40 +999,133 @@
         introStage.style.display = "none";
         if (introStage.parentNode) introStage.parentNode.removeChild(introStage);
       }
-    }, immediate ? 0 : 700);
-    setTimeout(function () { document.body.classList.remove("is-revealing"); }, 650);
+    }, immediate ? 0 : 550);
+    setTimeout(function () {
+      b.classList.add("hero-reveal-done");
+      b.classList.remove("intro-instant");
+    }, instantReveal ? 60 : 1300);
   }
-  function skipIntro(immediate) { finishIntro(immediate); }
+  function skipIntro(immediate) { finishIntro(true, true); }
+
+  function watchIntroTime() {
+    if (introDone || !introVideo) return;
+    var d = introVideo.duration;
+    if (d && isFinite(d) && introVideo.currentTime >= d - 0.45) { finishIntro(false, false); return; }
+    introRaf = requestAnimationFrame(watchIntroTime);
+  }
 
   function runIntro() {
-    if (!introStage || !introVideo || reduceMotion) { finishIntro(true); return; }
+    if (!introStage || !introVideo || reduceMotion) { finishIntro(true, true); return; }
+    document.body.classList.add("is-intro-active");
     introVideo.addEventListener("timeupdate", function () {
-      if (introVideo.duration && introVideo.currentTime >= introVideo.duration - 0.55) finishIntro(false);
+      if (introVideo.duration && introVideo.currentTime >= introVideo.duration - 0.45) finishIntro(false, false);
     });
-    introVideo.addEventListener("ended", function () { finishIntro(false); });
-    introVideo.addEventListener("error", function () { finishIntro(false); });
+    introVideo.addEventListener("ended", function () { finishIntro(false, false); });
+    introVideo.addEventListener("error", function () { finishIntro(false, false); });
     var src = introVideo.querySelector("source");
-    if (src) src.addEventListener("error", function () { finishIntro(false); });
-    if (introSkipBtn) introSkipBtn.addEventListener("click", function (e) { e.stopPropagation(); finishIntro(false); });
-    introStage.addEventListener("click", function () { finishIntro(false); });
-    introStage.addEventListener("touchmove", function () { finishIntro(false); }, { passive: true });
-    window.addEventListener("wheel", function () { finishIntro(false); }, { passive: true });
+    if (src) src.addEventListener("error", function () { finishIntro(false, false); });
+    if (introSkipBtn) introSkipBtn.addEventListener("click", function (e) { e.stopPropagation(); finishIntro(true, true); });
+    introStage.addEventListener("click", function () { finishIntro(true, true); });
+    introStage.addEventListener("touchmove", function () { finishIntro(true, true); }, { passive: true });
+    window.addEventListener("wheel", function () { if (!introDone) finishIntro(true, true); }, { passive: true });
     window.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" || e.key === " " || e.key === "Spacebar" || e.code === "Space") finishIntro(false);
+      if (!introDone && (e.key === "Escape" || e.key === " " || e.key === "Spacebar" || e.code === "Space")) finishIntro(true, true);
     });
-    introFallback = setTimeout(function () { finishIntro(false); }, 6200);
+    introFallback = setTimeout(function () { finishIntro(false, false); }, 3800);
+    introRaf = requestAnimationFrame(watchIntroTime);
     try {
       var p = introVideo.play();
-      if (p && p.catch) p.catch(function () { finishIntro(false); });
+      if (p && p.catch) p.catch(function () { finishIntro(false, false); });
     } catch (e) {
-      finishIntro(false);
+      finishIntro(false, false);
     }
   }
 
   var noIntro = /(?:\?|&)(?:nointro|freeze)=/i.test(location.search) || reduceMotion;
-  if (noIntro) finishIntro(true);
+  if (noIntro) finishIntro(true, true);
   else runIntro();
 
+  /* ---- v69 background music ---- */
+  (function () {
+    var audio = document.getElementById("bgmAudio");
+    var btn = document.getElementById("bgmToggle");
+    if (!audio || !btn) return;
+    var TARGET = 0.30;
+    var KEY = "d0_bgm_muted";
+    var fadeRaf = 0;
+    var playing = false;
+    var userMuted = false;
+    try { userMuted = sessionStorage.getItem(KEY) === "1"; } catch (e) {}
+    var unlockEvents = ["pointerdown", "click", "touchstart", "wheel", "keydown"];
+
+    function setUI(on) {
+      btn.classList.toggle("is-playing", !!on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    function fadeTo(to, ms, done) {
+      if (fadeRaf) cancelAnimationFrame(fadeRaf);
+      var from = audio.volume;
+      var t0 = performance.now();
+      function step(now) {
+        var k = Math.min(1, (now - t0) / ms);
+        var e = 1 - Math.pow(1 - k, 2);
+        audio.volume = Math.max(0, Math.min(1, from + (to - from) * e));
+        if (k < 1) fadeRaf = requestAnimationFrame(step);
+        else { fadeRaf = 0; if (done) done(); }
+      }
+      fadeRaf = requestAnimationFrame(step);
+    }
+    function removeUnlock() {
+      unlockEvents.forEach(function (ev) { window.removeEventListener(ev, onGesture, true); });
+    }
+    function onGesture(e) {
+      if (e && e.target && btn.contains(e.target)) return;
+      removeUnlock();
+      if (!userMuted && !playing) startPlay();
+    }
+    function armUnlock() {
+      unlockEvents.forEach(function (ev) { window.addEventListener(ev, onGesture, { capture: true, passive: true }); });
+    }
+    function startPlay() {
+      var p;
+      try { audio.volume = 0; p = audio.play(); } catch (e) { armUnlock(); return; }
+      if (p && p.then) {
+        p.then(function () {
+          playing = true;
+          removeUnlock();
+          setUI(true);
+          fadeTo(TARGET, 1200);
+        }).catch(function () {
+          playing = false;
+          setUI(false);
+          if (!userMuted) armUnlock();
+        });
+      } else {
+        playing = true; setUI(true); fadeTo(TARGET, 1200);
+      }
+    }
+    function stopPlay() {
+      playing = false;
+      setUI(false);
+      fadeTo(0, 280, function () { try { audio.pause(); } catch (e) {} });
+    }
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (playing) {
+        userMuted = true;
+        try { sessionStorage.setItem(KEY, "1"); } catch (err) {}
+        removeUnlock();
+        stopPlay();
+      } else {
+        userMuted = false;
+        try { sessionStorage.setItem(KEY, "0"); } catch (err) {}
+        removeUnlock();
+        startPlay();
+      }
+    });
+    setUI(false);
+    if (!userMuted && !reduceMotion) startPlay();
+  })();
 
   window.__v11 = {
     freezePet: freezePet,
