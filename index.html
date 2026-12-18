@@ -1,295 +1,366 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>1 美元用 D0 一个月</title>
-<meta name="description" content="新用户限时专享：外部单笔转入 ≥5U（不会扣除，可随时转出），1 美元会员费另付，付款确认后开通 D0 一个月。" />
-<link rel="preload" as="font" type="font/ttf" href="./assets/TimelessTextVF.ttf?v=79" crossorigin />
-<link rel="preload" as="font" type="font/woff2" href="./assets/Geist-Variable.woff2?v=79" crossorigin />
-<link rel="preload" as="image" href="assets/intro-poster.jpg?v=79" />
-<link rel="icon" href="./assets/d0-logomark-white.svg?v=79" type="image/svg+xml" />
-<link rel="stylesheet" href="./styles.css?v=79" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>$1 用 D0 一个月 · THE $1 D0 PASS</title>
+  <meta name="description" content="新用户限时专享：往自己的 Donut 钱包单笔转入 ≥5 USDC 或 USDT（不会扣除，可随时转出），再另付 $1 开通 30 天正式 D0 会员。" />
+  <link rel="preload" as="font" type="font/ttf" href="./assets/TimelessTextVF.ttf?v=80" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="./assets/Geist-Variable.woff2?v=80" crossorigin />
+  <link rel="icon" href="./assets/d0-logomark-white.svg?v=80" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css?v=80" />
 </head>
-<body class="is-hero is-intro is-intro-active">
+<body class="view-intro">
+  <!-- Subtle architectural backdrop: obsidian canvas + fine technical grid + ambient vignette -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
 
-  <!-- v77 opening: starry violet-amethyst cosmos matching Screen 01 + assistant Donut intro -->
-  <div class="intro-stage" id="introStage" aria-hidden="true">
-    <video id="introVideo" class="intro-video" muted playsinline webkit-playsinline autoplay preload="auto" poster="assets/intro-poster.jpg?v=79"><source src="assets/intro-3d.mp4?v=79" type="video/mp4"></video>
-    <button type="button" class="intro-skip" id="introSkip">跳过</button>
-  </div>
-  <canvas id="nebula" class="layer-nebula" aria-hidden="true"></canvas>
-  <canvas id="stars" class="layer-stars" aria-hidden="true"></canvas>
-  <canvas id="trail" class="layer-trail" aria-hidden="true"></canvas>
-  <div class="layer-grain" aria-hidden="true"></div>
-  <div class="layer-halftone" aria-hidden="true"></div>
-  <div class="layer-vignette" aria-hidden="true"></div>
-
-  <!-- Observatory crop marks -->
-  <div class="cropmarks" aria-hidden="true">
-    <span class="cm cm-tl">+</span><span class="cm cm-tr">+</span>
-    <span class="cm cm-bl">+</span><span class="cm cm-br">+</span>
-    <span class="cm-bar cm-bar-t"></span><span class="cm-bar cm-bar-b"></span>
-    <span class="cm-bar cm-bar-l"></span><span class="cm-bar cm-bar-r"></span>
-  </div>
-
-  <!-- Vertical barcode strip -->
-  <div class="barcode" aria-hidden="true">|||| ||| || |||| ||| ||||</div>
-
-  <header class="topbar">
-    <a class="brand" href="#hero" aria-label="D0">
-      <img class="brand-mark" src="./assets/d0-logomark-white.svg?v=79" width="34" height="34" alt="" />
-    </a>
-    <a class="top-cta" id="topCta" href="#how">立即参加</a>
+  <!-- Top Navigation -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#hero" data-act="public" aria-label="D0 $1 Pass 首页">
+        <img class="brand-mark" src="./assets/d0-logomark-white.svg?v=80" width="28" height="28" alt="" />
+        <span class="brand-name">D0</span>
+        <span class="brand-tag">THE $1 PASS</span>
+      </a>
+      <nav class="topnav" id="topNav" aria-label="页面导航">
+        <a href="#how">如何参加</a>
+        <a href="#try">直接问 D0</a>
+        <a href="#rules">活动规则</a>
+      </nav>
+      <div class="top-actions" id="topActions">
+        <button type="button" class="btn-ghost btn-sm" id="topLookupBtn" data-act="lookup">登录查单</button>
+        <button type="button" class="btn-ivory btn-sm" id="topJoinBtn" data-act="signin">立即参加</button>
+        <button type="button" class="btn-ghost btn-sm is-hidden" id="topBackBtn" data-act="public">返回活动介绍</button>
+      </div>
+    </div>
   </header>
 
-  <!-- Persistent living pet (3 assistant expressions: responding / admiring / mischievous) -->
-  <div class="pet-actor" id="petActor" aria-hidden="true" data-form="0">
-    <div class="pet-halo" id="petHalo"></div>
-    <div class="pet-orbit" id="petOrbit">
-      <span class="orb-ring orb-r1"></span>
-      <span class="orb-ring orb-r2"></span>
-      <span class="orb-sparkle s1">✦</span>
-      <span class="orb-sparkle s2">✸</span>
-      <span class="orb-sparkle s3">✴</span>
-      <span class="orb-q q1">?</span>
-      <span class="orb-q q2">✦</span>
-      <span class="orb-diamond"></span>
+  <!-- ==================== PUBLIC LANDING (未登录首页) ==================== -->
+  <main class="landing" id="landingView">
+
+    <!-- Section 1: Hero -->
+    <section class="section hero-section" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>新用户限时专享 · 北京时间 2027/1/8 00:00 – 1/22 00:00</span>
+          </div>
+          <h1 class="hero-title">
+            <span class="hero-price">$1</span>
+            <span class="hero-sub">用 D0 一个月</span>
+          </h1>
+          <p class="hero-lead">
+            往自己的 Donut 钱包单笔转入 <strong>≥5 USDC 或 USDT</strong>，再另付 <strong>$1</strong> 开通 30 天正式 D0 会员。
+          </p>
+          <div class="hero-cta-row">
+            <button type="button" class="btn-ivory btn-lg" data-act="signin">
+              <span>立即参加</span>
+              <svg class="ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9m0 0L8.75 4.25M12.5 8l-3.75 3.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="btn-outline btn-lg" data-act="lookup">登录查单</button>
+          </div>
+          <ul class="trust-strip" aria-label="核心保障">
+            <li><span class="trust-dot trust-mint" aria-hidden="true"></span>转入的 5U 仍在自己钱包</li>
+            <li><span class="trust-dot" aria-hidden="true"></span>可随时转出</li>
+            <li><span class="trust-dot" aria-hidden="true"></span>注册后 72 小时内下单</li>
+            <li><span class="trust-dot" aria-hidden="true"></span>到期不自动续费</li>
+          </ul>
+        </div>
+
+        <!-- Tactile Centerpiece: THE $1 D0 PASS -->
+        <div class="hero-pass-wrap">
+          <div class="pass-stage" id="heroPassStage">
+            <div class="pass-card" id="heroPassCard" role="img" aria-label="D0 30天正式会员限量通票，$1 一次性付费">
+              <div class="pass-sheen" aria-hidden="true"></div>
+              <!-- Fine SVG Guilloché & Banknote Registration Marks -->
+              <svg class="pass-guilloche" viewBox="0 0 540 340" fill="none" aria-hidden="true">
+                <g opacity="0.16" stroke="url(#goldLine)" stroke-width="0.75">
+                  <ellipse cx="420" cy="170" rx="190" ry="118" />
+                  <ellipse cx="420" cy="170" rx="164" ry="96" />
+                  <ellipse cx="420" cy="170" rx="138" ry="74" />
+                  <ellipse cx="420" cy="170" rx="112" ry="52" />
+                  <path d="M24 238 C 140 190, 260 288, 516 218" />
+                  <path d="M24 248 C 145 202, 265 298, 516 228" />
+                  <path d="M24 258 C 150 214, 270 308, 516 238" />
+                </g>
+                <!-- Registration corners -->
+                <g stroke="#E5CFA3" stroke-opacity="0.45" stroke-width="1">
+                  <path d="M16 26V16H26" />
+                  <path d="M524 26V16H514" />
+                  <path d="M16 314V324H26" />
+                  <path d="M524 314V324H514" />
+                </g>
+                <defs>
+                  <linearGradient id="goldLine" x1="0" y1="0" x2="540" y2="340" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#E5CFA3" />
+                    <stop offset="55%" stop-color="#D4D8E2" />
+                    <stop offset="100%" stop-color="#8B5CF6" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <div class="pass-top">
+                <div class="pass-brand">
+                  <img src="./assets/d0-logomark-white.svg?v=80" width="22" height="22" alt="" />
+                  <span>D0 MEMBER PASS</span>
+                </div>
+                <span class="pass-pill">30 DAYS · FULL ACCESS</span>
+              </div>
+
+              <div class="pass-mid">
+                <div class="pass-amount-row">
+                  <span class="pass-currency">$</span>
+                  <span class="pass-num">1</span>
+                  <div class="pass-amount-meta">
+                    <span class="pass-one-time">ONE-TIME PASS</span>
+                    <span class="pass-cn">30 天正式 D0 会员</span>
+                  </div>
+                </div>
+                <p class="pass-serial">EDITION · 2027/01/08 — 01/22 UTC+8 · LIMITED QUOTA</p>
+              </div>
+
+              <div class="pass-divider"></div>
+
+              <div class="pass-bottom">
+                <div class="pass-specs">
+                  <div class="pass-spec">
+                    <span class="pass-spec-k">钱包入金要求</span>
+                    <span class="pass-spec-v">≥5U 留在本人钱包</span>
+                  </div>
+                  <div class="pass-spec">
+                    <span class="pass-spec-k">付款方式</span>
+                    <span class="pass-spec-v">Infini 加密货币 · 不续费</span>
+                  </div>
+                </div>
+                <!-- Donut mascot strictly as a 44px auxiliary edition charm -->
+                <div class="pass-charm" title="D0 伴随助手">
+                  <img src="./assets/pet-admiring.webp?v=80" width="44" height="44" alt="" decoding="async" />
+                </div>
+              </div>
+            </div>
+            <div class="pass-caption">
+              <span>限量发售 · 售完即止</span>
+              <span>仅限活动期新注册账号</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: 如何参加 · 三步开通 + 资金双通道图解 -->
+    <section class="section how-section" id="how">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">HOW IT WORKS · 01 — 03</p>
+          <h2 class="section-title">三步开通，资金与会员费完全分开</h2>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-item">
+            <span class="step-num">01</span>
+            <h3 class="step-title">注册或登录 Donut</h3>
+            <p class="step-desc">先登录确认新用户资格与个人 72 小时下单截止时间，登录不会产生任何扣款。</p>
+          </li>
+          <li class="step-item">
+            <span class="step-num">02</span>
+            <h3 class="step-title">转入 ≥5U 到自己钱包</h3>
+            <p class="step-desc">从外部钱包或交易所单笔转入，实际到账至少 5 USDC 或 5 USDT（多笔不合并，网络费另算）。</p>
+          </li>
+          <li class="step-item">
+            <span class="step-num">03</span>
+            <h3 class="step-title">Infini 另付 $1 开通 30 天</h3>
+            <p class="step-desc">入金达标后在 Infini 用加密货币一次性支付 $1，付款确认后立即开通 30 天正式 D0。</p>
+          </li>
+        </ol>
+
+        <!-- Two-Track Fund Clarity Strip -->
+        <div class="dual-track" aria-label="资金双通道说明">
+          <div class="track-col track-wallet">
+            <div class="track-head">
+              <span class="track-badge track-badge-mint">你的资产 · 不扣除</span>
+              <span class="track-amount">≥5 USDC / USDT</span>
+            </div>
+            <p class="track-desc">转入你自己的 Donut 钱包，仅用于新资金验证，<strong>不会扣除、可随时转出</strong>。即使售罄或超时，资金仍完好留在钱包内。</p>
+          </div>
+          <div class="track-col track-fee">
+            <div class="track-head">
+              <span class="track-badge track-badge-gold">会员费用 · 一次性</span>
+              <span class="track-amount">$1.00</span>
+            </div>
+            <p class="track-desc">通过 Infini 使用加密货币另行支付，开通 <strong>30 天正式 D0 会员</strong>，到期不自动续费，不会从钱包自动扣款。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: 开通后，直接问 D0 -->
+    <section class="section try-section" id="try">
+      <div class="container">
+        <div class="section-head try-head">
+          <div>
+            <p class="section-kicker">AFTER ACTIVATION · 直接问 D0</p>
+            <h2 class="section-title">开通后，把这些直接交给 D0</h2>
+          </div>
+          <div class="assistant-badge">
+            <img src="./assets/pet-responding.webp?v=80" width="48" height="48" alt="" decoding="async" />
+            <div>
+              <strong>D0 智能研究助手</strong>
+              <span>点击任一示例即可复制提问</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="prompt-list" id="promptList">
+          <div class="prompt-row">
+            <span class="prompt-tag">行情研究</span>
+            <p class="prompt-text">过去 24 小时，哪些消息影响了 BTC？</p>
+            <button type="button" class="btn-copy" data-copy="过去 24 小时，哪些消息影响了 BTC？">复制</button>
+          </div>
+          <div class="prompt-row">
+            <span class="prompt-tag">价格提醒</span>
+            <p class="prompt-text">BTC 一小时跌超 3% 就提醒我，并说明原因。</p>
+            <button type="button" class="btn-copy" data-copy="BTC 一小时跌超 3% 就提醒我，并说明原因。">复制</button>
+          </div>
+          <div class="prompt-row">
+            <span class="prompt-tag">每日简报</span>
+            <p class="prompt-text">每天早 9 点发我 BTC / ETH 隔夜简报。</p>
+            <button type="button" class="btn-copy" data-copy="每天早 9 点发我 BTC / ETH 隔夜简报。">复制</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: 核心规则 + 常见问题 -->
+    <section class="section rules-section" id="rules">
+      <div class="container rules-layout">
+        <div class="rules-col">
+          <p class="section-kicker">RULES · 核心规则</p>
+          <h2 class="section-title">参加前先看清这四条</h2>
+          <dl class="key-rules">
+            <div>
+              <dt>参加资格</dt>
+              <dd>仅限北京时间 2027/1/8 00:00 至 1/22 00:00 期间注册的新用户，每个账号限购一次。持有 Pro、曾付费订阅或用过 7 天试用的账号不能参加。</dd>
+            </div>
+            <div>
+              <dt>有效入金</dt>
+              <dd>须从外部钱包或交易所转入本人 Donut 钱包，单笔实际到账 ≥5 USDC 或 5 USDT，多笔不合并；Donut 账号间互转不计入。</dd>
+            </div>
+            <div>
+              <dt>72 小时窗口</dt>
+              <dd>注册后 72 小时内完成入金并下单（最晚至北京时间 2027/1/25 00:00）。报名截止不截断已注册用户的 72 小时窗口。</dd>
+            </div>
+            <div>
+              <dt>名额与售罄</dt>
+              <dd>限量发售，入金后也可能因名额已满而售罄；售罄时转入资金仍在你的钱包里，不会扣除会员费。</dd>
+            </div>
+          </dl>
+          <div class="rules-links">
+            <button type="button" class="btn-outline btn-sm" data-act="terms">查看完整规则</button>
+            <button type="button" class="btn-link" data-act="transferTerms">哪些转账算入金？</button>
+          </div>
+        </div>
+
+        <div class="faq-col">
+          <p class="section-kicker">FAQ · 常见问题</p>
+          <h2 class="section-title">你可能关心的问题</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>报名最后一天注册，还有完整的 72 小时吗？</summary>
+              <p>有。例如在北京时间 1 月 21 日 23:30 注册，你的个人入金与下单截止时间是 1 月 24 日 23:30（活动最晚收单至 1 月 25 日 00:00）。</p>
+            </details>
+            <details class="faq-item">
+              <summary>转入的 5 USDC / USDT 会被扣掉吗？</summary>
+              <p>不会。转入资金始终留在你自己的 Donut 钱包中，可随时转出。1 美元会员费需在 Infini 另行支付。</p>
+            </details>
+            <details class="faq-item">
+              <summary>付款后没有立刻开通怎么办？</summary>
+              <p>请用同一账号回到活动页查看原订单。若显示「订单需处理」或长时间确认中，请凭订单编号联系支持，不要重新付款。</p>
+            </details>
+            <details class="faq-item">
+              <summary>到期后会自动扣费吗？</summary>
+              <p>不会。本次活动会员只收一次费用，到期不自动续费，每个账号限购一次，购买后不能再领取 7 天试用。</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: 底部 CTA -->
+    <section class="section closing-section">
+      <div class="container">
+        <div class="closing-banner">
+          <div class="closing-left">
+            <p class="section-kicker">THE $1 D0 PASS · 限量发售</p>
+            <h2 class="closing-title">$1 用 D0 一个月</h2>
+            <p class="closing-sub">报名期：北京时间 2027/1/8 00:00 – 1/22 00:00 · 5U 留在本人钱包 · 到期不续费</p>
+          </div>
+          <div class="closing-actions">
+            <button type="button" class="btn-ivory btn-lg" data-act="signin">立即参加 →</button>
+            <button type="button" class="btn-outline btn-lg" data-act="lookup">登录查单</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>D0 · Donut Labs</span>
+        <span>本页为交互演示 · 无真实扣款与链上交易</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== LIVE D0 $1 PASS CONSOLE (登录后 / 查单 / 异常态) ==================== -->
+  <main class="console-view is-hidden" id="consoleView" aria-live="polite">
+    <div class="console-shell">
+      <div class="console-card" id="consoleCard" data-tone="default">
+        <!-- Rendered dynamically by campaign.js -->
+      </div>
     </div>
-    <div class="pet-rig" id="petRig">
-      <img class="pet-clip pet-clip-0 is-active" data-clip="0" src="./assets/pet-responding.webp?v=79" data-src="./assets/pet-responding.webp?v=79" width="384" height="384" alt="" decoding="async" loading="eager" />
-      <img class="pet-clip pet-clip-1" data-clip="1" data-src="./assets/pet-admiring.webp?v=79" width="384" height="384" alt="" decoding="async" />
-      <img class="pet-clip pet-clip-2" data-clip="2" data-src="./assets/pet-mischievous.webp?v=79" width="384" height="384" alt="" decoding="async" />
+  </main>
+
+  <!-- ==================== SINGLE-LAYER MODAL ==================== -->
+  <div class="modal-backdrop is-hidden" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel" id="modalPanel">
+      <div class="modal-head">
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <button type="button" class="modal-close" id="modalClose" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
     </div>
   </div>
 
-  <main class="scroll" id="scrollRoot">
-    <!-- 01 HERO -->
-    <section class="screen screen-hero" id="hero" data-screen="0">
-      <div class="stage">
-        <div class="sparkles" aria-hidden="true"><span>✦</span><span>✸</span><span>✴</span></div>
-        <div class="hero-grid" id="heroIntroView">
-          <div class="hero-top reveal">
-            <div class="hero-eyebrow-pill">
-              <span class="hero-eyebrow-dot" aria-hidden="true"></span>
-              <span>新用户限时 · 北京时间 1/22 00:00 截止</span>
-            </div>
-            <h1 class="hero-title">
-              <span class="price" data-split>$1</span>
-              <span class="hero-zh">用 D0 一个月</span>
-            </h1>
-          </div>
-          <div class="hero-slot" id="heroSlot" aria-hidden="true"></div>
-          <div class="hero-bottom reveal">
-            <p class="lead">转入 <strong>≥5U</strong> 留自己钱包，另付 <strong>$1</strong> 开通</p>
-            <div class="hero-actions">
-              <a class="btn-primary" href="#how">立即参加</a>
-              <button type="button" class="btn-hero-sec" id="heroCheckOrder">登录查单</button>
-            </div>
-            <p class="hero-meta" aria-label="核心保障">
-              <span>不会扣除</span>
-              <span class="hero-meta-sep" aria-hidden="true">·</span>
-              <span>可随时转出</span>
-              <span class="hero-meta-sep" aria-hidden="true">·</span>
-              <span>到期不续费</span>
-            </p>
-          </div>
-        </div>
-
-        <!-- Logged-in / campaign status view (rendered when state !== 'intro') -->
-        <div class="hero-status-layout" id="heroStatusView" hidden>
-          <div class="status-card" id="statusCard" role="region" aria-live="polite" aria-label="活动状态"></div>
-          <div class="status-pet-slot" id="statusPetSlot" aria-hidden="true"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 02 HOW (unlogged-in users only) -->
-    <section class="screen screen-how layout-left" id="how" data-screen="1">
-      <div class="stage">
-        <div class="panel reveal">
-          <h2 class="display">三步开通</h2>
-          <ol class="ladder">
-            <li class="punk-row">
-              <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-              <span class="num">01</span>
-              <div>
-                <strong>登录 Donut</strong>
-                <span>登录后查看本人资格与下单截止时间</span>
-              </div>
-              <button type="button" class="step-guide" data-open-rules>查看资格</button>
-            </li>
-            <li class="punk-row">
-              <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-              <span class="num">02</span>
-              <div>
-                <strong>转入 5U</strong>
-                <span>外部单笔 ≥5 USDC/USDT，不会扣除，可随时转出</span>
-              </div>
-              <button type="button" class="step-guide" data-open-rules>入金说明</button>
-            </li>
-            <li class="punk-row">
-              <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-              <span class="num">03</span>
-              <div>
-                <strong>付 $1 开通</strong>
-                <span>1 美元会员费另付，付款确认后开通</span>
-              </div>
-              <a class="step-guide step-guide-primary" href="#cta">去开通</a>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 TRY -->
-    <section class="screen screen-try layout-right" id="try" data-screen="2">
-      <div class="stage">
-        <div class="panel reveal">
-          <h2 class="display">直接问 D0</h2>
-          <div class="prompts">
-            <button type="button" class="prompt punk-row" data-copy="过去 24 小时，哪些消息影响了 BTC？">
-              <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-              <span class="prompt-q">过去 24 小时，哪些消息影响了 BTC？</span>
-              <span class="prompt-a">复制</span>
-            </button>
-            <button type="button" class="prompt punk-row" data-copy="BTC 一小时跌超 3% 就提醒我，并说明原因。">
-              <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-              <span class="prompt-q">BTC 一小时跌超 3% 就提醒我，并说明原因。</span>
-              <span class="prompt-a">复制</span>
-            </button>
-            <button type="button" class="prompt punk-row" data-copy="每天早 9 点发我 BTC / ETH 隔夜简报。">
-              <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-              <span class="prompt-q">每天早 9 点发我 BTC / ETH 隔夜简报。</span>
-              <span class="prompt-a">复制</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04 RULES -->
-    <section class="screen screen-rules layout-left" id="rules" data-screen="3">
-      <div class="stage">
-        <div class="panel reveal">
-          <h2 class="display">核心规则</h2>
-          <div class="specs">
-            <article class="spec punk-row">
-              <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-              <span class="spec-k">资格</span>
-              <p>活动期新用户（不含 Pro / 曾付费 / 7 天试用）</p>
-            </article>
-            <article class="spec punk-row">
-              <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-              <span class="spec-k">入金</span>
-              <p>外部单笔 ≥5 USDC/USDT，多笔不合并；不会扣除，可随时转出。</p>
-            </article>
-            <article class="spec punk-row">
-              <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-              <span class="spec-k">付款</span>
-              <p>1 美元会员费在 Infini 用加密货币另付，付款确认后开通。</p>
-            </article>
-            <article class="spec punk-row">
-              <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-              <span class="spec-k">名额</span>
-              <p>限量发售，售罄不扣费，入金仍在本人钱包。</p>
-            </article>
-          </div>
-          <button type="button" class="linkish" id="openRules">完整规则</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05 FAQ -->
-    <section class="screen screen-faq layout-right" id="faq" data-screen="4">
-      <div class="stage">
-        <div class="panel reveal">
-          <h2 class="display">常见问题</h2>
-          <div class="faq-list" id="faqList"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 06 CTA -->
-    <section class="screen screen-cta" id="cta" data-screen="5">
-      <div class="stage">
-        <div class="sparkles" aria-hidden="true"><span>✦</span><span>✸</span><span>✴</span></div>
-        <div class="finale">
-          <div class="finale-top reveal">
-            <p class="finale-price">$1</p>
-            <h2 class="finale-title">开启你的 D0</h2>
-          </div>
-          <div class="cta-slot" id="ctaSlot" aria-hidden="true"></div>
-          <div class="finale-bottom reveal">
-            <a class="btn-primary btn-finale" id="finaleCta" href="#how">立即参加</a>
-            <p class="micro">北京时间 1/22 00:00 报名截止 · 到期不续费</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <nav class="rail" id="chapterRail" aria-label="章节">
-    <div class="rail-track"><div class="rail-fill" id="railFill"></div></div>
-    <a href="#hero" data-nav-id="hero" data-nav="0"><span>01</span></a>
-    <a href="#how" data-nav-id="how" data-nav="1"><span>02</span></a>
-    <a href="#try" data-nav-id="try" data-nav="2"><span>03</span></a>
-    <a href="#rules" data-nav-id="rules" data-nav="3"><span>04</span></a>
-    <a href="#faq" data-nav-id="faq" data-nav="4"><span>05</span></a>
-    <a href="#cta" data-nav-id="cta" data-nav="5"><span>06</span></a>
-  </nav>
-
-  <!-- Embedded State Preview Switcher (PRODUCT-6134) -->
-  <div class="state-switcher" id="stateSwitcher">
-    <div class="state-drawer" id="stateDrawer" hidden role="dialog" aria-label="状态预览切换器">
-      <div class="state-drawer-head">
-        <span class="state-drawer-title">状态预览 · 7 态</span>
-        <button type="button" class="state-drawer-close" id="stateDrawerClose" aria-label="收起">收起</button>
-      </div>
-      <div class="state-drawer-toggles" id="stateToggles">
-        <label class="state-toggle">
-          <input type="checkbox" id="toggleLowStock" />
-          <span>「即将售罄」标</span>
-        </label>
-        <label class="state-toggle">
-          <input type="checkbox" id="toggleSub24h" checked />
-          <span>最后 24h 按秒倒计时</span>
-        </label>
-      </div>
-      <div class="state-groups" id="stateGroups"></div>
-    </div>
-    <button type="button" class="state-pill" id="statePill" aria-expanded="false" aria-controls="stateDrawer">
-      <span class="state-pill-dot" aria-hidden="true"></span>
-      <span class="state-pill-k">状态预览</span>
-      <span class="state-pill-v" id="statePillLabel">未登录 · 活动介绍</span>
-      <span class="state-pill-chev" aria-hidden="true">▴</span>
+  <!-- ==================== BOTTOM-LEFT STATE PREVIEW DRAWER ==================== -->
+  <div class="preview-dock" id="previewDock">
+    <button type="button" class="preview-trigger" id="previewTrigger" aria-expanded="false" aria-controls="previewDrawer">
+      <span class="preview-dot" aria-hidden="true"></span>
+      <span>状态预览</span>
+      <span class="preview-current" id="previewCurrentLabel">未登录首页</span>
     </button>
   </div>
 
-  <div class="modal-backdrop" id="rulesModal" hidden>
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
-      <aside class="modal-visual">
-        <div class="modal-donut" aria-hidden="true"><img class="modal-donut-img" data-src="./assets/pet-admiring.webp?v=79" width="168" height="168" alt="" decoding="async" /></div>
-        <div class="modal-visual-copy">
-          <p class="modal-eyebrow">$1 · 30 DAYS</p>
-          <h2 id="rulesTitle">完整活动规则</h2>
-          <p class="modal-summary">单笔转入 ≥5U · 另付 $1 · 72h 内完成</p>
-        </div>
-        <p class="modal-footnote">到期不自动续费</p>
-      </aside>
-      <div class="modal-main">
-        <button type="button" class="modal-close" id="closeRules" aria-label="关闭"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
-        <div class="modal-body" id="fullRules"></div>
-        <footer class="modal-foot">
-          <button type="button" class="modal-ok modal-secondary" id="okRules">我知道了</button>
-          <button type="button" class="modal-ok modal-go" id="goRules">去开通</button>
-        </footer>
+  <div class="drawer-backdrop is-hidden" id="drawerBackdrop"></div>
+  <aside class="preview-drawer is-hidden" id="previewDrawer" aria-label="活动状态预览控制台">
+    <div class="drawer-head">
+      <div>
+        <strong>状态预览控制台</strong>
+        <p>完整覆盖原型交互与 PRODUCT-6134 规则</p>
+      </div>
+      <div class="drawer-head-actions">
+        <button type="button" class="btn-ghost btn-xs" id="drawerReset">重置</button>
+        <button type="button" class="modal-close" id="drawerClose" aria-label="收起">×</button>
       </div>
     </div>
-  </div>
+    <div class="drawer-body" id="drawerBody">
+      <!-- Populated by campaign.js -->
+    </div>
+  </aside>
 
-  <script src="./assets/gsap.min.js"></script>
-  <script src="./assets/ScrollTrigger.min.js"></script>
-  <script src="./campaign.js?v=79"></script>
+  <!-- Toast -->
+  <div class="toast is-hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./campaign.js?v=80"></script>
 </body>
 </html>
