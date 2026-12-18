@@ -577,19 +577,16 @@
     setTimeout(() => setJoinStep(3), 560);
   });
 
-  /* ---- Hero main visual: Creative 3D-Flippable Obsidian-Titanium Pass + Kinetic 3D Metallic Gyroscope ---- */
+  /* ---- Hero main visual: WebGL SDF-Raymarched PBR Metallic-Iridescent Fluted Torus + Tactile Hover FX + 180° Flip ---- */
   (() => {
     const canvas = document.getElementById("passTorus");
     const card = document.getElementById("passCard");
-    const visual = document.getElementById("heroVisual");
     if (!canvas || !card) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let W = 0, H = 0, dpr = 1;
-    let ptrX = 0, ptrY = 0;
 
-    // Click / tap / keyboard to flip 180° between Front & Back faces
+    let ptrX = 0, ptrY = 0, targetPtrX = 0, targetPtrY = 0;
+    let hoverAmt = 0, targetHover = 0;
+
     function toggleFlip(e) {
       if (e) e.stopPropagation();
       const flipped = card.classList.toggle("is-flipped");
@@ -603,217 +600,218 @@
       }
     });
 
+    // Dedicated WebGL PBR SDF-Raymarched Fluted Metallic Torus
+    const gl = canvas.getContext("webgl", { alpha: true, antialias: false, depth: false, stencil: false, premultipliedAlpha: true });
+    let prog = null, uRes = null, uTime = null, uPtr = null, uHover = null;
+
+    if (gl) {
+      const VS = "attribute vec2 aPos; varying vec2 vUv; void main(){ vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }";
+      const FS = [
+        "precision highp float;",
+        "varying vec2 vUv;",
+        "uniform vec2 uRes;",
+        "uniform float uTime;",
+        "uniform vec2 uPtr;",
+        "uniform float uHover;",
+        "mat2 rot(float a){ float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }",
+        "float sdTorusFluted(vec3 p) {",
+        "  // Rotate torus with gentle idle sway + responsive cursor turn on hover",
+        "  p.yz = rot(0.66 + sin(uTime * 0.28) * 0.035 - uPtr.y * (0.14 + 0.16 * uHover)) * p.yz;",
+        "  p.xz = rot(0.28 + cos(uTime * 0.22) * 0.030 + uPtr.x * (0.16 + 0.18 * uHover)) * p.xz;",
+        "  p.xy = rot(-0.34) * p.xy;",
+        "  float R = 0.86, r = 0.355;",
+        "  float qx = length(p.xz) - R;",
+        "  float d = length(vec2(qx, p.y)) - r;",
+        "  // 68 precision CNC-milled helical metallic flutes (Swiss guilloche relief)",
+        "  float angU = atan(p.z, p.x) + uTime * 0.09;",
+        "  float angV = atan(p.y, qx);",
+        "  float flutes = sin(angU * 68.0 + angV * 14.0) * 0.0085;",
+        "  float micro = sin(angU * 204.0 + angV * 28.0) * 0.0014;",
+        "  return d + flutes + micro;",
+        "}",
+        "vec3 calcNormal(vec3 p) {",
+        "  const float e = 0.0018;",
+        "  vec2 k = vec2(1.0, -1.0);",
+        "  return normalize(",
+        "    k.xyy * sdTorusFluted(p + k.xyy * e) +",
+        "    k.yyx * sdTorusFluted(p + k.yyx * e) +",
+        "    k.yxy * sdTorusFluted(p + k.yxy * e) +",
+        "    k.xxx * sdTorusFluted(p + k.xxx * e)",
+        "  );",
+        "}",
+        "// Cook-Torrance GGX specular term for realistic brushed dark-titanium & bullion reflection",
+        "float ggxSpec(vec3 N, vec3 V, vec3 L, float rough) {",
+        "  vec3 H = normalize(L + V);",
+        "  float ndh = max(dot(N, H), 0.0);",
+        "  float ndl = max(dot(N, L), 0.0);",
+        "  float a = rough * rough;",
+        "  float a2 = a * a;",
+        "  float denom = ndh * ndh * (a2 - 1.0) + 1.0;",
+        "  float D = a2 / (3.14159265 * denom * denom + 0.0001);",
+        "  return D * ndl;",
+        "}",
+        "void main() {",
+        "  vec2 aspect = vec2(uRes.x / max(1.0, uRes.y), 1.0);",
+        "  // Position sculptural torus seamlessly on the right half of the card",
+        "  vec2 uv = (vUv - vec2(0.755, 0.49)) * aspect * 2.15;",
+        "  vec3 ro = vec3(0.0, 0.0, 3.05);",
+        "  vec3 rd = normalize(vec3(uv, -1.85));",
+        "  float t = 0.0;",
+        "  float hit = 0.0;",
+        "  float minD = 99.0;",
+        "  for (int i = 0; i < 44; i++) {",
+        "    vec3 p = ro + rd * t;",
+        "    float d = sdTorusFluted(p);",
+        "    minD = min(minD, d);",
+        "    if (d < 0.0012) { hit = 1.0; break; }",
+        "    if (t > 6.0) break;",
+        "    t += d * 0.86;",
+        "  }",
+        "  // Soft concentric horology dial hairlines + subtle ambient cavity glow",
+        "  float rad = length(uv);",
+        "  float dialRing = smoothstep(0.008, 0.001, abs(rad - 0.89)) * 0.14;",
+        "  float outerArc = smoothstep(0.006, 0.001, abs(rad - 0.99)) * smoothstep(-0.3, 0.6, uv.y) * 0.09;",
+        "  float halo = exp(-rad * rad * 1.9) * (0.14 + 0.08 * uHover);",
+        "  vec3 bgCol = vec3(0.46, 0.28, 0.88) * halo + vec3(0.92, 0.84, 1.0) * dialRing + vec3(1.0, 0.82, 0.62) * outerArc;",
+        "  float bgA = clamp(halo + dialRing + outerArc, 0.0, 0.45);",
+        "  if (hit < 0.5) {",
+        "    gl_FragColor = vec4(bgCol, bgA);",
+        "    return;",
+        "  }",
+        "  vec3 p = ro + rd * t;",
+        "  vec3 N = calcNormal(p);",
+        "  vec3 V = -rd;",
+        "  float ndv = max(dot(N, V), 0.0);",
+        "  float fres = pow(1.0 - ndv, 3.2);",
+        "  // Inner cavity ambient occlusion (darkens inner tunnel realistically)",
+        "  float ao = clamp(0.28 + 0.72 * smoothstep(-0.55, 0.55, p.z + 0.35), 0.0, 1.0);",
+        "  // Pointer-tracking 3D key light (moves dramatically on hover across every metal flute!)",
+        "  vec3 Lkey = normalize(vec3(0.45 + uPtr.x * (0.55 + 0.45 * uHover), 0.68 - uPtr.y * (0.50 + 0.40 * uHover), 0.85));",
+        "  vec3 Lwarm = normalize(vec3(0.82 - uPtr.x * 0.35, -0.62 + uPtr.y * 0.28, 0.58));",
+        "  vec3 Lrim = normalize(vec3(-0.85, 0.35, 0.45));",
+        "  // Base brushed dark-titanium-amethyst metal albedo",
+        "  vec3 baseMetal = vec3(0.11, 0.08, 0.19);",
+        "  // Thin-film purple-pink-champagne iridescence on grazing angles",
+        "  vec3 irid = 0.5 + 0.5 * cos(6.28318 * (fres * 0.65 + uPtr.x * 0.12 + vec3(0.02, 0.18, 0.36)));",
+        "  irid = mix(vec3(0.55, 0.32, 0.96), irid, 0.65);",
+        "  float diffKey = max(dot(N, Lkey), 0.0);",
+        "  float diffWarm = max(dot(N, Lwarm), 0.0);",
+        "  float specKey = ggxSpec(N, V, Lkey, mix(0.28, 0.20, uHover));",
+        "  float specWarm = ggxSpec(N, V, Lwarm, 0.32);",
+        "  float specRim = ggxSpec(N, V, Lrim, 0.36);",
+        "  // Studio environment reflection approximation",
+        "  vec3 R = reflect(-V, N);",
+        "  float envBand = smoothstep(-0.2, 0.75, R.y) * (0.35 + 0.65 * smoothstep(0.1, 0.8, R.x + 0.3));",
+        "  vec3 envCol = mix(vec3(0.14, 0.07, 0.28), vec3(0.92, 0.84, 1.0), envBand);",
+        "  vec3 col = baseMetal * (0.45 + 1.15 * diffKey) * ao;",
+        "  col += envCol * (0.28 + 0.55 * fres) * ao;",
+        "  col += vec3(0.96, 0.92, 1.00) * specKey * (0.42 + 0.22 * uHover);",
+        "  col += vec3(1.00, 0.74, 0.48) * (diffWarm * 0.24 + specWarm * 0.32) * ao;",
+        "  col += vec3(0.88, 0.34, 0.88) * (specRim * 0.28 + fres * 0.38) * ao;",
+        "  col += irid * fres * (0.32 + 0.24 * uHover);",
+        "  // Hue-preserving soft-knee ACES-like tonemap so metal stays rich & never clips flat white",
+        "  col = col / (col + vec3(0.68));",
+        "  col = pow(max(col, 0.0), vec3(0.90));",
+        "  // Smooth edge AA",
+        "  float edgeAA = smoothstep(0.012, 0.0, max(0.0, minD));",
+        "  vec3 finalCol = mix(bgCol, col, edgeAA);",
+        "  float finalA = max(bgA, edgeAA);",
+        "  gl_FragColor = vec4(finalCol * finalA, finalA);",
+        "}"
+      ].join("\n");
+
+      const sh = (type, src) => {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.error(gl.getShaderInfoLog(s)); return null; }
+        return s;
+      };
+      const vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS);
+      if (vs && fs) {
+        prog = gl.createProgram();
+        gl.attachShader(prog, vs); gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+        if (gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+          const buf = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+          const loc = gl.getAttribLocation(prog, "aPos");
+          gl.enableVertexAttribArray(loc);
+          gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+          uRes = gl.getUniformLocation(prog, "uRes");
+          uTime = gl.getUniformLocation(prog, "uTime");
+          uPtr = gl.getUniformLocation(prog, "uPtr");
+          uHover = gl.getUniformLocation(prog, "uHover");
+        } else { prog = null; }
+      }
+    }
+
+    let W = 0, H = 0, dpr = 1;
     function resize() {
       W = canvas.offsetWidth; H = canvas.offsetHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-      canvas.width = Math.round(W * dpr);
-      canvas.height = Math.round(H * dpr);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.35);
+      canvas.width = Math.max(1, Math.round(W * dpr));
+      canvas.height = Math.max(1, Math.round(H * dpr));
+      if (gl) gl.viewport(0, 0, canvas.width, canvas.height);
     }
 
-    function rot3(p, rx, ry, rz) {
-      let [x, y, z] = p;
-      let y1 = y * Math.cos(rx) - z * Math.sin(rx), z1 = y * Math.sin(rx) + z * Math.cos(rx);
-      y = y1; z = z1;
-      let x1 = x * Math.cos(ry) + z * Math.sin(ry); z1 = -x * Math.sin(ry) + z * Math.cos(ry);
-      x = x1; z = z1;
-      x1 = x * Math.cos(rz) - y * Math.sin(rz); y1 = x * Math.sin(rz) + y * Math.cos(rz);
-      return [x1, y1, z];
+    let lastDrawTs = -999;
+    function render(ts) {
+      ptrX += (targetPtrX - ptrX) * 0.11;
+      ptrY += (targetPtrY - ptrY) * 0.11;
+      hoverAmt += (targetHover - hoverAmt) * 0.10;
+
+      // Update CSS tactile hover variables (tilt, parallax, border light-chase, foil sweep)
+      const tiltX = (-ptrY * (targetHover > 0.5 ? 11.5 : 5.5)).toFixed(3) + "deg";
+      const tiltY = (ptrX * (targetHover > 0.5 ? 14.5 : 7.0)).toFixed(3) + "deg";
+      card.style.setProperty("--tilt-x", tiltX);
+      card.style.setProperty("--tilt-y", tiltY);
+      card.style.setProperty("--px", (ptrX * hoverAmt * 7.5).toFixed(2) + "px");
+      card.style.setProperty("--py", (ptrY * hoverAmt * 5.5).toFixed(2) + "px");
+      card.style.setProperty("--mx", (50 + ptrX * 48).toFixed(1) + "%");
+      card.style.setProperty("--my", (50 + ptrY * 48).toFixed(1) + "%");
+      card.style.setProperty("--foil-ang", (126 + ptrX * 42 - ptrY * 22).toFixed(1) + "deg");
+      card.style.setProperty("--hover-amt", hoverAmt.toFixed(3));
+
+      const minInterval = targetHover > 0.5 ? 16 : 66;
+      if (gl && prog && W > 0 && H > 0 && (ts - lastDrawTs >= minInterval || lastDrawTs < 0)) {
+        lastDrawTs = ts;
+        gl.useProgram(prog);
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.uniform2f(uRes, canvas.width, canvas.height);
+        gl.uniform1f(uTime, reduce ? 0 : ts * 0.001);
+        gl.uniform2f(uPtr, ptrX, ptrY);
+        gl.uniform1f(uHover, hoverAmt);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+      if (!reduce) requestAnimationFrame(render);
     }
 
-    const R = 1.0, r = 0.41;
-    function draw(time) {
-      if (!W || !H) return;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, W, H);
-      const t = reduce ? 0 : time * 0.001;
-      const cx = W * 0.76, cy = H * 0.51;
-      const scale = Math.min(W, H) * 0.465;
-      const rx = 0.68 + Math.sin(t * 0.24) * 0.022 + ptrY * 0.14;
-      const ry = 0.24 + Math.cos(t * 0.19) * 0.018 + ptrX * 0.16;
-      const rz = -0.34;
-      const spin = t * 0.065;
+    // Card-local pointer tracking for rich tactile hover FX
+    card.addEventListener("pointerenter", () => {
+      targetHover = 1;
+      card.classList.add("is-hovered");
+    }, { passive: true });
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      targetPtrX = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+      targetPtrY = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+      targetHover = 1;
+    }, { passive: true });
+    card.addEventListener("pointerleave", () => {
+      targetHover = 0;
+      targetPtrX = 0;
+      targetPtrY = 0;
+      card.classList.remove("is-hovered");
+    }, { passive: true });
 
-      // Subtle machined concentric horology dial hairlines + degree ticks etched into the titanium
-      ctx.save();
-      ctx.strokeStyle = "rgba(232, 218, 255, 0.08)";
-      ctx.lineWidth = 0.75;
-      ctx.beginPath();
-      ctx.arc(cx, cy, scale * 1.50, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.strokeStyle = "rgba(255, 214, 168, 0.06)";
-      ctx.beginPath();
-      ctx.arc(cx, cy, scale * 1.64, -Math.PI * 0.72, Math.PI * 0.58);
-      ctx.stroke();
-      for (let k = 0; k < 48; k++) {
-        const ang = (k / 48) * Math.PI * 2;
-        const rIn = scale * (k % 4 === 0 ? 1.44 : 1.47);
-        const rOut = scale * 1.50;
-        ctx.strokeStyle = k % 4 === 0 ? "rgba(255, 224, 188, 0.18)" : "rgba(220, 204, 255, 0.09)";
-        ctx.lineWidth = k % 4 === 0 ? 1.0 : 0.6;
-        ctx.beginPath();
-        ctx.moveTo(cx + Math.cos(ang) * rIn, cy + Math.sin(ang) * rIn);
-        ctx.lineTo(cx + Math.cos(ang) * rOut, cy + Math.sin(ang) * rOut);
-        ctx.stroke();
-      }
-      ctx.restore();
-
-      // Soft ambient amethyst-obsidian cavity shadow behind & inside the relief
-      const halo = ctx.createRadialGradient(cx, cy, scale * 0.14, cx, cy, scale * 1.72);
-      halo.addColorStop(0, "rgba(6, 3, 14, 0.88)");
-      halo.addColorStop(0.32, "rgba(104, 62, 198, 0.22)");
-      halo.addColorStop(0.65, "rgba(176, 94, 232, 0.08)");
-      halo.addColorStop(1, "rgba(10, 4, 22, 0)");
-      ctx.fillStyle = halo;
-      ctx.fillRect(0, 0, W, H);
-
-      // Dynamic pointer-responsive dual metallic lights (platinum-lilac key + warm champagne-rose rim)
-      const norm = (v) => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0]/l, v[1]/l, v[2]/l]; };
-      const L1 = norm([0.48 + ptrX * 0.35, -0.58 + ptrY * 0.28, 0.66]);
-      const H1 = norm([L1[0], L1[1], L1[2] + 1.0]);
-      const L2 = norm([0.66 - ptrX * 0.25, 0.48 - ptrY * 0.22, 0.56]);
-      const H2 = norm([L2[0], L2[1], L2[2] + 1.0]);
-
-      const P = (u, v) => {
-        const cu = Math.cos(u), su = Math.sin(u), cv = Math.cos(v), sv = Math.sin(v);
-        const p = [(R + r * cv) * cu, (R + r * cv) * su, r * sv];
-        const n = rot3([cv * cu, cv * su, sv], rx, ry, rz);
-        const q = rot3(p, rx, ry, rz);
-        const persp = 4.1 / (4.1 - q[2]);
-        const lam = Math.max(0, n[0] * L1[0] + n[1] * L1[1] + n[2] * L1[2]);
-        const spec = Math.pow(Math.max(0, n[0] * H1[0] + n[1] * H1[1] + n[2] * H1[2]), 18);
-        const warm = Math.max(0, n[0] * L2[0] + n[1] * L2[1] + n[2] * L2[2]);
-        const wSpec = Math.pow(Math.max(0, n[0] * H2[0] + n[1] * H2[1] + n[2] * H2[2]), 12);
-        const fres = Math.pow(1.0 - Math.max(0, n[2]), 2.6);
-        const ao = 0.24 + 0.76 * (0.5 + 0.5 * cv);
-        return { x: cx + q[0] * scale * persp, y: cy + q[1] * scale * persp, z: q[2], nz: n[2], lam, spec, warm, wSpec, fres, ao };
-      };
-
-      // Sculpted dark-titanium metallic core body (painter-sorted quads)
-      const QU = 84, QV = 38;
-      const quads = [];
-      for (let i = 0; i < QU; i++) {
-        const u0 = (i / QU) * Math.PI * 2, u1 = ((i + 1) / QU) * Math.PI * 2;
-        for (let j = 0; j < QV; j++) {
-          const v0 = (j / QV) * Math.PI * 2, v1 = ((j + 1) / QV) * Math.PI * 2;
-          const a = P(u0, v0), b = P(u1, v0), c = P(u1, v1), d = P(u0, v1);
-          const nz = (a.nz + b.nz + c.nz + d.nz) * 0.25;
-          if (nz < -0.18) continue;
-          quads.push({
-            p: [a, b, c, d],
-            z: (a.z + b.z + c.z + d.z) * 0.25,
-            lam: (a.lam + b.lam + c.lam + d.lam) * 0.25,
-            spec: (a.spec + b.spec + c.spec + d.spec) * 0.25,
-            warm: (a.warm + b.warm + c.warm + d.warm) * 0.25,
-            wSpec: (a.wSpec + b.wSpec + c.wSpec + d.wSpec) * 0.25,
-            fres: (a.fres + b.fres + c.fres + d.fres) * 0.25,
-            ao: (a.ao + b.ao + c.ao + d.ao) * 0.25
-          });
-        }
-      }
-      quads.sort((a, b) => a.z - b.z);
-      for (const q of quads) {
-        ctx.beginPath();
-        q.p.forEach((pt, i) => (i ? ctx.lineTo(pt.x, pt.y) : ctx.moveTo(pt.x, pt.y)));
-        ctx.closePath();
-        const k = q.lam * q.ao;
-        const rr = Math.min(255, Math.round(14 + 58 * k + 170 * q.spec + 46 * q.warm * q.ao + 80 * q.wSpec + 28 * q.fres));
-        const gg = Math.min(255, Math.round(10 + 44 * k + 160 * q.spec + 28 * q.warm * q.ao + 56 * q.wSpec + 22 * q.fres));
-        const bb = Math.min(255, Math.round(28 + 94 * k + 190 * q.spec + 18 * q.warm * q.ao + 32 * q.wSpec + 56 * q.fres));
-        const col = "rgb(" + rr + "," + gg + "," + bb + ")";
-        ctx.fillStyle = col;
-        ctx.strokeStyle = col;
-        ctx.lineWidth = 0.8;
-        ctx.fill();
-        ctx.stroke();
-      }
-
-      // 240 Swiss guilloche helically-twisted brushed metallic flutes
-      const RIBS = 240, SEG = 116;
-      ctx.lineCap = "round";
-      const lwBase = Math.min(1.32, Math.max(0.62, scale / 128));
-      for (let i = 0; i < RIBS; i++) {
-        const uBase = (i / RIBS) * Math.PI * 2 + spin;
-        let prev = null;
-        for (let j = 0; j <= SEG; j++) {
-          const v = (j / SEG) * Math.PI * 2;
-          // Helical turbine twist along v gives unmistakable Swiss horology guilloche depth
-          const u = uBase + v * 0.28;
-          const p = P(u, v);
-          if (prev && p.nz > -0.02 && prev.nz > -0.02) {
-            const lam = (p.lam + prev.lam) * 0.5;
-            const spec = (p.spec + prev.spec) * 0.5;
-            const warm = (p.warm + prev.warm) * 0.5;
-            const wSpec = (p.wSpec + prev.wSpec) * 0.5;
-            const fres = (p.fres + prev.fres) * 0.5;
-            const ao = (p.ao + prev.ao) * 0.5;
-            const depth = Math.min(1, Math.max(0, ((p.z + prev.z) * 0.5 + R + r) / (2 * (R + r))));
-            const lum = Math.min(1.25, (0.12 + lam * 0.86 + fres * 0.36) * (0.42 + 0.58 * ao) * (0.56 + 0.44 * depth));
-            const rr = Math.min(255, Math.round(134 + 92 * lum + 110 * spec + 74 * warm * ao + 65 * wSpec));
-            const gg = Math.min(255, Math.round(112 + 96 * lum + 112 * spec + 36 * warm * ao + 42 * wSpec));
-            const bb = Math.min(255, Math.round(218 + 38 * lum + 76 * spec - 36 * warm * ao - 18 * wSpec));
-            const alpha = Math.min(0.95, (0.14 + 0.52 * lum + 0.58 * spec + 0.24 * wSpec) * (0.46 + 0.54 * depth));
-            ctx.strokeStyle = "rgba(" + rr + "," + gg + "," + bb + "," + alpha.toFixed(3) + ")";
-            ctx.lineWidth = (0.42 + 0.58 * Math.min(1, lum) + 0.52 * spec) * lwBase;
-            ctx.beginPath();
-            ctx.moveTo(prev.x, prev.y);
-            ctx.lineTo(p.x, p.y);
-            ctx.stroke();
-          }
-          prev = p;
-        }
-      }
-
-      // Crisp specular platinum bloom on upper-left crest + warm champagne-rose bullion kiss on lower-right
-      ctx.globalCompositeOperation = "lighter";
-      const sp = ctx.createRadialGradient(cx + scale * 0.36, cy - scale * 0.52, 0, cx + scale * 0.36, cy - scale * 0.52, scale * 0.82);
-      sp.addColorStop(0, "rgba(248, 240, 255, 0.38)");
-      sp.addColorStop(0.45, "rgba(196, 156, 255, 0.14)");
-      sp.addColorStop(1, "rgba(180, 126, 255, 0)");
-      ctx.fillStyle = sp;
-      ctx.fillRect(0, 0, W, H);
-
-      const cw = ctx.createRadialGradient(cx + scale * 0.54, cy + scale * 0.58, 0, cx + scale * 0.54, cy + scale * 0.58, scale * 0.78);
-      cw.addColorStop(0, "rgba(255, 204, 152, 0.24)");
-      cw.addColorStop(0.50, "rgba(232, 126, 198, 0.10)");
-      cw.addColorStop(1, "rgba(232, 126, 198, 0)");
-      ctx.fillStyle = cw;
-      ctx.fillRect(0, 0, W, H);
-      ctx.globalCompositeOperation = "source-over";
-    }
-
-    let raf = 0, running = false;
-    function loop(ts) {
-      draw(ts);
-      if (running && !reduce) raf = requestAnimationFrame(loop);
-    }
-    function start() { if (!running) { running = true; raf = requestAnimationFrame(loop); } }
     resize();
-    draw(0);
-    if (document.fonts?.ready) document.fonts.ready.then(() => { resize(); draw(performance.now()); });
-    window.addEventListener("resize", () => { resize(); if (!running || reduce) draw(performance.now()); });
-    start();
-
-    if (visual && window.matchMedia("(pointer: fine)").matches && !reduce) {
-      let tx = 0, ty = 0, gx = 0, gy = 0, ticking = false;
-      const tick = () => {
-        gx += (tx - gx) * 0.09; gy += (ty - gy) * 0.09;
-        ptrX = gy / 12; ptrY = -gx / 9;
-        card.style.setProperty("--tilt-x", gx.toFixed(3) + "deg");
-        card.style.setProperty("--tilt-y", gy.toFixed(3) + "deg");
-        card.style.setProperty("--mx", (50 + ptrX * 42).toFixed(1) + "%");
-        card.style.setProperty("--my", (50 + ptrY * 42).toFixed(1) + "%");
-        card.style.setProperty("--foil-ang", (126 + ptrX * 34 - ptrY * 18).toFixed(1) + "deg");
-        if (Math.abs(tx - gx) > 0.01 || Math.abs(ty - gy) > 0.01) requestAnimationFrame(tick);
-        else ticking = false;
-      };
-      const kick = () => { if (!ticking) { ticking = true; requestAnimationFrame(tick); } };
-      window.addEventListener("pointermove", (e) => {
-        tx = -((e.clientY / window.innerHeight) - 0.5) * 10;
-        ty = ((e.clientX / window.innerWidth) - 0.5) * 14;
-        kick();
-      }, { passive: true });
-      document.addEventListener("pointerleave", () => { tx = 0; ty = 0; kick(); });
-    }
+    render(0);
+    if (document.fonts?.ready) document.fonts.ready.then(() => { resize(); render(performance.now()); });
+    window.addEventListener("resize", () => { resize(); if (reduce) render(performance.now()); });
   })();
 
   /* ---- Prompt Copy (02 TRY) ---- */
