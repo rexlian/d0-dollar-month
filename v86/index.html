@@ -145,17 +145,28 @@
                   <span class="pass-sheen" aria-hidden="true"></span>
                   <span class="pass-reg pass-reg-tl" aria-hidden="true"></span>
                   <span class="pass-reg pass-reg-br" aria-hidden="true"></span>
+                  <span class="pass-inner-frame" aria-hidden="true"></span>
+                  <canvas class="pass-torus" id="passTorus"></canvas>
                   <div class="pass-meta-top" aria-hidden="true">
-                    <span class="pass-serial">PASS · NO. 001</span>
-                    <span class="pass-edition">LIMITED · 01/22</span>
-                  </div>
-                  <div class="pass-aperture" aria-hidden="true">
-                    <canvas class="pass-torus" id="passTorus"></canvas>
-                    <span class="pass-aperture-ring"></span>
+                    <span class="pass-serial">NO. 001 · LIMITED</span>
+                    <span class="pass-edition">01/22</span>
                   </div>
                   <div class="pass-brand">
                     <span class="pass-d0">D0</span>
                     <span class="pass-member">MEMBER PASS</span>
+                  </div>
+                  <div class="pass-chip" aria-hidden="true">
+                    <svg viewBox="0 0 42 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="0.75" y="0.75" width="40.5" height="28.5" rx="5.5" stroke="url(#chipG)" stroke-width="1.1"/>
+                      <path d="M14.5 1V29M27.5 1V29M1 10.5H14.5M27.5 10.5H41M1 19.5H14.5M27.5 19.5H41M14.5 15H27.5" stroke="url(#chipG)" stroke-width="0.9" stroke-opacity="0.72"/>
+                      <defs>
+                        <linearGradient id="chipG" x1="0" y1="0" x2="42" y2="30" gradientUnits="userSpaceOnUse">
+                          <stop stop-color="#FFF2DF" stop-opacity="0.9"/>
+                          <stop offset="0.5" stop-color="#D8C2FF" stop-opacity="0.65"/>
+                          <stop offset="1" stop-color="#F6C89F" stop-opacity="0.85"/>
+                        </linearGradient>
+                      </defs>
+                    </svg>
                   </div>
                   <div class="pass-days">
                     <span class="pass-30">30</span>

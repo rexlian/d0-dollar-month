@@ -560,6 +560,7 @@
     "varying float vHue;",
     "varying float vAlpha;",
     "varying float vDepthSoft;",
+    "varying float vRim;",
     "vec3 getChapterPos(int idx) {",
     "  if (idx == 0) return aPos0;",
     "  if (idx == 1) return aPos1;",
@@ -574,39 +575,58 @@
     "  int i0 = int(floor(s));",
     "  int i1 = i0 < 5 ? i0 + 1 : 5;",
     "  float f = fract(s);",
-    "  float tMorph = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);",
+    "  float fm = clamp((f - 0.22) / 0.56, 0.0, 1.0);",
+    "  float tMorph = fm * fm * fm * (fm * (fm * 6.0 - 15.0) + 10.0);",
     "  vec3 pos = mix(getChapterPos(i0), getChapterPos(i1), tMorph);",
+    "  // Smooth 3D curl-noise dispersion & re-condensation during scroll morphing",
     "  float transBell = sin(tMorph * 3.14159265);",
-    "  pos.xz = rot2(transBell * (0.42 + aMeta.z * 0.25)) * pos.xz;",
-    "  pos.y += transBell * sin(aMeta.z * 6.2831 + uTime * 0.5) * 0.14;",
-    "  float isHero = 1.0 - smoothstep(0.0, 0.85, s);",
-    "  float rotSpeed = mix(0.16, 0.04, isHero);",
+    "  float ph = aMeta.z * 6.2831853;",
+    "  vec3 curl = vec3(",
+    "    sin(pos.y * 2.3 + ph + uTime * 0.6),",
+    "    cos(pos.z * 2.3 - ph + uTime * 0.5),",
+    "    sin(pos.x * 2.3 + ph * 0.7 - uTime * 0.55)",
+    "  );",
+    "  pos += curl * transBell * 0.42;",
+    "  pos.xz = rot2(transBell * (0.55 + aMeta.z * 0.35)) * pos.xz;",
+    "  // Hide cleanly on 00 Hero so the Obsidian-Titanium Member Pass owns the hero",
+    "  float showSculpt = smoothstep(0.28, 0.88, s);",
+    "  // Per-section scale & graceful 3D rotation",
+    "  float s01 = smoothstep(0.4, 0.9, s) * (1.0 - smoothstep(1.1, 1.6, s));",
+    "  float s02 = smoothstep(1.4, 1.9, s) * (1.0 - smoothstep(2.1, 2.6, s));",
+    "  float s03 = smoothstep(2.4, 2.9, s) * (1.0 - smoothstep(3.1, 3.6, s));",
+    "  float s04 = smoothstep(3.4, 3.9, s) * (1.0 - smoothstep(4.1, 4.6, s));",
+    "  float s05 = smoothstep(4.35, 4.9, s);",
+    "  float secScale = mix(0.86, 0.94, s03) * mix(1.0, 0.84, s04) * mix(1.0, 1.06, s05);",
+    "  pos *= mix(secScale, secScale * 0.68, uIsMobile);",
+    "  // Graceful 3D orbital rotation tailored to each sculpture",
+    "  pos.xz = rot2(uTime * (0.20 * (1.0 - s04) + 0.14 * s04)) * pos.xz;",
+    "  pos.yz = rot2(sin(uTime * 0.32) * 0.12 + 0.24 * s05 + 0.18 * s01) * pos.yz;",
+    "  pos.xy = rot2(sin(uTime * 0.22) * 0.08 + uTime * 0.06 * s02) * pos.xy;",
+    "  pos.y += sin(uTime * 0.85 + ph) * 0.025;",
+    "  // Clean negative-space placement per section (never clashing with editorial text rows)",
     "  vec3 centerOffset = vec3(0.0);",
     "  if (uIsMobile < 0.5) {",
-    "    vec3 off0 = vec3(0.0, 0.72, -0.4);",
-    "    vec3 off1 = vec3(1.30, 1.30, -0.25);",
-    "    vec3 off2 = vec3(1.08, 1.92, -0.15);",
-    "    vec3 off3 = vec3(1.22, 0.86, -0.20);",
-    "    vec3 off4 = vec3(-2.65, 0.36, -0.35);",
-    "    vec3 off5 = vec3(0.0, 2.70, -0.18);",
+    "    vec3 off0 = vec3(1.85, 2.15, -0.50);",
+    "    vec3 off1 = vec3(1.92, 1.98, -0.35);",
+    "    vec3 off2 = vec3(1.92, 1.98, -0.32);",
+    "    vec3 off3 = vec3(1.92, 2.00, -0.32);",
+    "    vec3 off4 = vec3(-1.95, 0.52, -0.38);",
+    "    vec3 off5 = vec3(0.00, 2.08, -0.25);",
     "    vec3 oA = i0 == 0 ? off0 : (i0 == 1 ? off1 : (i0 == 2 ? off2 : (i0 == 3 ? off3 : (i0 == 4 ? off4 : off5))));",
     "    vec3 oB = i1 == 0 ? off0 : (i1 == 1 ? off1 : (i1 == 2 ? off2 : (i1 == 3 ? off3 : (i1 == 4 ? off4 : off5))));",
     "    centerOffset = mix(oA, oB, tMorph);",
     "  } else {",
-    "    // 01/02 on mobile: drop sculpture into the open band below the text so it never sits behind the rows",
-    "    float mLow = smoothstep(0.35, 1.0, s) * (1.0 - smoothstep(2.0, 2.65, s));",
-    "    float m01 = smoothstep(0.35, 1.0, s) * (1.0 - smoothstep(1.35, 1.8, s));",
-    "    centerOffset = vec3(0.0, mix(0.72, -0.78, mLow) - 0.48 * m01, -0.45);",
-    "    float mLate = smoothstep(2.6, 3.0, s) * (1.0 - smoothstep(4.6, 5.0, s));",
-    "    float mFaq = smoothstep(3.35, 3.9, s) * (1.0 - smoothstep(4.15, 4.6, s));",
-    "    centerOffset.y -= 1.40 * mLate + 0.55 * mFaq;",
-    "    centerOffset.x += 0.10 * mLate;",
-    "    pos *= mix(0.70, 0.58, mLow);",
+    "    vec3 m0 = vec3(0.0, 2.20, -0.60);",
+    "    vec3 m1 = vec3(0.0, -1.05, -0.45);",
+    "    vec3 m2 = vec3(0.0, -1.05, -0.45);",
+    "    vec3 m3 = vec3(0.0, -1.25, -0.45);",
+    "    vec3 m4 = vec3(0.0, -1.35, -0.45);",
+    "    vec3 m5 = vec3(0.0, 1.65, -0.35);",
+    "    vec3 oA = i0 == 0 ? m0 : (i0 == 1 ? m1 : (i0 == 2 ? m2 : (i0 == 3 ? m3 : (i0 == 4 ? m4 : m5))));",
+    "    vec3 oB = i1 == 0 ? m0 : (i1 == 1 ? m1 : (i1 == 2 ? m2 : (i1 == 3 ? m3 : (i1 == 4 ? m4 : m5))));",
+    "    centerOffset = mix(oA, oB, tMorph);",
     "  }",
-    "  // desktop: shrink FAQ sculpture so it stays inside the left title column\n  float dFaq = smoothstep(3.3, 3.9, s) * (1.0 - smoothstep(4.1, 4.6, s));\n  pos *= mix(1.0, 0.66, dFaq * (1.0 - step(0.5, uIsMobile)));\n  float isMandala = smoothstep(4.2, 4.9, s);\n  float s02r = smoothstep(1.35, 1.8, s) * (1.0 - smoothstep(2.2, 2.65, s));\n  float s04r = smoothstep(3.3, 3.9, s) * (1.0 - smoothstep(4.1, 4.6, s));\n  float flatR = max(s02r, s04r);\n  pos.xz = rot2(uTime * rotSpeed * (1.0 - isMandala) * (1.0 - s04r) + uTime * 0.10 * s02r) * pos.xz;\n  pos.xy = rot2(uTime * 0.10 * isMandala + uTime * 0.22 * s04r) * pos.xy;\n  pos.yz = rot2(sin(uTime * 0.24) * 0.05 * (1.0 - flatR)) * pos.yz;",
-    "  pos.y += sin(uTime * 0.85 + aMeta.z * 6.2831) * 0.022;",
     "  vec3 worldPos = pos + centerOffset;",
-    "  worldPos.y -= (1.0 - smoothstep(0.18, 0.95, uIntro)) * 0.32 * isHero;",
     "  float camY = 0.86 + uMouse.y * 0.14 - uScroll * 0.032 + sin(uScroll * 1.15) * 0.05;",
     "  float camX = uMouse.x * 0.30;",
     "  float camZ = 4.65;",
@@ -618,25 +638,21 @@
     "  float fov = mix(1.42, 1.18, uIsMobile);",
     "  vec2 ndc = vec2(p.x * fov / uAspect, p.y * fov) / depth;",
     "  gl_Position = vec4(ndc, clamp((depth - 0.5) / 16.0, 0.0, 0.999), 1.0);",
-    "  float perspScale = clamp(4.65 / depth, 0.55, 1.65);",
-    "  float twinkle = 0.86 + 0.14 * sin(uTime * (1.35 + aMeta.z * 1.4) + aMeta.z * 19.3);",
-    "  float cIntro = smoothstep(0.24, 1.0, uIntro - aMeta.z * 0.22);",
-    "  float heroDim = mix(1.0, 0.44, isHero) * mix(1.0, cIntro * cIntro, isHero);",
-    "  float mText = smoothstep(2.5, 3.0, s);",
-    "  heroDim *= mix(1.0, 0.62, step(0.5, uIsMobile) * mText);",
-    "  float ptSize = aMeta.y * perspScale * uDpr * mix(0.96, 1.04, twinkle);",
-    "  gl_PointSize = clamp(ptSize, 1.1 * uDpr, 15.0 * uDpr);",
-    "  vTier = aMeta.x;",
-    "  vHue = aMeta.w;",
-    "  float dofC = clamp(abs(depth - 4.9) / 3.6, 0.0, 1.0);",
+    "  float perspScale = clamp(4.75 / depth, 0.60, 1.75);",
+    "  float twinkle = 0.78 + 0.22 * sin(uTime * (1.8 + aMeta.z * 2.2) + ph * 3.1);",
+    "  // Subtle depth-of-field & rim emphasis for crisp sculptural 3D volume",
+    "  float radOut = clamp(length(pos) / 1.25, 0.0, 1.0);",
+    "  vRim = smoothstep(0.35, 0.95, radOut);",
+    "  float frontBoost = smoothstep(-0.9, 0.85, pos.z);",
+    "  float dofC = clamp(abs(depth - 4.85) / 3.4, 0.0, 1.0);",
     "  dofC = dofC * dofC * (3.0 - 2.0 * dofC);",
     "  vDepthSoft = dofC;",
-    "  gl_PointSize = min(gl_PointSize * (1.0 + dofC * 0.45), 16.0 * uDpr);",
-    "  float s01 = smoothstep(0.45, 0.9, s) * (1.0 - smoothstep(1.15, 1.6, s));",
-    "  float s02a = smoothstep(1.35, 1.8, s) * (1.0 - smoothstep(2.2, 2.65, s));",
-    "  float mob = step(0.5, uIsMobile);",
-    "  float mDim = mob * (0.68 * s01 + 0.62 * s02a);",
-    "  float s04a = smoothstep(3.3, 3.9, s) * (1.0 - smoothstep(4.1, 4.6, s));\n  vAlpha = heroDim * mix(1.0, 0.58, s01) * mix(1.0, 0.56, s02a) * mix(1.0, 0.34, s04a) * (1.0 - mDim) * smoothstep(10.0, 2.2, depth) * mix(0.60, 1.0, twinkle) * (1.0 - dofC * 0.38);",
+    "  float ptSize = aMeta.y * perspScale * uDpr * mix(0.92, 1.08, twinkle) * (1.0 + dofC * 0.35);",
+    "  gl_PointSize = clamp(ptSize, 1.05 * uDpr, 10.5 * uDpr);",
+    "  vTier = aMeta.x;",
+    "  vHue = aMeta.w;",
+    "  float mobScale = mix(1.0, 0.74, uIsMobile);",
+    "  vAlpha = showSculpt * mobScale * mix(0.55, 1.05, frontBoost) * smoothstep(10.0, 2.0, depth) * mix(0.70, 1.0, twinkle) * (1.0 - dofC * 0.28);",
     "}"
   ].join("\n");
 
@@ -646,40 +662,44 @@
     "varying float vHue;",
     "varying float vAlpha;",
     "varying float vDepthSoft;",
+    "varying float vRim;",
     "void main() {",
+    "  if (vAlpha < 0.008) discard;",
     "  vec2 uv = gl_PointCoord * 2.0 - 1.0;",
     "  float r2 = dot(uv, uv);",
     "  if (r2 > 1.0) discard;",
-    "  float r = sqrt(r2);",
-    "  vec3 cIvory   = vec3(1.000, 0.969, 0.929);",
-    "  vec3 cAmber   = vec3(0.992, 0.729, 0.455);",
-    "  vec3 cCoral   = vec3(0.957, 0.447, 0.714);",
-    "  vec3 cMagenta = vec3(0.851, 0.275, 0.937);",
-    "  vec3 cLilac   = vec3(0.655, 0.545, 0.980);",
+    "  // Luminous 紫粉金 palette: electric royal-violet core -> glowing orchid-magenta -> warm champagne-gold rim sparks",
+    "  vec3 cViolet  = vec3(0.450, 0.260, 0.980);",
+    "  vec3 cMagenta = vec3(0.920, 0.280, 0.840);",
+    "  vec3 cRose    = vec3(1.000, 0.440, 0.680);",
+    "  vec3 cGold    = vec3(1.000, 0.740, 0.380);",
+    "  vec3 cChamp   = vec3(1.000, 0.890, 0.740);",
+    "  float h = clamp(vHue * 0.78 + vRim * 0.26, 0.0, 1.0);",
     "  vec3 baseCol;",
-    "  if (vHue < 0.35) baseCol = mix(cLilac, cMagenta, vHue / 0.35);",
-    "  else if (vHue < 0.72) baseCol = mix(cMagenta, cCoral, (vHue - 0.35) / 0.37);",
-    "  else baseCol = mix(cCoral, cAmber, clamp((vHue - 0.72) / 0.20, 0.0, 1.0));",
-    "  baseCol = mix(baseCol, vec3(1.000, 0.660, 0.360), smoothstep(0.90, 0.96, vHue) * 0.55);",
+    "  if (h < 0.40) baseCol = mix(cViolet, cMagenta, h / 0.40);",
+    "  else if (h < 0.74) baseCol = mix(cMagenta, cRose, (h - 0.40) / 0.34);",
+    "  else baseCol = mix(cRose, cGold, (h - 0.74) / 0.26);",
     "  float intensity = 0.0;",
     "  vec3 finalCol = baseCol;",
     "  if (vTier < 0.5) {",
-    "    float core = exp(-r2 * mix(9.0, 3.8, vDepthSoft));",
-    "    intensity = core * 0.78;",
-    "    finalCol = mix(baseCol, cIvory, core * 0.10);",
+    "    // Crisp razor-fine structural micro-spark",
+    "    float core = exp(-r2 * mix(10.5, 4.5, vDepthSoft));",
+    "    intensity = core * 0.56;",
+    "    finalCol = mix(baseCol, cChamp, core * 0.14);",
     "  } else if (vTier < 1.5) {",
-    "    float halo = exp(-r2 * mix(3.4, 2.2, vDepthSoft)) * 0.52;",
-    "    float hotCore = exp(-r2 * mix(14.0, 6.0, vDepthSoft)) * 1.02;",
+    "    // Bright jewel-like node / edge accent",
+    "    float halo = exp(-r2 * mix(3.6, 2.2, vDepthSoft)) * 0.38;",
+    "    float hotCore = exp(-r2 * mix(14.5, 6.2, vDepthSoft)) * 0.95;",
     "    intensity = halo + hotCore;",
-    "    finalCol = mix(baseCol, cIvory, clamp(hotCore * 0.16, 0.0, 1.0));",
+    "    finalCol = mix(baseCol, cChamp, clamp(hotCore * 0.24, 0.0, 0.55));",
     "  } else {",
-    "    float gauss = exp(-r2 * (2.0 - vDepthSoft * 0.4)) * 0.46;",
-    "    float rim = smoothstep(0.52, 0.80, r) * (1.0 - smoothstep(0.82, 1.0, r)) * 0.20;",
-    "    float core = exp(-r2 * 6.5) * 0.28;",
-    "    intensity = (gauss + rim + core) * 0.80;",
-    "    finalCol = mix(baseCol, cIvory, gauss * 0.08);",
+    "    // Soft luminous bokeh spark",
+    "    float gauss = exp(-r2 * 2.2) * 0.44;",
+    "    float core = exp(-r2 * 8.0) * 0.38;",
+    "    intensity = gauss + core;",
+    "    finalCol = mix(baseCol, cGold, 0.25);",
     "  }",
-    "  float outA = clamp(intensity * vAlpha * 1.05, 0.0, 0.92);",
+    "  float outA = clamp(intensity * vAlpha * 1.18, 0.0, 0.92);",
     "  gl_FragColor = vec4(finalCol * outA, outA);",
     "}"
   ].join("\n");
@@ -767,7 +787,8 @@
   }
 
   function buildSculptureParticles(gl) {
-    const COUNT = 56000;
+    const mobile = state.width < 820;
+    const COUNT = mobile ? 28000 : 56000;
     const pos0 = new Float32Array(COUNT * 3);
     const pos1 = new Float32Array(COUNT * 3);
     const pos2 = new Float32Array(COUNT * 3);
@@ -776,52 +797,67 @@
     const pos5 = new Float32Array(COUNT * 3);
     const meta = new Float32Array(COUNT * 4);
 
-    const nodes1 = [
-      [-0.86, -0.44,  0.22],
-      [ 0.04,  0.04, -0.05],
-      [ 0.88,  0.54,  0.16]
+    // Precompute regular icosahedron vertices & 30 edges for 03 RULES crystal lattice
+    const phi = (1 + Math.sqrt(5)) / 2;
+    const icoRaw = [
+      [-1, phi, 0], [1, phi, 0], [-1, -phi, 0], [1, -phi, 0],
+      [0, -1, phi], [0, 1, phi], [0, -1, -phi], [0, 1, -phi],
+      [phi, 0, -1], [phi, 0, 1], [-phi, 0, -1], [-phi, 0, 1]
     ];
+    const icoV = icoRaw.map(([x, y, z]) => {
+      const l = Math.hypot(x, y, z);
+      return [x / l * 1.12, y / l * 1.12, z / l * 1.12];
+    });
+    const icoE = [];
+    for (let a = 0; a < icoV.length; a++) {
+      for (let b = a + 1; b < icoV.length; b++) {
+        const d = Math.hypot(icoV[a][0] - icoV[b][0], icoV[a][1] - icoV[b][1], icoV[a][2] - icoV[b][2]);
+        if (d < 1.32) icoE.push([icoV[a], icoV[b]]);
+      }
+    }
 
     for (let i = 0; i < COUNT; i++) {
       const i3 = i * 3, i4 = i * 4;
-      const u = i / COUNT;
       const tierRoll = rand();
-      let tier = 0.0, baseSize = 0.95 + rand() * 0.45;
-      if (tierRoll > 0.985) { tier = 2.0; baseSize = 2.2 + rand() * 1.2; }
-      else if (tierRoll > 0.88) { tier = 1.0; baseSize = 1.3 + rand() * 0.6; }
-      meta[i4] = tier; meta[i4 + 1] = baseSize; meta[i4 + 2] = rand(); meta[i4 + 3] = Math.pow(rand(), 0.85);
+      let tier = 0.0, baseSize = 1.05 + rand() * 0.45;
+      if (tierRoll > 0.965) { tier = 2.0; baseSize = 2.4 + rand() * 1.3; }
+      else if (tierRoll > 0.80) { tier = 1.0; baseSize = 1.55 + rand() * 0.7; }
+      const phase = rand();
+      let hue = Math.pow(rand(), 0.82);
 
-      // 00 HERO: Airy starlit cosmos above the lush terrain
+      // 00 HERO: Dissolved ring cloud (hidden on 00, smoothly morphs into 01 on scroll)
       {
-        const ang = rand() * Math.PI * 2;
-        const rad = Math.pow(rand(), 0.55) * 4.8;
-        const x = Math.cos(ang) * rad * 1.35;
-        const y = 0.05 + rand() * 2.55 + Math.sin(x * 0.6) * 0.16;
-        const z = -4.0 + rand() * 4.2;
-        pos0[i3] = x; pos0[i3 + 1] = y; pos0[i3 + 2] = z;
+        const a = rand() * Math.PI * 2;
+        const rad = 0.6 + rand() * 1.4;
+        pos0[i3] = Math.cos(a) * rad;
+        pos0[i3 + 1] = gaussian() * 0.35;
+        pos0[i3 + 2] = Math.sin(a) * rad;
       }
 
-      // 01 HOW: soft evenly grained tilted ring with airy haze (no dense cores), three faint knots mark the three steps
+      // 01 HOW: Crisp 3D Sculptural Twisted Mobius Torus / Braided Ribbon Ring
       {
         const part = rand();
-        let x = 0, y = 0, z = 0;
-        if (part < 0.70) {
-          const a = rand() * Math.PI * 2;
-          // gentle unevenness so the ring breathes rather than drawing a hard line
-          const R = 0.98 + gaussian() * 0.075 + 0.03 * Math.sin(3.0 * a);
-          x = Math.cos(a) * R * 1.12; y = Math.sin(a) * R * 0.92; z = gaussian() * 0.09;
-        } else if (part < 0.80) {
-          // three faint knots spaced around the ring, softly spread
-          const k = Math.floor(rand() * 3), a = -Math.PI * 0.85 + k * Math.PI * 0.85;
-          x = Math.cos(a) * 1.10 + gaussian() * 0.13; y = Math.sin(a) * 0.90 + gaussian() * 0.13; z = gaussian() * 0.10;
-        } else if (part < 0.94) {
-          const a = rand() * Math.PI * 2, r = Math.sqrt(rand()) * 0.82;
-          x = Math.cos(a) * r * 1.12; y = Math.sin(a) * r * 0.92; z = gaussian() * 0.16;
-        } else {
-          const a = rand() * Math.PI * 2, r = 1.15 + rand() * 0.55;
-          x = Math.cos(a) * r * 1.12; y = Math.sin(a) * r * 0.92; z = gaussian() * 0.22;
+        const u = rand() * Math.PI * 2;
+        let v = (rand() * 2 - 1) * 0.34;
+        if (part > 0.72 && part < 0.93) {
+          v = (rand() > 0.5 ? 1 : -1) * (0.31 + gaussian() * 0.018);
+          hue = 0.72 + rand() * 0.28;
         }
-        const tx = 0.95, tz = -0.28;
+        const twist = u * 1.5;
+        const R = 0.96;
+        const ct = Math.cos(twist), st = Math.sin(twist);
+        const rad = R + v * ct;
+        let x = Math.cos(u) * rad;
+        let z = Math.sin(u) * rad;
+        let y = v * st;
+        if (part >= 0.93) {
+          const hr = 1.15 + rand() * 0.35;
+          x = Math.cos(u) * hr; z = Math.sin(u) * hr; y = gaussian() * 0.22;
+        } else {
+          const j = 0.014;
+          x += gaussian() * j; y += gaussian() * j; z += gaussian() * j;
+        }
+        const tx = 0.62, tz = -0.30;
         const y1 = y * Math.cos(tx) - z * Math.sin(tx);
         const z1 = y * Math.sin(tx) + z * Math.cos(tx);
         pos1[i3] = x * Math.cos(tz) - y1 * Math.sin(tz);
@@ -829,122 +865,126 @@
         pos1[i3 + 2] = z1;
       }
 
-      // 02 TRY: flat, tilted soft grain ellipse seen from above (Saffron Harvests): airy band, dark centre, faint drifting knots
+      // 02 TRY: Tilted Luminous Astrolabe (3 Concentric Precision Gyroscope Rings + Radiant Core)
       {
         const part = rand();
         let x = 0, y = 0, z = 0;
-        if (part < 0.72) {
+        if (part < 0.18) {
+          const u1 = rand() * 2 - 1, a = rand() * Math.PI * 2;
+          const r = 0.22 * Math.pow(rand(), 0.55);
+          const rr = Math.sqrt(Math.max(0, 1 - u1 * u1));
+          x = Math.cos(a) * rr * r; y = u1 * r; z = Math.sin(a) * rr * r;
+          hue = 0.78 + rand() * 0.22;
+        } else if (part < 0.48) {
           const a = rand() * Math.PI * 2;
-          const R = 1.02 + gaussian() * 0.24 + 0.04 * Math.sin(3.0 * a + 1.0);
-          x = Math.cos(a) * R * 1.18; z = Math.sin(a) * R * 0.95; y = gaussian() * 0.14;
-        } else if (part < 0.80) {
-          // faint knots scattered along the band
-          const k = Math.floor(rand() * 5), a = k * 1.2566 + 0.4;
-          x = Math.cos(a) * 1.34 + gaussian() * 0.12; z = Math.sin(a) * 1.08 + gaussian() * 0.10; y = gaussian() * 0.05;
-        } else if (part < 0.88) {
-          // sparse inner haze, leaving the centre dark
-          const a = rand() * Math.PI * 2, r = 0.62 + Math.sqrt(rand()) * 0.30;
-          x = Math.cos(a) * r * 1.22; z = Math.sin(a) * r * 0.98; y = gaussian() * 0.05;
+          const R = 1.12 + gaussian() * 0.022;
+          const rx = Math.cos(a) * R, ry = gaussian() * 0.024, rz = Math.sin(a) * R;
+          const tx = 0.52, tz = -0.35;
+          const y1 = ry * Math.cos(tx) - rz * Math.sin(tx);
+          const z1 = ry * Math.sin(tx) + rz * Math.cos(tx);
+          x = rx * Math.cos(tz) - y1 * Math.sin(tz); y = rx * Math.sin(tz) + y1 * Math.cos(tz); z = z1;
+        } else if (part < 0.76) {
+          const a = rand() * Math.PI * 2;
+          const R = 0.82 + gaussian() * 0.020;
+          const rx = Math.cos(a) * R, ry = Math.sin(a) * R, rz = gaussian() * 0.022;
+          const ty = 0.78, tx = -0.45;
+          const x1 = rx * Math.cos(ty) + rz * Math.sin(ty);
+          const z1 = -rx * Math.sin(ty) + rz * Math.cos(ty);
+          x = x1; y = ry * Math.cos(tx) - z1 * Math.sin(tx); z = ry * Math.sin(tx) + z1 * Math.cos(tx);
         } else {
-          const a = rand() * Math.PI * 2, r = 1.28 + Math.pow(rand(), 1.5) * 0.55;
-          x = Math.cos(a) * r * 1.22; z = Math.sin(a) * r * 0.98; y = gaussian() * 0.10;
+          const a = rand() * Math.PI * 2;
+          const R = 0.54 + gaussian() * 0.018;
+          const rx = Math.cos(a) * R, ry = gaussian() * 0.018, rz = Math.sin(a) * R;
+          const tx = -0.92, tz = 0.42;
+          const y1 = ry * Math.cos(tx) - rz * Math.sin(tx);
+          const z1 = ry * Math.sin(tx) + rz * Math.cos(tx);
+          x = rx * Math.cos(tz) - y1 * Math.sin(tz); y = rx * Math.sin(tz) + y1 * Math.cos(tz); z = z1;
+          hue = 0.68 + rand() * 0.32;
         }
-        // slight tilt so the ellipse leans, still seen from above
-        const tiltZ = -0.10;
-        const y1 = y * Math.cos(tiltZ) - x * Math.sin(tiltZ);
-        const x1 = y * Math.sin(tiltZ) + x * Math.cos(tiltZ);
-        pos2[i3] = x1; pos2[i3 + 1] = y1; pos2[i3 + 2] = z;
+        pos2[i3] = x; pos2[i3 + 1] = y; pos2[i3 + 2] = z;
       }
 
-      // 03 RULES: Faceted 3D Diamond / Gem Crystal, filled as a soft dense grain cloud (no hard outline)
+      // 03 RULES: Faceted Geometric Icosahedral Crystal Lattice
       {
-        const facets = 8, crownY = 0.70, girdleY = 0.12, culetY = -0.86, tableR = 0.84, girdleR = 1.14;
         const part = rand();
         let x = 0, y = 0, z = 0;
-        if (part < 0.62) {
-          // interior volume
+        if (part < 0.58) {
+          const e = icoE[Math.floor(rand() * icoE.length)];
           const t = rand();
-          y = culetY + (crownY - culetY) * t;
-          const R = t > (girdleY - culetY) / (crownY - culetY)
-            ? tableR + (girdleR - tableR) * (crownY - y) / (crownY - girdleY)
-            : girdleR * Math.pow(Math.max(0.0, 1.0 - Math.pow(1.0 - (y - culetY) / (girdleY - culetY), 2.2)), 0.5) * 0.92 + girdleR * 0.08 * Math.pow((y - culetY) / (girdleY - culetY), 0.6);
-          const rr = Math.sqrt(rand()) * R * 0.98;
-          const a = rand() * Math.PI * 2;
-          const octRaw = Math.cos(Math.PI / facets) / Math.cos(((a % (Math.PI * 2 / facets)) + Math.PI * 2) % (Math.PI * 2 / facets) - Math.PI / facets);
-          const oct = 1.0 + (octRaw - 1.0) * 0.45;
-          x = Math.cos(a) * rr * oct; z = Math.sin(a) * rr * oct;
-        } else if (part < 0.93) {
-          // surface grains, scattered across faces with soft jitter so edges dissolve into the cloud
-          const sector = rand() * facets;
-          const a0 = Math.floor(sector) / facets * Math.PI * 2, a1 = (Math.floor(sector) + 1) / facets * Math.PI * 2;
-          const sMix = rand();
-          if (part < 0.84) {
-            const t = Math.pow(rand(), 1.25), uu = 1.0 - t, r = girdleR * (0.92 * Math.sqrt(Math.max(0.0, 1.0 - Math.pow(1.0 - uu, 2.2))) + 0.08 * Math.pow(uu, 0.6));
-            x = mixAngle(Math.cos(a0), Math.cos(a1), sMix) * r;
-            z = mixAngle(Math.sin(a0), Math.sin(a1), sMix) * r;
-            y = girdleY + (culetY - girdleY) * t;
-          } else if (part < 0.905) {
-            const t = rand(), r = tableR + (girdleR - tableR) * t;
-            x = mixAngle(Math.cos(a0), Math.cos(a1), sMix) * r;
-            z = mixAngle(Math.sin(a0), Math.sin(a1), sMix) * r;
-            y = crownY + (girdleY - crownY) * t;
-          } else {
-            const a = rand() * Math.PI * 2, r = Math.sqrt(rand()) * tableR;
-            x = Math.cos(a) * r; z = Math.sin(a) * r; y = crownY;
-          }
+          const j = 0.016;
+          x = e[0][0] + (e[1][0] - e[0][0]) * t + gaussian() * j;
+          y = e[0][1] + (e[1][1] - e[0][1]) * t + gaussian() * j;
+          z = e[0][2] + (e[1][2] - e[0][2]) * t + gaussian() * j;
+        } else if (part < 0.76) {
+          const v = icoV[Math.floor(rand() * icoV.length)];
+          const j = 0.055;
+          x = v[0] + gaussian() * j; y = v[1] + gaussian() * j; z = v[2] + gaussian() * j;
+          hue = 0.78 + rand() * 0.22;
         } else {
-          // soft outer haze: grains drifting just outside the gem, rounding the silhouette into a cloud
-          const t = rand();
-          y = culetY + (crownY - culetY) * t;
-          const R = t > (girdleY - culetY) / (crownY - culetY)
-            ? tableR + (girdleR - tableR) * (crownY - y) / (crownY - girdleY)
-            : girdleR * (0.92 * Math.sqrt(Math.max(0.0, 1.0 - Math.pow(1.0 - (y - culetY) / (girdleY - culetY), 2.2))) + 0.08 * Math.pow((y - culetY) / (girdleY - culetY), 0.6));
-          const a = rand() * Math.PI * 2, rr = R * (0.92 + Math.pow(rand(), 1.6) * 0.30);
-          x = Math.cos(a) * rr; z = Math.sin(a) * rr;
-          y += gaussian() * 0.05;
+          const u1 = rand() * 2 - 1, a = rand() * Math.PI * 2;
+          const r = 0.82 * Math.pow(rand(), 0.65);
+          const rr = Math.sqrt(Math.max(0, 1 - u1 * u1));
+          x = Math.cos(a) * rr * r; y = u1 * r; z = Math.sin(a) * rr * r;
         }
-        const gj = part < 0.93 ? 0.09 : 0.12;
-        x += gaussian() * gj; y += gaussian() * gj * 0.9; z += gaussian() * gj;
         pos3[i3] = x; pos3[i3 + 1] = y; pos3[i3 + 2] = z;
       }
 
-      // 04 FAQ: soft airy spherical-nebula dust cluster tucked cleanly in lower-left below FAQ title (no vertical spray)
+      // 04 FAQ: Flowing 3D Double-Helix / Sine Ribbon Wave
       {
         const part = rand();
+        const t = (rand() * 2 - 1);
+        const ang = t * Math.PI * 2.2;
+        const R = 0.46;
         let x = 0, y = 0, z = 0;
-        if (part < 0.35) {
-          x = gaussian() * 0.24; y = gaussian() * 0.22; z = gaussian() * 0.22;
-        } else if (part < 0.88) {
-          const u1 = rand() * 2 - 1, a = rand() * Math.PI * 2;
-          const r = 0.88 * Math.pow(rand(), 0.62);
-          const rr = Math.sqrt(Math.max(0, 1 - u1 * u1));
-          x = Math.cos(a) * rr * r * 1.15; y = u1 * r * 0.78; z = Math.sin(a) * rr * r * 0.85;
+        if (part < 0.78) {
+          const strand = rand() > 0.5 ? 0 : Math.PI;
+          const spread = gaussian() * 0.042;
+          x = t * 1.18 + gaussian() * 0.015;
+          y = Math.cos(ang + strand) * (R + spread);
+          z = Math.sin(ang + strand) * (R + spread);
+          if (strand > 1.0) hue = 0.66 + rand() * 0.34;
         } else {
-          const a = rand() * Math.PI * 2, r = 0.90 + Math.pow(rand(), 1.5) * 0.38;
-          x = Math.cos(a) * r * 1.15; y = gaussian() * 0.24; z = Math.sin(a) * r * 0.85;
+          const rungIdx = Math.floor(rand() * 14);
+          const rt = -0.92 + (rungIdx / 13) * 1.84;
+          const ra = rt * Math.PI * 2.2;
+          const sMix = rand() * 2 - 1;
+          x = rt * 1.18 + gaussian() * 0.012;
+          y = Math.cos(ra) * R * sMix + gaussian() * 0.014;
+          z = Math.sin(ra) * R * sMix + gaussian() * 0.014;
+          hue = 0.76 + rand() * 0.24;
         }
-        pos4[i3] = x; pos4[i3 + 1] = y; pos4[i3 + 2] = z;
+        const tz = 0.22;
+        pos4[i3] = x * Math.cos(tz) - y * Math.sin(tz);
+        pos4[i3 + 1] = x * Math.sin(tz) + y * Math.cos(tz);
+        pos4[i3 + 2] = z;
       }
 
-      // 05 CLOSING CTA: soft spherical grain cloud with a brighter centre (Saffron sphere), no outlined ring
+      // 05 CLOSING CTA: Majestic Radiant 3D D0 Donut Torus Centerpiece
       {
         const part = rand();
+        const R = 0.94, r = 0.38;
         let x = 0, y = 0, z = 0;
-        if (part < 0.30) {
-          // brighter core
-          x = gaussian() * 0.26; y = gaussian() * 0.26; z = gaussian() * 0.26;
-        } else if (part < 0.90) {
-          // volume of the sphere, density falling toward the soft edge
-          const u1 = rand() * 2 - 1, a = rand() * Math.PI * 2, r = 1.25 * Math.pow(rand(), 0.55);
-          const rr = Math.sqrt(1 - u1 * u1);
-          x = Math.cos(a) * rr * r; y = u1 * r; z = Math.sin(a) * rr * r;
+        if (part < 0.90) {
+          const ribIdx = Math.floor(rand() * 72);
+          const v = rand() * Math.PI * 2;
+          const u = (ribIdx / 72) * Math.PI * 2 + v * 0.22 + gaussian() * 0.018;
+          const rad = R + r * Math.cos(v);
+          x = Math.cos(u) * rad + gaussian() * 0.012;
+          z = Math.sin(u) * rad + gaussian() * 0.012;
+          y = r * Math.sin(v) + gaussian() * 0.012;
+          if (Math.cos(v) > 0.35) hue = 0.62 + rand() * 0.38;
         } else {
-          const u1 = rand() * 2 - 1, a = rand() * Math.PI * 2, r = 1.25 + Math.pow(rand(), 1.4) * 0.45;
-          const rr = Math.sqrt(1 - u1 * u1);
-          x = Math.cos(a) * rr * r; y = u1 * r; z = Math.sin(a) * rr * r;
+          const a = rand() * Math.PI * 2;
+          const rad = 1.32 + rand() * 0.40;
+          x = Math.cos(a) * rad; z = Math.sin(a) * rad; y = gaussian() * 0.24;
         }
-        pos5[i3] = x; pos5[i3 + 1] = y; pos5[i3 + 2] = z;
+        const tx = 0.56;
+        pos5[i3] = x;
+        pos5[i3 + 1] = y * Math.cos(tx) - z * Math.sin(tx);
+        pos5[i3 + 2] = y * Math.sin(tx) + z * Math.cos(tx);
       }
+
+      meta[i4] = tier; meta[i4 + 1] = baseSize; meta[i4 + 2] = phase; meta[i4 + 3] = hue;
     }
 
     function makeBuf(arr) {
@@ -1231,8 +1271,24 @@
         gl.enable(gl.BLEND);
       }
 
-      // v86v: PASS 3 (01-05 floating dot-cloud sculptures) intentionally disabled —
-      // 01-05 chapters stay ultra-clean with pure 6-layer 紫粉金 volumetric silk + laminar stardust.
+      // PASS 3: Sculptural 01-05 3D 紫粉金 Particle Art with smooth curl-noise morphing
+      gl.blendFunc(gl.ONE, gl.ONE);
+      gl.useProgram(particleProg);
+      gl.uniform1f(pLoc.uTime, state.time);
+      gl.uniform1f(pLoc.uScroll, state.currentScroll);
+      gl.uniform2f(pLoc.uMouse, state.mouseX, state.mouseY);
+      gl.uniform1f(pLoc.uAspect, aspect);
+      gl.uniform1f(pLoc.uDpr, state.dpr);
+      gl.uniform1f(pLoc.uIsMobile, isMobile);
+      gl.uniform1f(pLoc.uIntro, state.intro);
+      bindAttr(particleGeo.pos0, pLoc.aPos0, 3);
+      bindAttr(particleGeo.pos1, pLoc.aPos1, 3);
+      bindAttr(particleGeo.pos2, pLoc.aPos2, 3);
+      bindAttr(particleGeo.pos3, pLoc.aPos3, 3);
+      bindAttr(particleGeo.pos4, pLoc.aPos4, 3);
+      bindAttr(particleGeo.pos5, pLoc.aPos5, 3);
+      bindAttr(particleGeo.meta, pLoc.aMeta, 4);
+      gl.drawArrays(gl.POINTS, 0, particleGeo.count);
 
       requestAnimationFrame(frame);
     }

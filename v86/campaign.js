@@ -620,135 +620,165 @@
       return [x1, y1, z];
     }
 
-    // Draw a precision 3D beveled metallic ring in perspective with specular light + warm rim
-    function drawMetallicRing(cx, cy, sc, radius, thick, rx, ry, rz, palette, ticks) {
-      const SEG = 112;
-      const pts = [];
-      for (let i = 0; i <= SEG; i++) {
-        const a = (i / SEG) * Math.PI * 2;
-        const p = rot3([Math.cos(a) * radius, Math.sin(a) * radius, 0], rx, ry, rz);
-        const persp = 4.2 / (4.2 - p[2]);
-        pts.push({
-          x: cx + p[0] * sc * persp,
-          y: cy + p[1] * sc * persp,
-          z: p[2],
-          a,
-          persp
-        });
-      }
-      // Draw segment by segment sorted by depth? Split into back half (z < 0) and front half (z >= 0)
-      const drawHalf = (front) => {
-        ctx.lineCap = "round";
-        for (let i = 0; i < SEG; i++) {
-          const p0 = pts[i], p1 = pts[i + 1];
-          const zm = (p0.z + p1.z) * 0.5;
-          if (front ? zm < 0 : zm >= 0) continue;
-          const depth = Math.min(1, Math.max(0, (zm + radius) / (2 * radius)));
-          // Specular catchlight based on tangent angle relative to upper-left key light
-          const dx = p1.x - p0.x, dy = p1.y - p0.y;
-          const len = Math.hypot(dx, dy) || 1;
-          const nx = -dy / len, ny = dx / len;
-          const key = Math.max(0, nx * -0.62 + ny * -0.78);
-          const warm = Math.max(0, nx * 0.65 + ny * 0.76);
-          const spec = Math.pow(key, 5);
-          const rr = Math.min(255, Math.round(palette.r0 + palette.rk * depth + 135 * spec + palette.rw * warm));
-          const gg = Math.min(255, Math.round(palette.g0 + palette.gk * depth + 128 * spec + palette.gw * warm));
-          const bb = Math.min(255, Math.round(palette.b0 + palette.bk * depth + 145 * spec + palette.bw * warm));
-          const alpha = (0.30 + 0.70 * depth) * palette.alpha;
-          ctx.strokeStyle = "rgba(" + rr + "," + gg + "," + bb + "," + alpha.toFixed(3) + ")";
-          ctx.lineWidth = thick * (0.72 + 0.52 * depth) * ((p0.persp + p1.persp) * 0.5);
-          ctx.beginPath();
-          ctx.moveTo(p0.x, p0.y);
-          ctx.lineTo(p1.x, p1.y);
-          ctx.stroke();
-
-          // Precision engraved degree ticks on outer titanium ring
-          if (ticks && i % 4 === 0 && depth > 0.25) {
-            const pIn = rot3([Math.cos(p0.a) * (radius - 0.085), Math.sin(p0.a) * (radius - 0.085), 0], rx, ry, rz);
-            const perspIn = 4.2 / (4.2 - pIn[2]);
-            ctx.strokeStyle = "rgba(240, 232, 255, " + (0.28 * depth).toFixed(3) + ")";
-            ctx.lineWidth = i % 16 === 0 ? 1.3 : 0.7;
-            ctx.beginPath();
-            ctx.moveTo(p0.x, p0.y);
-            ctx.lineTo(cx + pIn[0] * sc * perspIn, cy + pIn[1] * sc * perspIn);
-            ctx.stroke();
-          }
-        }
-      };
-      return { back: () => drawHalf(false), front: () => drawHalf(true) };
-    }
-
+    const R = 1.0, r = 0.41;
     function draw(time) {
       if (!W || !H) return;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
       const t = reduce ? 0 : time * 0.001;
-      const cx = W * 0.50, cy = H * 0.50;
-      const sc = Math.min(W, H) * 0.42;
+      const cx = W * 0.76, cy = H * 0.51;
+      const scale = Math.min(W, H) * 0.465;
+      const rx = 0.68 + Math.sin(t * 0.24) * 0.022 + ptrY * 0.14;
+      const ry = 0.24 + Math.cos(t * 0.19) * 0.018 + ptrX * 0.16;
+      const rz = -0.34;
+      const spin = t * 0.065;
 
-      // Subtle atmospheric inner aperture glow
-      const bg = ctx.createRadialGradient(cx, cy, sc * 0.05, cx, cy, sc * 1.15);
-      bg.addColorStop(0, "rgba(176, 114, 255, 0.24)");
-      bg.addColorStop(0.45, "rgba(128, 66, 226, 0.10)");
-      bg.addColorStop(1, "rgba(10, 4, 22, 0)");
-      ctx.fillStyle = bg;
+      // Subtle machined concentric horology dial hairlines + degree ticks etched into the titanium
+      ctx.save();
+      ctx.strokeStyle = "rgba(232, 218, 255, 0.08)";
+      ctx.lineWidth = 0.75;
+      ctx.beginPath();
+      ctx.arc(cx, cy, scale * 1.50, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.strokeStyle = "rgba(255, 214, 168, 0.06)";
+      ctx.beginPath();
+      ctx.arc(cx, cy, scale * 1.64, -Math.PI * 0.72, Math.PI * 0.58);
+      ctx.stroke();
+      for (let k = 0; k < 48; k++) {
+        const ang = (k / 48) * Math.PI * 2;
+        const rIn = scale * (k % 4 === 0 ? 1.44 : 1.47);
+        const rOut = scale * 1.50;
+        ctx.strokeStyle = k % 4 === 0 ? "rgba(255, 224, 188, 0.18)" : "rgba(220, 204, 255, 0.09)";
+        ctx.lineWidth = k % 4 === 0 ? 1.0 : 0.6;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(ang) * rIn, cy + Math.sin(ang) * rIn);
+        ctx.lineTo(cx + Math.cos(ang) * rOut, cy + Math.sin(ang) * rOut);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Soft ambient amethyst-obsidian cavity shadow behind & inside the relief
+      const halo = ctx.createRadialGradient(cx, cy, scale * 0.14, cx, cy, scale * 1.72);
+      halo.addColorStop(0, "rgba(6, 3, 14, 0.88)");
+      halo.addColorStop(0.32, "rgba(104, 62, 198, 0.22)");
+      halo.addColorStop(0.65, "rgba(176, 94, 232, 0.08)");
+      halo.addColorStop(1, "rgba(10, 4, 22, 0)");
+      ctx.fillStyle = halo;
       ctx.fillRect(0, 0, W, H);
 
-      // 3 interlocking precision metallic gyroscopic rings (titanium, amethyst-rose, champagne-gold)
-      const r1 = drawMetallicRing(
-        cx, cy, sc, 0.94, 3.6,
-        0.58 + Math.sin(t * 0.35) * 0.12 + ptrY * 0.22,
-        0.24 + Math.cos(t * 0.28) * 0.14 + ptrX * 0.26,
-        t * 0.14,
-        { r0: 96, rk: 108, rw: 26, g0: 92, gk: 104, gw: 16, b0: 132, bk: 112, bw: -10, alpha: 0.95 },
-        true
-      );
-      const r2 = drawMetallicRing(
-        cx, cy, sc, 0.72, 4.4,
-        -0.78 + Math.cos(t * 0.44) * 0.22 - ptrY * 0.28,
-        0.62 + t * 0.24 + ptrX * 0.32,
-        0.42,
-        { r0: 118, rk: 115, rw: 58, g0: 54, gk: 74, gw: 22, b0: 196, bk: 64, bw: -34, alpha: 0.96 },
-        false
-      );
-      const r3 = drawMetallicRing(
-        cx, cy, sc, 0.48, 2.8,
-        1.08 + t * 0.32 + ptrY * 0.18,
-        -0.46 + Math.sin(t * 0.52) * 0.26 - ptrX * 0.24,
-        -0.35,
-        { r0: 196, rk: 62, rw: 48, g0: 142, gk: 78, gw: 34, b0: 96, bk: 64, bw: -20, alpha: 0.98 },
-        false
-      );
+      // Dynamic pointer-responsive dual metallic lights (platinum-lilac key + warm champagne-rose rim)
+      const norm = (v) => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0]/l, v[1]/l, v[2]/l]; };
+      const L1 = norm([0.48 + ptrX * 0.35, -0.58 + ptrY * 0.28, 0.66]);
+      const H1 = norm([L1[0], L1[1], L1[2] + 1.0]);
+      const L2 = norm([0.66 - ptrX * 0.25, 0.48 - ptrY * 0.22, 0.56]);
+      const H2 = norm([L2[0], L2[1], L2[2] + 1.0]);
 
-      // Back halves of all 3 rings
-      r1.back(); r2.back(); r3.back();
+      const P = (u, v) => {
+        const cu = Math.cos(u), su = Math.sin(u), cv = Math.cos(v), sv = Math.sin(v);
+        const p = [(R + r * cv) * cu, (R + r * cv) * su, r * sv];
+        const n = rot3([cv * cu, cv * su, sv], rx, ry, rz);
+        const q = rot3(p, rx, ry, rz);
+        const persp = 4.1 / (4.1 - q[2]);
+        const lam = Math.max(0, n[0] * L1[0] + n[1] * L1[1] + n[2] * L1[2]);
+        const spec = Math.pow(Math.max(0, n[0] * H1[0] + n[1] * H1[1] + n[2] * H1[2]), 18);
+        const warm = Math.max(0, n[0] * L2[0] + n[1] * L2[1] + n[2] * L2[2]);
+        const wSpec = Math.pow(Math.max(0, n[0] * H2[0] + n[1] * H2[1] + n[2] * H2[2]), 12);
+        const fres = Math.pow(1.0 - Math.max(0, n[2]), 2.6);
+        const ao = 0.24 + 0.76 * (0.5 + 0.5 * cv);
+        return { x: cx + q[0] * scale * persp, y: cy + q[1] * scale * persp, z: q[2], nz: n[2], lam, spec, warm, wSpec, fres, ao };
+      };
 
-      // Luminous faceted obsidian-pearl core jewel in the center
+      // Sculpted dark-titanium metallic core body (painter-sorted quads)
+      const QU = 84, QV = 38;
+      const quads = [];
+      for (let i = 0; i < QU; i++) {
+        const u0 = (i / QU) * Math.PI * 2, u1 = ((i + 1) / QU) * Math.PI * 2;
+        for (let j = 0; j < QV; j++) {
+          const v0 = (j / QV) * Math.PI * 2, v1 = ((j + 1) / QV) * Math.PI * 2;
+          const a = P(u0, v0), b = P(u1, v0), c = P(u1, v1), d = P(u0, v1);
+          const nz = (a.nz + b.nz + c.nz + d.nz) * 0.25;
+          if (nz < -0.18) continue;
+          quads.push({
+            p: [a, b, c, d],
+            z: (a.z + b.z + c.z + d.z) * 0.25,
+            lam: (a.lam + b.lam + c.lam + d.lam) * 0.25,
+            spec: (a.spec + b.spec + c.spec + d.spec) * 0.25,
+            warm: (a.warm + b.warm + c.warm + d.warm) * 0.25,
+            wSpec: (a.wSpec + b.wSpec + c.wSpec + d.wSpec) * 0.25,
+            fres: (a.fres + b.fres + c.fres + d.fres) * 0.25,
+            ao: (a.ao + b.ao + c.ao + d.ao) * 0.25
+          });
+        }
+      }
+      quads.sort((a, b) => a.z - b.z);
+      for (const q of quads) {
+        ctx.beginPath();
+        q.p.forEach((pt, i) => (i ? ctx.lineTo(pt.x, pt.y) : ctx.moveTo(pt.x, pt.y)));
+        ctx.closePath();
+        const k = q.lam * q.ao;
+        const rr = Math.min(255, Math.round(14 + 58 * k + 170 * q.spec + 46 * q.warm * q.ao + 80 * q.wSpec + 28 * q.fres));
+        const gg = Math.min(255, Math.round(10 + 44 * k + 160 * q.spec + 28 * q.warm * q.ao + 56 * q.wSpec + 22 * q.fres));
+        const bb = Math.min(255, Math.round(28 + 94 * k + 190 * q.spec + 18 * q.warm * q.ao + 32 * q.wSpec + 56 * q.fres));
+        const col = "rgb(" + rr + "," + gg + "," + bb + ")";
+        ctx.fillStyle = col;
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 0.8;
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // 240 Swiss guilloche helically-twisted brushed metallic flutes
+      const RIBS = 240, SEG = 116;
+      ctx.lineCap = "round";
+      const lwBase = Math.min(1.32, Math.max(0.62, scale / 128));
+      for (let i = 0; i < RIBS; i++) {
+        const uBase = (i / RIBS) * Math.PI * 2 + spin;
+        let prev = null;
+        for (let j = 0; j <= SEG; j++) {
+          const v = (j / SEG) * Math.PI * 2;
+          // Helical turbine twist along v gives unmistakable Swiss horology guilloche depth
+          const u = uBase + v * 0.28;
+          const p = P(u, v);
+          if (prev && p.nz > -0.02 && prev.nz > -0.02) {
+            const lam = (p.lam + prev.lam) * 0.5;
+            const spec = (p.spec + prev.spec) * 0.5;
+            const warm = (p.warm + prev.warm) * 0.5;
+            const wSpec = (p.wSpec + prev.wSpec) * 0.5;
+            const fres = (p.fres + prev.fres) * 0.5;
+            const ao = (p.ao + prev.ao) * 0.5;
+            const depth = Math.min(1, Math.max(0, ((p.z + prev.z) * 0.5 + R + r) / (2 * (R + r))));
+            const lum = Math.min(1.25, (0.12 + lam * 0.86 + fres * 0.36) * (0.42 + 0.58 * ao) * (0.56 + 0.44 * depth));
+            const rr = Math.min(255, Math.round(134 + 92 * lum + 110 * spec + 74 * warm * ao + 65 * wSpec));
+            const gg = Math.min(255, Math.round(112 + 96 * lum + 112 * spec + 36 * warm * ao + 42 * wSpec));
+            const bb = Math.min(255, Math.round(218 + 38 * lum + 76 * spec - 36 * warm * ao - 18 * wSpec));
+            const alpha = Math.min(0.95, (0.14 + 0.52 * lum + 0.58 * spec + 0.24 * wSpec) * (0.46 + 0.54 * depth));
+            ctx.strokeStyle = "rgba(" + rr + "," + gg + "," + bb + "," + alpha.toFixed(3) + ")";
+            ctx.lineWidth = (0.42 + 0.58 * Math.min(1, lum) + 0.52 * spec) * lwBase;
+            ctx.beginPath();
+            ctx.moveTo(prev.x, prev.y);
+            ctx.lineTo(p.x, p.y);
+            ctx.stroke();
+          }
+          prev = p;
+        }
+      }
+
+      // Crisp specular platinum bloom on upper-left crest + warm champagne-rose bullion kiss on lower-right
       ctx.globalCompositeOperation = "lighter";
-      const coreGlow = ctx.createRadialGradient(cx, cy, 0, cx, cy, sc * 0.38);
-      coreGlow.addColorStop(0, "rgba(255, 242, 232, 0.85)");
-      coreGlow.addColorStop(0.26, "rgba(226, 152, 255, 0.46)");
-      coreGlow.addColorStop(0.58, "rgba(255, 174, 128, 0.18)");
-      coreGlow.addColorStop(1, "rgba(130, 74, 240, 0)");
-      ctx.fillStyle = coreGlow;
-      ctx.beginPath();
-      ctx.arc(cx, cy, sc * 0.38, 0, Math.PI * 2);
-      ctx.fill();
+      const sp = ctx.createRadialGradient(cx + scale * 0.36, cy - scale * 0.52, 0, cx + scale * 0.36, cy - scale * 0.52, scale * 0.82);
+      sp.addColorStop(0, "rgba(248, 240, 255, 0.38)");
+      sp.addColorStop(0.45, "rgba(196, 156, 255, 0.14)");
+      sp.addColorStop(1, "rgba(180, 126, 255, 0)");
+      ctx.fillStyle = sp;
+      ctx.fillRect(0, 0, W, H);
+
+      const cw = ctx.createRadialGradient(cx + scale * 0.54, cy + scale * 0.58, 0, cx + scale * 0.54, cy + scale * 0.58, scale * 0.78);
+      cw.addColorStop(0, "rgba(255, 204, 152, 0.24)");
+      cw.addColorStop(0.50, "rgba(232, 126, 198, 0.10)");
+      cw.addColorStop(1, "rgba(232, 126, 198, 0)");
+      ctx.fillStyle = cw;
+      ctx.fillRect(0, 0, W, H);
       ctx.globalCompositeOperation = "source-over";
-
-      // Crisp inner jewel sphere
-      const orb = ctx.createRadialGradient(cx - sc * 0.05, cy - sc * 0.06, sc * 0.01, cx, cy, sc * 0.14);
-      orb.addColorStop(0, "#ffffff");
-      orb.addColorStop(0.35, "#e6d2ff");
-      orb.addColorStop(0.75, "#7c42d8");
-      orb.addColorStop(1, "#2a1252");
-      ctx.fillStyle = orb;
-      ctx.beginPath();
-      ctx.arc(cx, cy, sc * 0.135, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Front halves of all 3 rings (interlocking cleanly in front of the core!)
-      r3.front(); r2.front(); r1.front();
     }
 
     let raf = 0, running = false;
