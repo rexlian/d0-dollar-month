@@ -452,39 +452,6 @@ window.V86_I18N = {
     "heroChip2": "另付开通 30 天",
     "heroChip3": "到期不自动续费",
     "heroSublead": "不会扣除 · 可随时转出 · 到期不续费",
-    "howPetCaptions": [
-      {
-        "tag": "STEP 01",
-        "text": "先连钱包确认新用户资格，3 分钟就能搞定。",
-        "img": "./assets/pet-intro.webp"
-      },
-      {
-        "tag": "STEP 02",
-        "text": "≥5U 始终留在你自己的钱包里，不会扣除，随时可转出。",
-        "img": "./assets/pet-s0.webp"
-      },
-      {
-        "tag": "STEP 03",
-        "text": "在 Infini 另付 $1，确认后马上开启 30 天正式 D0！",
-        "img": "./assets/pet-admiring.webp"
-      }
-    ],
-    "tryPetName": "D0 随时在线",
-    "tryPetDefault": "点左侧任意一句试试看，复制后开通即可直接丢给我盯盘。",
-    "tryPetReplies": [
-      {
-        "text": "收到！我会汇总近 24h 宏观数据、ETF 资金流与链上大额异动，直接给你核心结论。",
-        "img": "./assets/pet-admiring.webp"
-      },
-      {
-        "text": "没问题！已记下 1 小时跌幅 >3% 预警，触发瞬间把异动原因一起推给你。",
-        "img": "./assets/pet-mischievous.webp"
-      },
-      {
-        "text": "早 9 点不见不散！每天自动整理隔夜 BTC / ETH 关键位与重点新闻简报。",
-        "img": "./assets/pet-admiring.webp"
-      }
-    ],
     "joinStepKickers": [
       "STEP 1 / 3",
       "STEP 2 / 3",
@@ -503,7 +470,52 @@ window.V86_I18N = {
     "toastConnectedWallet": "已连接钱包，正在进入入金步骤",
     "soundOn": "音乐开",
     "soundOff": "音乐关",
-    "soundAria": "背景音乐开关"
+    "soundAria": "背景音乐开关",
+    "heroNote": "注册后 72 小时内转入并下单。",
+    "mpNotLoggedIn": "未登录",
+    "mpLoginTitle": "登录后确认参加资格",
+    "mpLoginSub": "仅限活动期间注册的新用户。请先登录，确认符合条件后再入金。",
+    "mpGoogle": "使用 Google 继续",
+    "mpSigningIn": "正在登录…",
+    "mpBackToPage": "返回活动页",
+    "mpStep1": "钱包入金",
+    "mpStep2": "支付 $1",
+    "mpStep3": "开通会员",
+    "mpDepTitle": "向自己的钱包入金",
+    "mpDepSub": "入金留在你的 Donut 钱包里，不会自动扣款。",
+    "mpNotFoundTitle": "还没查到入金",
+    "mpNotFoundSub": "请确认转入的是你的 Donut 钱包地址、网络一致，单笔到账至少 5 USDC 或 USDT。到账后这里会自动更新。",
+    "mpRowDepositK": "外部转入，单笔实际到账",
+    "mpRowDepositV": "≥ 5 USDC 或 5 USDT",
+    "mpRowFeeK": "之后另付会员费",
+    "mpDeadline": "下单还剩 1 天 22 小时 · 1/13 10:00 截止",
+    "mpGoDeposit": "去 Donut 钱包入金",
+    "mpAlready": "我已入金",
+    "mpNetworkFee": "转账可能产生网络费。",
+    "mpWhich": "哪些转账算入金？",
+    "mpWhichHint": "从外部钱包或交易所，向你本人的 Donut 钱包地址单笔转入至少 5 USDC 或 5 USDT，且网络一致，即算入金。多笔小额累计、站内划转不计入。",
+    "mpPayTitle": "支付 $1 开通会员",
+    "mpPaySubTpl": "已检测到你的 Donut 钱包到账 5 {token}，现在可以 $1 开通 30 天正式会员。",
+    "mpPayRow1K": "已到账入金",
+    "mpPayRow2K": "30 天正式会员",
+    "mpPayRow3K": "到期自动续费",
+    "mpPayRow3V": "关闭 · 不续费",
+    "mpPayBtn": "立即支付 $1.00",
+    "mpPaying": "正在确认支付…",
+    "mpSuccessTitle": "已开通 D0 30 天正式会员",
+    "mpSuccessSub": "入金仍留在你的 Donut 钱包里，可随时转出。会员到期不自动续费。",
+    "depTitle": "D0 · 钱包入金",
+    "depBanner": "1 美元活动：入金到账后，回活动页下单",
+    "depBack": "回活动页",
+    "depWalletK": "收款钱包",
+    "depWalletV": "我的 Donut 钱包",
+    "depNetworkK": "网络",
+    "depDemoNote": "演示钱包，未生成真实收款地址，请勿转账。",
+    "depHelperTpl": "从外部钱包或交易所单笔转入至少 5 {token}。",
+    "depSimulateTpl": "模拟转入 5 {token}",
+    "depArriving": "到账确认中…",
+    "soundAriaOff": "播放背景音乐",
+    "soundAriaOn": "关闭背景音乐"
   },
   "zh-TW": {
     "htmlLang": "zh-Hant",
@@ -954,39 +966,6 @@ window.V86_I18N = {
     "heroChip2": "另付開通 30 天",
     "heroChip3": "到期不自動續費",
     "heroSublead": "不會扣除 · 可隨時轉出 · 到期不續費",
-    "howPetCaptions": [
-      {
-        "tag": "STEP 01",
-        "text": "先連錢包確認新用戶資格，3 分鐘就能搞定。",
-        "img": "./assets/pet-intro.webp"
-      },
-      {
-        "tag": "STEP 02",
-        "text": "≥5U 始終留在你自己的錢包裡，不會扣除，隨時可轉出。",
-        "img": "./assets/pet-s0.webp"
-      },
-      {
-        "tag": "STEP 03",
-        "text": "在 Infini 另付 $1，確認後馬上開啟 30 天正式 D0！",
-        "img": "./assets/pet-admiring.webp"
-      }
-    ],
-    "tryPetName": "D0 隨時在線",
-    "tryPetDefault": "點左側任意一句試試看，複製後開通即可直接丟給我盯盤。",
-    "tryPetReplies": [
-      {
-        "text": "收到！我會彙整近 24h 宏觀數據、ETF 資金流與鏈上大額異動，直接給你核心結論。",
-        "img": "./assets/pet-admiring.webp"
-      },
-      {
-        "text": "沒問題！已記下 1 小時跌幅 >3% 預警，觸發瞬間把異動原因一起推給你。",
-        "img": "./assets/pet-mischievous.webp"
-      },
-      {
-        "text": "早 9 點不見不散！每天自動整理隔夜 BTC / ETH 關鍵位與重點新聞簡報。",
-        "img": "./assets/pet-admiring.webp"
-      }
-    ],
     "joinStepKickers": [
       "STEP 1 / 3",
       "STEP 2 / 3",
@@ -1005,7 +984,52 @@ window.V86_I18N = {
     "toastConnectedWallet": "已連接錢包，正在進入入金步驟",
     "soundOn": "音樂開",
     "soundOff": "音樂關",
-    "soundAria": "背景音樂開關"
+    "soundAria": "背景音樂開關",
+    "heroNote": "註冊後 72 小時內轉入並下單。",
+    "mpNotLoggedIn": "未登入",
+    "mpLoginTitle": "登入後確認參加資格",
+    "mpLoginSub": "僅限活動期間註冊的新用戶。請先登入，確認符合條件後再入金。",
+    "mpGoogle": "使用 Google 繼續",
+    "mpSigningIn": "正在登入…",
+    "mpBackToPage": "返回活動頁",
+    "mpStep1": "錢包入金",
+    "mpStep2": "支付 $1",
+    "mpStep3": "開通會員",
+    "mpDepTitle": "向自己的錢包入金",
+    "mpDepSub": "入金留在你的 Donut 錢包裡，不會自動扣款。",
+    "mpNotFoundTitle": "還沒查到入金",
+    "mpNotFoundSub": "請確認轉入的是你的 Donut 錢包地址、網路一致，單筆到帳至少 5 USDC 或 USDT。到帳後這裡會自動更新。",
+    "mpRowDepositK": "外部轉入，單筆實際到帳",
+    "mpRowDepositV": "≥ 5 USDC 或 5 USDT",
+    "mpRowFeeK": "之後另付會員費",
+    "mpDeadline": "下單還剩 1 天 22 小時 · 1/13 10:00 截止",
+    "mpGoDeposit": "去 Donut 錢包入金",
+    "mpAlready": "我已入金",
+    "mpNetworkFee": "轉帳可能產生網路費。",
+    "mpWhich": "哪些轉帳算入金？",
+    "mpWhichHint": "從外部錢包或交易所，向你本人的 Donut 錢包地址單筆轉入至少 5 USDC 或 5 USDT，且網路一致，即算入金。多筆小額累計、站內劃轉不計入。",
+    "mpPayTitle": "支付 $1 開通會員",
+    "mpPaySubTpl": "已偵測到你的 Donut 錢包到帳 5 {token}，現在可以 $1 開通 30 天正式會員。",
+    "mpPayRow1K": "已到帳入金",
+    "mpPayRow2K": "30 天正式會員",
+    "mpPayRow3K": "到期自動續費",
+    "mpPayRow3V": "關閉 · 不續費",
+    "mpPayBtn": "立即支付 $1.00",
+    "mpPaying": "正在確認支付…",
+    "mpSuccessTitle": "已開通 D0 30 天正式會員",
+    "mpSuccessSub": "入金仍留在你的 Donut 錢包裡，可隨時轉出。會員到期不自動續費。",
+    "depTitle": "D0 · 錢包入金",
+    "depBanner": "1 美元活動：入金到帳後，回活動頁下單",
+    "depBack": "回活動頁",
+    "depWalletK": "收款錢包",
+    "depWalletV": "我的 Donut 錢包",
+    "depNetworkK": "網路",
+    "depDemoNote": "演示錢包，未生成真實收款地址，請勿轉帳。",
+    "depHelperTpl": "從外部錢包或交易所單筆轉入至少 5 {token}。",
+    "depSimulateTpl": "模擬轉入 5 {token}",
+    "depArriving": "到帳確認中…",
+    "soundAriaOff": "播放背景音樂",
+    "soundAriaOn": "關閉背景音樂"
   },
   "en": {
     "htmlLang": "en",
@@ -1456,39 +1480,6 @@ window.V86_I18N = {
     "heroChip2": "separately for 30 days",
     "heroChip3": "No auto-renewal",
     "heroSublead": "Never deducted · Withdraw anytime · No auto-renewal",
-    "howPetCaptions": [
-      {
-        "tag": "STEP 01",
-        "text": "Connect your wallet first to verify eligibility — takes under 3 minutes.",
-        "img": "./assets/pet-intro.webp"
-      },
-      {
-        "tag": "STEP 02",
-        "text": "Your ≥5U deposit stays 100% in your own wallet. Withdraw anytime.",
-        "img": "./assets/pet-s0.webp"
-      },
-      {
-        "tag": "STEP 03",
-        "text": "Pay $1 separately on Infini and unlock 30 full days of D0!",
-        "img": "./assets/pet-admiring.webp"
-      }
-    ],
-    "tryPetName": "D0 Online",
-    "tryPetDefault": "Click any prompt on the left to copy — paste it straight into D0 once active.",
-    "tryPetReplies": [
-      {
-        "text": "On it! I'll synthesize 24h macro catalysts, ETF flows, and whale moves into one crisp brief.",
-        "img": "./assets/pet-admiring.webp"
-      },
-      {
-        "text": "Alert armed! If BTC drops >3% in an hour, I'll ping you instantly with the exact catalyst.",
-        "img": "./assets/pet-mischievous.webp"
-      },
-      {
-        "text": "See you at 9 AM daily — your BTC / ETH overnight levels & headlines, delivered automatically.",
-        "img": "./assets/pet-admiring.webp"
-      }
-    ],
     "joinStepKickers": [
       "STEP 1 / 3",
       "STEP 2 / 3",
@@ -1507,6 +1498,51 @@ window.V86_I18N = {
     "toastConnectedWallet": "Wallet connected — proceed to deposit",
     "soundOn": "Sound on",
     "soundOff": "Sound off",
-    "soundAria": "Toggle background music"
+    "soundAria": "Toggle background music",
+    "heroNote": "Deposit and place your order within 72 hours of signing up.",
+    "mpNotLoggedIn": "Not signed in",
+    "mpLoginTitle": "Sign in to check eligibility",
+    "mpLoginSub": "Only new users who sign up during the campaign. Sign in first, then deposit once you're eligible.",
+    "mpGoogle": "Continue with Google",
+    "mpSigningIn": "Signing in…",
+    "mpBackToPage": "Back to campaign",
+    "mpStep1": "Deposit",
+    "mpStep2": "Pay $1",
+    "mpStep3": "Activate",
+    "mpDepTitle": "Deposit to your own wallet",
+    "mpDepSub": "Your deposit stays in your Donut wallet and is never charged automatically.",
+    "mpNotFoundTitle": "No deposit found yet",
+    "mpNotFoundSub": "Make sure you sent to your own Donut wallet address on the same network, with at least 5 USDC or USDT received in a single transfer. This page updates automatically once it arrives.",
+    "mpRowDepositK": "External transfer, received per transfer",
+    "mpRowDepositV": "≥ 5 USDC or 5 USDT",
+    "mpRowFeeK": "Membership fee, paid separately",
+    "mpDeadline": "1 day 22 hours left to order · closes 1/13 10:00",
+    "mpGoDeposit": "Deposit to Donut wallet",
+    "mpAlready": "I've deposited",
+    "mpNetworkFee": "Transfers may incur network fees.",
+    "mpWhich": "Which transfers count?",
+    "mpWhichHint": "A single transfer of at least 5 USDC or 5 USDT from an external wallet or exchange to your own Donut wallet address, on the same network, counts as a deposit. Several small transfers or internal moves don't count.",
+    "mpPayTitle": "Pay $1 to activate membership",
+    "mpPaySubTpl": "We detected 5 {token} in your Donut wallet. You can now activate 30 days of full membership for $1.",
+    "mpPayRow1K": "Deposit received",
+    "mpPayRow2K": "30-day full membership",
+    "mpPayRow3K": "Auto-renewal",
+    "mpPayRow3V": "Off · won't renew",
+    "mpPayBtn": "Pay $1.00 now",
+    "mpPaying": "Confirming payment…",
+    "mpSuccessTitle": "D0 30-day membership activated",
+    "mpSuccessSub": "Your deposit stays in your Donut wallet and can be withdrawn anytime. No auto-renewal.",
+    "depTitle": "D0 · Wallet deposit",
+    "depBanner": "$1 campaign: once your deposit arrives, return to order",
+    "depBack": "Back to campaign",
+    "depWalletK": "Receiving wallet",
+    "depWalletV": "My Donut wallet",
+    "depNetworkK": "Network",
+    "depDemoNote": "Demo wallet — no real receiving address generated. Do not transfer.",
+    "depHelperTpl": "Send at least 5 {token} in a single transfer from an external wallet or exchange.",
+    "depSimulateTpl": "Simulate 5 {token} transfer",
+    "depArriving": "Confirming arrival…",
+    "soundAriaOff": "Play background music",
+    "soundAriaOn": "Turn off background music"
   }
 };

@@ -123,23 +123,26 @@
     "}",
     "float terrainHeight(vec2 xz, float t, float scroll) {",
     "  vec2 flow = vec2(t * 0.042 + scroll * 0.36, -t * 0.030 + scroll * 0.24);",
-    "  float n1 = fbm(xz * vec2(0.32, 0.38) + flow);",
-    "  float n2 = fbm(xz * vec2(0.66, 0.58) - flow * 0.60 + vec2(3.1, 1.4));",
-    "  float r1 = sin(xz.x * 0.46 + xz.y * 0.62 + n1 * 3.2 + t * 0.14);",
-    "  float r2 = cos(xz.x * 0.31 - xz.y * 0.88 + n2 * 2.5 - t * 0.10);",
-    "  float crest1 = pow(clamp(r1 * 0.5 + 0.5, 0.0, 1.0), 2.0);",
-    "  float crest2 = pow(clamp(r2 * 0.5 + 0.5, 0.0, 1.0), 2.3);",
-    "  // Dramatic sweeping amphitheater hills on sides & deep foreground-to-horizon wave depth",
+    "  float n1 = fbm(xz * vec2(0.24, 0.27) + flow);",
+    "  float n2 = fbm(xz * vec2(0.46, 0.40) - flow * 0.60 + vec2(3.1, 1.4));",
+    "  float n3 = fbm(xz * vec2(0.15, 0.19) + flow * 0.5 + vec2(7.7, 2.2));",
+    "  // dunes: warped, rounded ridges with broad troughs (no straight parallel rows)",
+    "  float w1 = sin(xz.y * 0.74 + xz.x * 0.17 + n1 * 3.0 + n3 * 1.4 + t * 0.14);",
+    "  float w2 = sin(xz.y * 0.47 - xz.x * 0.23 + n2 * 2.4 - n3 * 1.1 - t * 0.10 + 1.7);",
+    "  float d1 = pow(clamp(w1 * 0.5 + 0.5, 0.0, 1.0), 1.45);",
+    "  float d2 = pow(clamp(w2 * 0.5 + 0.5, 0.0, 1.0), 1.7);",
+    "  // broad rolling swells give each dune its own height",
+    "  float swell = smoothstep(0.25, 0.80, n3);",
     "  float valley = 0.18 + 0.44 * smoothstep(0.6, 5.2, abs(xz.x + 0.35));",
     "  float farLift = smoothstep(1.5, -7.8, xz.y) * 0.52;",
-    "  float h = (n1 * 1.08 + n2 * 0.38) * 1.18 + crest1 * 0.66 + crest2 * 0.42 + valley + farLift;",
-    "  float chapterScale = mix(1.06, 0.90, smoothstep(0.0, 1.0, scroll));",
-    "  return h * chapterScale - 1.32;",
-    "}"
-  ].join("\n");
+    "  float h = (n1 * 0.62 + n2 * 0.20) * 1.00 + d1 * (0.85 + 0.75 * swell) + d2 * (0.55 + 0.45 * (1.0 - swell)) + valley * 0.85 + farLift;",
+    "  float chapterScale = mix(1.10, 0.94, smoothstep(0.0, 1.0, scroll));",
+    "  return h * chapterScale - 1.50;",
+    "}",
+].join("\n");
 
   /* ========================================================================
-     LAYER A: Continuous Silky Volumetric Wave Mesh + Contour Ribbons
+     LAYER A: 6-Layer Volumetric Luminous Silk Sheets (紫粉金)
      ======================================================================== */
   const TERRAIN_VS = [
     "precision highp float;",
@@ -149,31 +152,70 @@
     "uniform vec2 uMouse;",
     "uniform float uAspect;",
     "uniform float uIsMobile;",
+    "uniform float uLayer;",
     "varying float vElev;",
     "varying float vRidge;",
+    "varying float vLayer;",
     "varying vec3 vNormal;",
     "varying vec3 vWorldPos;",
     "varying vec2 vUv;",
     "varying float vDepthFade;",
+    "varying float vSweep;",
     SHARED_HEIGHT_GLSL,
+    "vec3 silkWorldPos(vec2 uv, float L, float t, float scroll, float isMob) {",
+    "  float spanX = mix(16.0, 9.6, isMob);",
+    "  float x = (uv.x - 0.5) * spanX;",
+    "  float z = mix(2.9, -8.8, uv.y);",
+    "  float hero = 1.0 - smoothstep(0.0, 0.92, scroll);",
+    "  float hDesk = hero * (1.0 - isMob);",
+    "  float hMob = hero * isMob;",
+    "  // Distinct flowing silk ribbon waves per layer so sheets cross & interlace like real liquid silk",
+    "  float ph = L * 1.32;",
+    "  float lt = t * (0.32 + L * 0.032) + ph;",
+    "  vec2 sxz = vec2(x, z) + vec2(L * 0.48, -L * 0.40);",
+    "  float hBase = terrainHeight(sxz * vec2(0.80, 0.86), t * 0.70 + L * 0.45, scroll);",
+    "  // Sweeping S-curve diagonal silk folds with deep grazing creases (creates bright caustic ribbons)",
+    "  float diag = x * 0.42 - z * 0.30;",
+    "  float fold1 = sin(diag * 1.48 + lt * 0.52 + sin(z * 0.52 + ph) * 0.95);",
+    "  float fold2 = sin(x * 0.58 + z * 0.68 - lt * 0.38 + ph * 1.85);",
+    "  float fold3 = cos(diag * 2.35 - z * 0.42 + lt * 0.28 + ph * 1.05);",
+    "  float silkFolds = fold1 * 0.72 + fold2 * 0.40 + fold3 * 0.26;",
+    "  float h = mix(hBase * 0.76 + silkFolds * 0.46, hBase * 0.40 + silkFolds * 0.92, hero);",
+    "  // Desktop hero: keep top-left serene & dark; fill lower-right with lush sweeping folds curving up around right of Member Pass",
+    "  float leftDrop = -1.10 * (1.0 - smoothstep(0.10, 0.54, uv.x)) * (1.0 - 0.25 * uv.y);",
+    "  // Lower sheets (0,1,2) sweep broadly across lower-right; upper sheets (3,4,5) curve higher up the right edge to top-right",
+    "  float rightRamp = pow(smoothstep(0.26, 1.0, uv.x), 1.50);",
+    "  float rightCurl = pow(smoothstep(0.52, 1.0, uv.x), 1.75);",
+    "  float yLift = rightRamp * (1.15 + L * 0.64) + rightCurl * (0.55 + L * 0.30) * (0.65 + 0.35 * sin(uv.y * 3.4 + ph));",
+    "  // Far-right upper sheets curl gently inward toward top-right like B's luminous framing arcs",
+    "  x -= hDesk * rightCurl * (0.22 + L * 0.18) * (0.45 + 0.55 * sin(uv.y * 3.14159 + ph * 0.6));",
+    "  // Mobile hero: lush diagonal folds cleanly below CTA & 72h note, rising toward bottom-right",
+    "  float mobRamp = pow(smoothstep(0.12, 1.0, uv.x), 1.30) * (0.85 + L * 0.14);",
+    "  float mobDrop = mix(2.38, 1.88, hMob);",
+    "  float secDrop = (1.0 - hero) * mix(0.45, 0.15, isMob);",
+    "  // Spread layers vertically in lower-right so bottom-right is rich & multi-layered, never empty",
+    "  float layerSpread = (L - 2.55) * mix(0.22, 0.38, hDesk);",
+    "  float y = h + hDesk * (leftDrop + yLift) + hMob * mobRamp - mix(0.24, mobDrop, isMob) - secDrop + layerSpread;",
+    "  float zOff = (L - 2.2) * 0.42;",
+    "  return vec3(x, y, z - zOff);",
+    "}",
     "void main() {",
     "  vUv = aGrid;",
-    "  float spanX = mix(13.6, 8.2, uIsMobile);",
-    "  float x = (aGrid.x - 0.5) * spanX;",
-    "  float z = mix(2.6, -8.6, aGrid.y);",
-    "  vec2 xz = vec2(x, z);",
-    "  float h = terrainHeight(xz, uTime, uScroll);",
-    "  float eps = 0.07;",
-    "  float hx = terrainHeight(xz + vec2(eps, 0.0), uTime, uScroll);",
-    "  float hz = terrainHeight(xz + vec2(0.0, eps), uTime, uScroll);",
-    "  vec3 N = normalize(vec3(h - hx, eps * 1.18, h - hz));",
-    "  float elevNorm = clamp((h + 1.25) / 2.05, 0.0, 1.0);",
-    "  float ridgeSharp = pow(clamp(1.0 - abs(N.y), 0.0, 1.0), 1.25) * smoothstep(0.22, 0.86, elevNorm);",
+    "  float L = uLayer;",
+    "  vLayer = L;",
+    "  vec3 wp = silkWorldPos(aGrid, L, uTime, uScroll, uIsMobile);",
+    "  float du = 0.008;",
+    "  vec3 wpU = silkWorldPos(aGrid + vec2(du, 0.0), L, uTime, uScroll, uIsMobile);",
+    "  vec3 wpV = silkWorldPos(aGrid + vec2(0.0, du), L, uTime, uScroll, uIsMobile);",
+    "  vec3 N = normalize(cross(wpV - wp, wpU - wp));",
+    "  if (N.y < 0.0) N = -N;",
+    "  float elevNorm = clamp((wp.y + 1.95) / 4.0, 0.0, 1.0);",
+    "  float ridgeSharp = pow(clamp(1.0 - abs(N.y), 0.0, 1.0), 1.35);",
     "  vElev = elevNorm;",
     "  vRidge = ridgeSharp;",
     "  vNormal = N;",
-    "  vec3 wp = vec3(x, h - mix(0.08, 0.24, uIsMobile), z);",
     "  vWorldPos = wp;",
+    "  vSweep = smoothstep(0.18, 0.94, aGrid.x);",
     "  float camY = 0.86 + uMouse.y * 0.14 - uScroll * 0.025;",
     "  float camX = uMouse.x * 0.30;",
     "  float camZ = 4.65;",
@@ -184,7 +226,8 @@
     "  float fov = mix(1.42, 1.18, uIsMobile);",
     "  float invZ = 1.0 / max(0.35, -p.z);",
     "  vec2 ndc = vec2(p.x * fov / uAspect, p.y * fov) * invZ;",
-    "  vDepthFade = smoothstep(-13.0, -3.2, p.z) * smoothstep(0.0, 0.16, aGrid.y) * smoothstep(1.0, 0.78, aGrid.y);",
+    "  float sideFade = smoothstep(0.0, 0.09, aGrid.x) * smoothstep(1.0, 0.94, aGrid.x);",
+    "  vDepthFade = smoothstep(-14.5, -2.8, p.z) * smoothstep(0.0, 0.12, aGrid.y) * smoothstep(1.0, 0.80, aGrid.y) * sideFade;",
     "  gl_Position = vec4(ndc, clamp((-p.z - 0.5) / 16.0, 0.0, 0.999), 1.0);",
     "}"
   ].join("\n");
@@ -193,47 +236,74 @@
     "precision highp float;",
     "uniform float uTime;",
     "uniform float uScroll;",
+    "uniform float uIsMobile;",
     "varying float vElev;",
     "varying float vRidge;",
+    "varying float vLayer;",
     "varying vec3 vNormal;",
     "varying vec3 vWorldPos;",
     "varying vec2 vUv;",
     "varying float vDepthFade;",
+    "varying float vSweep;",
+    "float hash21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }",
+    "float vnoise(vec2 p) {",
+    "  vec2 i = floor(p), f = fract(p);",
+    "  f = f * f * (3.0 - 2.0 * f);",
+    "  float a = hash21(i), b = hash21(i + vec2(1.0, 0.0)), c = hash21(i + vec2(0.0, 1.0)), d = hash21(i + vec2(1.0, 1.0));",
+    "  return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);",
+    "}",
     "void main() {",
-    "  vec3 cObsidian = vec3(0.020, 0.008, 0.043);",
-    "  vec3 cPlum     = vec3(0.082, 0.026, 0.165);",
-    "  vec3 cIndigo   = vec3(0.357, 0.129, 0.714);",
-    "  vec3 cViolet   = vec3(0.545, 0.361, 0.965);",
-    "  vec3 cMagenta  = vec3(0.851, 0.275, 0.937);",
-    "  vec3 cCoral    = vec3(0.957, 0.447, 0.714);",
-    "  vec3 cAmber    = vec3(0.992, 0.729, 0.455);",
+    "  // Vivid, deeply chromatic 紫粉金 palette (low-blue warm gold so it stays true gold-orange even over purple layers)",
+    "  vec3 cDeep    = vec3(0.110, 0.035, 0.380);",
+    "  vec3 cViolet  = vec3(0.380, 0.160, 1.000);",
+    "  vec3 cMagenta = vec3(0.960, 0.180, 0.720);",
+    "  vec3 cCoral   = vec3(1.000, 0.340, 0.420);",
+    "  vec3 cGold    = vec3(1.000, 0.540, 0.080);",
+    "  vec3 cAmber   = vec3(1.000, 0.760, 0.180);",
+    "  vec3 N = normalize(vNormal);",
     "  vec3 viewDir = normalize(vec3(0.0, 0.86, 4.65) - vWorldPos);",
-    "  float ndotv = clamp(dot(normalize(vNormal), viewDir), 0.0, 1.0);",
-    "  float fresnel = pow(1.0 - max(0.20, ndotv), 2.75);",
-    "  vec3 lightDir = normalize(vec3(0.42, 0.74, -0.52));",
-    "  float rimLight = pow(clamp(dot(normalize(vNormal), lightDir), 0.0, 1.0), 1.9);",
-    "  vec3 col = mix(cObsidian, cPlum, smoothstep(0.06, 0.36, vElev));",
-    "  col = mix(col, cIndigo * 0.65, smoothstep(0.28, 0.58, vElev));",
-    "  col = mix(col, cViolet * 0.78, smoothstep(0.48, 0.76, vElev));",
-    "  col = mix(col, cMagenta * 0.82, smoothstep(0.64, 0.88, vElev));",
-    "  // Luminous silk ridge crests (velvety Saffron glow in Donut palette)",
-    "  float silkBand = smoothstep(0.35, 0.92, vElev) * (fresnel * 0.95 + vRidge * 0.60 + rimLight * 0.34);",
-    "  vec3 silkTint = mix(cMagenta, cCoral, smoothstep(0.48, 0.82, vElev));",
-    "  silkTint = mix(silkTint, cAmber, smoothstep(0.70, 0.96, vElev + fresnel * 0.22));",
-    "  col += silkTint * silkBand * 0.88;",
-    "  // Multi-depth glowing topographic contour ribbons (foreground, midground, horizon)",
-    "  float cPhase = vElev * 20.0;",
-    "  float dLine = abs(fract(cPhase - 0.5) - 0.5);",
-    "  float lineMask = smoothstep(0.072, 0.010, dLine);",
-    "  float lineVis = smoothstep(0.26, 0.82, vElev) * (0.24 + 0.64 * fresnel);",
-    "  vec3 lineCol = mix(cViolet, cAmber, smoothstep(0.46, 0.90, vElev));",
-    "  col += lineCol * lineMask * lineVis * 0.62;",
-    "  float sideFade = smoothstep(0.0, 0.14, vUv.x) * smoothstep(1.0, 0.86, vUv.x);",
-    "  float alpha = clamp(vDepthFade * sideFade * (0.36 + smoothstep(0.14, 0.86, vElev) * 0.62), 0.0, 0.96);",
-    "  col = col / (1.0 + col * 0.42);\n  col = mix(cObsidian, col, alpha);",
-    "  gl_FragColor = vec4(col, alpha);",
+    "  float ndv = abs(dot(N, viewDir));",
+    "  float grazing = clamp(1.0 - ndv, 0.0, 1.0);",
+    "  // Luminous liquid-silk Fresnel caustics: translucent dark interior + blazing fold ribbons + crisp filament edge",
+    "  float bodyGlow = pow(grazing, 1.45) * 0.32 + 0.07 * smoothstep(0.15, 0.85, vElev);",
+    "  float foldRim  = pow(grazing, 2.7) * 1.18;",
+    "  float silkEdge = pow(grazing, 5.8) * 1.85;",
+    "  // Fine anisotropic silk thread sheen",
+    "  float flowN = vnoise(vec2(vUv.x * 3.8 + uTime * 0.028 + vLayer * 0.75, vUv.y * 2.6 - uTime * 0.02));",
+    "  float threads = 0.84 + 0.16 * sin(vUv.y * 48.0 + vUv.x * 18.0 + flowN * 5.2);",
+    "  float veil = 0.62 + 0.38 * smoothstep(0.18, 0.80, vnoise(vec2(vWorldPos.x * 0.30 + vLayer * 1.4, vWorldPos.z * 0.26 - uTime * 0.022)));",
+    "  // Deliberate 紫 / 粉 / 金 sheet roles so all three hues shine unmistakably on BOTH desktop & mobile:",
+    "  // L=0,1: Electric royal violet body + vivid violet/magenta rim (cool electric purple anchor)",
+    "  // L=2,3: Luminous orchid-magenta / hot pink ribbons + coral-gold edge highlights",
+    "  // L=4,5: Pure warm sunset gold-orange & luminous amber-gold sweeping caustic ribbons",
+    "  vec3 baseCol;",
+    "  vec3 rimCol;",
+    "  vec3 edgeCol;",
+    "  if (vLayer < 1.5) {",
+    "    baseCol = mix(cDeep, cViolet, smoothstep(0.08, 0.78, grazing * 0.65 + vElev * 0.45));",
+    "    rimCol  = mix(cViolet, cMagenta, smoothstep(0.35, 0.85, flowN));",
+    "    edgeCol = mix(vec3(0.580, 0.340, 1.000), cMagenta, 0.45);",
+    "  } else if (vLayer < 3.5) {",
+    "    baseCol = mix(cViolet * 0.75, cMagenta, 0.48 + 0.42 * grazing);",
+    "    rimCol  = mix(cMagenta, cCoral, smoothstep(0.28, 0.78, vSweep * 0.55 + flowN * 0.45));",
+    "    edgeCol = mix(cCoral, cGold, smoothstep(0.35, 0.85, grazing * 0.6 + vSweep * 0.4));",
+    "  } else {",
+    "    // Dedicated warm gold-orange silk sheets: keep blue minimal so gold reads as true luminous liquid gold!",
+    "    float goldPresence = smoothstep(mix(0.16, 0.05, uIsMobile), mix(0.72, 0.52, uIsMobile), vSweep * 0.62 + flowN * 0.48 + uIsMobile * 0.16);",
+    "    baseCol = mix(cMagenta * 0.55, cGold * 0.85, goldPresence);",
+    "    rimCol  = mix(cCoral, cGold, 0.55 + 0.45 * goldPresence);",
+    "    edgeCol = mix(cGold, cAmber, 0.45 + 0.55 * grazing);",
+    "  }",
+    "  vec3 col = (baseCol * bodyGlow + rimCol * foldRim + edgeCol * silkEdge) * threads * veil;",
+    "  float layerW = (vLayer > 3.5) ? 0.34 : ((vLayer > 1.5) ? 0.28 : 0.32);",
+    "  float heroBoost = mix(0.72, 1.24, 1.0 - smoothstep(0.0, 0.9, uScroll));",
+    "  float nearSink = mix(0.38, 1.0, smoothstep(3.0, -0.3, vWorldPos.z));",
+    "  float fade = vDepthFade * nearSink * layerW * heroBoost;",
+    "  col *= fade;",
+    "  gl_FragColor = vec4(col, 0.0);",
     "}"
   ].join("\n");
+
 
   /* ========================================================================
      LAYER B: 56,000 Structured Multi-Layer Terrain Particles
@@ -241,47 +311,95 @@
      ======================================================================== */
   const TERRAIN_PTS_VS = [
     "precision highp float;",
-    "attribute vec4 aTData; // x: u[0..1], y: v[0..1], z: kind(0=stream,1=ridge,2=ember), w: seed",
-    "attribute vec2 aTSize; // x: baseSize, y: hueBias",
+    "attribute vec4 aTData; // x: u, y: v, z: kind (0 surface dust, 1 trough smoke, 2 rising mote), w: seed",
+    "attribute vec2 aTSize; // x: baseSize, y: tier",
     "uniform float uTime;",
     "uniform float uScroll;",
     "uniform vec2 uMouse;",
     "uniform float uAspect;",
     "uniform float uDpr;",
     "uniform float uIsMobile;",
+    "  uniform float uGlow;",
     "varying float vKind;",
     "varying float vHue;",
     "varying float vAlpha;",
     "varying float vElev;",
+    "varying float vTier;",
+    "varying float vDof;",
+    "varying float vDeep;",
+    "varying float vRim;",
+    "varying float vSub;",
+    "  varying float vFlow;",
+    "  varying float vSide;",
     SHARED_HEIGHT_GLSL,
     "void main() {",
-    "  float spanX = mix(13.6, 8.2, uIsMobile);",
+    "  float spanX = mix(14.4, 9.0, uIsMobile);",
     "  float u = aTData.x;",
     "  float v = aTData.y;",
     "  float kind = aTData.z;",
     "  float sd = aTData.w;",
-    "  // Subtle longitudinal flow drift for valley streams and embers",
     "  float x = (u - 0.5) * spanX;",
-    "  float z = mix(2.5, -8.4, v);",
+    "  // bias density toward the foreground so near dunes stay grainy rather than sparse",
+    "  float z = mix(2.6, -8.6, pow(v, 0.92));",
+    "  x += sin(uTime * 0.21 + sd * 41.0) * 0.018;",
+    "  z += cos(uTime * 0.17 + sd * 27.0) * 0.014;",
     "  vec2 xz = vec2(x, z);",
     "  float h = terrainHeight(xz, uTime, uScroll);",
-    "  float elevNorm = clamp((h + 1.25) / 2.05, 0.0, 1.0);",
-    "  // Compute slope to concentrate brightness along ridge crests",
-    "  float eps = 0.08;",
-    "  float hx = terrainHeight(xz + vec2(eps, 0.0), uTime, uScroll);",
-    "  float hz = terrainHeight(xz + vec2(0.0, eps), uTime, uScroll);",
-    "  float slope = clamp(length(vec2(h - hx, h - hz)) / eps, 0.0, 1.4);",
-    "  float yOffset = 0.015;",
+    "  float elevNorm = clamp((h + 1.42) / 2.75, 0.0, 1.0);",
+    "  float eps = 0.10;",
+    "  float hx1 = terrainHeight(xz + vec2(eps, 0.0), uTime, uScroll);",
+    "  float hx0 = terrainHeight(xz - vec2(eps, 0.0), uTime, uScroll);",
+    "  float hz1 = terrainHeight(xz + vec2(0.0, eps), uTime, uScroll);",
+    "  float hz0 = terrainHeight(xz - vec2(0.0, eps), uTime, uScroll);",
+    "  vec3 N = normalize(vec3(-(hx1 - hx0) / (2.0 * eps), 1.0, -(hz1 - hz0) / (2.0 * eps)));",
+    "  // local crest: the grain sits above its neighbours (ridge top), independent of absolute height",
+    "  float lap = (hx1 + hx0 + hz1 + hz0) * 0.25 - h;",
+    "  // wider neighbourhood: curvature over a broader span gives a band, not a one-grain contour",
+    "  float epsW = 0.52;",
+    "  float lapW = (terrainHeight(xz + vec2(epsW, 0.0), uTime, uScroll) + terrainHeight(xz - vec2(epsW, 0.0), uTime, uScroll) + terrainHeight(xz + vec2(0.0, epsW), uTime, uScroll) + terrainHeight(xz - vec2(0.0, epsW), uTime, uScroll)) * 0.25 - h;",
+    "  float crestLoc = smoothstep(0.003, 0.022, -lap);\n  // v86t: broad shoulder curvature, so the crest response covers a wide zone either side of the crest line\n  float epsB = 1.45;\n  float lapB = (terrainHeight(xz + vec2(epsB, 0.0), uTime, uScroll) + terrainHeight(xz - vec2(epsB, 0.0), uTime, uScroll) + terrainHeight(xz + vec2(0.0, epsB), uTime, uScroll) + terrainHeight(xz - vec2(0.0, epsB), uTime, uScroll)) * 0.25 - h;\n  float bandW = smoothstep(-0.012, 0.055, -lapB * 4.6) * (0.45 + 0.55 * smoothstep(0.15, 0.70, elevNorm));",
+    "  // camera sits toward +z: the crest line is where the surface turns from facing the camera to facing away",
+    "  float crestLine = crestLoc * smoothstep(-0.30, 0.02, N.z) * (1.0 - smoothstep(0.22, 0.46, N.z));",
+    "  vec3 Ln = normalize(vec3(0.10, 0.62, -0.78));",
+    "  float lit = 0.30 + 0.70 * clamp(dot(N, Ln), 0.0, 1.0);",
+    "  float smoke = vnoise(vec2(x * 0.42 + uTime * 0.02, z * 0.36 - uTime * 0.015));",
+    "  smoke = smoke * 0.65 + vnoise(vec2(x * 1.10 + 5.0, z * 0.90 + 2.0)) * 0.35;",
+    "  float drape = vnoise(vec2(x * 2.6, z * 0.22 - uTime * 0.025));",
+    "  drape = drape * 0.6 + vnoise(vec2(x * 5.6 + 9.0, z * 0.35)) * 0.4;",
+    "  float grain = fract(sd * 17.31);",
+    "  float yOffset = 0.004;",
+    "  float deep = 0.0;",
+    "  float trough = 1.0 - smoothstep(0.10, 0.52, elevNorm);",
     "  if (kind > 1.5) {",
-    "    // Rising atmospheric embers floating softly above ridge crests",
-    "    float rise = fract(sd + uTime * (0.045 + 0.03 * fract(sd * 7.13)));",
-    "    yOffset = 0.04 + rise * (0.55 + 0.65 * elevNorm);",
-    "    x += sin(uTime * 0.55 + sd * 18.0) * 0.10;",
+    "    float rise = fract(sd + uTime * (0.035 + 0.025 * fract(sd * 7.13)));",
+    "    yOffset = 0.03 + rise * 0.55;",
+    "    x += sin(uTime * 0.5 + sd * 18.0) * 0.08;",
     "  } else if (kind > 0.5) {",
-    "    // Ridge crest sparkles hovering just above silk surface",
-    "    yOffset = 0.022 + sin(uTime * 0.9 + sd * 12.0) * 0.012;",
+    "    // trough smoke: grains suspended in the air above low ground, pooling between ridges",
+    "    deep = pow(fract(sd * 3.77), 1.25);",
+    "    yOffset = 0.02 + deep * (0.20 + 0.42 * trough);",
+    "    x += sin(sd * 50.0 + uTime * 0.08) * 0.05;",
+    "  } else {",
+    "    yOffset = 0.004 + (grain - 0.5) * 0.035;",
+    "    // scatter crest grains across a band so the ridge edge is a soft spread of grains, not a drawn contour",
+    "    float crestPre = max(smoothstep(0.004, 0.060, -lapW * 11.5), bandW * 0.85);",
+    "    yOffset += crestPre * (fract(sd * 31.7) - 0.30) * 0.22;",
+    "    z += crestPre * (fract(sd * 47.3) - 0.5) * 0.30;",
+    "    x += crestPre * (fract(sd * 13.9) - 0.5) * 0.10;",
     "  }",
-    "  vec3 wp = vec3(x, h - mix(0.08, 0.24, uIsMobile) + yOffset, z);",
+    "  // Match Layer A's sweeping hero silk composition so fine 3D dust rides right over the luminous silk folds",
+    "  float heroW = 1.0 - smoothstep(0.0, 0.92, uScroll);",
+    "  float hDesk = heroW * (1.0 - uIsMobile);",
+    "  float hMob = heroW * uIsMobile;",
+    "  float leftDrop = -0.85 * (1.0 - smoothstep(0.08, 0.52, u)) * (1.0 - 0.35 * v);",
+    "  float rightRamp = pow(smoothstep(0.28, 1.0, u), 1.55);",
+    "  float rightCurl = pow(smoothstep(0.54, 1.0, u), 1.85);",
+    "  float yLift = rightRamp * 2.95 + rightCurl * 1.15;",
+    "  float xSw = x - hDesk * rightCurl * 0.48 * (0.45 + 0.55 * sin(v * 3.14159));",
+    "  float mobRamp = pow(smoothstep(0.15, 1.0, u), 1.35) * 0.85;",
+    "  float mDrop = mix(2.38, 1.82, hMob);",
+    "  float secDrop = (1.0 - heroW) * mix(0.42, 0.15, uIsMobile);",
+    "  vec3 wp = vec3(xSw, h * mix(0.78, 0.55, heroW) + hDesk * (leftDrop + yLift) + hMob * mobRamp - mix(0.18, mDrop, uIsMobile) - secDrop + yOffset + 0.08, z);",
     "  float camY = 0.86 + uMouse.y * 0.14 - uScroll * 0.025;",
     "  float camX = uMouse.x * 0.30;",
     "  float camZ = 4.65;",
@@ -294,29 +412,66 @@
     "  vec2 ndc = vec2(p.x * fov / uAspect, p.y * fov) / depth;",
     "  gl_Position = vec4(ndc, clamp((depth - 0.5) / 16.0, 0.0, 0.999), 1.0);",
     "  float persp = clamp(4.8 / depth, 0.45, 1.85);",
-    "  float twinkle = 0.68 + 0.32 * sin(uTime * (1.2 + fract(sd * 5.3) * 1.6) + sd * 29.0);",
-    "  // Keep left-bottom Hero headline zone softly dimmed so typography stays razor-crisp",
-    "  float heroQuiet = mix(1.0, 0.68, (1.0 - smoothstep(0.0, 0.9, uScroll)) * smoothstep(0.05, -0.55, ndc.x) * smoothstep(0.15, -0.65, ndc.y));",
-    "  float sideFade = smoothstep(0.0, 0.12, u) * smoothstep(1.0, 0.88, u);",
-    "  float depthFade = smoothstep(13.2, 4.0, depth) * smoothstep(0.0, 0.12, v) * smoothstep(1.0, 0.82, v);",
-    "  // Ridge particles shine brightly on peaks & slopes, fade softly in deep troughs",
-    "  float kindAlpha = 1.0;",
+    "  float twinkle = 0.88 + 0.12 * sin(uTime * (1.1 + fract(sd * 5.3) * 1.5) + sd * 29.0);",
+    "  float heroQuiet = mix(1.0, 0.40, (1.0 - smoothstep(0.0, 0.9, uScroll)) * smoothstep(0.25, -0.40, ndc.x) * smoothstep(0.50, -0.30, ndc.y));",
+    "  float sideFade = smoothstep(0.0, 0.10, u) * smoothstep(1.0, 0.90, u);",
+    "  float depthFade = smoothstep(13.2, 4.2, depth) * smoothstep(0.0, 0.10, v) * smoothstep(1.0, 0.84, v);",
+    "  // troughs dark, slopes mid, dune tops brighter",
+    "  float valley = smoothstep(0.00, 0.80, elevNorm);",
+    "  valley = valley * valley * (3.0 - 2.0 * valley);",
+    "  float body = 0.14 + 0.96 * valley * (0.70 + 0.30 * valley);",
+    "  body *= 0.38 + 0.62 * lit;",
+    "  // soft lilac luminous edge along ridge tops, broken by smoke so it never becomes a solid line",
+    "  float rimBreak = 0.45 + 0.55 * smoothstep(0.30, 0.72, smoke);",
+    "  float bandN = vnoise(vec2(x * 1.7 + sd * 3.1, z * 1.5 - sd * 2.3));",
+    "  float rimCore = smoothstep(0.004, 0.060, -lapW * 11.5);\n  float rimBand = (rimCore * mix(0.38, 0.22, uIsMobile) + bandW * 1.05) * (0.70 + 0.30 * smoothstep(0.30, 0.70, bandN));\n  rimBand = min(rimBand, 1.0);",
+    "  float rim = rimBand * rimBreak * (0.55 + 0.45 * smoothstep(0.25, 0.75, elevNorm));",
+    "  rim *= 0.80 + 0.20 * smoothstep(0.20, 0.80, fract(sd * 23.7));",
+    "  vec3 viewDir = normalize(vec3(camX, camY, camZ) - wp);",
+    "  float face = abs(dot(N, viewDir));",
+    "  body *= 0.40 + 0.60 * smoothstep(0.04, 0.42, face);",
+    "  body *= 0.45 + 0.55 * smoothstep(0.22, 0.80, smoke);",
+    "  body *= 0.82 + 0.18 * smoothstep(0.25, 0.75, drape);",
+    "  float kindAlpha;",
     "  if (kind > 1.5) {",
-    "    float rise = fract(sd + uTime * (0.045 + 0.03 * fract(sd * 7.13)));",
-    "    kindAlpha = sin(rise * 3.14159) * smoothstep(0.28, 0.82, elevNorm) * 0.92;",
+    "    float rise = fract(sd + uTime * (0.035 + 0.025 * fract(sd * 7.13)));",
+    "    kindAlpha = sin(rise * 3.14159) * (0.10 + 0.55 * crestLoc) * 0.55;",
+    "    rim = 0.0;",
     "  } else if (kind > 0.5) {",
-    "    kindAlpha = smoothstep(0.24, 0.78, elevNorm + slope * 0.25) * 0.82;",
+    "    // smoke is densest in the troughs and thins over the dune tops",
+    "    float pool = 0.25 + 0.95 * trough;",
+    "    kindAlpha = (0.10 + 0.30 * (1.0 - deep)) * pool * (0.45 + 0.55 * smoothstep(0.30, 0.75, smoke));",
+    "    rim = 0.0;",
     "  } else {",
-    "    kindAlpha = (0.28 + 0.65 * smoothstep(0.18, 0.82, elevNorm)) * 0.62;",
+    "    kindAlpha = body * (0.92 + 0.16 * grain) + rim * mix(1.35, 0.65, uIsMobile) * (0.85 + 0.3 * grain) * (0.55 + 0.45 * smoothstep(0.25, 0.75, smoke));",
     "  }",
-    "  float ptSize = aTSize.x * persp * uDpr * mix(0.88, 1.15, elevNorm);",
-    "  gl_PointSize = clamp(ptSize, 1.0 * uDpr, 10.5 * uDpr);",
+    "  float dof = clamp(abs(depth - 5.6) / 4.8, 0.0, 1.0);",
+    "  dof = dof * dof * (3.0 - 2.0 * dof);",
+    "  float tier = aTSize.y;",
+    "  float ptSize = aTSize.x * persp * uDpr * mix(1.0, 0.70, uIsMobile) * 1.02;",
+    "  ptSize = mix(ptSize, ptSize * 3.6 + 3.2 * uDpr, uGlow);",
+    "  ptSize *= 1.0 + dof * 0.40;",
+    "  gl_PointSize = clamp(ptSize, 0.8 * uDpr, mix(7.0, 26.0, uGlow) * uDpr);\n  // v86t: grains smaller than a pixel keep their coverage through alpha, so the field stays fine dust\n  float subPix = clamp(ptSize / (0.8 * uDpr), 0.30, 1.0);\n  subPix *= subPix;",
     "  vKind = kind;",
-    "  vHue = clamp(elevNorm * 0.78 + aTSize.y * 0.26, 0.0, 1.0);",
+    "  vTier = tier;",
+    "  vDof = dof;",
+    "  vDeep = deep;",
+    "  vRim = rim;\n  vSub = subPix;",
+    "  vHue = fract(sd * 3.71);",
+    "  vSide = u;",
+    "  vFlow = vnoise(vec2(x * 0.20 + z * 0.11 + uTime * 0.012, z * 0.24 - x * 0.05)) * 0.65 + vnoise(vec2(x * 0.47 - z * 0.2 + 3.0, z * 0.5)) * 0.35;",
     "  vElev = elevNorm;",
-    "  vAlpha = kindAlpha * sideFade * depthFade * twinkle * heroQuiet;",
-    "}"
-  ].join("\n");
+    "  float nearFade = mix(0.80, 1.0, smoothstep(2.2, 5.0, depth));\n  vAlpha = kindAlpha * sideFade * depthFade * nearFade * twinkle * heroQuiet * (1.0 - dof * 0.35);",
+    "  // desktop: calm the bright ridge grains only behind the 01 third step row and the 03 quota row",
+    "  float desk = 1.0 - step(0.5, uIsMobile);",
+    "  float ch01 = smoothstep(0.55, 0.9, uScroll) * (1.0 - smoothstep(1.1, 1.45, uScroll));",
+    "  float ch03 = smoothstep(2.55, 2.9, uScroll) * (1.0 - smoothstep(3.1, 3.45, uScroll));",
+    "  float box01 = smoothstep(-0.95, -0.88, ndc.x) * (1.0 - smoothstep(0.04, 0.12, ndc.x)) * smoothstep(-0.56, -0.48, ndc.y) * (1.0 - smoothstep(-0.26, -0.18, ndc.y));",
+    "  float box03 = smoothstep(-0.95, -0.88, ndc.x) * (1.0 - smoothstep(-0.06, 0.02, ndc.x)) * smoothstep(-0.50, -0.42, ndc.y) * (1.0 - smoothstep(-0.22, -0.15, ndc.y));",
+    "  float clearRow = desk * clamp(ch01 * box01 + ch03 * box03, 0.0, 1.0);",
+    "  vAlpha *= 1.0 - 0.93 * clearRow;",
+    "}",
+].join("\n");
 
   const TERRAIN_PTS_FS = [
     "precision highp float;",
@@ -324,28 +479,50 @@
     "varying float vHue;",
     "varying float vAlpha;",
     "varying float vElev;",
+    "varying float vTier;",
+    "varying float vDof;",
+    "varying float vDeep;",
+    "varying float vRim;",
+    "varying float vSub;",
+    "  varying float vFlow;",
+    "  varying float vSide;",
+    "  uniform float uGlow;",
     "void main() {",
     "  vec2 uv = gl_PointCoord * 2.0 - 1.0;",
     "  float r2 = dot(uv, uv);",
     "  if (r2 > 1.0) discard;",
-    "  vec3 cIndigo  = vec3(0.420, 0.200, 0.850);",
-    "  vec3 cViolet  = vec3(0.620, 0.420, 0.980);",
-    "  vec3 cMagenta = vec3(0.880, 0.310, 0.940);",
-    "  vec3 cCoral   = vec3(0.970, 0.480, 0.720);",
-    "  vec3 cAmber   = vec3(0.996, 0.770, 0.490);",
-    "  vec3 cIvory   = vec3(1.000, 0.972, 0.935);",
-    "  vec3 col;",
-    "  if (vHue < 0.30) col = mix(cIndigo, cViolet, vHue / 0.30);",
-    "  else if (vHue < 0.58) col = mix(cViolet, cMagenta, (vHue - 0.30) / 0.28);",
-    "  else if (vHue < 0.80) col = mix(cMagenta, cCoral, (vHue - 0.58) / 0.22);",
-    "  else col = mix(cCoral, cAmber, (vHue - 0.80) / 0.20);",
-    "  float core = exp(-r2 * (vKind > 1.5 ? 3.2 : 5.4));",
-    "  float spec = exp(-r2 * 13.0) * (vKind > 0.5 ? 0.65 : 0.30);",
-    "  col = mix(col, cIvory, clamp(spec * (0.4 + 0.6 * vElev), 0.0, 0.85));",
-    "  float outA = clamp((core * 0.68 + spec * 0.36) * vAlpha * 0.72, 0.0, 0.88);",
+    "  // v86t p4 紫粉金: deep violet ground, electric violet body, magenta/pink and warm gold as flowing light bands",
+    "  float e = clamp(vElev, 0.0, 1.0);",
+    "  vec3 col = mix(vec3(0.150, 0.050, 0.360), vec3(0.400, 0.190, 0.900), smoothstep(0.10, 0.62, e));",
+    "  col = mix(col, vec3(0.520, 0.300, 1.000), smoothstep(0.50, 0.95, e) * 0.55);",
+    "  float band = clamp(vRim * 1.15 + smoothstep(0.62, 0.95, e) * 0.35, 0.0, 1.0);",
+    "  band *= 0.55 + 0.45 * (1.0 - step(0.5, vKind));",
+    "  float fPink = 0.55 + 0.45 * smoothstep(0.30, 0.55, vFlow);",
+    "  float fGold = (0.45 + 0.55 * smoothstep(0.35, 0.65, vFlow)) * smoothstep(0.48, 0.84, vSide);",
+    "  vec3 lit = mix(vec3(0.560, 0.340, 1.000), vec3(1.000, 0.260, 0.780), fPink);",
+    "  lit = mix(lit, vec3(1.000, 0.520, 0.200), smoothstep(0.15, 0.75, fGold));",
+    "  col = mix(col, lit, clamp(band * 0.95 + 0.22 * smoothstep(0.35, 0.8, e), 0.0, 0.95));",
+    "  col = mix(col, vec3(1.000, 0.680, 0.220), clamp(fGold * (0.45 + 0.55 * band), 0.0, 0.95));",
+    "  col *= 1.0 - vDeep * 0.30;",
+    "  if (vKind > 0.5 && vKind < 1.5) col = mix(col, vec3(0.420, 0.240, 0.820), 0.45);",
+    "  float soft = vDof;",
+    "  float intensity;",
+    "  if (vTier < 0.5) {",
+    "    // pinpoint dust grain",
+    "    intensity = exp(-r2 * mix(6.8, 3.2, soft)) * 0.92 + exp(-r2 * 2.0) * 0.08;",
+    "  } else if (vTier < 1.5) {",
+    "    intensity = exp(-r2 * mix(6.0, 3.0, soft)) * 0.80 + exp(-r2 * 2.2) * 0.08;",
+    "  } else {",
+    "    // rare soft bokeh mote",
+    "    intensity = exp(-r2 * 2.0) * 0.42;",
+    "  }",
+    "  float glowI = exp(-r2 * 2.4) * (1.0 - smoothstep(0.55, 1.0, r2));",
+    "  intensity = mix(intensity, glowI, uGlow);",
+    "  float outA = clamp(intensity * vAlpha * vSub * 1.95 * 0.86, 0.0, 0.92);",
+    "  outA *= mix(0.92, 0.055, uGlow);",
     "  gl_FragColor = vec4(col * outA, outA);",
-    "}"
-  ].join("\n");
+    "}",
+].join("\n");
 
   /* ========================================================================
      LAYER C: 28,000 True-Bokeh 3D Floating Sculptures (00–05)
@@ -393,19 +570,26 @@
     "  vec3 centerOffset = vec3(0.0);",
     "  if (uIsMobile < 0.5) {",
     "    vec3 off0 = vec3(0.0, 0.72, -0.4);",
-    "    vec3 off1 = vec3(1.24, 0.62, -0.25);",
-    "    vec3 off2 = vec3(1.08, 0.68, -0.15);",
-    "    vec3 off3 = vec3(1.22, 0.62, -0.20);",
-    "    vec3 off4 = vec3(-1.26, 0.60, -0.25);",
-    "    vec3 off5 = vec3(0.0, 0.84, -0.18);",
+    "    vec3 off1 = vec3(1.30, 1.30, -0.25);",
+    "    vec3 off2 = vec3(1.08, 1.92, -0.15);",
+    "    vec3 off3 = vec3(1.22, 0.86, -0.20);",
+    "    vec3 off4 = vec3(-2.65, 0.36, -0.35);",
+    "    vec3 off5 = vec3(0.0, 2.70, -0.18);",
     "    vec3 oA = i0 == 0 ? off0 : (i0 == 1 ? off1 : (i0 == 2 ? off2 : (i0 == 3 ? off3 : (i0 == 4 ? off4 : off5))));",
     "    vec3 oB = i1 == 0 ? off0 : (i1 == 1 ? off1 : (i1 == 2 ? off2 : (i1 == 3 ? off3 : (i1 == 4 ? off4 : off5))));",
     "    centerOffset = mix(oA, oB, tMorph);",
     "  } else {",
-    "    centerOffset = vec3(0.0, 0.72, -0.45);",
-    "    pos *= 0.70;",
+    "    // 01/02 on mobile: drop sculpture into the open band below the text so it never sits behind the rows",
+    "    float mLow = smoothstep(0.35, 1.0, s) * (1.0 - smoothstep(2.0, 2.65, s));",
+    "    float m01 = smoothstep(0.35, 1.0, s) * (1.0 - smoothstep(1.35, 1.8, s));",
+    "    centerOffset = vec3(0.0, mix(0.72, -0.78, mLow) - 0.48 * m01, -0.45);",
+    "    float mLate = smoothstep(2.6, 3.0, s) * (1.0 - smoothstep(4.6, 5.0, s));",
+    "    float mFaq = smoothstep(3.35, 3.9, s) * (1.0 - smoothstep(4.15, 4.6, s));",
+    "    centerOffset.y -= 1.40 * mLate + 0.55 * mFaq;",
+    "    centerOffset.x += 0.10 * mLate;",
+    "    pos *= mix(0.70, 0.58, mLow);",
     "  }",
-    "  float isMandala = smoothstep(4.2, 4.9, s);\n  pos.xz = rot2(uTime * rotSpeed * (1.0 - isMandala)) * pos.xz;\n  pos.xy = rot2(uTime * 0.10 * isMandala) * pos.xy;\n  pos.yz = rot2(sin(uTime * 0.24) * 0.05) * pos.yz;",
+    "  // desktop: shrink FAQ sculpture so it stays inside the left title column\n  float dFaq = smoothstep(3.3, 3.9, s) * (1.0 - smoothstep(4.1, 4.6, s));\n  pos *= mix(1.0, 0.66, dFaq * (1.0 - step(0.5, uIsMobile)));\n  float isMandala = smoothstep(4.2, 4.9, s);\n  float s02r = smoothstep(1.35, 1.8, s) * (1.0 - smoothstep(2.2, 2.65, s));\n  float s04r = smoothstep(3.3, 3.9, s) * (1.0 - smoothstep(4.1, 4.6, s));\n  float flatR = max(s02r, s04r);\n  pos.xz = rot2(uTime * rotSpeed * (1.0 - isMandala) * (1.0 - s04r) + uTime * 0.10 * s02r) * pos.xz;\n  pos.xy = rot2(uTime * 0.10 * isMandala + uTime * 0.22 * s04r) * pos.xy;\n  pos.yz = rot2(sin(uTime * 0.24) * 0.05 * (1.0 - flatR)) * pos.yz;",
     "  pos.y += sin(uTime * 0.85 + aMeta.z * 6.2831) * 0.022;",
     "  vec3 worldPos = pos + centerOffset;",
     "  float camY = 0.86 + uMouse.y * 0.14 - uScroll * 0.025;",
@@ -420,14 +604,23 @@
     "  vec2 ndc = vec2(p.x * fov / uAspect, p.y * fov) / depth;",
     "  gl_Position = vec4(ndc, clamp((depth - 0.5) / 16.0, 0.0, 0.999), 1.0);",
     "  float perspScale = clamp(4.65 / depth, 0.55, 1.65);",
-    "  float twinkle = 0.74 + 0.26 * sin(uTime * (1.35 + aMeta.z * 1.4) + aMeta.z * 19.3);",
+    "  float twinkle = 0.86 + 0.14 * sin(uTime * (1.35 + aMeta.z * 1.4) + aMeta.z * 19.3);",
     "  float heroDim = mix(1.0, 0.68, isHero);",
-    "  float ptSize = aMeta.y * perspScale * uDpr * mix(0.92, 1.12, twinkle);",
+    "  float mText = smoothstep(2.5, 3.0, s);",
+    "  heroDim *= mix(1.0, 0.62, step(0.5, uIsMobile) * mText);",
+    "  float ptSize = aMeta.y * perspScale * uDpr * mix(0.96, 1.04, twinkle);",
     "  gl_PointSize = clamp(ptSize, 1.1 * uDpr, 15.0 * uDpr);",
     "  vTier = aMeta.x;",
     "  vHue = aMeta.w;",
-    "  vDepthSoft = clamp(abs(depth - 4.7) * 0.35, 0.0, 1.0);",
-    "  vAlpha = heroDim * smoothstep(10.0, 2.2, depth) * mix(0.60, 1.0, twinkle);",
+    "  float dofC = clamp(abs(depth - 4.9) / 3.6, 0.0, 1.0);",
+    "  dofC = dofC * dofC * (3.0 - 2.0 * dofC);",
+    "  vDepthSoft = dofC;",
+    "  gl_PointSize = min(gl_PointSize * (1.0 + dofC * 0.45), 16.0 * uDpr);",
+    "  float s01 = smoothstep(0.45, 0.9, s) * (1.0 - smoothstep(1.15, 1.6, s));",
+    "  float s02a = smoothstep(1.35, 1.8, s) * (1.0 - smoothstep(2.2, 2.65, s));",
+    "  float mob = step(0.5, uIsMobile);",
+    "  float mDim = mob * (0.68 * s01 + 0.62 * s02a);",
+    "  float s04a = smoothstep(3.3, 3.9, s) * (1.0 - smoothstep(4.1, 4.6, s));\n  vAlpha = heroDim * mix(1.0, 0.58, s01) * mix(1.0, 0.56, s02a) * mix(1.0, 0.34, s04a) * (1.0 - mDim) * smoothstep(10.0, 2.2, depth) * mix(0.60, 1.0, twinkle) * (1.0 - dofC * 0.38);",
     "}"
   ].join("\n");
 
@@ -450,26 +643,27 @@
     "  vec3 baseCol;",
     "  if (vHue < 0.35) baseCol = mix(cLilac, cMagenta, vHue / 0.35);",
     "  else if (vHue < 0.72) baseCol = mix(cMagenta, cCoral, (vHue - 0.35) / 0.37);",
-    "  else baseCol = mix(cCoral, cAmber, (vHue - 0.72) / 0.28);",
+    "  else baseCol = mix(cCoral, cAmber, clamp((vHue - 0.72) / 0.20, 0.0, 1.0));",
+    "  baseCol = mix(baseCol, vec3(1.000, 0.660, 0.360), smoothstep(0.90, 0.96, vHue) * 0.55);",
     "  float intensity = 0.0;",
     "  vec3 finalCol = baseCol;",
     "  if (vTier < 0.5) {",
-    "    float core = exp(-r2 * 5.2);",
-    "    intensity = core * 0.80;",
-    "    finalCol = mix(baseCol, cIvory, core * 0.58);",
+    "    float core = exp(-r2 * mix(9.0, 3.8, vDepthSoft));",
+    "    intensity = core * 0.78;",
+    "    finalCol = mix(baseCol, cIvory, core * 0.10);",
     "  } else if (vTier < 1.5) {",
-    "    float halo = exp(-r2 * 3.4) * 0.60;",
-    "    float hotCore = exp(-r2 * 14.0) * 1.08;",
+    "    float halo = exp(-r2 * mix(3.4, 2.2, vDepthSoft)) * 0.52;",
+    "    float hotCore = exp(-r2 * mix(14.0, 6.0, vDepthSoft)) * 1.02;",
     "    intensity = halo + hotCore;",
-    "    finalCol = mix(baseCol, cIvory, clamp(hotCore * 0.86, 0.0, 1.0));",
+    "    finalCol = mix(baseCol, cIvory, clamp(hotCore * 0.16, 0.0, 1.0));",
     "  } else {",
-    "    float softDisk = smoothstep(1.0, 0.28 + vDepthSoft * 0.22, r);",
-    "    float gauss = exp(-r2 * (2.2 - vDepthSoft * 0.5));",
-    "    float rim = smoothstep(0.55, 0.82, r) * smoothstep(1.0, 0.82, r) * 0.24;",
-    "    intensity = (softDisk * 0.40 + gauss * 0.44 + rim) * 0.78;",
-    "    finalCol = mix(baseCol, cIvory, gauss * 0.44);",
+    "    float gauss = exp(-r2 * (2.0 - vDepthSoft * 0.4)) * 0.46;",
+    "    float rim = smoothstep(0.52, 0.80, r) * (1.0 - smoothstep(0.82, 1.0, r)) * 0.20;",
+    "    float core = exp(-r2 * 6.5) * 0.28;",
+    "    intensity = (gauss + rim + core) * 0.80;",
+    "    finalCol = mix(baseCol, cIvory, gauss * 0.08);",
     "  }",
-    "  float outA = clamp(intensity * vAlpha * 0.42, 0.0, 0.85);",
+    "  float outA = clamp(intensity * vAlpha * 1.05, 0.0, 0.92);",
     "  gl_FragColor = vec4(finalCol * outA, outA);",
     "}"
   ].join("\n");
@@ -508,46 +702,45 @@
   }
 
   function buildTerrainParticles(gl) {
-    // 56,000 structured multi-layer terrain particles
-    // - 20,000 structured longitudinal/latitudinal contour streams
-    // - 28,000 dense luminous ridge-crest micro-particles
-    // - 8,000 rising warm-bokeh embers drifting above the ridges
-    const COUNT = 56000;
+    // Dust-field terrain: dense jittered grains.
+    // Desktop 320,000 grains (≈84% surface dust, ≈13% sub-surface haze, ≈3% rising motes); mobile 170,000.
+    const mobile = window.innerWidth < 820;
+    const COUNT = mobile ? 140000 : 280000;
     const tData = new Float32Array(COUNT * 4);
     const tSize = new Float32Array(COUNT * 2);
-
+    const nSurf = Math.floor(COUNT * 0.93);
+    const nHaze = Math.floor(COUNT * 0.055);
+    // Jittered grid for the surface dust: even coverage without rows or gaps
+    const cols = Math.ceil(Math.sqrt(nSurf * 1.35));
+    const rows = Math.ceil(nSurf / cols);
     for (let i = 0; i < COUNT; i++) {
       const i4 = i * 4, i2 = i * 2;
-      let u, v, kind, sz;
-      if (i < 20000) {
-        // Structured contour ribbon rows across foreground -> midground -> horizon
-        const row = i % 96;
-        const col = Math.floor(i / 96);
-        u = (col + rand() * 0.85) / (20000 / 96);
-        v = (row / 95) + (rand() - 0.5) * 0.0045;
+      let u, v, kind, sz, tierT;
+      if (i < nSurf) {
+        const gx = i % cols, gz = Math.floor(i / cols);
+        u = (gx + rand()) / cols;
+        v = (gz + rand()) / rows;
         kind = 0.0;
-        sz = 1.2 + rand() * 1.1;
-      } else if (i < 48000) {
-        // Dense luminous ridge-crest particle tapestry
-        u = rand();
-        v = Math.pow(rand(), 0.82); // slightly richer density toward foreground/midground
-        kind = 1.0;
-        sz = rand() < 0.82 ? (1.3 + rand() * 1.4) : (2.8 + rand() * 1.8);
+      } else if (i < nSurf + nHaze) {
+        u = rand(); v = rand(); kind = 1.0;
       } else {
-        // Rising warm bokeh embers
-        u = rand();
-        v = Math.pow(rand(), 0.9);
-        kind = 2.0;
-        sz = rand() < 0.65 ? (2.6 + rand() * 2.4) : (5.2 + rand() * 4.0);
+        u = rand(); v = rand(); kind = 2.0;
+      }
+      const tr = rand();
+      if (kind > 1.5) {
+        tierT = tr > 0.85 ? 2.0 : (tr > 0.45 ? 1.0 : 0.0);
+        sz = tierT > 1.5 ? 3.2 + rand() * 2.2 : (tierT > 0.5 ? 1.6 + rand() * 0.7 : 1.0 + rand() * 0.4);
+      } else {
+        tierT = tr > 0.997 ? 2.0 : (tr > 0.965 ? 1.0 : 0.0);
+        sz = tierT > 1.5 ? 2.2 + rand() * 0.9 : (tierT > 0.5 ? 1.35 + rand() * 0.4 : 0.95 + rand() * 0.3);
       }
       tData[i4]     = Math.max(0.0, Math.min(1.0, u));
       tData[i4 + 1] = Math.max(0.0, Math.min(1.0, v));
       tData[i4 + 2] = kind;
       tData[i4 + 3] = rand();
       tSize[i2]     = sz;
-      tSize[i2 + 1] = rand();
+      tSize[i2 + 1] = tierT;
     }
-
     const bData = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, bData);
     gl.bufferData(gl.ARRAY_BUFFER, tData, gl.STATIC_DRAW);
@@ -558,7 +751,7 @@
   }
 
   function buildSculptureParticles(gl) {
-    const COUNT = 28000;
+    const COUNT = 56000;
     const pos0 = new Float32Array(COUNT * 3);
     const pos1 = new Float32Array(COUNT * 3);
     const pos2 = new Float32Array(COUNT * 3);
@@ -577,9 +770,9 @@
       const i3 = i * 3, i4 = i * 4;
       const u = i / COUNT;
       const tierRoll = rand();
-      let tier = 0.0, baseSize = 1.2 + rand() * 1.0;
-      if (tierRoll > 0.95) { tier = 2.0; baseSize = 6.5 + rand() * 5.2; }
-      else if (tierRoll > 0.75) { tier = 1.0; baseSize = 3.0 + rand() * 2.0; }
+      let tier = 0.0, baseSize = 0.95 + rand() * 0.45;
+      if (tierRoll > 0.985) { tier = 2.0; baseSize = 2.2 + rand() * 1.2; }
+      else if (tierRoll > 0.88) { tier = 1.0; baseSize = 1.3 + rand() * 0.6; }
       meta[i4] = tier; meta[i4 + 1] = baseSize; meta[i4 + 2] = rand(); meta[i4 + 3] = Math.pow(rand(), 0.85);
 
       // 00 HERO: Airy starlit cosmos above the lush terrain
@@ -592,122 +785,147 @@
         pos0[i3] = x; pos0[i3 + 1] = y; pos0[i3 + 2] = z;
       }
 
-      // 01 HOW: Sweeping luminous ribbon connecting 3 orbital crystal nodes
-      {
-        if (u < 0.52) {
-          const nIdx = Math.floor((u / 0.52) * 3) % 3;
-          const [cx, cy, cz] = nodes1[nIdx];
-          const rShell = rand() < 0.7 ? (0.24 + gaussian() * 0.03) : (rand() * 0.22);
-          const theta = rand() * Math.PI * 2, phi = Math.acos(2 * rand() - 1);
-          const sx = Math.sin(phi) * Math.cos(theta), sy = Math.cos(phi), sz = Math.sin(phi) * Math.sin(theta);
-          const pinch = 1.0 / (0.65 + 0.35 * (Math.abs(sx) + Math.abs(sy) + Math.abs(sz)));
-          pos1[i3] = cx + sx * rShell * pinch; pos1[i3 + 1] = cy + sy * rShell * pinch; pos1[i3 + 2] = cz + sz * rShell * pinch;
-        } else if (u < 0.90) {
-          const t = (u - 0.52) / 0.38;
-          const x = -1.15 + t * 2.30, y = -0.58 + t * 1.18 + Math.sin(t * Math.PI * 2.0) * 0.16, z = Math.cos(t * Math.PI * 1.5) * 0.34;
-          const spread = (0.04 + 0.06 * Math.sin(t * Math.PI)) * (rand() < 0.8 ? 1.0 : 2.2);
-          const ang = rand() * Math.PI * 2;
-          pos1[i3] = x + Math.cos(ang) * spread * 0.5; pos1[i3 + 1] = y + Math.sin(ang) * spread; pos1[i3 + 2] = z + gaussian() * 0.06;
-        } else {
-          const ang = rand() * Math.PI * 2, r = 1.05 + rand() * 0.95;
-          pos1[i3] = Math.cos(ang) * r; pos1[i3 + 1] = (rand() - 0.5) * 1.3; pos1[i3 + 2] = Math.sin(ang) * r * 0.65;
-        }
-      }
-
-      // 02 TRY: Tilted 3D Concentric Donut Torus Ring (Saffron-02)
-      {
-        const tiltX = 0.64, tiltZ = -0.10;
-        let x = 0, y = 0, z = 0;
-        if (u < 0.18) {
-          const a = rand() * Math.PI * 2, r = 0.68 + gaussian() * 0.018;
-          x = Math.cos(a) * r; z = Math.sin(a) * r; y = gaussian() * 0.024;
-        } else if (u < 0.80) {
-          const a = rand() * Math.PI * 2, b = rand() * Math.PI * 2;
-          const R = 1.02 + gaussian() * 0.06, tube = 0.14 + Math.pow(rand(), 0.7) * 0.17;
-          const rr = R + Math.cos(b) * tube;
-          x = Math.cos(a) * rr; z = Math.sin(a) * rr; y = Math.sin(b) * tube * 0.52;
-        } else if (u < 0.94) {
-          const seg = Math.floor(rand() * 16), a = (seg / 16) * Math.PI * 2 + (rand() - 0.5) * 0.20;
-          const r = 1.38 + gaussian() * 0.02;
-          x = Math.cos(a) * r; z = Math.sin(a) * r; y = gaussian() * 0.022;
-        } else {
-          const a = rand() * Math.PI * 2, r = 0.4 + rand() * 1.9;
-          x = Math.cos(a) * r; z = Math.sin(a) * r; y = (rand() - 0.5) * 1.1;
-        }
-        const y1 = y * Math.cos(tiltX) - z * Math.sin(tiltX);
-        const z1 = y * Math.sin(tiltX) + z * Math.cos(tiltX);
-        pos2[i3] = x * Math.cos(tiltZ) - y1 * Math.sin(tiltZ);
-        pos2[i3 + 1] = x * Math.sin(tiltZ) + y1 * Math.cos(tiltZ);
-        pos2[i3 + 2] = z1;
-      }
-
-      // 03 RULES: Faceted 3D Diamond / Gem Crystal (Saffron-04)
-      {
-        const facets = 8, crownY = 0.72, girdleY = 0.34, culetY = -0.96, tableR = 0.62, girdleR = 1.06;
-        let x = 0, y = 0, z = 0;
-        const part = rand(), sector = Math.floor(rand() * facets);
-        const a0 = (sector / facets) * Math.PI * 2, a1 = ((sector + 1) / facets) * Math.PI * 2;
-        if (part < 0.28) {
-          const edgeType = rand(), t = rand();
-          if (edgeType < 0.25) { const a = mixAngle(a0, a1, t); x = Math.cos(a) * tableR; z = Math.sin(a) * tableR; y = crownY; }
-          else if (edgeType < 0.52) { const a = mixAngle(a0, a1, t); x = Math.cos(a) * girdleR; z = Math.sin(a) * girdleR; y = girdleY; }
-          else if (edgeType < 0.74) { const r = tableR + (girdleR - tableR) * t; x = Math.cos(a0) * r; z = Math.sin(a0) * r; y = crownY + (girdleY - crownY) * t; }
-          else { const r = girdleR * (1.0 - t); x = Math.cos(a0) * r; z = Math.sin(a0) * r; y = girdleY + (culetY - girdleY) * t; }
-          x += gaussian() * 0.018; y += gaussian() * 0.018; z += gaussian() * 0.018;
-        } else if (part < 0.54) {
-          const t = rand(), sMix = rand(), r = tableR + (girdleR - tableR) * t;
-          x = Math.cos(a0) * r + (Math.cos(a1) - Math.cos(a0)) * r * sMix + gaussian() * 0.025;
-          z = Math.sin(a0) * r + (Math.sin(a1) - Math.sin(a0)) * r * sMix + gaussian() * 0.025;
-          y = crownY + (girdleY - crownY) * t + gaussian() * 0.02;
-        } else if (part < 0.92) {
-          const t = Math.pow(rand(), 0.72), sMix = rand(), r = girdleR * (1.0 - t);
-          x = Math.cos(a0) * r + (Math.cos(a1) - Math.cos(a0)) * r * sMix + gaussian() * 0.028;
-          z = Math.sin(a0) * r + (Math.sin(a1) - Math.sin(a0)) * r * sMix + gaussian() * 0.028;
-          y = girdleY + (culetY - girdleY) * t + gaussian() * 0.02;
-        } else {
-          const a = rand() * Math.PI * 2, r = Math.sqrt(rand()) * tableR;
-          x = Math.cos(a) * r; z = Math.sin(a) * r; y = crownY + gaussian() * 0.03;
-        }
-        pos3[i3] = x; pos3[i3 + 1] = y; pos3[i3 + 2] = z;
-      }
-
-      // 04 FAQ: Luminous Orbital Astrolabe / Constellation Sphere (Left)
+      // 01 HOW: soft evenly grained tilted ring with airy haze (no dense cores), three faint knots mark the three steps
       {
         const part = rand();
         let x = 0, y = 0, z = 0;
-        if (part < 0.36) {
-          const ringIdx = Math.floor(rand() * 3), a = rand() * Math.PI * 2, R = 1.06 + gaussian() * 0.022;
-          const rx = Math.cos(a) * R, ry = Math.sin(a) * R, rz = gaussian() * 0.025;
-          if (ringIdx === 0) { x = rx; y = ry; z = rz; }
-          else if (ringIdx === 1) { x = rx * 0.5 - rz * 0.866; y = ry; z = rx * 0.866 + rz * 0.5; }
-          else { x = rx; y = rz * 0.866 - ry * 0.42; z = ry * 0.90 + rz * 0.35; }
-        } else if (part < 0.78) {
-          const theta = rand() * Math.PI * 2, phi = Math.acos(2 * rand() - 1), R = 0.66 + gaussian() * 0.06;
-          x = R * Math.sin(phi) * Math.cos(theta); y = R * Math.cos(phi); z = R * Math.sin(phi) * Math.sin(theta);
+        if (part < 0.70) {
+          const a = rand() * Math.PI * 2;
+          // gentle unevenness so the ring breathes rather than drawing a hard line
+          const R = 0.98 + gaussian() * 0.075 + 0.03 * Math.sin(3.0 * a);
+          x = Math.cos(a) * R * 1.12; y = Math.sin(a) * R * 0.92; z = gaussian() * 0.09;
+        } else if (part < 0.80) {
+          // three faint knots spaced around the ring, softly spread
+          const k = Math.floor(rand() * 3), a = -Math.PI * 0.85 + k * Math.PI * 0.85;
+          x = Math.cos(a) * 1.10 + gaussian() * 0.13; y = Math.sin(a) * 0.90 + gaussian() * 0.13; z = gaussian() * 0.10;
+        } else if (part < 0.94) {
+          const a = rand() * Math.PI * 2, r = Math.sqrt(rand()) * 0.82;
+          x = Math.cos(a) * r * 1.12; y = Math.sin(a) * r * 0.92; z = gaussian() * 0.16;
         } else {
-          const theta = rand() * Math.PI * 2, phi = Math.acos(2 * rand() - 1);
-          const R = rand() < 0.5 ? (rand() * 0.28) : (1.18 + rand() * 0.42);
-          x = R * Math.sin(phi) * Math.cos(theta); y = R * Math.cos(phi); z = R * Math.sin(phi) * Math.sin(theta);
+          const a = rand() * Math.PI * 2, r = 1.15 + rand() * 0.55;
+          x = Math.cos(a) * r * 1.12; y = Math.sin(a) * r * 0.92; z = gaussian() * 0.22;
+        }
+        const tx = 0.95, tz = -0.28;
+        const y1 = y * Math.cos(tx) - z * Math.sin(tx);
+        const z1 = y * Math.sin(tx) + z * Math.cos(tx);
+        pos1[i3] = x * Math.cos(tz) - y1 * Math.sin(tz);
+        pos1[i3 + 1] = x * Math.sin(tz) + y1 * Math.cos(tz);
+        pos1[i3 + 2] = z1;
+      }
+
+      // 02 TRY: flat, tilted soft grain ellipse seen from above (Saffron Harvests): airy band, dark centre, faint drifting knots
+      {
+        const part = rand();
+        let x = 0, y = 0, z = 0;
+        if (part < 0.72) {
+          const a = rand() * Math.PI * 2;
+          const R = 1.02 + gaussian() * 0.24 + 0.04 * Math.sin(3.0 * a + 1.0);
+          x = Math.cos(a) * R * 1.18; z = Math.sin(a) * R * 0.95; y = gaussian() * 0.14;
+        } else if (part < 0.80) {
+          // faint knots scattered along the band
+          const k = Math.floor(rand() * 5), a = k * 1.2566 + 0.4;
+          x = Math.cos(a) * 1.34 + gaussian() * 0.12; z = Math.sin(a) * 1.08 + gaussian() * 0.10; y = gaussian() * 0.05;
+        } else if (part < 0.88) {
+          // sparse inner haze, leaving the centre dark
+          const a = rand() * Math.PI * 2, r = 0.62 + Math.sqrt(rand()) * 0.30;
+          x = Math.cos(a) * r * 1.22; z = Math.sin(a) * r * 0.98; y = gaussian() * 0.05;
+        } else {
+          const a = rand() * Math.PI * 2, r = 1.28 + Math.pow(rand(), 1.5) * 0.55;
+          x = Math.cos(a) * r * 1.22; z = Math.sin(a) * r * 0.98; y = gaussian() * 0.10;
+        }
+        // slight tilt so the ellipse leans, still seen from above
+        const tiltZ = -0.10;
+        const y1 = y * Math.cos(tiltZ) - x * Math.sin(tiltZ);
+        const x1 = y * Math.sin(tiltZ) + x * Math.cos(tiltZ);
+        pos2[i3] = x1; pos2[i3 + 1] = y1; pos2[i3 + 2] = z;
+      }
+
+      // 03 RULES: Faceted 3D Diamond / Gem Crystal, filled as a soft dense grain cloud (no hard outline)
+      {
+        const facets = 8, crownY = 0.70, girdleY = 0.12, culetY = -0.86, tableR = 0.84, girdleR = 1.14;
+        const part = rand();
+        let x = 0, y = 0, z = 0;
+        if (part < 0.62) {
+          // interior volume
+          const t = rand();
+          y = culetY + (crownY - culetY) * t;
+          const R = t > (girdleY - culetY) / (crownY - culetY)
+            ? tableR + (girdleR - tableR) * (crownY - y) / (crownY - girdleY)
+            : girdleR * Math.pow(Math.max(0.0, 1.0 - Math.pow(1.0 - (y - culetY) / (girdleY - culetY), 2.2)), 0.5) * 0.92 + girdleR * 0.08 * Math.pow((y - culetY) / (girdleY - culetY), 0.6);
+          const rr = Math.sqrt(rand()) * R * 0.98;
+          const a = rand() * Math.PI * 2;
+          const octRaw = Math.cos(Math.PI / facets) / Math.cos(((a % (Math.PI * 2 / facets)) + Math.PI * 2) % (Math.PI * 2 / facets) - Math.PI / facets);
+          const oct = 1.0 + (octRaw - 1.0) * 0.45;
+          x = Math.cos(a) * rr * oct; z = Math.sin(a) * rr * oct;
+        } else if (part < 0.93) {
+          // surface grains, scattered across faces with soft jitter so edges dissolve into the cloud
+          const sector = rand() * facets;
+          const a0 = Math.floor(sector) / facets * Math.PI * 2, a1 = (Math.floor(sector) + 1) / facets * Math.PI * 2;
+          const sMix = rand();
+          if (part < 0.84) {
+            const t = Math.pow(rand(), 1.25), uu = 1.0 - t, r = girdleR * (0.92 * Math.sqrt(Math.max(0.0, 1.0 - Math.pow(1.0 - uu, 2.2))) + 0.08 * Math.pow(uu, 0.6));
+            x = mixAngle(Math.cos(a0), Math.cos(a1), sMix) * r;
+            z = mixAngle(Math.sin(a0), Math.sin(a1), sMix) * r;
+            y = girdleY + (culetY - girdleY) * t;
+          } else if (part < 0.905) {
+            const t = rand(), r = tableR + (girdleR - tableR) * t;
+            x = mixAngle(Math.cos(a0), Math.cos(a1), sMix) * r;
+            z = mixAngle(Math.sin(a0), Math.sin(a1), sMix) * r;
+            y = crownY + (girdleY - crownY) * t;
+          } else {
+            const a = rand() * Math.PI * 2, r = Math.sqrt(rand()) * tableR;
+            x = Math.cos(a) * r; z = Math.sin(a) * r; y = crownY;
+          }
+        } else {
+          // soft outer haze: grains drifting just outside the gem, rounding the silhouette into a cloud
+          const t = rand();
+          y = culetY + (crownY - culetY) * t;
+          const R = t > (girdleY - culetY) / (crownY - culetY)
+            ? tableR + (girdleR - tableR) * (crownY - y) / (crownY - girdleY)
+            : girdleR * (0.92 * Math.sqrt(Math.max(0.0, 1.0 - Math.pow(1.0 - (y - culetY) / (girdleY - culetY), 2.2))) + 0.08 * Math.pow((y - culetY) / (girdleY - culetY), 0.6));
+          const a = rand() * Math.PI * 2, rr = R * (0.92 + Math.pow(rand(), 1.6) * 0.30);
+          x = Math.cos(a) * rr; z = Math.sin(a) * rr;
+          y += gaussian() * 0.05;
+        }
+        const gj = part < 0.93 ? 0.09 : 0.12;
+        x += gaussian() * gj; y += gaussian() * gj * 0.9; z += gaussian() * gj;
+        pos3[i3] = x; pos3[i3 + 1] = y; pos3[i3 + 2] = z;
+      }
+
+      // 04 FAQ: soft airy spherical-nebula dust cluster tucked cleanly in lower-left below FAQ title (no vertical spray)
+      {
+        const part = rand();
+        let x = 0, y = 0, z = 0;
+        if (part < 0.35) {
+          x = gaussian() * 0.24; y = gaussian() * 0.22; z = gaussian() * 0.22;
+        } else if (part < 0.88) {
+          const u1 = rand() * 2 - 1, a = rand() * Math.PI * 2;
+          const r = 0.88 * Math.pow(rand(), 0.62);
+          const rr = Math.sqrt(Math.max(0, 1 - u1 * u1));
+          x = Math.cos(a) * rr * r * 1.15; y = u1 * r * 0.78; z = Math.sin(a) * rr * r * 0.85;
+        } else {
+          const a = rand() * Math.PI * 2, r = 0.90 + Math.pow(rand(), 1.5) * 0.38;
+          x = Math.cos(a) * r * 1.15; y = gaussian() * 0.24; z = Math.sin(a) * r * 0.85;
         }
         pos4[i3] = x; pos4[i3 + 1] = y; pos4[i3 + 2] = z;
       }
 
-      // 05 CLOSING CTA: 6-Petal Luminous Radial Mandala Bloom + Outer Ring (Saffron-05)
+      // 05 CLOSING CTA: soft spherical grain cloud with a brighter centre (Saffron sphere), no outlined ring
       {
         const part = rand();
         let x = 0, y = 0, z = 0;
-        if (part < 0.24) {
-          const a = rand() * Math.PI * 2, r = 1.38 + gaussian() * 0.025;
-          x = Math.cos(a) * r; y = Math.sin(a) * r; z = gaussian() * 0.06;
-        } else if (part < 0.82) {
-          const a = rand() * Math.PI * 2;
-          const env = 0.42 + 0.66 * Math.pow(Math.max(0, Math.cos(3.0 * a)), 1.6);
-          const r = Math.pow(rand(), 0.68) * env * 1.12;
-          x = Math.cos(a) * r + gaussian() * 0.024; y = Math.sin(a) * r + gaussian() * 0.024;
-          z = (0.28 - r * 0.24) * Math.cos(3.0 * a) + gaussian() * 0.08;
+        if (part < 0.30) {
+          // brighter core
+          x = gaussian() * 0.26; y = gaussian() * 0.26; z = gaussian() * 0.26;
+        } else if (part < 0.90) {
+          // volume of the sphere, density falling toward the soft edge
+          const u1 = rand() * 2 - 1, a = rand() * Math.PI * 2, r = 1.25 * Math.pow(rand(), 0.55);
+          const rr = Math.sqrt(1 - u1 * u1);
+          x = Math.cos(a) * rr * r; y = u1 * r; z = Math.sin(a) * rr * r;
         } else {
-          const a = rand() * Math.PI * 2, r = Math.pow(rand(), 1.6) * 0.46;
-          x = Math.cos(a) * r; y = Math.sin(a) * r; z = gaussian() * 0.14;
+          const u1 = rand() * 2 - 1, a = rand() * Math.PI * 2, r = 1.25 + Math.pow(rand(), 1.4) * 0.45;
+          const rr = Math.sqrt(1 - u1 * u1);
+          x = Math.cos(a) * rr * r; y = u1 * r; z = Math.sin(a) * rr * r;
         }
         pos5[i3] = x; pos5[i3 + 1] = y; pos5[i3 + 2] = z;
       }
@@ -726,6 +944,69 @@
       meta: makeBuf(meta)
     };
   }
+
+
+  /* v86t p7: terrain is rendered to an offscreen buffer, then spread into soft light (bloom) so grains merge into continuous luminous surfaces */
+  const POST_VS = "attribute vec2 aPos; varying vec2 vUv; void main(){ vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }";
+  const BLUR_FS = [
+    "precision highp float;",
+    "uniform sampler2D uTex;",
+    "uniform vec2 uStep;",
+    "varying vec2 vUv;",
+    "void main() {",
+    "  vec3 c = texture2D(uTex, vUv).rgb * 0.2270270270;",
+    "  c += (texture2D(uTex, vUv + uStep * 1.3846153846).rgb + texture2D(uTex, vUv - uStep * 1.3846153846).rgb) * 0.3162162162;",
+    "  c += (texture2D(uTex, vUv + uStep * 3.2307692308).rgb + texture2D(uTex, vUv - uStep * 3.2307692308).rgb) * 0.0702702703;",
+    "  gl_FragColor = vec4(c, 1.0);",
+    "}"
+  ].join("\n");
+  const DOWN_FS = [
+    "precision highp float;",
+    "uniform sampler2D uTex;",
+    "uniform vec2 uTexel;",
+    "varying vec2 vUv;",
+    "void main() {",
+    "  vec3 c = texture2D(uTex, vUv + uTexel * vec2(-1.0, -1.0)).rgb + texture2D(uTex, vUv + uTexel * vec2(1.0, -1.0)).rgb;",
+    "  c += texture2D(uTex, vUv + uTexel * vec2(-1.0, 1.0)).rgb + texture2D(uTex, vUv + uTexel * vec2(1.0, 1.0)).rgb;",
+    "  gl_FragColor = vec4(c * 0.25, 1.0);",
+    "}"
+  ].join("\n");
+  const COMP_FS = [
+    "precision highp float;",
+    "uniform sampler2D uSharp;",
+    "uniform sampler2D uSoft;",
+    "uniform sampler2D uWide;",
+    "uniform float uScroll;",
+    "uniform float uIsMobile;",
+    "varying vec2 vUv;",
+    "void main() {",
+    "  vec3 sharp = texture2D(uSharp, vUv).rgb;",
+    "  vec3 soft = texture2D(uSoft, vUv).rgb;",
+    "  vec3 wide = texture2D(uWide, vUv).rgb;",
+    "  vec3 bg = vec3(0.020, 0.008, 0.038);",
+    "  // Combine crisp silk caustic edges & fine 3D particles with lush 2-scale optical bloom",
+    "  vec3 hdr = sharp * 1.12 + soft * 0.58 + wide * 0.68;",
+    "  // Hue-preserving soft-knee HDR tone mapping: luminous & electric, NEVER blows out to white",
+    "  float mx = max(hdr.r, max(hdr.g, hdr.b));",
+    "  float mapped = (1.0 - exp(-mx * 1.22)) * 0.95;",
+    "  vec3 tone = hdr * (mapped / max(mx, 0.0001));",
+    "  float luma = dot(tone, vec3(0.299, 0.587, 0.114));",
+    "  tone = max(mix(vec3(luma), tone, 1.18), 0.0);",
+    "  vec3 col = bg + tone;",
+    "  // Hero readability: deep velvet dark behind desktop left text/CTA & mobile copy/CTA",
+    "  vec2 ndc = vUv * 2.0 - 1.0;",
+    "  float hero = 1.0 - smoothstep(0.0, 0.85, uScroll);",
+    "  float deskQuiet = smoothstep(0.24, -0.08, ndc.x) * smoothstep(0.72, 0.40, ndc.y) * smoothstep(-0.92, -0.62, ndc.y);",
+    "  float mobQuiet = smoothstep(0.32, 0.04, ndc.y) * smoothstep(-0.56, -0.34, ndc.y);",
+    "  float quiet = hero * mix(deskQuiet, mobQuiet, uIsMobile);",
+    "  // 04 FAQ: calm silk behind the question rows on desktop",
+    "  float chFaq = smoothstep(3.3, 3.85, uScroll) * (1.0 - smoothstep(4.15, 4.65, uScroll));",
+    "  float faqQuiet = chFaq * (1.0 - uIsMobile) * smoothstep(-0.22, -0.02, ndc.x) * smoothstep(-0.58, -0.15, ndc.y);",
+    "  float totalQuiet = clamp(quiet * 0.86 + faqQuiet * 0.65, 0.0, 0.88);",
+    "  col = mix(col, bg + (col - bg) * 0.20, totalQuiet);",
+    "  gl_FragColor = vec4(col, 1.0);",
+    "}"
+  ].join("\n");
 
   /* ========================================================================
      WebGL Initialization & 3-Pass Render Loop
@@ -752,7 +1033,8 @@
       uScroll: gl.getUniformLocation(terrainProg, "uScroll"),
       uMouse: gl.getUniformLocation(terrainProg, "uMouse"),
       uAspect: gl.getUniformLocation(terrainProg, "uAspect"),
-      uIsMobile: gl.getUniformLocation(terrainProg, "uIsMobile")
+      uIsMobile: gl.getUniformLocation(terrainProg, "uIsMobile"),
+      uLayer: gl.getUniformLocation(terrainProg, "uLayer")
     };
     const tpLoc = {
       aTData: gl.getAttribLocation(terrainPtsProg, "aTData"),
@@ -762,8 +1044,56 @@
       uMouse: gl.getUniformLocation(terrainPtsProg, "uMouse"),
       uAspect: gl.getUniformLocation(terrainPtsProg, "uAspect"),
       uDpr: gl.getUniformLocation(terrainPtsProg, "uDpr"),
-      uIsMobile: gl.getUniformLocation(terrainPtsProg, "uIsMobile")
+      uIsMobile: gl.getUniformLocation(terrainPtsProg, "uIsMobile"),
+      uGlow: gl.getUniformLocation(terrainPtsProg, "uGlow")
     };
+
+    const blurProg = createProgram(gl, POST_VS, BLUR_FS);
+    const downProg = createProgram(gl, POST_VS, DOWN_FS);
+    const compProg = createProgram(gl, POST_VS, COMP_FS);
+    const quadBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    function makeRT(w, h) {
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      const fb = gl.createFramebuffer();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      return { tex, fb, w, h };
+    }
+    let rtScene = null, rtA = null, rtB = null, rtC = null, rtD = null;
+    function ensureRT() {
+      const w = canvas.width, h = canvas.height;
+      if (rtScene && rtScene.w === w && rtScene.h === h) return;
+      const hw = Math.max(1, w >> 1), hh = Math.max(1, h >> 1), qw = Math.max(1, w >> 2), qh = Math.max(1, h >> 2);
+      rtScene = makeRT(w, h);
+      rtA = makeRT(hw, hh); rtB = makeRT(hw, hh);
+      rtC = makeRT(qw, qh); rtD = makeRT(qw, qh);
+    }
+    function drawQuad(prog) {
+      const loc = gl.getAttribLocation(prog, "aPos");
+      gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+    function pass(prog, dst, src, uniforms) {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, dst ? dst.fb : null);
+      gl.viewport(0, 0, dst ? dst.w : canvas.width, dst ? dst.h : canvas.height);
+      gl.useProgram(prog);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, src.tex);
+      gl.uniform1i(gl.getUniformLocation(prog, "uTex"), 0);
+      if (uniforms) uniforms(prog);
+      drawQuad(prog);
+    }
     const pLoc = {
       aPos0: gl.getAttribLocation(particleProg, "aPos0"),
       aPos1: gl.getAttribLocation(particleProg, "aPos1"),
@@ -813,12 +1143,16 @@
       const aspect = Math.max(0.4, state.width / Math.max(1, state.height));
       const isMobile = state.width < 820 ? 1.0 : 0.0;
 
-      gl.clearColor(0.020, 0.008, 0.043, 1.0);
+      const usePost = !!(blurProg && downProg && compProg);
+      if (usePost) ensureRT();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, usePost ? rtScene.fb : null);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.clearColor(0.0, 0.0, 0.0, 1.0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.enable(gl.BLEND);
 
-      // PASS 1: Continuous Silky Volumetric Wave Mesh + Contour Ribbons
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      // PASS 1: 6 overlapping translucent volumetric silk sheets (additive optical caustics underneath particles)
+      gl.blendFunc(gl.ONE, gl.ONE);
       gl.useProgram(terrainProg);
       gl.uniform1f(tLoc.uTime, state.time);
       gl.uniform1f(tLoc.uScroll, state.currentScroll);
@@ -827,9 +1161,13 @@
       gl.uniform1f(tLoc.uIsMobile, isMobile);
       bindAttr(terrainGeo.vbo, tLoc.aGrid, 2);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, terrainGeo.ibo);
-      gl.drawElements(gl.TRIANGLES, terrainGeo.indexCount, gl.UNSIGNED_SHORT, 0);
+      gl.depthMask(false);
+      for (let L = 0; L < 6; L++) {
+        gl.uniform1f(tLoc.uLayer, L);
+        gl.drawElements(gl.TRIANGLES, terrainGeo.indexCount, gl.UNSIGNED_SHORT, 0);
+      }
 
-      // PASS 2: 56,000 Structured Terrain Particles (Additive Luminous Shimmer)
+      // PASS 2: Fine 3D Volumetric Terrain Particles riding over the silk folds
       gl.blendFunc(gl.ONE, gl.ONE);
       gl.useProgram(terrainPtsProg);
       gl.uniform1f(tpLoc.uTime, state.time);
@@ -840,7 +1178,36 @@
       gl.uniform1f(tpLoc.uIsMobile, isMobile);
       bindAttr(terrainPtsGeo.bData, tpLoc.aTData, 4);
       bindAttr(terrainPtsGeo.bSize, tpLoc.aTSize, 2);
+      gl.uniform1f(tpLoc.uGlow, 0.0);
       gl.drawArrays(gl.POINTS, 0, terrainPtsGeo.count);
+
+      // PASS 2b: spread the terrain grains into soft light and composite
+      if (usePost) {
+        gl.disable(gl.BLEND);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, rtA.fb);
+        pass(downProg, rtA, rtScene, (pr) => gl.uniform2f(gl.getUniformLocation(pr, "uTexel"), 1.0 / rtScene.w, 1.0 / rtScene.h));
+        const blur = (dst, src, dx, dy) => pass(blurProg, dst, src, (pr) => gl.uniform2f(gl.getUniformLocation(pr, "uStep"), dx / src.w, dy / src.h));
+        blur(rtB, rtA, 1.6, 0.0);
+        blur(rtA, rtB, 0.0, 1.6);
+        blur(rtB, rtA, 3.2, 0.0);
+        blur(rtA, rtB, 0.0, 3.2);
+        pass(downProg, rtC, rtA, (pr) => gl.uniform2f(gl.getUniformLocation(pr, "uTexel"), 1.0 / rtA.w, 1.0 / rtA.h));
+        blur(rtD, rtC, 2.5, 0.0);
+        blur(rtC, rtD, 0.0, 2.5);
+        blur(rtD, rtC, 5.0, 0.0);
+        blur(rtC, rtD, 0.0, 5.0);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.useProgram(compProg);
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, rtScene.tex); gl.uniform1i(gl.getUniformLocation(compProg, "uSharp"), 0);
+        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, rtA.tex); gl.uniform1i(gl.getUniformLocation(compProg, "uSoft"), 1);
+        gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, rtC.tex); gl.uniform1i(gl.getUniformLocation(compProg, "uWide"), 2);
+        gl.uniform1f(gl.getUniformLocation(compProg, "uScroll"), state.currentScroll);
+        gl.uniform1f(gl.getUniformLocation(compProg, "uIsMobile"), isMobile);
+        drawQuad(compProg);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.enable(gl.BLEND);
+      }
 
       // PASS 3: 28,000 True-Bokeh 3D Floating Sculptures
       gl.useProgram(particleProg);

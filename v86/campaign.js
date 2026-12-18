@@ -297,9 +297,7 @@
       }
     });
 
-    // Refresh Pet micro-captions, companion reply & sound toggle label
-    updateHowPet(activeHowStep);
-    updateTryPet(activeTryPrompt);
+    // Refresh sound toggle label
     syncSoundUi();
 
     // Aria labels on modal close & wallet copy
@@ -356,213 +354,402 @@
     }
   });
 
-  /* ---- Curated D0 Pet Interactions (01 How + 02 Try) ---- */
-  let activeHowStep = 0;
-  let activeTryPrompt = -1;
-
-  const howPetImg = document.getElementById("howPetImg");
-  const howPetTag = document.getElementById("howPetTag");
-  const howPetText = document.getElementById("howPetText");
-  const stepRows = Array.from(document.querySelectorAll(".step-row"));
-
-  function updateHowPet(idx) {
-    activeHowStep = Math.max(0, Math.min(2, idx));
-    stepRows.forEach((r, i) => r.classList.toggle("is-active", i === activeHowStep));
-    const cap = T().howPetCaptions?.[activeHowStep];
-    if (!cap) return;
-    if (howPetTag) howPetTag.textContent = cap.tag;
-    if (howPetText) howPetText.textContent = cap.text;
-    if (howPetImg && howPetImg.getAttribute("src") !== cap.img) {
-      howPetImg.setAttribute("src", cap.img);
-    }
-  }
-
-  stepRows.forEach((row) => {
-    const idx = Number(row.getAttribute("data-step-idx") || 0);
-    row.addEventListener("mouseenter", () => updateHowPet(idx));
-    row.addEventListener("focusin", () => updateHowPet(idx));
-  });
-
-  const tryPetImg = document.getElementById("tryPetImg");
-  const tryPetReply = document.getElementById("tryPetReply");
-  const tryPetCompanion = document.getElementById("tryPetCompanion");
-
-  function updateTryPet(idx) {
-    activeTryPrompt = idx;
-    const t = T();
-    if (idx < 0 || !t.tryPetReplies?.[idx]) {
-      if (tryPetReply) tryPetReply.textContent = t.tryPetDefault || "";
-      if (tryPetImg && tryPetImg.getAttribute("src") !== "./assets/pet-responding.webp") {
-        tryPetImg.setAttribute("src", "./assets/pet-responding.webp");
-      }
-      return;
-    }
-    const rep = t.tryPetReplies[idx];
-    if (tryPetReply) tryPetReply.textContent = rep.text;
-    if (tryPetImg && tryPetImg.getAttribute("src") !== rep.img) {
-      tryPetImg.setAttribute("src", rep.img);
-    }
-    if (tryPetCompanion) {
-      tryPetCompanion.classList.remove("is-reacting");
-      void tryPetCompanion.offsetWidth;
-      tryPetCompanion.classList.add("is-reacting");
-    }
-  }
-
-  /* ---- 4-Step Interactive Join Modal ("立即参加"): Connect Wallet -> Deposit -> Pay $1 -> Success ---- */
+  /* ---- Join Flow (reference GIF): 0 未登录 → 1 钱包入金 (+ nested D0 · 钱包入金 sheet) → 2 支付 $1 → 3 开通会员 ---- */
   const joinModal = document.getElementById("joinModal");
-  const joinHead = document.getElementById("joinHead");
-  const joinHeadPet = document.getElementById("joinHeadPet");
-  const joinStepKicker = document.getElementById("joinStepKicker");
-  const joinStepLabel = document.getElementById("joinStepLabel");
-  const joinPane1 = document.getElementById("joinPane1");
-  const joinPane2 = document.getElementById("joinPane2");
-  const joinPane3 = document.getElementById("joinPane3");
-  const joinPane4 = document.getElementById("joinPane4");
-  const joinStep2Btn = document.getElementById("joinStep2Btn");
-  const joinStep3Btn = document.getElementById("joinStep3Btn");
+  const joinDialog = document.getElementById("joinDialog");
   const joinDoneBtn = document.getElementById("joinDoneBtn");
   const closeJoinModalBtn = document.getElementById("closeJoinModal");
-  const copyWalletBtn = document.getElementById("copyWalletBtn");
-  const switchWalletBtn = document.getElementById("switchWalletBtn");
-  const connectedWalletName = document.getElementById("connectedWalletName");
-  const walletOptions = Array.from(document.querySelectorAll(".wallet-option"));
+  const mpPanes = [0, 1, 2, 3].map((n) => document.getElementById("mpPane" + n));
+  const mpStatusOut = document.getElementById("mpStatusOut");
+  const mpStatusDays = document.getElementById("mpStatusDays");
+  const mpGoogleBtn = document.getElementById("mpGoogleBtn");
+  const mpDepTitle = document.getElementById("mpDepTitle");
+  const mpDepSub = document.getElementById("mpDepSub");
+  const mpPaySub = document.getElementById("mpPaySub");
+  const mpPayArrived = document.getElementById("mpPayArrived");
+  const mpPayBtn = document.getElementById("mpPayBtn");
+  const mpWhichBtn = document.getElementById("mpWhichBtn");
+  const mpWhichHint = document.getElementById("mpWhichHint");
+  const depositSheet = document.getElementById("depositSheet");
+  const depositOverlay = document.getElementById("depositOverlay");
+  const heroSection = document.getElementById("hero");
+  const heroVisualEl = document.getElementById("heroVisual");
+  const depNetBtn = document.getElementById("depNetBtn");
+  const depNetMenu = document.getElementById("depNetMenu");
+  const depNetLabel = document.getElementById("depNetLabel");
+  const depNetDot = document.getElementById("depNetDot");
+  const depBoxTitle = document.getElementById("depBoxTitle");
+  const depHelper = document.getElementById("depHelper");
+  const depSimulate = document.getElementById("depSimulate");
+  const depSimulateLabel = document.getElementById("depSimulateLabel");
+  const depTokens = Array.from(document.querySelectorAll(".dep-token"));
 
-  let currentJoinStep = 1;
+  const NET_COLORS = { Solana: "#14f195", Base: "#3b82f6", Arbitrum: "#5aa7e8", Ethereum: "#9aa3c7" };
+  const joinState = { loggedIn: false, deposited: false, notFound: false, token: "USDC", network: "Solana", step: 0 };
   let joinBusy = false;
-  let selectedWallet = "Donut Wallet";
 
-  function updateJoinStepLabel() {
+  function syncDepositSheetText() {
     const t = T();
-    const kickers = t.joinStepKickers || ["STEP 1 / 3", "STEP 2 / 3", "STEP 3 / 3"];
-    if (joinStepKicker && currentJoinStep >= 1 && currentJoinStep <= 3) {
-      joinStepKicker.textContent = kickers[currentJoinStep - 1];
-    }
-    if (joinStepLabel) {
-      if (currentJoinStep === 1) joinStepLabel.textContent = t.joinStep1Title;
-      else if (currentJoinStep === 2) joinStepLabel.textContent = t.joinStep2Title;
-      else if (currentJoinStep === 3) joinStepLabel.textContent = t.joinStep3Title;
-    }
-    if (joinHeadPet) {
-      const petSrc = currentJoinStep === 1
-        ? "./assets/pet-intro.webp"
-        : currentJoinStep === 2
-        ? "./assets/pet-s0.webp"
-        : "./assets/pet-responding.webp";
-      if (joinHeadPet.getAttribute("src") !== petSrc) joinHeadPet.setAttribute("src", petSrc);
-    }
+    const tk = joinState.token;
+    if (depBoxTitle) depBoxTitle.textContent = joinState.network + " · " + tk;
+    if (depNetLabel) depNetLabel.textContent = joinState.network;
+    if (depNetDot) depNetDot.style.setProperty("--net", NET_COLORS[joinState.network] || "#14f195");
+    if (depHelper) depHelper.textContent = (t.depHelperTpl || "从外部钱包或交易所单笔转入至少 5 {token}。").replace("{token}", tk);
+    if (depSimulateLabel) depSimulateLabel.textContent = (t.depSimulateTpl || "模拟转入 5 {token}").replace("{token}", tk);
+    depTokens.forEach((b) => {
+      const on = b.dataset.token === tk;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-checked", on ? "true" : "false");
+    });
+    depNetMenu?.querySelectorAll("[data-net]").forEach((o) => o.setAttribute("aria-selected", o.dataset.net === joinState.network ? "true" : "false"));
+  }
+
+  function syncJoinDynamicText() {
+    const t = T();
+    if (mpDepTitle) mpDepTitle.textContent = joinState.notFound ? t.mpNotFoundTitle : t.mpDepTitle;
+    if (mpDepSub) mpDepSub.textContent = joinState.notFound ? t.mpNotFoundSub : t.mpDepSub;
+    if (mpPaySub) mpPaySub.textContent = (t.mpPaySubTpl || "").replace("{token}", joinState.token);
+    if (mpPayArrived) mpPayArrived.textContent = "5.00 " + joinState.token;
+    syncDepositSheetText();
   }
 
   function setJoinStep(step) {
-    currentJoinStep = step;
+    joinState.step = step;
     joinBusy = false;
-    [joinStep2Btn, joinStep3Btn].forEach((b) => b && b.classList.remove("is-loading"));
-    walletOptions.forEach((opt) => opt.classList.remove("is-loading"));
-
-    const panes = [joinPane1, joinPane2, joinPane3, joinPane4];
-    panes.forEach((pane, i) => {
+    [mpGoogleBtn, mpPayBtn, depSimulate].forEach((b) => b && b.classList.remove("is-loading"));
+    mpPanes.forEach((pane, i) => {
       if (!pane) return;
-      const active = i + 1 === step;
-      pane.hidden = !active;
-      pane.classList.toggle("is-active", active);
+      pane.hidden = i !== step;
+      pane.classList.toggle("is-active", i === step);
     });
+    if (mpStatusOut) mpStatusOut.hidden = step !== 0;
+    if (mpStatusDays) mpStatusDays.hidden = step === 0;
+    if (joinDialog) joinDialog.dataset.step = String(step);
+    syncJoinDynamicText();
+  }
+  const updateJoinStepLabel = syncJoinDynamicText;
 
-    if (joinHead) {
-      joinHead.classList.toggle("is-hidden-title", step === 4);
-    }
-    if (connectedWalletName) {
-      connectedWalletName.textContent = selectedWallet;
-    }
-    updateJoinStepLabel();
+  function setNetMenu(open) {
+    if (!depNetMenu || !depNetBtn) return;
+    depNetMenu.hidden = !open;
+    depNetBtn.setAttribute("aria-expanded", open ? "true" : "false");
   }
 
-  function openJoinModal(startStep = 1) {
+  function openDepositSheet() {
+    if (!depositSheet) return;
+    syncDepositSheetText();
+    if (depositOverlay) { depositOverlay.hidden = false; depositOverlay.offsetHeight; depositOverlay.classList.add("is-open"); }
+    depositSheet.hidden = false;
+    depositSheet.offsetHeight;
+    depositSheet.classList.add("is-open");
+    joinDialog?.classList.add("is-dimmed");
+    document.body.style.overflow = "hidden";
+    document.getElementById("depClose")?.focus({ preventScroll: true });
+  }
+
+  function closeDepositSheet() {
+    if (!depositSheet || depositSheet.hidden) return;
+    depositSheet.classList.remove("is-open");
+    depositSheet.hidden = true;
+    if (depositOverlay) { depositOverlay.classList.remove("is-open"); depositOverlay.hidden = true; }
+    joinDialog?.classList.remove("is-dimmed");
+    document.body.style.overflow = "";
+    setNetMenu(false);
+    depSimulate?.classList.remove("is-loading");
+  }
+
+  function openJoinModal(startStep) {
     if (!joinModal) return;
-    setJoinStep(startStep);
+    let step;
+    if (typeof startStep === "number" && startStep >= 1 && startStep <= 3) {
+      if (startStep >= 2) { joinState.loggedIn = true; joinState.deposited = true; step = 2; }
+      else if (joinState.deposited) step = 2;
+      else if (joinState.loggedIn) step = 1;
+      else step = 0;
+    } else if (joinState.deposited) step = 2;
+    else if (joinState.loggedIn) step = 1;
+    else step = 0;
+    if (step === 1 && joinState.deposited) step = 2;
+    joinState.notFound = false;
+    if (mpWhichHint) mpWhichHint.hidden = true;
+    mpWhichBtn?.setAttribute("aria-expanded", "false");
+    closeDepositSheet();
+    setJoinStep(step);
     joinModal.hidden = false;
     joinModal.offsetHeight;
     joinModal.classList.add("is-open");
-    document.body.style.overflow = "hidden";
+    heroVisualEl?.classList.add("is-flow");
+    heroSection?.classList.add("is-flow");
+    // If the user is below the hero, glide back to the top first.
+    if (window.scrollY > 4) window.scrollTo({ top: 0, behavior: "smooth" });
+    const focusTarget = step === 0 ? mpGoogleBtn : joinDialog;
+    setTimeout(() => focusTarget?.focus({ preventScroll: true }), window.scrollY > 4 ? 520 : 60);
   }
 
   function closeJoinModal() {
     if (!joinModal) return;
+    closeDepositSheet();
     joinModal.classList.remove("is-open");
-    joinModal.hidden = true;
-    document.body.style.overflow = "";
+    heroVisualEl?.classList.remove("is-flow");
+    heroSection?.classList.remove("is-flow");
     joinBusy = false;
+    const jm = joinModal;
+    setTimeout(() => { if (!jm.classList.contains("is-open")) jm.hidden = true; }, 420);
   }
 
   document.querySelectorAll("[data-open-join]").forEach((btn) => {
-    btn.addEventListener("click", () => openJoinModal(1));
+    btn.addEventListener("click", () => openJoinModal());
   });
 
   closeJoinModalBtn?.addEventListener("click", closeJoinModal);
+  document.querySelectorAll("[data-close-flow]").forEach((b) => b.addEventListener("click", closeJoinModal));
+  depositOverlay?.addEventListener("click", (e) => { if (e.target === depositOverlay) closeDepositSheet(); });
   joinDoneBtn?.addEventListener("click", closeJoinModal);
-  joinModal?.addEventListener("click", (e) => {
-    if (e.target === joinModal) closeJoinModal();
-  });
+  document.getElementById("mpBackToPage")?.addEventListener("click", closeJoinModal);
 
-  // Step 1: Connect Wallet selection
-  walletOptions.forEach((opt) => {
-    opt.addEventListener("click", () => {
-      if (joinBusy) return;
-      joinBusy = true;
-      selectedWallet = opt.getAttribute("data-wallet") || "Donut Wallet";
-      opt.classList.add("is-loading");
-      setTimeout(() => {
-        showToast(T().toastConnectedWallet || "Wallet connected");
-        setJoinStep(2);
-      }, 420);
-    });
-  });
 
-  switchWalletBtn?.addEventListener("click", () => {
+  // Step 0 → Google sign-in (demo) → Step 1
+  mpGoogleBtn?.addEventListener("click", () => {
     if (joinBusy) return;
-    setJoinStep(1);
+    joinBusy = true;
+    mpGoogleBtn.classList.add("is-loading");
+    setTimeout(() => {
+      joinState.loggedIn = true;
+      setJoinStep(1);
+    }, 350);
   });
 
-  copyWalletBtn?.addEventListener("click", () => {
-    const addr = "0x1234567890abcdef1234567890abcdef12345678";
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(addr).catch(() => {});
+  // Step 1: "我已入金" before depositing → "还没查到入金"
+  document.getElementById("mpAlreadyDeposited")?.addEventListener("click", () => {
+    if (joinState.deposited) { setJoinStep(2); return; }
+    joinState.notFound = true;
+    syncJoinDynamicText();
+    mpDepTitle?.classList.remove("is-swap");
+    void mpDepTitle?.offsetWidth;
+    mpDepTitle?.classList.add("is-swap");
+  });
+
+  document.getElementById("mpGoDeposit")?.addEventListener("click", openDepositSheet);
+
+  mpWhichBtn?.addEventListener("click", () => {
+    if (!mpWhichHint) return;
+    const open = mpWhichHint.hidden;
+    mpWhichHint.hidden = !open;
+    mpWhichBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+
+  // Nested deposit sheet
+  document.getElementById("depClose")?.addEventListener("click", closeDepositSheet);
+  document.getElementById("depBack")?.addEventListener("click", closeDepositSheet);
+  depTokens.forEach((b) => b.addEventListener("click", () => {
+    joinState.token = b.dataset.token || "USDC";
+    syncJoinDynamicText();
+  }));
+  depNetBtn?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    setNetMenu(depNetMenu ? depNetMenu.hidden : false);
+  });
+  depNetMenu?.querySelectorAll("[data-net]").forEach((o) => o.addEventListener("click", () => {
+    joinState.network = o.dataset.net || "Solana";
+    setNetMenu(false);
+    syncDepositSheetText();
+  }));
+  document.addEventListener("click", (e) => {
+    if (depNetMenu && !depNetMenu.hidden && !document.getElementById("depNet")?.contains(e.target)) setNetMenu(false);
+  });
+  depSimulate?.addEventListener("click", () => {
+    if (joinBusy) return;
+    joinBusy = true;
+    depSimulate.classList.add("is-loading");
+    setTimeout(() => {
+      joinState.deposited = true;
+      joinState.notFound = false;
+      closeDepositSheet();
+      setJoinStep(2);
+    }, 400);
+  });
+
+  // Step 2: pay $1 → success
+  mpPayBtn?.addEventListener("click", () => {
+    if (joinBusy) return;
+    joinBusy = true;
+    mpPayBtn.classList.add("is-loading");
+    setTimeout(() => setJoinStep(3), 560);
+  });
+
+  /* ---- Hero main visual: ribbed torus on the D0 MEMBER PASS card + pointer tilt ---- */
+  (() => {
+    const canvas = document.getElementById("passTorus");
+    const card = document.getElementById("passCard");
+    const visual = document.getElementById("heroVisual");
+    if (!canvas || !card) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let W = 0, H = 0, dpr = 1;
+    const R = 1.0, r = 0.40;
+    const NU = 180, NV = 64;
+
+    function resize() {
+      W = canvas.offsetWidth; H = canvas.offsetHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
     }
-    copyWalletBtn.classList.add("is-copied");
-    showToast(T().toastCopiedAddr);
-    setTimeout(() => copyWalletBtn.classList.remove("is-copied"), 1200);
-  });
 
-  // Step 2: Deposit confirmed -> Step 3 Pay $1
-  joinStep2Btn?.addEventListener("click", () => {
-    if (joinBusy) return;
-    joinBusy = true;
-    joinStep2Btn.classList.add("is-loading");
-    setTimeout(() => {
-      setJoinStep(3);
-    }, 500);
-  });
+    function rot(p, rx, ry, rz) {
+      let [x, y, z] = p;
+      let y1 = y * Math.cos(rx) - z * Math.sin(rx), z1 = y * Math.sin(rx) + z * Math.cos(rx);
+      y = y1; z = z1;
+      let x1 = x * Math.cos(ry) + z * Math.sin(ry); z1 = -x * Math.sin(ry) + z * Math.cos(ry);
+      x = x1; z = z1;
+      x1 = x * Math.cos(rz) - y * Math.sin(rz); y1 = x * Math.sin(rz) + y * Math.cos(rz);
+      return [x1, y1, z];
+    }
 
-  // Step 3: Pay $1 confirmed -> Step 4 Celebration
-  joinStep3Btn?.addEventListener("click", () => {
-    if (joinBusy) return;
-    joinBusy = true;
-    joinStep3Btn.classList.add("is-loading");
-    setTimeout(() => {
-      setJoinStep(4);
-    }, 580);
-  });
+    function draw(time) {
+      if (!W || !H) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      const t = time * 0.001;
+      const cx = W * 0.56, cy = H * 0.50;
+      const scale = Math.min(W, H) * 0.33;
+      const rx = 0.62 + (reduce ? 0 : Math.sin(t * 0.3) * 0.025);
+      const ry = 0.18;
+      const rz = -0.42;
+      const spin = reduce ? 0 : t * 0.10;
 
-  /* ---- Prompt Copy & Pet Reaction (02 TRY) ---- */
+      // violet halo behind the sculpture
+      const halo = ctx.createRadialGradient(cx, cy, scale * 0.2, cx, cy, scale * 1.9);
+      halo.addColorStop(0, "rgba(120, 80, 220, 0.06)");
+      halo.addColorStop(0.5, "rgba(150, 100, 240, 0.20)");
+      halo.addColorStop(0.72, "rgba(140, 90, 235, 0.10)");
+      halo.addColorStop(1, "rgba(120, 70, 220, 0)");
+      ctx.fillStyle = halo;
+      ctx.fillRect(0, 0, W, H);
+
+      const Ln = [0.45, -0.5, 0.74];
+      const ll = Math.hypot(Ln[0], Ln[1], Ln[2]);
+      const light = Ln.map((v) => v / ll);
+
+      const P = (u, v) => {
+        const cu = Math.cos(u), su = Math.sin(u), cv = Math.cos(v), sv = Math.sin(v);
+        const p = [(R + r * cv) * cu, (R + r * cv) * su, r * sv];
+        const n = rot([cv * cu, cv * su, sv], rx, ry, rz);
+        const q = rot(p, rx, ry, rz);
+        const persp = 4.2 / (4.2 - q[2]);
+        const lam = Math.max(0, n[0] * light[0] + n[1] * light[1] + n[2] * light[2]);
+        return { x: cx + q[0] * scale * persp, y: cy + q[1] * scale * persp, z: q[2], nz: n[2], lam, v };
+      };
+
+      // solid body (occludes back ribs) — painter-sorted quads
+      const QU = 72, QV = 36;
+      const quads = [];
+      for (let i = 0; i < QU; i++) {
+        const u0 = (i / QU) * Math.PI * 2, u1 = ((i + 1) / QU) * Math.PI * 2;
+        for (let j = 0; j < QV; j++) {
+          const v0 = (j / QV) * Math.PI * 2, v1 = ((j + 1) / QV) * Math.PI * 2;
+          const a = P(u0, v0), b = P(u1, v0), c = P(u1, v1), d = P(u0, v1);
+          quads.push({ p: [a, b, c, d], z: (a.z + b.z + c.z + d.z) / 4, lam: (a.lam + b.lam + c.lam + d.lam) / 4 });
+        }
+      }
+      quads.sort((a, b) => a.z - b.z);
+      for (const q of quads) {
+        ctx.beginPath();
+        q.p.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+        ctx.closePath();
+        const k = q.lam;
+        const col = "rgb(" + Math.round(22 + 44 * k) + "," + Math.round(12 + 24 * k) + "," + Math.round(46 + 70 * k) + ")";
+        ctx.fillStyle = col;
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 1;
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // fine meridional ribs (constant u), only front-facing parts
+      const RIBS = 132, SEG = 120;
+      ctx.lineCap = "round";
+      for (let i = 0; i < RIBS; i++) {
+        const u = (i / RIBS) * Math.PI * 2 + spin;
+        let prev = null;
+        for (let j = 0; j <= SEG; j++) {
+          const v = (j / SEG) * Math.PI * 2;
+          const p = P(u, v);
+          if (prev && p.nz > -0.02 && prev.nz > -0.02) {
+            const lam = (p.lam + prev.lam) / 2;
+            const depth = Math.min(1, Math.max(0, ((p.z + prev.z) / 2 + R + r) / (2 * (R + r))));
+            // warm coral rim on the lower-left outer edge, like the reference
+            const warm = Math.max(0, Math.sin(v - 1.9)) * Math.max(0, -Math.cos(u - 2.4)) * 0.9;
+            const k = Math.min(1, 0.22 + lam * 0.95) * (0.55 + depth * 0.45);
+            const rr = Math.round(168 + 87 * k + 60 * warm * k);
+            const gg = Math.round(126 + 112 * k - 10 * warm);
+            const bb = Math.round(255 - 70 * warm * k);
+            const alpha = (0.30 + 0.68 * k) * (0.55 + 0.45 * depth);
+            ctx.strokeStyle = "rgba(" + Math.min(255, rr) + ", " + gg + ", " + bb + ", " + alpha.toFixed(3) + ")";
+            ctx.lineWidth = (0.55 + 0.75 * k) * Math.min(1.6, Math.max(0.8, scale / 110));
+            ctx.beginPath();
+            ctx.moveTo(prev.x, prev.y);
+            ctx.lineTo(p.x, p.y);
+            ctx.stroke();
+          }
+          prev = p;
+        }
+      }
+
+      // specular bloom on the upper-right inner rim
+      ctx.globalCompositeOperation = "lighter";
+      const sp = ctx.createRadialGradient(cx + scale * 0.55, cy - scale * 0.55, 0, cx + scale * 0.55, cy - scale * 0.55, scale * 0.8);
+      sp.addColorStop(0, "rgba(236, 214, 255, 0.26)");
+      sp.addColorStop(1, "rgba(236, 214, 255, 0)");
+      ctx.fillStyle = sp;
+      ctx.fillRect(0, 0, W, H);
+      const cw = ctx.createRadialGradient(cx - scale * 0.7, cy + scale * 0.6, 0, cx - scale * 0.7, cy + scale * 0.6, scale * 0.7);
+      cw.addColorStop(0, "rgba(255, 150, 140, 0.12)");
+      cw.addColorStop(1, "rgba(255, 150, 140, 0)");
+      ctx.fillStyle = cw;
+      ctx.fillRect(0, 0, W, H);
+      ctx.globalCompositeOperation = "source-over";
+    }
+
+    let raf = 0, running = false;
+    function loop(ts) {
+      draw(ts);
+      if (running && !reduce) raf = requestAnimationFrame(loop);
+    }
+    function start() { if (!running) { running = true; raf = requestAnimationFrame(loop); } }
+    resize();
+    draw(0);
+    if (document.fonts?.ready) document.fonts.ready.then(() => { resize(); draw(performance.now()); });
+    window.addEventListener("resize", () => { resize(); if (!running || reduce) draw(performance.now()); });
+    start();
+
+    if (visual && window.matchMedia("(pointer: fine)").matches && !reduce) {
+      let tx = 0, ty = 0, gx = 0, gy = 0, ticking = false;
+      const tick = () => {
+        gx += (tx - gx) * 0.08; gy += (ty - gy) * 0.08;
+        card.style.setProperty("--tilt-x", gx.toFixed(3) + "deg");
+        card.style.setProperty("--tilt-y", gy.toFixed(3) + "deg");
+        if (Math.abs(tx - gx) > 0.01 || Math.abs(ty - gy) > 0.01) requestAnimationFrame(tick);
+        else ticking = false;
+      };
+      const kick = () => { if (!ticking) { ticking = true; requestAnimationFrame(tick); } };
+      window.addEventListener("pointermove", (e) => {
+        tx = -((e.clientY / window.innerHeight) - 0.5) * 9;
+        ty = ((e.clientX / window.innerWidth) - 0.5) * 12;
+        kick();
+      }, { passive: true });
+      document.addEventListener("pointerleave", () => { tx = 0; ty = 0; kick(); });
+    }
+  })();
+
+  /* ---- Prompt Copy (02 TRY) ---- */
   document.querySelectorAll(".prompt-row").forEach((row) => {
-    const idx = Number(row.getAttribute("data-prompt-idx") || 0);
-    row.addEventListener("mouseenter", () => updateTryPet(idx));
-    row.addEventListener("focusin", () => updateTryPet(idx));
     row.addEventListener("click", () => {
       const text = row.getAttribute("data-copy") || "";
       if (navigator.clipboard?.writeText) {
         navigator.clipboard.writeText(text).catch(() => {});
       }
-      updateTryPet(idx);
       row.classList.add("is-copied");
       showToast(T().toastCopiedPrompt);
       setTimeout(() => row.classList.remove("is-copied"), 1200);
@@ -597,7 +784,11 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       if (langMenu && !langMenu.hidden) toggleLangMenu(false);
-      if (joinModal && !joinModal.hidden) closeJoinModal();
+      if (joinModal && !joinModal.hidden) {
+        const ds = document.getElementById("depositSheet");
+        if (ds && !ds.hidden) { document.getElementById("depClose")?.click(); }
+        else closeJoinModal();
+      }
       if (rulesModal && !rulesModal.hidden) closeRulesModal();
       if (stateDrawer && !stateDrawer.hidden) toggleStateDrawer(false);
     }
@@ -879,13 +1070,14 @@
   const soundLabel = document.getElementById("soundLabel");
 
   function syncSoundUi() {
-    if (!soundToggle || !soundLabel) return;
+    if (!soundToggle) return;
     const playing = !!(window.__v86Audio && window.__v86Audio.isPlaying());
     const t = T();
     soundToggle.classList.toggle("is-playing", playing);
     soundToggle.setAttribute("aria-pressed", playing ? "true" : "false");
-    soundToggle.setAttribute("aria-label", t.soundAria || "Toggle sound");
-    soundLabel.textContent = playing ? (t.soundOn || "Sound on") : (t.soundOff || "Sound off");
+    const lbl = playing ? (t.soundAriaOn || t.soundAria || "Turn music off") : (t.soundAriaOff || t.soundAria || "Turn music on");
+    soundToggle.setAttribute("aria-label", lbl);
+    soundToggle.setAttribute("title", lbl);
   }
 
   soundToggle?.addEventListener("click", () => {
@@ -899,45 +1091,4 @@
   applyLocale(currentLocale, false);
   updateScroll();
 
-  /* ---- Custom Spring-Lag Cursor (Desktop pointer:fine only) ---- */
-  if (window.matchMedia("(pointer: fine)").matches) {
-    const dot = document.getElementById("cursorDot");
-    const ring = document.getElementById("cursorRing");
-    if (dot && ring) {
-      document.body.classList.add("has-custom-cursor");
-      let mx = -100, my = -100;
-      let rx = -100, ry = -100;
-      let visible = false;
-
-      window.addEventListener("pointermove", (e) => {
-        mx = e.clientX;
-        my = e.clientY;
-        if (!visible) {
-          rx = mx;
-          ry = my;
-          visible = true;
-          document.body.classList.add("cursor-visible");
-        }
-        dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
-      }, { passive: true });
-
-      window.addEventListener("pointerleave", () => {
-        visible = false;
-        document.body.classList.remove("cursor-visible");
-      });
-
-      document.addEventListener("pointerover", (e) => {
-        const hit = e.target.closest("a, button, label, .faq-item");
-        document.body.classList.toggle("cursor-hover", Boolean(hit));
-      });
-
-      function tickCursor() {
-        rx += (mx - rx) * 0.16;
-        ry += (my - ry) * 0.16;
-        ring.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
-        requestAnimationFrame(tickCursor);
-      }
-      requestAnimationFrame(tickCursor);
-    }
-  }
 })();

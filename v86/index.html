@@ -8,7 +8,7 @@
 <link rel="preload" as="font" type="font/ttf" href="./assets/TimelessTextVF.ttf" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="./assets/Geist-Variable.woff2" crossorigin />
 <link rel="icon" href="./assets/d0-logomark-white.svg" type="image/svg+xml" />
-<link rel="stylesheet" href="./styles.css?v=86d" />
+<link rel="stylesheet" href="./styles.css?v=86f" />
 </head>
 <body class="is-hero">
 
@@ -17,9 +17,6 @@
   <div class="layer-atmosphere" aria-hidden="true"></div>
   <div class="layer-grain" aria-hidden="true"></div>
 
-  <!-- Custom Cursor (desktop pointer:fine only) -->
-  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
-  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
   <!-- Persistent Minimalist Top Bar -->
   <header class="topbar">
@@ -32,11 +29,9 @@
       <span data-i18n="scrollHint">向下滚动探索</span>
     </div>
     <div class="top-actions">
-      <button type="button" class="sound-btn" id="soundToggle" aria-pressed="false" aria-label="背景音乐开关">
-        <span class="sound-label" id="soundLabel" data-i18n="soundOff">音乐关</span>
-        <span class="sound-eq" aria-hidden="true">
-          <i></i><i></i><i></i><i></i>
-        </span>
+      <button type="button" class="sound-btn" id="soundToggle" aria-pressed="false" aria-label="背景音乐开关" title="背景音乐开关">
+        <svg class="sound-ico sound-ico-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>
+        <span class="sound-eq sound-ico-on" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       </button>
       <div class="lang-switcher" id="langSwitcher">
         <button type="button" class="lang-btn" id="langToggle" aria-haspopup="listbox" aria-expanded="false" aria-label="切换语言">
@@ -122,17 +117,10 @@
             <span class="hd-line"><span class="hd-accent">$1</span> 用 D0</span>
             <span class="hd-line">开启一个月</span>
           </h1>
-          <div class="hero-focal-strip reveal-item" id="heroFocalStrip">
-            <span class="focal-pill"><strong>≥5U</strong> <span data-i18n="heroChip1">留自己钱包</span></span>
-            <span class="focal-dot" aria-hidden="true">·</span>
-            <span class="focal-pill"><strong>$1</strong> <span data-i18n="heroChip2">另付开通 30 天</span></span>
-            <span class="focal-dot" aria-hidden="true">·</span>
-            <span class="focal-pill" data-i18n="heroChip3">到期不自动续费</span>
+          <div class="hero-copy reveal-item">
+            <p class="hero-lead" id="heroLead">外部单笔转入 <strong>≥5U</strong> 留自己钱包，另付 <strong>$1</strong> 开通。</p>
+            <p class="hero-sublead" data-i18n="heroSublead">不会扣除 · 可随时转出 · 到期不续费</p>
           </div>
-        </div>
-        <div class="hero-right">
-          <p class="hero-lead reveal-item" id="heroLead">外部单笔转入 <strong>≥5U</strong> 留自己钱包，另付 <strong>$1</strong> 开通。</p>
-          <p class="hero-sublead reveal-item" data-i18n="heroSublead">不会扣除 · 可随时转出 · 到期不续费</p>
           <div class="hero-actions reveal-item">
             <button type="button" class="btn-primary" id="heroJoinBtn" data-open-join>
               <span data-i18n="joinNow">立即参加</span>
@@ -140,6 +128,116 @@
             </button>
             <button type="button" class="btn-secondary" id="heroCheckOrder" data-i18n="checkOrder">登录查单</button>
           </div>
+          <div class="hero-focal-strip reveal-item" id="heroFocalStrip">
+            <span class="focal-pill" data-i18n="heroNote">注册后 72 小时内转入并下单。</span>
+          </div>
+        </div>
+
+        <!-- Hero main visual: floating D0 MEMBER PASS · 30 DAYS glass card -->
+        <div class="hero-visual reveal-item" id="heroVisual">
+          <div class="pass-float" id="passFloat">
+            <div class="pass-card" id="passCard">
+              <span class="pass-sheen"></span>
+              <canvas class="pass-torus" id="passTorus"></canvas>
+              <div class="pass-brand">
+                <span class="pass-d0">D0</span>
+                <span class="pass-member">MEMBER PASS</span>
+              </div>
+              <div class="pass-days">
+                <span class="pass-30">30</span>
+                <span class="pass-days-label">DAYS</span>
+              </div>
+              <span class="pass-edge"></span>
+            </div>
+          </div>
+          <!-- Join flow card: replaces the D0 MEMBER PASS card on the hero right side (no modal backdrop) -->
+          <div class="hero-flow" id="joinModal" hidden>
+          <div class="mp-dialog" id="joinDialog" tabindex="-1" role="region" aria-labelledby="joinStepLabel">
+            <header class="mp-top">
+              <div class="mp-top-brand">
+                <img class="mp-mark" src="./assets/d0-logomark-white.svg" width="18" height="18" alt="" />
+                <span class="mp-top-name">D0 MEMBER PASS</span>
+              </div>
+              <div class="mp-top-right">
+                <span class="mp-status is-loggedout" id="mpStatusOut"><i class="mp-status-dot" aria-hidden="true"></i><span data-i18n="mpNotLoggedIn">未登录</span></span>
+                <span class="mp-status is-days" id="mpStatusDays" hidden>30 DAYS</span>
+                <button type="button" class="mp-close" id="closeJoinModal" hidden aria-label="关闭"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+              </div>
+            </header>
+
+            <div class="mp-stage" id="joinStage">
+              <!-- Step 0: 未登录 -->
+              <section class="mp-pane" id="mpPane0" data-mp="0">
+                <h3 class="mp-title" id="joinStepLabel" data-i18n="mpLoginTitle">登录后确认参加资格</h3>
+                <p class="mp-sub" data-i18n="mpLoginSub">仅限活动期间注册的新用户。请先登录，确认符合条件后再入金。</p>
+                <button type="button" class="mp-btn mp-btn-white" id="mpGoogleBtn">
+                  <span class="mp-btn-idle"><svg class="mp-google" width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span data-i18n="mpGoogle">使用 Google 继续</span></span>
+                  <span class="mp-btn-busy"><span class="mp-spinner mp-spinner-dark" aria-hidden="true"></span><span data-i18n="mpSigningIn">正在登录…</span></span>
+                </button>
+                <button type="button" class="mp-link mp-link-coral mp-back" id="mpBackToPage" data-i18n="mpBackToPage">返回活动页</button>
+              </section>
+
+              <!-- Step 1: 钱包入金 -->
+              <section class="mp-pane" id="mpPane1" data-mp="1" hidden>
+                <ol class="mp-stepper" id="mpStepper1" aria-label="steps">
+                  <li class="is-active"><span class="mp-step-num">1</span><span data-i18n="mpStep1">钱包入金</span></li>
+                  <li><span class="mp-step-num">2</span><span data-i18n="mpStep2">支付 $1</span></li>
+                  <li><span class="mp-step-num">3</span><span data-i18n="mpStep3">开通会员</span></li>
+                </ol>
+                <h3 class="mp-title" id="mpDepTitle" data-i18n="mpDepTitle">向自己的钱包入金</h3>
+                <p class="mp-sub" id="mpDepSub" data-i18n="mpDepSub">入金留在你的 Donut 钱包里，不会自动扣款。</p>
+                <dl class="mp-rows">
+                  <div class="mp-row"><dt data-i18n="mpRowDepositK">外部转入，单笔实际到账</dt><dd data-i18n="mpRowDepositV">≥ 5 USDC 或 5 USDT</dd></div>
+                  <div class="mp-row"><dt data-i18n="mpRowFeeK">之后另付会员费</dt><dd>$1.00</dd></div>
+                </dl>
+                <p class="mp-deadline" data-i18n="mpDeadline">下单还剩 1 天 22 小时 · 1/13 10:00 截止</p>
+                <button type="button" class="mp-btn mp-btn-cream" id="mpGoDeposit"><span data-i18n="mpGoDeposit">去 Donut 钱包入金</span><span class="mp-arrow" aria-hidden="true">→</span></button>
+                <button type="button" class="mp-link mp-link-coral" id="mpAlreadyDeposited" data-i18n="mpAlready">我已入金</button>
+                <p class="mp-foot"><span data-i18n="mpNetworkFee">转账可能产生网络费。</span> <button type="button" class="mp-inline-link" id="mpWhichBtn" aria-expanded="false" data-i18n="mpWhich">哪些转账算入金？</button></p>
+                <p class="mp-hint" id="mpWhichHint" hidden data-i18n="mpWhichHint">从外部钱包或交易所，向你本人的 Donut 钱包地址单笔转入至少 5 USDC 或 5 USDT，且网络一致，即算入金。多笔小额累计、站内划转不计入。</p>
+          <button type="button" class="mp-link mp-link-coral mp-back mp-back-subtle" data-close-flow data-i18n="mpBackToPage">返回活动页</button>
+              </section>
+
+              <!-- Step 2: 支付 $1 -->
+              <section class="mp-pane" id="mpPane2" data-mp="2" hidden>
+                <ol class="mp-stepper" aria-label="steps">
+                  <li class="is-done"><span class="mp-step-num">✓</span><span data-i18n="mpStep1">钱包入金</span></li>
+                  <li class="is-active"><span class="mp-step-num">2</span><span data-i18n="mpStep2">支付 $1</span></li>
+                  <li><span class="mp-step-num">3</span><span data-i18n="mpStep3">开通会员</span></li>
+                </ol>
+                <h3 class="mp-title" data-i18n="mpPayTitle">支付 $1 开通会员</h3>
+                <p class="mp-sub" id="mpPaySub">已检测到你的 Donut 钱包到账 5 USDC，现在可以 $1 开通 30 天正式会员。</p>
+                <dl class="mp-rows">
+                  <div class="mp-row"><dt data-i18n="mpPayRow1K">已到账入金</dt><dd id="mpPayArrived">5.00 USDC</dd></div>
+                  <div class="mp-row"><dt data-i18n="mpPayRow2K">30 天正式会员</dt><dd>$1.00</dd></div>
+                  <div class="mp-row"><dt data-i18n="mpPayRow3K">到期自动续费</dt><dd data-i18n="mpPayRow3V">关闭 · 不续费</dd></div>
+                </dl>
+                <p class="mp-deadline" data-i18n="mpDeadline">下单还剩 1 天 22 小时 · 1/13 10:00 截止</p>
+                <button type="button" class="mp-btn mp-btn-cream" id="mpPayBtn">
+                  <span class="mp-btn-idle"><span data-i18n="mpPayBtn">立即支付 $1.00</span><span class="mp-arrow" aria-hidden="true">→</span></span>
+                  <span class="mp-btn-busy"><span class="mp-spinner" aria-hidden="true"></span><span data-i18n="mpPaying">正在确认支付…</span></span>
+                </button>
+          <button type="button" class="mp-link mp-link-coral mp-back mp-back-subtle" data-close-flow data-i18n="mpBackToPage">返回活动页</button>
+              </section>
+
+              <!-- Step 3: 开通会员（成功） -->
+              <section class="mp-pane mp-pane-success" id="mpPane3" data-mp="3" hidden>
+                <ol class="mp-stepper" aria-label="steps">
+                  <li class="is-done"><span class="mp-step-num">✓</span><span data-i18n="mpStep1">钱包入金</span></li>
+                  <li class="is-done"><span class="mp-step-num">✓</span><span data-i18n="mpStep2">支付 $1</span></li>
+                  <li class="is-done is-active"><span class="mp-step-num">✓</span><span data-i18n="mpStep3">开通会员</span></li>
+                </ol>
+                <div class="mp-success-check" aria-hidden="true">
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </div>
+          <h3 class="mp-title mp-success-title" data-i18n="mpSuccessTitle">已开通 D0 30 天正式会员</h3>
+          <p class="mp-sub mp-success-sub" data-i18n="mpSuccessSub">入金仍留在你的 Donut 钱包里，可随时转出。会员到期不自动续费。</p>
+          <button type="button" class="mp-btn mp-btn-cream" id="joinDoneBtn" data-i18n="joinDoneBtn">完成</button>
+        </section>
+      </div>
+    </div>
+          </div>
+          <div class="pass-glow"></div>
         </div>
       </div>
 
@@ -149,7 +247,7 @@
       </div>
     </section>
 
-    <!-- 01 HOW (hidden when logged in) + Curated D0 Pet Step Guide -->
+    <!-- 01 HOW (hidden when logged in) -->
     <section class="chapter chapter-how" id="how" data-screen="1">
       <div class="chapter-inner editorial-split editorial-how-split">
         <div class="editorial-col">
@@ -185,21 +283,10 @@
           </ol>
         </div>
 
-        <!-- Compact Floating D0 Pet Step Companion -->
-        <aside class="pet-guide reveal-item" id="howPetGuide" aria-label="D0 宠物向导">
-          <div class="pet-stage pet-stage-compact">
-            <div class="pet-aura" aria-hidden="true"></div>
-            <img class="pet-img" id="howPetImg" src="./assets/pet-s0.webp" width="136" height="136" alt="D0 Pet" loading="lazy" />
-          </div>
-          <div class="pet-bubble" id="howPetBubble">
-            <span class="pet-bubble-tag" id="howPetTag">STEP 01</span>
-            <p class="pet-bubble-text" id="howPetText">先连钱包确认新用户资格，3 分钟就能搞定。</p>
-          </div>
-        </aside>
       </div>
     </section>
 
-    <!-- 02 TRY + Interactive D0 Pet Companion Stage -->
+    <!-- 02 TRY -->
     <section class="chapter chapter-try" id="try" data-screen="2">
       <div class="chapter-inner editorial-split editorial-try-split">
         <div class="editorial-col">
@@ -226,20 +313,6 @@
           </div>
         </div>
 
-        <!-- Interactive D0 Pet Companion Card -->
-        <aside class="pet-companion reveal-item" id="tryPetCompanion" aria-label="D0 智能助手">
-          <div class="pet-stage pet-stage-hero">
-            <div class="pet-aura pet-aura-strong" aria-hidden="true"></div>
-            <img class="pet-img" id="tryPetImg" src="./assets/pet-responding.webp" width="168" height="168" alt="D0 Companion Pet" loading="lazy" />
-          </div>
-          <div class="pet-dialog">
-            <div class="pet-dialog-head">
-              <span class="pet-live-dot" aria-hidden="true"></span>
-              <span class="pet-dialog-name" data-i18n="tryPetName">D0 随时在线</span>
-            </div>
-            <p class="pet-dialog-body" id="tryPetReply" data-i18n="tryPetDefault">点左侧任意一句试试看，复制后开通即可直接丢给我盯盘。</p>
-          </div>
-        </aside>
       </div>
     </section>
 
@@ -349,141 +422,6 @@
     </div>
   </footer>
 
-  <!-- 4-Step Interactive Join Modal ("立即参加"): Connect Wallet -> Deposit ≥5U -> Pay $1 -> Success -->
-  <div class="join-backdrop" id="joinModal" hidden>
-    <div class="join-modal" id="joinDialog" role="dialog" aria-modal="true" aria-labelledby="joinStepLabel">
-      <div class="join-head" id="joinHead">
-        <div class="join-head-brand">
-          <img class="join-head-pet" id="joinHeadPet" src="./assets/pet-intro.webp" width="36" height="36" alt="" aria-hidden="true" />
-          <div class="join-head-titles">
-            <span class="join-step-kicker" id="joinStepKicker">STEP 1 / 3</span>
-            <h3 class="join-step-label" id="joinStepLabel">连接钱包</h3>
-          </div>
-        </div>
-        <button type="button" class="join-close" id="closeJoinModal" aria-label="关闭">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-        </button>
-      </div>
-
-      <div class="join-stage" id="joinStage">
-        <!-- Step 1: 1/3 Connect Wallet -->
-        <div class="join-pane is-active" id="joinPane1" data-pane="1">
-          <p class="join-intro-sub" data-i18n="joinConnectSub">连接钱包以验证新用户资格，并生成你的专属 Donut 入金地址。</p>
-          <div class="wallet-connect-list" id="walletConnectList">
-            <button type="button" class="wallet-option is-recommended" data-wallet="Donut Wallet">
-              <span class="wo-icon wo-donut" aria-hidden="true">
-                <img src="./assets/d0-logomark-white.svg" width="18" height="18" alt="" />
-              </span>
-              <span class="wo-body">
-                <span class="wo-name">Donut Wallet</span>
-                <span class="wo-desc" data-i18n="walletDonutDesc">一键登录 · 自动识别新用户资格</span>
-              </span>
-              <span class="wo-tag" data-i18n="walletRec">推荐</span>
-              <span class="wo-spinner" aria-hidden="true"></span>
-            </button>
-            <button type="button" class="wallet-option" data-wallet="MetaMask">
-              <span class="wo-icon wo-mm" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20.5 4.5 13.8 9.4l1.2-2.9L20.5 4.5Z" fill="#E2761B"/><path d="M3.5 4.5 10.1 9.5 9 6.5 3.5 4.5Z" fill="#E4761B"/><path d="M18.1 16.4 16.3 19.2l3.8 1 1.1-3.7-3.1-.1ZM2.8 16.5l1.1 3.7 3.8-1-1.8-2.8-3.1.1Z" fill="#E4761B"/><path d="M7.5 10.8 6.4 12.5l3.8.2-.1-4.1-2.6 2.2ZM16.5 10.8l-2.6-2.3-.1 4.2 3.8-.2-1.1-1.7Z" fill="#E4761B"/><path d="M7.7 19.2l2.3-1.1-2-1.6-.3 2.7ZM14 18.1l2.3 1.1-.3-2.7-2 1.6Z" fill="#D7C1B3"/></svg>
-              </span>
-              <span class="wo-body">
-                <span class="wo-name">MetaMask</span>
-                <span class="wo-desc" data-i18n="walletEvmDesc">EVM 浏览器扩展钱包</span>
-              </span>
-              <span class="wo-arrow" aria-hidden="true">→</span>
-              <span class="wo-spinner" aria-hidden="true"></span>
-            </button>
-            <button type="button" class="wallet-option" data-wallet="Phantom">
-              <span class="wo-icon wo-phantom" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M19.5 11.4c0 5-4.3 8.1-9.4 8.1-3.8 0-6.1-2-6.1-5.2 0-4.9 4.5-9.8 9.9-9.8 3.5 0 5.6 2.4 5.6 6.9Z" fill="#AB9FF2"/><circle cx="11.2" cy="11.2" r="1.3" fill="#090412"/><circle cx="15.2" cy="11.2" r="1.3" fill="#090412"/></svg>
-              </span>
-              <span class="wo-body">
-                <span class="wo-name">Phantom</span>
-                <span class="wo-desc" data-i18n="walletMultiDesc">多链钱包 · 支持 EVM / Solana</span>
-              </span>
-              <span class="wo-arrow" aria-hidden="true">→</span>
-              <span class="wo-spinner" aria-hidden="true"></span>
-            </button>
-            <button type="button" class="wallet-option" data-wallet="WalletConnect">
-              <span class="wo-icon wo-wc" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6.4 9.5c3.1-3 8.1-3 11.2 0l.4.4-1.4 1.4-.4-.4c-2.3-2.2-6.1-2.2-8.4 0l-.4.4L6 9.9l.4-.4Zm13.8 2.6-3.2 3.1c-.4.4-1 .4-1.4 0l-2.3-2.2c-.1-.1-.3-.1-.4 0l-2.3 2.2c-.4.4-1 .4-1.4 0L6 12.1l1.4-1.4 2.5 2.4 2.3-2.2c.4-.4 1-.4 1.4 0l2.3 2.2 2.5-2.4 1.8 1.4Z" fill="#3B99FC"/></svg>
-              </span>
-              <span class="wo-body">
-                <span class="wo-name">WalletConnect</span>
-                <span class="wo-desc" data-i18n="walletQrDesc">手机钱包扫码连接</span>
-              </span>
-              <span class="wo-arrow" aria-hidden="true">→</span>
-              <span class="wo-spinner" aria-hidden="true"></span>
-            </button>
-          </div>
-          <p class="join-connect-foot" data-i18n="joinConnectFoot">仅用于验证资格与生成专属钱包，不会发起未经授权的扣款。</p>
-        </div>
-
-        <!-- Step 2: 2/3 Deposit Funds -->
-        <div class="join-pane" id="joinPane2" data-pane="2" hidden>
-          <div class="connected-pill" id="connectedWalletPill">
-            <span class="connected-dot" aria-hidden="true"></span>
-            <span class="connected-name" id="connectedWalletName">Donut Wallet</span>
-            <span class="connected-addr">0x7a2F...9c4E</span>
-            <button type="button" class="connected-switch" id="switchWalletBtn" data-i18n="walletSwitch">切换</button>
-          </div>
-          <div class="qr-card">
-            <svg class="qr-svg" viewBox="0 0 25 25" fill="#09060f" shape-rendering="geometricPrecision" aria-hidden="true"><rect x="0" y="0" width="1.03" height="1.03" rx="0.14"/><rect x="1" y="0" width="1.03" height="1.03" rx="0.14"/><rect x="2" y="0" width="1.03" height="1.03" rx="0.14"/><rect x="3" y="0" width="1.03" height="1.03" rx="0.14"/><rect x="4" y="0" width="1.03" height="1.03" rx="0.14"/><rect x="5" y="0" width="1.03" height="1.03" rx="0.14"/><rect x="6" y="0" width="1.03" height="1.03" rx="0.14"/><rect x="9" y="0" width="1.03" height="1.03" rx="0.14"/><rect x="12" y="0" width="1.03" height="1.03" rx="0.14"/><rect x="15" y="0" width="1.03" height="1.03" rx="0.14"/><rect x="16" y="0" width="1.03" height="1.03" rx="0.14"/><rect x="18" y="0" width="1.03" height="1.03" rx="0.14"/><rect x="19" y="0" width="1.03" height="1.03" rx="0.14"/><rect x="20" y="0" width="1.03" height="1.03" rx="0.14"/><rect x="21" y="0" width="1.03" height="1.03" rx="0.14"/><rect x="22" y="0" width="1.03" height="1.03" rx="0.14"/><rect x="23" y="0" width="1.03" height="1.03" rx="0.14"/><rect x="24" y="0" width="1.03" height="1.03" rx="0.14"/><rect x="0" y="1" width="1.03" height="1.03" rx="0.14"/><rect x="1" y="1" width="1.03" height="1.03" rx="0.14"/><rect x="2" y="1" width="1.03" height="1.03" rx="0.14"/><rect x="3" y="1" width="1.03" height="1.03" rx="0.14"/><rect x="4" y="1" width="1.03" height="1.03" rx="0.14"/><rect x="6" y="1" width="1.03" height="1.03" rx="0.14"/><rect x="10" y="1" width="1.03" height="1.03" rx="0.14"/><rect x="11" y="1" width="1.03" height="1.03" rx="0.14"/><rect x="13" y="1" width="1.03" height="1.03" rx="0.14"/><rect x="14" y="1" width="1.03" height="1.03" rx="0.14"/><rect x="18" y="1" width="1.03" height="1.03" rx="0.14"/><rect x="21" y="1" width="1.03" height="1.03" rx="0.14"/><rect x="23" y="1" width="1.03" height="1.03" rx="0.14"/><rect x="24" y="1" width="1.03" height="1.03" rx="0.14"/><rect x="0" y="2" width="1.03" height="1.03" rx="0.14"/><rect x="2" y="2" width="1.03" height="1.03" rx="0.14"/><rect x="3" y="2" width="1.03" height="1.03" rx="0.14"/><rect x="4" y="2" width="1.03" height="1.03" rx="0.14"/><rect x="6" y="2" width="1.03" height="1.03" rx="0.14"/><rect x="8" y="2" width="1.03" height="1.03" rx="0.14"/><rect x="11" y="2" width="1.03" height="1.03" rx="0.14"/><rect x="12" y="2" width="1.03" height="1.03" rx="0.14"/><rect x="13" y="2" width="1.03" height="1.03" rx="0.14"/><rect x="14" y="2" width="1.03" height="1.03" rx="0.14"/><rect x="15" y="2" width="1.03" height="1.03" rx="0.14"/><rect x="18" y="2" width="1.03" height="1.03" rx="0.14"/><rect x="19" y="2" width="1.03" height="1.03" rx="0.14"/><rect x="20" y="2" width="1.03" height="1.03" rx="0.14"/><rect x="21" y="2" width="1.03" height="1.03" rx="0.14"/><rect x="22" y="2" width="1.03" height="1.03" rx="0.14"/><rect x="24" y="2" width="1.03" height="1.03" rx="0.14"/><rect x="0" y="3" width="1.03" height="1.03" rx="0.14"/><rect x="1" y="3" width="1.03" height="1.03" rx="0.14"/><rect x="2" y="3" width="1.03" height="1.03" rx="0.14"/><rect x="3" y="3" width="1.03" height="1.03" rx="0.14"/><rect x="4" y="3" width="1.03" height="1.03" rx="0.14"/><rect x="5" y="3" width="1.03" height="1.03" rx="0.14"/><rect x="6" y="3" width="1.03" height="1.03" rx="0.14"/><rect x="13" y="3" width="1.03" height="1.03" rx="0.14"/><rect x="15" y="3" width="1.03" height="1.03" rx="0.14"/><rect x="18" y="3" width="1.03" height="1.03" rx="0.14"/><rect x="20" y="3" width="1.03" height="1.03" rx="0.14"/><rect x="21" y="3" width="1.03" height="1.03" rx="0.14"/><rect x="22" y="3" width="1.03" height="1.03" rx="0.14"/><rect x="23" y="3" width="1.03" height="1.03" rx="0.14"/><rect x="24" y="3" width="1.03" height="1.03" rx="0.14"/><rect x="0" y="4" width="1.03" height="1.03" rx="0.14"/><rect x="1" y="4" width="1.03" height="1.03" rx="0.14"/><rect x="2" y="4" width="1.03" height="1.03" rx="0.14"/><rect x="3" y="4" width="1.03" height="1.03" rx="0.14"/><rect x="4" y="4" width="1.03" height="1.03" rx="0.14"/><rect x="5" y="4" width="1.03" height="1.03" rx="0.14"/><rect x="6" y="4" width="1.03" height="1.03" rx="0.14"/><rect x="8" y="4" width="1.03" height="1.03" rx="0.14"/><rect x="9" y="4" width="1.03" height="1.03" rx="0.14"/><rect x="12" y="4" width="1.03" height="1.03" rx="0.14"/><rect x="14" y="4" width="1.03" height="1.03" rx="0.14"/><rect x="18" y="4" width="1.03" height="1.03" rx="0.14"/><rect x="19" y="4" width="1.03" height="1.03" rx="0.14"/><rect x="20" y="4" width="1.03" height="1.03" rx="0.14"/><rect x="21" y="4" width="1.03" height="1.03" rx="0.14"/><rect x="22" y="4" width="1.03" height="1.03" rx="0.14"/><rect x="23" y="4" width="1.03" height="1.03" rx="0.14"/><rect x="24" y="4" width="1.03" height="1.03" rx="0.14"/><rect x="0" y="5" width="1.03" height="1.03" rx="0.14"/><rect x="1" y="5" width="1.03" height="1.03" rx="0.14"/><rect x="3" y="5" width="1.03" height="1.03" rx="0.14"/><rect x="5" y="5" width="1.03" height="1.03" rx="0.14"/><rect x="6" y="5" width="1.03" height="1.03" rx="0.14"/><rect x="10" y="5" width="1.03" height="1.03" rx="0.14"/><rect x="11" y="5" width="1.03" height="1.03" rx="0.14"/><rect x="14" y="5" width="1.03" height="1.03" rx="0.14"/><rect x="15" y="5" width="1.03" height="1.03" rx="0.14"/><rect x="18" y="5" width="1.03" height="1.03" rx="0.14"/><rect x="20" y="5" width="1.03" height="1.03" rx="0.14"/><rect x="22" y="5" width="1.03" height="1.03" rx="0.14"/><rect x="23" y="5" width="1.03" height="1.03" rx="0.14"/><rect x="24" y="5" width="1.03" height="1.03" rx="0.14"/><rect x="0" y="6" width="1.03" height="1.03" rx="0.14"/><rect x="1" y="6" width="1.03" height="1.03" rx="0.14"/><rect x="2" y="6" width="1.03" height="1.03" rx="0.14"/><rect x="3" y="6" width="1.03" height="1.03" rx="0.14"/><rect x="4" y="6" width="1.03" height="1.03" rx="0.14"/><rect x="5" y="6" width="1.03" height="1.03" rx="0.14"/><rect x="6" y="6" width="1.03" height="1.03" rx="0.14"/><rect x="8" y="6" width="1.03" height="1.03" rx="0.14"/><rect x="10" y="6" width="1.03" height="1.03" rx="0.14"/><rect x="12" y="6" width="1.03" height="1.03" rx="0.14"/><rect x="14" y="6" width="1.03" height="1.03" rx="0.14"/><rect x="16" y="6" width="1.03" height="1.03" rx="0.14"/><rect x="18" y="6" width="1.03" height="1.03" rx="0.14"/><rect x="19" y="6" width="1.03" height="1.03" rx="0.14"/><rect x="20" y="6" width="1.03" height="1.03" rx="0.14"/><rect x="21" y="6" width="1.03" height="1.03" rx="0.14"/><rect x="22" y="6" width="1.03" height="1.03" rx="0.14"/><rect x="23" y="6" width="1.03" height="1.03" rx="0.14"/><rect x="24" y="6" width="1.03" height="1.03" rx="0.14"/><rect x="9" y="7" width="1.03" height="1.03" rx="0.14"/><rect x="11" y="7" width="1.03" height="1.03" rx="0.14"/><rect x="12" y="7" width="1.03" height="1.03" rx="0.14"/><rect x="14" y="7" width="1.03" height="1.03" rx="0.14"/><rect x="15" y="7" width="1.03" height="1.03" rx="0.14"/><rect x="0" y="8" width="1.03" height="1.03" rx="0.14"/><rect x="1" y="8" width="1.03" height="1.03" rx="0.14"/><rect x="3" y="8" width="1.03" height="1.03" rx="0.14"/><rect x="6" y="8" width="1.03" height="1.03" rx="0.14"/><rect x="10" y="8" width="1.03" height="1.03" rx="0.14"/><rect x="11" y="8" width="1.03" height="1.03" rx="0.14"/><rect x="12" y="8" width="1.03" height="1.03" rx="0.14"/><rect x="13" y="8" width="1.03" height="1.03" rx="0.14"/><rect x="14" y="8" width="1.03" height="1.03" rx="0.14"/><rect x="17" y="8" width="1.03" height="1.03" rx="0.14"/><rect x="18" y="8" width="1.03" height="1.03" rx="0.14"/><rect x="21" y="8" width="1.03" height="1.03" rx="0.14"/><rect x="22" y="8" width="1.03" height="1.03" rx="0.14"/><rect x="2" y="9" width="1.03" height="1.03" rx="0.14"/><rect x="4" y="9" width="1.03" height="1.03" rx="0.14"/><rect x="7" y="9" width="1.03" height="1.03" rx="0.14"/><rect x="8" y="9" width="1.03" height="1.03" rx="0.14"/><rect x="9" y="9" width="1.03" height="1.03" rx="0.14"/><rect x="10" y="9" width="1.03" height="1.03" rx="0.14"/><rect x="11" y="9" width="1.03" height="1.03" rx="0.14"/><rect x="13" y="9" width="1.03" height="1.03" rx="0.14"/><rect x="17" y="9" width="1.03" height="1.03" rx="0.14"/><rect x="19" y="9" width="1.03" height="1.03" rx="0.14"/><rect x="21" y="9" width="1.03" height="1.03" rx="0.14"/><rect x="22" y="9" width="1.03" height="1.03" rx="0.14"/><rect x="23" y="9" width="1.03" height="1.03" rx="0.14"/><rect x="2" y="10" width="1.03" height="1.03" rx="0.14"/><rect x="3" y="10" width="1.03" height="1.03" rx="0.14"/><rect x="4" y="10" width="1.03" height="1.03" rx="0.14"/><rect x="5" y="10" width="1.03" height="1.03" rx="0.14"/><rect x="6" y="10" width="1.03" height="1.03" rx="0.14"/><rect x="7" y="10" width="1.03" height="1.03" rx="0.14"/><rect x="9" y="10" width="1.03" height="1.03" rx="0.14"/><rect x="10" y="10" width="1.03" height="1.03" rx="0.14"/><rect x="15" y="10" width="1.03" height="1.03" rx="0.14"/><rect x="17" y="10" width="1.03" height="1.03" rx="0.14"/><rect x="18" y="10" width="1.03" height="1.03" rx="0.14"/><rect x="20" y="10" width="1.03" height="1.03" rx="0.14"/><rect x="21" y="10" width="1.03" height="1.03" rx="0.14"/><rect x="22" y="10" width="1.03" height="1.03" rx="0.14"/><rect x="23" y="10" width="1.03" height="1.03" rx="0.14"/><rect x="0" y="11" width="1.03" height="1.03" rx="0.14"/><rect x="1" y="11" width="1.03" height="1.03" rx="0.14"/><rect x="4" y="11" width="1.03" height="1.03" rx="0.14"/><rect x="8" y="11" width="1.03" height="1.03" rx="0.14"/><rect x="9" y="11" width="1.03" height="1.03" rx="0.14"/><rect x="10" y="11" width="1.03" height="1.03" rx="0.14"/><rect x="12" y="11" width="1.03" height="1.03" rx="0.14"/><rect x="13" y="11" width="1.03" height="1.03" rx="0.14"/><rect x="15" y="11" width="1.03" height="1.03" rx="0.14"/><rect x="17" y="11" width="1.03" height="1.03" rx="0.14"/><rect x="18" y="11" width="1.03" height="1.03" rx="0.14"/><rect x="20" y="11" width="1.03" height="1.03" rx="0.14"/><rect x="21" y="11" width="1.03" height="1.03" rx="0.14"/><rect x="24" y="11" width="1.03" height="1.03" rx="0.14"/><rect x="0" y="12" width="1.03" height="1.03" rx="0.14"/><rect x="1" y="12" width="1.03" height="1.03" rx="0.14"/><rect x="3" y="12" width="1.03" height="1.03" rx="0.14"/><rect x="5" y="12" width="1.03" height="1.03" rx="0.14"/><rect x="6" y="12" width="1.03" height="1.03" rx="0.14"/><rect x="7" y="12" width="1.03" height="1.03" rx="0.14"/><rect x="8" y="12" width="1.03" height="1.03" rx="0.14"/><rect x="12" y="12" width="1.03" height="1.03" rx="0.14"/><rect x="14" y="12" width="1.03" height="1.03" rx="0.14"/><rect x="17" y="12" width="1.03" height="1.03" rx="0.14"/><rect x="18" y="12" width="1.03" height="1.03" rx="0.14"/><rect x="24" y="12" width="1.03" height="1.03" rx="0.14"/><rect x="5" y="13" width="1.03" height="1.03" rx="0.14"/><rect x="7" y="13" width="1.03" height="1.03" rx="0.14"/><rect x="9" y="13" width="1.03" height="1.03" rx="0.14"/><rect x="10" y="13" width="1.03" height="1.03" rx="0.14"/><rect x="11" y="13" width="1.03" height="1.03" rx="0.14"/><rect x="14" y="13" width="1.03" height="1.03" rx="0.14"/><rect x="18" y="13" width="1.03" height="1.03" rx="0.14"/><rect x="19" y="13" width="1.03" height="1.03" rx="0.14"/><rect x="20" y="13" width="1.03" height="1.03" rx="0.14"/><rect x="21" y="13" width="1.03" height="1.03" rx="0.14"/><rect x="22" y="13" width="1.03" height="1.03" rx="0.14"/><rect x="1" y="14" width="1.03" height="1.03" rx="0.14"/><rect x="3" y="14" width="1.03" height="1.03" rx="0.14"/><rect x="6" y="14" width="1.03" height="1.03" rx="0.14"/><rect x="7" y="14" width="1.03" height="1.03" rx="0.14"/><rect x="10" y="14" width="1.03" height="1.03" rx="0.14"/><rect x="12" y="14" width="1.03" height="1.03" rx="0.14"/><rect x="14" y="14" width="1.03" height="1.03" rx="0.14"/><rect x="15" y="14" width="1.03" height="1.03" rx="0.14"/><rect x="16" y="14" width="1.03" height="1.03" rx="0.14"/><rect x="18" y="14" width="1.03" height="1.03" rx="0.14"/><rect x="19" y="14" width="1.03" height="1.03" rx="0.14"/><rect x="20" y="14" width="1.03" height="1.03" rx="0.14"/><rect x="22" y="14" width="1.03" height="1.03" rx="0.14"/><rect x="23" y="14" width="1.03" height="1.03" rx="0.14"/><rect x="0" y="15" width="1.03" height="1.03" rx="0.14"/><rect x="1" y="15" width="1.03" height="1.03" rx="0.14"/><rect x="4" y="15" width="1.03" height="1.03" rx="0.14"/><rect x="7" y="15" width="1.03" height="1.03" rx="0.14"/><rect x="9" y="15" width="1.03" height="1.03" rx="0.14"/><rect x="11" y="15" width="1.03" height="1.03" rx="0.14"/><rect x="12" y="15" width="1.03" height="1.03" rx="0.14"/><rect x="14" y="15" width="1.03" height="1.03" rx="0.14"/><rect x="15" y="15" width="1.03" height="1.03" rx="0.14"/><rect x="16" y="15" width="1.03" height="1.03" rx="0.14"/><rect x="18" y="15" width="1.03" height="1.03" rx="0.14"/><rect x="19" y="15" width="1.03" height="1.03" rx="0.14"/><rect x="21" y="15" width="1.03" height="1.03" rx="0.14"/><rect x="22" y="15" width="1.03" height="1.03" rx="0.14"/><rect x="2" y="16" width="1.03" height="1.03" rx="0.14"/><rect x="4" y="16" width="1.03" height="1.03" rx="0.14"/><rect x="5" y="16" width="1.03" height="1.03" rx="0.14"/><rect x="6" y="16" width="1.03" height="1.03" rx="0.14"/><rect x="7" y="16" width="1.03" height="1.03" rx="0.14"/><rect x="8" y="16" width="1.03" height="1.03" rx="0.14"/><rect x="16" y="16" width="1.03" height="1.03" rx="0.14"/><rect x="17" y="16" width="1.03" height="1.03" rx="0.14"/><rect x="18" y="16" width="1.03" height="1.03" rx="0.14"/><rect x="19" y="16" width="1.03" height="1.03" rx="0.14"/><rect x="20" y="16" width="1.03" height="1.03" rx="0.14"/><rect x="23" y="16" width="1.03" height="1.03" rx="0.14"/><rect x="24" y="16" width="1.03" height="1.03" rx="0.14"/><rect x="14" y="17" width="1.03" height="1.03" rx="0.14"/><rect x="15" y="17" width="1.03" height="1.03" rx="0.14"/><rect x="16" y="17" width="1.03" height="1.03" rx="0.14"/><rect x="20" y="17" width="1.03" height="1.03" rx="0.14"/><rect x="21" y="17" width="1.03" height="1.03" rx="0.14"/><rect x="22" y="17" width="1.03" height="1.03" rx="0.14"/><rect x="23" y="17" width="1.03" height="1.03" rx="0.14"/><rect x="24" y="17" width="1.03" height="1.03" rx="0.14"/><rect x="0" y="18" width="1.03" height="1.03" rx="0.14"/><rect x="1" y="18" width="1.03" height="1.03" rx="0.14"/><rect x="2" y="18" width="1.03" height="1.03" rx="0.14"/><rect x="3" y="18" width="1.03" height="1.03" rx="0.14"/><rect x="4" y="18" width="1.03" height="1.03" rx="0.14"/><rect x="5" y="18" width="1.03" height="1.03" rx="0.14"/><rect x="6" y="18" width="1.03" height="1.03" rx="0.14"/><rect x="8" y="18" width="1.03" height="1.03" rx="0.14"/><rect x="10" y="18" width="1.03" height="1.03" rx="0.14"/><rect x="12" y="18" width="1.03" height="1.03" rx="0.14"/><rect x="16" y="18" width="1.03" height="1.03" rx="0.14"/><rect x="18" y="18" width="1.03" height="1.03" rx="0.14"/><rect x="20" y="18" width="1.03" height="1.03" rx="0.14"/><rect x="21" y="18" width="1.03" height="1.03" rx="0.14"/><rect x="22" y="18" width="1.03" height="1.03" rx="0.14"/><rect x="23" y="18" width="1.03" height="1.03" rx="0.14"/><rect x="24" y="18" width="1.03" height="1.03" rx="0.14"/><rect x="0" y="19" width="1.03" height="1.03" rx="0.14"/><rect x="1" y="19" width="1.03" height="1.03" rx="0.14"/><rect x="2" y="19" width="1.03" height="1.03" rx="0.14"/><rect x="3" y="19" width="1.03" height="1.03" rx="0.14"/><rect x="6" y="19" width="1.03" height="1.03" rx="0.14"/><rect x="8" y="19" width="1.03" height="1.03" rx="0.14"/><rect x="10" y="19" width="1.03" height="1.03" rx="0.14"/><rect x="13" y="19" width="1.03" height="1.03" rx="0.14"/><rect x="14" y="19" width="1.03" height="1.03" rx="0.14"/><rect x="16" y="19" width="1.03" height="1.03" rx="0.14"/><rect x="20" y="19" width="1.03" height="1.03" rx="0.14"/><rect x="21" y="19" width="1.03" height="1.03" rx="0.14"/><rect x="24" y="19" width="1.03" height="1.03" rx="0.14"/><rect x="0" y="20" width="1.03" height="1.03" rx="0.14"/><rect x="2" y="20" width="1.03" height="1.03" rx="0.14"/><rect x="3" y="20" width="1.03" height="1.03" rx="0.14"/><rect x="4" y="20" width="1.03" height="1.03" rx="0.14"/><rect x="5" y="20" width="1.03" height="1.03" rx="0.14"/><rect x="6" y="20" width="1.03" height="1.03" rx="0.14"/><rect x="8" y="20" width="1.03" height="1.03" rx="0.14"/><rect x="9" y="20" width="1.03" height="1.03" rx="0.14"/><rect x="10" y="20" width="1.03" height="1.03" rx="0.14"/><rect x="14" y="20" width="1.03" height="1.03" rx="0.14"/><rect x="16" y="20" width="1.03" height="1.03" rx="0.14"/><rect x="17" y="20" width="1.03" height="1.03" rx="0.14"/><rect x="18" y="20" width="1.03" height="1.03" rx="0.14"/><rect x="19" y="20" width="1.03" height="1.03" rx="0.14"/><rect x="20" y="20" width="1.03" height="1.03" rx="0.14"/><rect x="21" y="20" width="1.03" height="1.03" rx="0.14"/><rect x="22" y="20" width="1.03" height="1.03" rx="0.14"/><rect x="24" y="20" width="1.03" height="1.03" rx="0.14"/><rect x="0" y="21" width="1.03" height="1.03" rx="0.14"/><rect x="1" y="21" width="1.03" height="1.03" rx="0.14"/><rect x="2" y="21" width="1.03" height="1.03" rx="0.14"/><rect x="3" y="21" width="1.03" height="1.03" rx="0.14"/><rect x="4" y="21" width="1.03" height="1.03" rx="0.14"/><rect x="6" y="21" width="1.03" height="1.03" rx="0.14"/><rect x="8" y="21" width="1.03" height="1.03" rx="0.14"/><rect x="9" y="21" width="1.03" height="1.03" rx="0.14"/><rect x="14" y="21" width="1.03" height="1.03" rx="0.14"/><rect x="15" y="21" width="1.03" height="1.03" rx="0.14"/><rect x="16" y="21" width="1.03" height="1.03" rx="0.14"/><rect x="17" y="21" width="1.03" height="1.03" rx="0.14"/><rect x="19" y="21" width="1.03" height="1.03" rx="0.14"/><rect x="20" y="21" width="1.03" height="1.03" rx="0.14"/><rect x="23" y="21" width="1.03" height="1.03" rx="0.14"/><rect x="0" y="22" width="1.03" height="1.03" rx="0.14"/><rect x="2" y="22" width="1.03" height="1.03" rx="0.14"/><rect x="3" y="22" width="1.03" height="1.03" rx="0.14"/><rect x="4" y="22" width="1.03" height="1.03" rx="0.14"/><rect x="5" y="22" width="1.03" height="1.03" rx="0.14"/><rect x="6" y="22" width="1.03" height="1.03" rx="0.14"/><rect x="8" y="22" width="1.03" height="1.03" rx="0.14"/><rect x="9" y="22" width="1.03" height="1.03" rx="0.14"/><rect x="12" y="22" width="1.03" height="1.03" rx="0.14"/><rect x="13" y="22" width="1.03" height="1.03" rx="0.14"/><rect x="14" y="22" width="1.03" height="1.03" rx="0.14"/><rect x="16" y="22" width="1.03" height="1.03" rx="0.14"/><rect x="17" y="22" width="1.03" height="1.03" rx="0.14"/><rect x="19" y="22" width="1.03" height="1.03" rx="0.14"/><rect x="23" y="22" width="1.03" height="1.03" rx="0.14"/><rect x="0" y="23" width="1.03" height="1.03" rx="0.14"/><rect x="1" y="23" width="1.03" height="1.03" rx="0.14"/><rect x="4" y="23" width="1.03" height="1.03" rx="0.14"/><rect x="6" y="23" width="1.03" height="1.03" rx="0.14"/><rect x="8" y="23" width="1.03" height="1.03" rx="0.14"/><rect x="11" y="23" width="1.03" height="1.03" rx="0.14"/><rect x="13" y="23" width="1.03" height="1.03" rx="0.14"/><rect x="15" y="23" width="1.03" height="1.03" rx="0.14"/><rect x="17" y="23" width="1.03" height="1.03" rx="0.14"/><rect x="18" y="23" width="1.03" height="1.03" rx="0.14"/><rect x="19" y="23" width="1.03" height="1.03" rx="0.14"/><rect x="21" y="23" width="1.03" height="1.03" rx="0.14"/><rect x="24" y="23" width="1.03" height="1.03" rx="0.14"/><rect x="0" y="24" width="1.03" height="1.03" rx="0.14"/><rect x="1" y="24" width="1.03" height="1.03" rx="0.14"/><rect x="2" y="24" width="1.03" height="1.03" rx="0.14"/><rect x="3" y="24" width="1.03" height="1.03" rx="0.14"/><rect x="4" y="24" width="1.03" height="1.03" rx="0.14"/><rect x="5" y="24" width="1.03" height="1.03" rx="0.14"/><rect x="6" y="24" width="1.03" height="1.03" rx="0.14"/><rect x="8" y="24" width="1.03" height="1.03" rx="0.14"/><rect x="9" y="24" width="1.03" height="1.03" rx="0.14"/><rect x="10" y="24" width="1.03" height="1.03" rx="0.14"/><rect x="14" y="24" width="1.03" height="1.03" rx="0.14"/><rect x="17" y="24" width="1.03" height="1.03" rx="0.14"/><rect x="19" y="24" width="1.03" height="1.03" rx="0.14"/></svg>
-          </div>
-          <div class="wallet-row">
-            <span class="wallet-addr">0x1234...5678</span>
-            <button type="button" class="wallet-copy-btn" id="copyWalletBtn" aria-label="复制钱包地址" title="复制钱包地址">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            </button>
-          </div>
-          <p class="join-helper" data-i18n="joinHelper">请通过 Arbitrum One 网络转入至少 5 USDC 或 USDT（留在自己钱包，不扣除）</p>
-          <button type="button" class="join-btn" id="joinStep2Btn">
-            <span class="join-btn-text" data-i18n="joinStep2Btn">我已转入</span>
-            <span class="join-spinner" aria-hidden="true"></span>
-          </button>
-        </div>
-
-        <!-- Step 3: 3/3 Pay $1 -->
-        <div class="join-pane" id="joinPane3" data-pane="3" hidden>
-          <div class="pay-summary">
-            <div class="pay-row">
-              <span class="pay-k" data-i18n="joinMembership">D0 会员 (30天)</span>
-              <span class="pay-v">$1.00</span>
-            </div>
-            <div class="pay-row">
-              <span class="pay-k" data-i18n="joinNetworkFee">网络费</span>
-              <span class="pay-v">~$0.01</span>
-            </div>
-            <div class="pay-divider" aria-hidden="true"></div>
-            <div class="pay-row pay-row-total">
-              <span class="pay-k" data-i18n="joinTotal">总计</span>
-              <span class="pay-v">$1.01</span>
-            </div>
-          </div>
-          <button type="button" class="join-btn" id="joinStep3Btn">
-            <span class="join-btn-text" data-i18n="joinStep3Btn">确认支付</span>
-            <span class="join-spinner" aria-hidden="true"></span>
-          </button>
-        </div>
-
-        <!-- Step 4: Success Celebration with D0 Pet -->
-        <div class="join-pane join-pane-success" id="joinPane4" data-pane="4" hidden>
-          <div class="success-pet-wrap">
-            <div class="pet-aura pet-aura-success" aria-hidden="true"></div>
-            <img class="success-pet-img" src="./assets/pet-admiring.webp" width="112" height="112" alt="D0 Pet Celebrating" />
-            <div class="success-check-mini" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#090412" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-            </div>
-          </div>
-          <h3 class="success-title" data-i18n="joinSuccessTitle">支付成功</h3>
-          <p class="success-sub" data-i18n="joinSuccessSub">您已成功开通 D0 会员（30 天）</p>
-          <button type="button" class="join-btn" id="joinDoneBtn">
-            <span class="join-btn-text" data-i18n="joinDoneBtn">完成</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- Full Rules Modal -->
   <div class="modal-backdrop" id="rulesModal" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
@@ -508,11 +446,63 @@
   </div>
 
   <!-- Toast -->
+  <!-- Centered D0 · 钱包入金 overlay (only opened from Step 1 "去 Donut 钱包入金") -->
+  <div class="dep-overlay" id="depositOverlay" hidden>
+  <!-- Nested deposit sheet: D0 · 钱包入金 -->
+  <div class="dep-sheet" id="depositSheet" role="dialog" aria-modal="true" aria-labelledby="depSheetTitle" hidden>
+    <header class="dep-top">
+      <h3 class="dep-title" id="depSheetTitle" data-i18n="depTitle">D0 · 钱包入金</h3>
+      <button type="button" class="mp-close" id="depClose" aria-label="关闭"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </header>
+    <div class="dep-banner">
+      <span class="dep-banner-text"><i class="dep-banner-mark" aria-hidden="true">1</i><span data-i18n="depBanner">1 美元活动：入金到账后，回活动页下单</span></span>
+      <button type="button" class="mp-link-coral dep-back" id="depBack" data-i18n="depBack">回活动页</button>
+    </div>
+    <div class="dep-wallet-row">
+      <span class="dep-k" data-i18n="depWalletK">收款钱包</span>
+      <strong class="dep-wallet-name" data-i18n="depWalletV">我的 Donut 钱包</strong>
+    </div>
+    <div class="dep-tokens" role="radiogroup" aria-label="token">
+      <button type="button" class="dep-token is-active" data-token="USDC" role="radio" aria-checked="true">
+        <span class="dep-token-ico dep-ico-usdc" aria-hidden="true">$</span><span>USDC</span><span class="dep-token-check" aria-hidden="true">✓</span>
+      </button>
+      <button type="button" class="dep-token" data-token="USDT" role="radio" aria-checked="false">
+        <span class="dep-token-ico dep-ico-usdt" aria-hidden="true">₮</span><span>USDT</span><span class="dep-token-check" aria-hidden="true">✓</span>
+      </button>
+    </div>
+    <div class="dep-net-row">
+      <span class="dep-k" data-i18n="depNetworkK">网络</span>
+      <div class="dep-net" id="depNet">
+        <button type="button" class="dep-net-btn" id="depNetBtn" aria-haspopup="listbox" aria-expanded="false">
+          <i class="dep-net-dot" id="depNetDot" aria-hidden="true"></i><span id="depNetLabel">Solana</span>
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="dep-net-menu" id="depNetMenu" role="listbox" hidden>
+          <button type="button" role="option" data-net="Solana" aria-selected="true"><i class="dep-net-dot" style="--net:#14f195"></i>Solana</button>
+          <button type="button" role="option" data-net="Base" aria-selected="false"><i class="dep-net-dot" style="--net:#3b82f6"></i>Base</button>
+          <button type="button" role="option" data-net="Arbitrum" aria-selected="false"><i class="dep-net-dot" style="--net:#5aa7e8"></i>Arbitrum</button>
+          <button type="button" role="option" data-net="Ethereum" aria-selected="false"><i class="dep-net-dot" style="--net:#9aa3c7"></i>Ethereum</button>
+        </div>
+      </div>
+    </div>
+    <div class="dep-box">
+      <span class="dep-box-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span>
+      <strong class="dep-box-title" id="depBoxTitle">Solana · USDC</strong>
+      <span class="dep-box-note" data-i18n="depDemoNote">演示钱包，未生成真实收款地址，请勿转账。</span>
+    </div>
+    <p class="dep-helper" id="depHelper">从外部钱包或交易所单笔转入至少 5 USDC。</p>
+    <button type="button" class="mp-btn mp-btn-cream" id="depSimulate">
+      <span class="mp-btn-idle" id="depSimulateLabel">模拟转入 5 USDC</span>
+      <span class="mp-btn-busy"><span class="mp-spinner" aria-hidden="true"></span><span data-i18n="depArriving">到账确认中…</span></span>
+    </button>
+  </div>
+  </div>
+
   <div class="toast" id="copyToast" role="status" aria-live="polite" hidden>已复制到剪贴板</div>
 
-  <script src="./particles.js?v=86d"></script>
-  <script src="./audio.js?v=86d"></script>
-  <script src="./i18n.js?v=86d"></script>
-  <script src="./campaign.js?v=86d"></script>
+  <script src="./particles.js?v=86f"></script>
+  <script src="./audio.js?v=86f"></script>
+  <script src="./i18n.js?v=86f"></script>
+  <script src="./campaign.js?v=86f"></script>
 </body>
 </html>
