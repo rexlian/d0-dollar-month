@@ -449,10 +449,33 @@
     return ALL_SCREENS.filter(function(s) { return s.id !== "how"; });
   }
 
+  const STATE_VISUALS = {
+    "not-started":              { accent: "slate",  clip: 0, step: 0 },
+    "ineligible":               { accent: "slate",  clip: 2, step: 0 },
+    "sold-out":                 { accent: "slate",  clip: 2, step: 0 },
+    "wallet-preparing":         { accent: "slate",  clip: 0, step: 0 },
+    "deposit":                  { accent: "violet", clip: 0, step: 1 },
+    "deposit-not-found":        { accent: "amber",  clip: 2, step: 1 },
+    "deposit-confirming":       { accent: "amber",  clip: 0, step: 1 },
+    "deposit-invalid":          { accent: "rose",   clip: 2, step: 1, warn: true },
+    "ready-to-pay":             { accent: "violet", clip: 1, step: 2 },
+    "pending-payment":          { accent: "violet", clip: 0, step: 2 },
+    "confirming-payment":       { accent: "amber",  clip: 0, step: 2 },
+    "payment-still-confirming": { accent: "amber",  clip: 0, step: 2 },
+    "order-issue":              { accent: "rose",   clip: 2, step: 2, warn: true },
+    "activating":               { accent: "mint",   clip: 1, step: 3 },
+    "activated":                { accent: "mint",   clip: 1, step: 4 }
+  };
+
   function clipForActiveIndex(i) {
     const list = getActiveScreens();
     const clamped = Math.max(0, Math.min(list.length - 1, Math.round(i) | 0));
-    return list[clamped].clip;
+    const scr = list[clamped];
+    if (scr && scr.id === "hero" && currentState !== "intro") {
+      const vis = STATE_VISUALS[currentState];
+      if (vis && typeof vis.clip === "number") return vis.clip;
+    }
+    return scr.clip;
   }
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -932,23 +955,35 @@
 
     if (screen.id === "hero") {
       if (currentState !== "intro") {
-        if (!narrow) {
-          return Object.assign({}, base, { x: 0.76, y: 0.50, scale: 0.94, rx: 4, ry: -16, rz: -4 });
-        }
         const slot = document.getElementById("statusPetSlot");
+        if (!narrow) {
+          if (slot && slot.getClientRects().length) {
+            const sr = slot.getBoundingClientRect();
+            const vw = Math.max(1, window.innerWidth);
+            return Object.assign({}, base, {
+              x: (sr.left + sr.width / 2) / vw,
+              y: (sr.top + sr.height / 2) / vh,
+              scale: 1.02,
+              rx: 3,
+              ry: -14,
+              rz: -3
+            });
+          }
+          return Object.assign({}, base, { x: 0.71, y: 0.50, scale: 1.02, rx: 3, ry: -14, rz: -3 });
+        }
         const baseSize = Math.min(window.innerWidth * 0.54, 260);
         if (slot && slot.getClientRects().length) {
           const sr = slot.getBoundingClientRect();
-          const sc = Math.max(0.42, Math.min(0.66, (sr.height * 0.98) / baseSize));
+          const sc = Math.max(0.44, Math.min(0.68, (sr.height * 1.02) / baseSize));
           return Object.assign({}, base, {
             x: (sr.left + sr.width / 2) / Math.max(1, window.innerWidth),
             y: (sr.top + sr.height / 2) / vh,
             scale: sc,
-            ry: -6,
+            ry: -4,
             rz: 0
           });
         }
-        return Object.assign({}, base, { x: 0.5, y: 0.17, scale: 0.5, ry: -6, rz: 0 });
+        return Object.assign({}, base, { x: 0.5, y: 0.19, scale: 0.54, ry: -4, rz: 0 });
       }
       const a = slotAnchor("#heroSlot", kf);
       if (!narrow) return Object.assign({}, base, { x: 0.5, y: 0.556, scale: 0.84 });
@@ -1251,24 +1286,6 @@
     updateHud(frozen ? Math.min(freezeIdx, list.length - 1) : getProgress());
   }
 
-  const STATE_VISUALS = {
-    "not-started":              { accent: "slate",  clip: 0, step: 0 },
-    "ineligible":               { accent: "slate",  clip: 2, step: 0 },
-    "sold-out":                 { accent: "slate",  clip: 2, step: 0 },
-    "wallet-preparing":         { accent: "slate",  clip: 0, step: 0 },
-    "deposit":                  { accent: "violet", clip: 0, step: 1 },
-    "deposit-not-found":        { accent: "amber",  clip: 2, step: 1 },
-    "deposit-confirming":       { accent: "amber",  clip: 0, step: 1 },
-    "deposit-invalid":          { accent: "rose",   clip: 2, step: 1, warn: true },
-    "ready-to-pay":             { accent: "violet", clip: 1, step: 2 },
-    "pending-payment":          { accent: "violet", clip: 0, step: 2 },
-    "confirming-payment":       { accent: "amber",  clip: 0, step: 2 },
-    "payment-still-confirming": { accent: "amber",  clip: 0, step: 2 },
-    "order-issue":              { accent: "rose",   clip: 2, step: 2, warn: true },
-    "activating":               { accent: "mint",   clip: 1, step: 3 },
-    "activated":                { accent: "mint",   clip: 1, step: 4 }
-  };
-
   function renderStepperHtml(vis) {
     if (!vis || !vis.step) return "";
     const steps = [
@@ -1276,22 +1293,17 @@
       { n: 2, label: "付 $1" },
       { n: 3, label: "开通 30 天" }
     ];
-    return '<div class="status-stepper" aria-label="开通进度">' + steps.map(function(st, idx) {
-      let cls = "st-step";
-      let dotText = String(st.n);
+    return '<div class="status-progress" aria-label="开通进度">' + steps.map(function(st) {
+      let cls = "sp-seg";
       if (vis.step > st.n) {
         cls += " is-done";
-        dotText = "✓";
       } else if (vis.step === st.n) {
         cls += vis.warn ? " is-warn" : " is-active";
       }
-      const line = idx < steps.length - 1
-        ? '<span class="st-line' + (vis.step > st.n ? " is-done" : "") + '" aria-hidden="true"></span>'
-        : "";
       return '<div class="' + cls + '">' +
-        '<span class="st-dot" aria-hidden="true">' + dotText + '</span>' +
-        '<span class="st-label">' + st.label + '</span>' +
-      '</div>' + line;
+        '<span class="sp-bar" aria-hidden="true"></span>' +
+        '<span class="sp-label">' + st.label + '</span>' +
+      '</div>';
     }).join("") + '</div>';
   }
 
@@ -1352,37 +1364,52 @@
     else statusCardEl.removeAttribute("data-cd-mode");
 
     let html = "";
-    html += '<div class="status-top">';
-    html += '<span class="status-badge" data-accent="' + vis.accent + '"><i aria-hidden="true"></i>' + def.badge + '</span>';
+    html += '<div class="status-head">';
+    html += '<div class="status-state"><span class="status-dot" aria-hidden="true"></span><span class="status-label">' + def.badge + '</span></div>';
+    html += '<div class="status-head-right">';
     if (showLowStock) {
       html += '<span class="status-lowstock"><i aria-hidden="true"></i>即将售罄</span>';
     }
+    if (vis.step > 0) {
+      const stepNum = Math.min(vis.step, 3);
+      html += '<span class="status-step-num">0' + stepNum + ' / 03</span>';
+    }
+    html += '</div></div>';
+
+    html += '<div class="status-body">';
+    html += '<h2 class="status-title">' + title + '</h2>';
+    html += '<p class="status-desc">' + desc + '</p>';
     html += '</div>';
 
     html += renderStepperHtml(vis);
 
-    html += '<h2 class="status-title">' + title + '</h2>';
-    html += '<p class="status-desc">' + desc + '</p>';
-
-    if (def.orderId) {
-      html += '<div class="status-meta">' +
-        '<span class="status-meta-k">订单号 <span class="status-meta-val">' + def.orderId + '</span></span>' +
-        '<button type="button" class="status-copy-btn" data-copy-order="' + def.orderId + '">复制订单号</button>' +
-      '</div>';
-    }
-    if (def.expiry) {
-      html += '<div class="status-meta">' +
-        '<span class="status-meta-k">会员到期时间</span>' +
-        '<span class="status-meta-val">' + def.expiry + '</span>' +
-      '</div>';
-    }
-
-    if (cdMode) {
-      html += '<div class="status-countdown">' + formatCountdownHtml(cdMode) + '</div>';
+    const hasInfo = !!(def.orderId || def.expiry || cdMode);
+    if (hasInfo) {
+      html += '<div class="status-info">';
+      if (def.orderId) {
+        html += '<div class="status-meta">' +
+          '<span class="status-meta-k">订单号</span>' +
+          '<span class="status-meta-right">' +
+            '<span class="status-meta-val">' + def.orderId + '</span>' +
+            '<button type="button" class="status-copy-btn" data-copy-order="' + def.orderId + '">复制订单号</button>' +
+          '</span>' +
+        '</div>';
+      }
+      if (def.expiry) {
+        html += '<div class="status-meta">' +
+          '<span class="status-meta-k">会员到期时间</span>' +
+          '<span class="status-meta-val">' + def.expiry + '</span>' +
+        '</div>';
+      }
+      if (cdMode) {
+        html += '<div class="status-countdown">' + formatCountdownHtml(cdMode) + '</div>';
+      }
+      html += '</div>';
     }
 
     if (actions.length) {
-      html += '<div class="status-actions">';
+      const pairCls = actions.length > 1 ? " is-pair" : " is-single";
+      html += '<div class="status-actions' + pairCls + '">';
       actions.forEach(function(act, i) {
         const cls = act.primary ? "btn-primary" : "status-btn-sec";
         html += '<button type="button" class="' + cls + '" data-act-idx="' + i + '">' + act.label + '</button>';
