@@ -1,261 +1,126 @@
 /* ==========================================================================
-   D0 "$1 用 D0 一个月" — v86 Campaign Controller (PRODUCT-6134 Compliant)
+   D0 "$1 用 D0 一个月" — v86c Campaign Controller + Complete i18n + 3-Step Join Modal
    ========================================================================== */
 (() => {
   "use strict";
 
-  const FAQ = [
-    ["最后一天注册，还有完整 72 小时吗？", "有。北京时间 1 月 21 日 23:30 注册，下单截止时间是 1 月 24 日 23:30。"],
-    ["付款后没有开通怎么办？", "请用同一账号回到活动页查看原订单。显示「订单需处理」时，凭订单号联系支持，不要重新付款。"],
-    ["到期会自动扣费吗？", "不会。活动会员只收一次费用，每个账号限购一次。购买后不能再领取 7 天试用。"]
-  ];
+  const I18N = window.V86_I18N || {};
+  const SUPPORTED_LOCALES = ["zh-CN", "zh-TW", "en"];
 
-  const FULL_RULES = [
-    ["参加资格", "仅限北京时间 2027/1/8 00:00 至 1/22 00:00 注册的新用户，每个账号限一次。持有 Pro、曾付费订阅或用过 7 天试用的账号不能参加。"],
-    ["有效入金", "从外部钱包或交易所转入你的 Donut 钱包，单笔到账至少 5 USDC 或 5 USDT，多笔不合并。Donut 账号之间的转账不计入。转入的 5U 不会扣除，可随时转出；转账可能产生网络费。"],
-    ["名额", "数量有限，入金后也可能售罄；售罄时入金仍在你的钱包里，不扣会员费。"],
-    ["下单截止", "注册后 72 小时内完成入金和下单（最后一天北京时间 1 月 21 日 23:30 注册也有完整 72 小时，截止 1 月 24 日 23:30），最晚北京时间 2027/1/25 00:00。"],
-    ["付款与开通", "1 美元会员费需在 Infini 用加密货币另付，不会从入金中扣除；付款确认后开通 30 天 D0 会员。"],
-    ["试用与到期", "购买后不能再领取 7 天试用。到期不自动续费，没有催款和宽限。"],
-    ["付款后没有开通", "请用同一账号回到活动页查看原订单。显示「订单需处理」时，凭订单号联系支持，不要重新付款。"]
-  ];
+  function normalizeLocale(raw) {
+    if (!raw) return null;
+    const s = String(raw).trim().toLowerCase();
+    if (s === "en" || s.startsWith("en-")) return "en";
+    if (s === "zh-tw" || s === "zh-hant" || s === "zh-hk" || s === "tw") return "zh-TW";
+    if (s === "zh-cn" || s === "zh-hans" || s === "zh" || s === "cn") return "zh-CN";
+    return null;
+  }
 
+  function detectInitialLocale() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const fromUrl = normalizeLocale(params.get("lang"));
+      if (fromUrl && I18N[fromUrl]) return fromUrl;
+    } catch {}
+    try {
+      const saved = normalizeLocale(localStorage.getItem("d0:locale"));
+      if (saved && I18N[saved]) return saved;
+    } catch {}
+    return "zh-CN";
+  }
+
+  let currentLocale = detectInitialLocale();
+  function T() {
+    return I18N[currentLocale] || I18N["zh-CN"];
+  }
+
+  /* ---- Structural definitions (text comes from I18N[currentLocale]) ---- */
   const PRIMARY_STATES = [
-    { id: "intro", label: "未登录", pillLabel: "未登录 · 活动介绍", substates: null },
+    { id: "intro", substates: null },
     {
-      id: "deposit", label: "第 1 步 · 去入金", pillLabel: "第 1 步 · 去入金",
+      id: "deposit",
       substates: [
-        { key: "deposit", label: "去入金", defId: "deposit" },
-        { key: "wallet-preparing", label: "钱包准备中", defId: "wallet-preparing" },
-        { key: "deposit-not-found", label: "还没查到入金", defId: "deposit-not-found" },
-        { key: "deposit-confirming", label: "到账确认中", defId: "deposit-confirming" },
-        { key: "deposit-invalid", label: "这笔不算", defId: "deposit-invalid" }
+        { key: "deposit", defId: "deposit" },
+        { key: "wallet-preparing", defId: "wallet-preparing" },
+        { key: "deposit-not-found", defId: "deposit-not-found" },
+        { key: "deposit-confirming", defId: "deposit-confirming" },
+        { key: "deposit-invalid", defId: "deposit-invalid" }
       ]
     },
     {
-      id: "pay", label: "第 2 步 · 去付 $1", pillLabel: "第 2 步 · 去付 $1",
+      id: "pay",
       substates: [
-        { key: "ready-to-pay", label: "可以下单", defId: "ready-to-pay" },
-        { key: "pending-payment", label: "待付款", defId: "pending-payment" }
+        { key: "ready-to-pay", defId: "ready-to-pay" },
+        { key: "pending-payment", defId: "pending-payment" }
       ]
     },
     {
-      id: "confirming", label: "确认与开通中", pillLabel: "确认与开通中",
+      id: "confirming",
       substates: [
-        { key: "confirming-payment", label: "正在确认付款", defId: "confirming-payment" },
-        { key: "payment-still-confirming", label: "付款还在确认", defId: "payment-still-confirming" },
-        { key: "activating", label: "开通中", defId: "activating" }
+        { key: "confirming-payment", defId: "confirming-payment" },
+        { key: "payment-still-confirming", defId: "payment-still-confirming" },
+        { key: "activating", defId: "activating" }
       ]
     },
     {
-      id: "activated", label: "已开通", pillLabel: "已开通",
-      substates: [{ key: "activated", label: "已开通", defId: "activated" }]
+      id: "activated",
+      substates: [{ key: "activated", defId: "activated" }]
     },
     {
-      id: "order-issue", label: "订单需处理", pillLabel: "订单需处理",
-      substates: [{ key: "order-issue", label: "订单需处理", defId: "order-issue" }]
+      id: "order-issue",
+      substates: [{ key: "order-issue", defId: "order-issue" }]
     },
     {
-      id: "unavailable", label: "不可参与 / 已结束", pillLabel: "不可参与 / 已结束",
+      id: "unavailable",
       substates: [
-        { key: "before", label: "未开始", defId: "not-started", reason: "before" },
-        { key: "ended", label: "已结束", defId: "not-started", reason: "ended" },
-        { key: "sold-out", label: "已售罄", defId: "sold-out" },
-        { key: "ineligible", label: "不能参加", defId: "ineligible" }
+        { key: "before", defId: "not-started" },
+        { key: "ended", defId: "ended" },
+        { key: "sold-out", defId: "sold-out" },
+        { key: "ineligible", defId: "ineligible" },
+        { key: "expired", defId: "expired" },
+        { key: "service-unavailable", defId: "service-unavailable" }
       ]
     }
   ];
 
-  const LEGACY_TO_PRIMARY = {
-    "intro": { primary: "intro" },
-    "deposit": { primary: "deposit", sub: "deposit" },
-    "wallet-preparing": { primary: "deposit", sub: "wallet-preparing" },
-    "deposit-not-found": { primary: "deposit", sub: "deposit-not-found" },
-    "deposit-confirming": { primary: "deposit", sub: "deposit-confirming" },
-    "deposit-invalid": { primary: "deposit", sub: "deposit-invalid" },
-    "pay": { primary: "pay", sub: "ready-to-pay" },
-    "ready-to-pay": { primary: "pay", sub: "ready-to-pay" },
-    "pending-payment": { primary: "pay", sub: "pending-payment" },
-    "confirming": { primary: "confirming", sub: "confirming-payment" },
-    "confirming-payment": { primary: "confirming", sub: "confirming-payment" },
-    "payment-still-confirming": { primary: "confirming", sub: "payment-still-confirming" },
-    "activating": { primary: "confirming", sub: "activating" },
-    "activated": { primary: "activated", sub: "activated" },
-    "order-issue": { primary: "order-issue", sub: "order-issue" },
-    "unavailable": { primary: "unavailable", sub: "ineligible" },
-    "not-started": { primary: "unavailable", sub: "before" },
-    "ended": { primary: "unavailable", sub: "ended" },
-    "sold-out": { primary: "unavailable", sub: "sold-out" },
-    "ineligible": { primary: "unavailable", sub: "ineligible" }
+  const STATUS_META = {
+    deposit: { tone: "accent", countdown: "72h", allowLowStock: true, actions: [{ primary: true, action: "open-join" }, { primary: false }] },
+    "wallet-preparing": { tone: "neutral", actions: [{ primary: true }] },
+    "deposit-not-found": { tone: "warn", countdown: "72h", allowLowStock: true, actions: [{ primary: true }, { primary: false, action: "open-join" }] },
+    "deposit-confirming": { tone: "warm", countdown: "72h", allowLowStock: true, actions: [{ primary: true, action: "goto:ready-to-pay" }] },
+    "deposit-invalid": { tone: "warn", countdown: "72h", hasReasons: true, actions: [{ primary: true, action: "open-join" }] },
+    "ready-to-pay": { tone: "accent", countdown: "72h", allowLowStock: true, actions: [{ primary: true, action: "open-join-pay" }] },
+    "pending-payment": { tone: "warm", countdown: "30m", orderNo: "D0-20270112-8941", actions: [{ primary: true, action: "open-join-pay" }] },
+    "confirming-payment": { tone: "warm", orderNo: "D0-20270112-8941", actions: [{ primary: true, action: "goto:activating" }] },
+    "payment-still-confirming": { tone: "warn", orderNo: "D0-20270112-8941", actions: [{ primary: true }] },
+    activating: { tone: "accent", orderNo: "D0-20270112-8941", actions: [{ primary: true, action: "goto:activated" }] },
+    activated: { tone: "ok", orderNo: "D0-20270112-8941", actions: [{ primary: true }] },
+    "order-issue": { tone: "danger", orderNo: "D0-20270112-8941", actions: [{ primary: true }] },
+    "not-started": { tone: "neutral", actions: [{ primary: true, action: "open-rules" }] },
+    ended: { tone: "neutral", actions: [{ primary: true, action: "open-rules" }] },
+    "sold-out": { tone: "neutral", actions: [{ primary: true }] },
+    ineligible: { tone: "neutral", actions: [{ primary: true, action: "open-rules" }] },
+    expired: { tone: "neutral", actions: [{ primary: true, action: "open-rules" }] },
+    "service-unavailable": { tone: "warn", actions: [{ primary: true }] }
   };
 
-  const STATUS_DEFS = {
-    "not-started": {
-      pillLabel: "未开始 / 已结束", badge: "活动边界", tone: "neutral",
-      reasons: [
-        {
-          id: "before", label: "未开始", title: "活动尚未开始",
-          desc: "本期「1 美元用 D0 一个月」将于北京时间 2027/1/8 00:00 开放报名，届时注册的新用户可按规则参加。",
-          actions: [{ label: "看规则", primary: true, action: "rules" }]
-        },
-        {
-          id: "ended", label: "已结束", title: "本期活动已结束",
-          desc: "活动报名已于北京时间 2027/1/22 00:00 截止。如你此前已下单或付款，仍可登录查看原订单进度。",
-          actions: [
-            { label: "登录查单", primary: true, action: "goto:activating" },
-            { label: "看规则", primary: false, action: "rules" }
-          ]
-        }
-      ]
-    },
-    "ineligible": {
-      pillLabel: "不能参加", badge: "暂不符合条件", tone: "neutral",
-      reasons: [
-        { id: "early", label: "注册太早", title: "当前账号不能参加", desc: "本活动仅限北京时间 2027/1/8 00:00 至 1/22 00:00 注册的新用户。如已转入资金，仍在你自己的钱包里，不会扣除，可随时转出。" },
-        { id: "expired", label: "本人期限已过", title: "下单期限已过", desc: "你的 72 小时个人下单期限已结束，无法继续以 1 美元下单。如已转入资金，仍在你自己的钱包里，不会扣除，可随时转出。" },
-        { id: "bought", label: "已买过", title: "该账号已参加过活动", desc: "每个账号限购一次，你已完成本次活动购买。如已转入资金，仍在你自己的钱包里，不会扣除。" },
-        { id: "pro", label: "持有 Pro", title: "当前账号不能参加", desc: "持有 Pro 会员的账号不参与本次 1 美元活动。如已转入资金，仍在你自己的钱包里，不会扣除，可随时转出。" },
-        { id: "trial-or-paid", label: "试用中或曾付费", title: "当前账号不能参加", desc: "正在试用、用过 7 天试用或曾付费订阅的账号不参与本次活动。如已转入资金，仍在你自己的钱包里，不会扣除，可随时转出。" },
-        { id: "restricted", label: "账号受限", title: "当前账号暂无法参加", desc: "当前账号状态受限，无法参与本次活动。如有疑问请联系支持；已转入资金仍在你自己的钱包里，不会扣除。" }
-      ],
-      actions: [
-        { label: "查看套餐", primary: true, feedback: "已打开常规会员套餐页（预览）" },
-        { label: "联系支持", primary: false, feedback: "已打开支持入口（预览）" }
-      ]
-    },
-    "deposit": {
-      pillLabel: "去入金", badge: "有资格 · 待入金", tone: "warm",
-      title: "转入 ≥5U 即可解锁 $1 下单",
-      desc: "从外部钱包或交易所单笔转入至少 5 USDC 或 5 USDT 到你的 Donut 钱包。转入的 5U 不会扣除，可随时转出；1 美元会员费另付。",
-      countdown: "72h", allowLowStock: true,
-      actions: [
-        { label: "去 Donut 钱包入金", primary: true, feedback: "正在跳转 Donut 钱包入金页（预览）" },
-        { label: "我已入金", primary: false, action: "goto:deposit-confirming" }
-      ]
-    },
-    "deposit-not-found": {
-      pillLabel: "还没查到入金", badge: "待核对", tone: "warn",
-      title: "还没查到有效入金",
-      desc: "暂未查询到符合条件的入账记录。请核对收款地址、所选网络以及单笔到账金额是否 ≥5 USDC/USDT（多笔不合并，站内互转不计入）。",
-      countdown: "72h", allowLowStock: true,
-      actions: [
-        { label: "再去入金", primary: true, feedback: "正在打开 Donut 钱包入金页（预览）" },
-        { label: "我已入金", primary: false, feedback: "正在重新查询链上入账记录…" }
-      ]
-    },
-    "wallet-preparing": {
-      pillLabel: "钱包准备中", badge: "创建中", tone: "neutral",
-      title: "Donut 钱包准备中",
-      desc: "你的 Donut 钱包正在初始化，暂时无法生成收款地址。请稍后再回来查看，不会影响你的 72 小时资格计算。",
-      actions: [{ label: "稍后再看", primary: true, feedback: "正在刷新钱包准备状态…" }]
-    },
-    "deposit-confirming": {
-      pillLabel: "到账确认中", badge: "链上确认中", tone: "warm",
-      title: "已查到转账，正在等待到账确认",
-      desc: "我们已监测到一笔转入交易，正在等待区块确认，请勿重复转账。确认完成后即可支付 1 美元会员费。",
-      countdown: "72h", allowLowStock: true,
-      actions: [{ label: "重新查询", primary: true, action: "goto:ready-to-pay" }]
-    },
-    "deposit-invalid": {
-      pillLabel: "这笔不算", badge: "未满足入金条件", tone: "warn",
-      reasons: [
-        { id: "under", label: "金额不够", title: "这笔入金金额不足 5U", desc: "单笔实际到账需至少 5 USDC 或 5 USDT（注意扣除提币网络费）。这笔资金仍在你自己的钱包里，不会扣除；截止前再转入一笔合格的即可。", countdown: "72h" },
-        { id: "split", label: "多笔不合并", title: "多笔转账不能合并计算", desc: "活动仅认可单笔到账 ≥5 USDC 或 5 USDT 的记录，拆成多笔转入不计入。资金仍在你自己的钱包里，截止前可再转入一笔合格的。", countdown: "72h" },
-        { id: "internal", label: "站内互转", title: "站内互转不计入活动", desc: "Donut 账号之间的内部转账不计入有效入金，需从外部钱包或交易所转入。资金仍在你自己的钱包里，截止前可再转入一笔合格的。", countdown: "72h" },
-        { id: "late", label: "截止后到账", title: "这笔到账时间已过截止线", desc: "该笔转账在你的下单截止时间之后才到账，无法用于本次 1 美元活动。资金仍在你自己的钱包里，不会扣除，可随时转出。", countdown: null }
-      ],
-      actions: [
-        { label: "再去入金", primary: true, feedback: "正在打开 Donut 钱包入金页（预览）" },
-        { label: "查看钱包", primary: false, feedback: "正在打开我的 Donut 钱包（预览）" }
-      ]
-    },
-    "ready-to-pay": {
-      pillLabel: "可以下单", badge: "已达标 · 可下单", tone: "ok",
-      title: "单笔 ≥5U 已到账，可以下单",
-      desc: "转入的 5U 留在你自己的钱包里，不会扣除、可随时转出。点击下方按钮前往 Infini 另付 1 美元，付款确认后开通 30 天 D0 会员。",
-      countdown: "72h", allowLowStock: true,
-      actions: [{ label: "支付 1 美元", primary: true, action: "goto:pending-payment" }]
-    },
-    "sold-out": {
-      pillLabel: "已售罄", badge: "名额已满", tone: "neutral",
-      title: "本期活动名额已售罄",
-      desc: "当前所有 1 美元活动名额已发放完毕。你转入的资金仍在你自己的钱包里，不会扣除，可随时转出。",
-      actions: [
-        { label: "稍后再看", primary: true, feedback: "若后续有释放名额，刷新页面即可查看" },
-        { label: "查看钱包", primary: false, feedback: "正在打开我的 Donut 钱包（预览）" }
-      ]
-    },
-    "pending-payment": {
-      pillLabel: "待付款", badge: "待完成支付", tone: "warm",
-      title: "请在 30 分钟内完成 1 美元付款",
-      desc: "你的活动订单已创建，名额暂为你保留。请在倒计时结束前前往 Infini 用加密货币完成支付，付款确认后开通。",
-      countdown: "30m",
-      actions: [{ label: "继续付款", primary: true, action: "goto:confirming-payment" }]
-    },
-    "confirming-payment": {
-      pillLabel: "正在确认付款", badge: "查询中", tone: "warm",
-      title: "正在确认你的付款结果",
-      desc: "系统正在自动查询 Infini 支付回执，通常需要几秒到数分钟。确认付清后会立即为你开通 30 天 D0 会员，请勿重复付款。",
-      actions: [{ label: "我已完成付款", primary: true, action: "goto:activating" }]
-    },
-    "payment-still-confirming": {
-      pillLabel: "付款还在确认", badge: "确认耗时较长", tone: "warn",
-      title: "付款仍在确认中，请勿重新付款",
-      desc: "跳回已约 10 分钟仍未收到最终确认结果。你的原订单仍在处理，请勿再次下单或重新付款；可稍后刷新，或凭订单号联系支持。",
-      orderId: "ORD-20270110-88421",
-      actions: [
-        { label: "我已完成付款", primary: true, feedback: "正在重新核对订单 ORD-20270110-88421 的付款状态…" },
-        { label: "联系支持", primary: false, feedback: "已携带订单号 ORD-20270110-88421 打开支持入口（预览）" }
-      ]
-    },
-    "activating": {
-      pillLabel: "开通中", badge: "已付清 · 落账中", tone: "ok",
-      title: "已确认付清，正在开通 30 天 D0",
-      desc: "Infini 已确认收到你的 1 美元付款，会员权益正在为你落账。你可以先离开页面，稍后回来查看开通结果。",
-      actions: [{ label: "刷新进度", primary: true, action: "goto:activated" }]
-    },
-    "activated": {
-      pillLabel: "已开通", badge: "已生效", tone: "ok",
-      title: "30 天 D0 会员已开通",
-      desc: "欢迎使用 D0。本次活动会员只收一次费用，到期不自动续费，购买后不能再领取 7 天试用。",
-      expiry: "2027/02/09 14:20 (UTC+8)",
-      actions: [{ label: "进入 D0", primary: true, feedback: "正在进入 D0 工作台（预览）" }]
-    },
-    "order-issue": {
-      pillLabel: "订单需处理", badge: "需人工核对", tone: "err",
-      orderId: "ORD-20270110-88421",
-      reasons: [
-        { id: "underpaid", label: "少付", title: "订单实付金额不足", desc: "系统收到一笔低于 1 美元应付金额的付款，订单无法自动开通。请凭下方订单号联系支持处理，不要重新付款。" },
-        { id: "paid-late", label: "过期后才付", title: "订单超时后才收到付款", desc: "付款在 30 分钟订单过期后才到账，系统无法自动开通。请凭下方订单号联系支持核对处理，不要重新付款。" },
-        { id: "activate-failed", label: "付清后开通失败", title: "已付清但权益落账失败", desc: "你的 1 美元付款已确认，但会员权益自动落账失败。请凭下方订单号联系支持补发，不要重新付款。" },
-        { id: "became-pro", label: "付款期间账号变成 Pro", title: "付款期间账号已升级为 Pro", desc: "订单支付期间检测到账号已成为 Pro 会员，本次活动权益无法叠加落账。请凭下方订单号联系支持处理，不要重新付款。" }
-      ],
-      actions: [{ label: "联系支持", primary: true, feedback: "已携带订单号 ORD-20270110-88421 打开支持入口（预览）" }]
-    }
-  };
-
-  let currentPrimary = "intro";
-  let currentState = "intro";
   const currentSubMap = {
-    "deposit": "deposit",
-    "pay": "ready-to-pay",
-    "confirming": "confirming-payment",
-    "activated": "activated",
+    deposit: "deposit",
+    pay: "ready-to-pay",
+    confirming: "confirming-payment",
+    activated: "activated",
     "order-issue": "order-issue",
-    "unavailable": "ineligible"
+    unavailable: "sold-out"
   };
-  const currentReasonMap = {
-    "not-started": "before",
-    "ineligible": "early",
-    "deposit-invalid": "under",
-    "order-issue": "underpaid"
-  };
+  let currentInvalidReason = "under";
+  let currentState = "intro";
   let lowStockOn = false;
   let sub24hOn = true;
-  let cd72Sec = 8 * 3600 + 42 * 60 + 15;
-  let cd30Sec = 29 * 60 + 48;
+  let cd72Sec = 17 * 3600 + 42 * 60 + 18;
+  let cd30Sec = 24 * 60 + 51;
+  let openFaqIdx = 0;
 
-  /* ---- DOM Refs ---- */
+  /* ---- DOM References ---- */
   const chapters = Array.from(document.querySelectorAll(".chapter"));
   const navItems = Array.from(document.querySelectorAll(".curved-index .c-item"));
   const faqList = document.getElementById("faqList");
@@ -271,11 +136,32 @@
   const stateGroups = document.getElementById("stateGroups");
   const copyToast = document.getElementById("copyToast");
 
-  /* ---- Render FAQ (Saffron Section 04 Makers Split) ---- */
-  if (faqList) {
-    faqList.innerHTML = FAQ.map(([q, a], i) => `
-      <article class="faq-item${i === 0 ? " is-open" : ""}">
-        <button type="button" class="faq-q" aria-expanded="${i === 0 ? "true" : "false"}">
+  const langSwitcher = document.getElementById("langSwitcher");
+  const langToggle = document.getElementById("langToggle");
+  const langMenu = document.getElementById("langMenu");
+  const langCurrentLabel = document.getElementById("langCurrentLabel");
+  const langOpts = Array.from(document.querySelectorAll(".lang-opt"));
+
+  let toastTimer = null;
+  function showToast(msg) {
+    if (!copyToast) return;
+    copyToast.textContent = msg;
+    copyToast.hidden = false;
+    copyToast.classList.add("is-show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      copyToast.classList.remove("is-show");
+      setTimeout(() => { copyToast.hidden = true; }, 220);
+    }, 2200);
+  }
+
+  /* ---- Render FAQ & Full Rules (Locale-Aware) ---- */
+  function renderFaq() {
+    if (!faqList) return;
+    const t = T();
+    faqList.innerHTML = t.faq.map(([q, a], idx) => `
+      <div class="faq-item${idx === openFaqIdx ? " is-open" : ""}" data-faq-idx="${idx}">
+        <button type="button" class="faq-q" aria-expanded="${idx === openFaqIdx ? "true" : "false"}">
           <span>${q}</span>
           <span class="faq-icon" aria-hidden="true">+</span>
         </button>
@@ -284,36 +170,292 @@
             <p class="faq-a">${a}</p>
           </div>
         </div>
-      </article>
+      </div>
     `).join("");
 
-    faqList.addEventListener("click", (e) => {
-      const btn = e.target.closest(".faq-q");
-      if (!btn) return;
-      const item = btn.closest(".faq-item");
-      const wasOpen = item.classList.contains("is-open");
-      faqList.querySelectorAll(".faq-item").forEach((el) => {
-        el.classList.remove("is-open");
-        const b = el.querySelector(".faq-q");
-        if (b) b.setAttribute("aria-expanded", "false");
+    faqList.querySelectorAll(".faq-item").forEach((item) => {
+      const btn = item.querySelector(".faq-q");
+      btn.addEventListener("click", () => {
+        const idx = Number(item.dataset.faqIdx);
+        const wasOpen = item.classList.contains("is-open");
+        faqList.querySelectorAll(".faq-item").forEach((el) => {
+          el.classList.remove("is-open");
+          el.querySelector(".faq-q")?.setAttribute("aria-expanded", "false");
+        });
+        if (!wasOpen) {
+          openFaqIdx = idx;
+          item.classList.add("is-open");
+          btn.setAttribute("aria-expanded", "true");
+        } else {
+          openFaqIdx = -1;
+        }
       });
-      if (!wasOpen) {
-        item.classList.add("is-open");
-        btn.setAttribute("aria-expanded", "true");
-      }
     });
   }
 
-  /* ---- Render Full Rules Modal ---- */
-  if (fullRulesEl) {
-    fullRulesEl.innerHTML = FULL_RULES.map(([k, v]) => `
-      <div class="m-rule">
-        <h3>${k}</h3>
+  function renderFullRules() {
+    if (!fullRulesEl) return;
+    const t = T();
+    fullRulesEl.innerHTML = t.fullRules.map(([k, v]) => `
+      <div class="rule-block">
+        <h4>${k}</h4>
         <p>${v}</p>
       </div>
     `).join("");
   }
 
+  /* ---- Apply Locale to 100% of Visible UI ---- */
+  function applyLocale(loc, persist = true) {
+    if (!I18N[loc]) return;
+    currentLocale = loc;
+    if (persist) {
+      try { localStorage.setItem("d0:locale", loc); } catch {}
+    }
+    const t = T();
+
+    document.documentElement.lang = t.htmlLang;
+    document.title = t.title;
+    const metaDesc = document.getElementById("metaDesc");
+    if (metaDesc) metaDesc.setAttribute("content", t.metaDesc);
+
+    const brandLink = document.getElementById("brandLink");
+    if (brandLink) brandLink.setAttribute("aria-label", t.brandAria);
+
+    const curvedIndex = document.getElementById("curvedIndex");
+    if (curvedIndex) curvedIndex.setAttribute("aria-label", t.navAria);
+
+    if (langToggle) langToggle.setAttribute("aria-label", t.langAria);
+    if (langCurrentLabel) langCurrentLabel.textContent = t.shortLabel;
+    langOpts.forEach((opt) => {
+      const active = opt.dataset.lang === loc;
+      opt.classList.toggle("is-active", active);
+      opt.setAttribute("aria-selected", active ? "true" : "false");
+    });
+
+    // Generic data-i18n elements
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (key && typeof t[key] === "string") {
+        el.textContent = t[key];
+      }
+    });
+
+    // Right curved index labels
+    document.querySelectorAll("[data-nav-label]").forEach((el) => {
+      const idx = Number(el.getAttribute("data-nav-label"));
+      if (t.nav[idx]) el.textContent = t.nav[idx];
+    });
+
+    // Hero display lines (supports 2-line Chinese / 3-line English Saffron stagger)
+    const heroDisplay = document.getElementById("heroDisplay");
+    if (heroDisplay && Array.isArray(t.heroLines)) {
+      heroDisplay.setAttribute("aria-label", t.heroAria);
+      heroDisplay.innerHTML = t.heroLines
+        .map((line) => `<span class="hd-line${line.indent ? " hd-line-indent" : ""}">${line.text}</span>`)
+        .join("");
+    }
+    const heroLead = document.getElementById("heroLead");
+    if (heroLead) heroLead.innerHTML = t.heroLeadHtml;
+
+    // Closing CTA display lines
+    const ctaDisplay = document.getElementById("ctaDisplay");
+    if (ctaDisplay && Array.isArray(t.ctaLines)) {
+      ctaDisplay.innerHTML = t.ctaLines
+        .map((line) => `<span class="hd-line${line.indent ? " hd-line-indent" : ""}">${line.text}</span>`)
+        .join("");
+    }
+
+    // 01 Steps
+    t.steps.forEach((st, i) => {
+      const ti = document.querySelector(`[data-step-title="${i}"]`);
+      const de = document.querySelector(`[data-step-desc="${i}"]`);
+      const ac = document.querySelector(`[data-step-action="${i}"]`);
+      if (ti) ti.textContent = st.title;
+      if (de) de.textContent = st.desc;
+      if (ac) ac.textContent = st.action;
+    });
+
+    // 02 Prompts
+    t.prompts.forEach((q, i) => {
+      const row = document.querySelector(`[data-prompt-idx="${i}"]`);
+      const qEl = document.querySelector(`[data-prompt-q="${i}"]`);
+      if (row) row.setAttribute("data-copy", q);
+      if (qEl) qEl.textContent = q;
+    });
+
+    // 03 Rules
+    t.rules.forEach((r, i) => {
+      const kEl = document.querySelector(`[data-rule-k="${i}"]`);
+      const vEl = document.querySelector(`[data-rule-v="${i}"]`);
+      if (kEl) kEl.textContent = r.k;
+      if (vEl) vEl.textContent = r.v;
+    });
+
+    // Aria labels on modal close & wallet copy
+    document.getElementById("closeJoinModal")?.setAttribute("aria-label", t.close);
+    document.getElementById("closeRules")?.setAttribute("aria-label", t.close);
+    const copyW = document.getElementById("copyWalletBtn");
+    if (copyW) {
+      copyW.setAttribute("aria-label", t.joinCopyAddrAria);
+      copyW.setAttribute("title", t.joinCopyAddrAria);
+    }
+    if (statusCard) statusCard.setAttribute("aria-label", t.statusRegionAria);
+
+    // Update dynamic Join Modal header label if open
+    updateJoinStepLabel();
+
+    // Re-render FAQ, Full Rules, State Preview drawer & active status card
+    renderFaq();
+    renderFullRules();
+    renderStateGroups();
+    if (statePillLabel) {
+      statePillLabel.textContent = t.primaryStates[currentState]?.pill || "";
+    }
+    if (currentState !== "intro") {
+      renderStatusCard();
+    }
+  }
+
+  /* ---- Language Switcher Interaction ---- */
+  function toggleLangMenu(force) {
+    if (!langMenu || !langToggle) return;
+    const next = typeof force === "boolean" ? force : langMenu.hidden;
+    langMenu.hidden = !next;
+    langToggle.setAttribute("aria-expanded", next ? "true" : "false");
+  }
+
+  langToggle?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    toggleLangMenu();
+  });
+
+  langOpts.forEach((opt) => {
+    opt.addEventListener("click", () => {
+      const loc = opt.dataset.lang;
+      if (loc && SUPPORTED_LOCALES.includes(loc)) {
+        applyLocale(loc, true);
+      }
+      toggleLangMenu(false);
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    if (langMenu && !langMenu.hidden && langSwitcher && !langSwitcher.contains(e.target)) {
+      toggleLangMenu(false);
+    }
+  });
+
+  /* ---- 3-Step Interactive Join Modal ("立即参加") ---- */
+  const joinModal = document.getElementById("joinModal");
+  const joinHead = document.getElementById("joinHead");
+  const joinStepLabel = document.getElementById("joinStepLabel");
+  const joinPane1 = document.getElementById("joinPane1");
+  const joinPane2 = document.getElementById("joinPane2");
+  const joinPane3 = document.getElementById("joinPane3");
+  const joinStep1Btn = document.getElementById("joinStep1Btn");
+  const joinStep2Btn = document.getElementById("joinStep2Btn");
+  const joinDoneBtn = document.getElementById("joinDoneBtn");
+  const closeJoinModalBtn = document.getElementById("closeJoinModal");
+  const copyWalletBtn = document.getElementById("copyWalletBtn");
+
+  let currentJoinStep = 1;
+  let joinBusy = false;
+
+  function updateJoinStepLabel() {
+    if (!joinStepLabel) return;
+    const t = T();
+    if (currentJoinStep === 1) joinStepLabel.textContent = t.joinStep1Title;
+    else if (currentJoinStep === 2) joinStepLabel.textContent = t.joinStep2Title;
+  }
+
+  function setJoinStep(step) {
+    currentJoinStep = step;
+    joinBusy = false;
+    [joinStep1Btn, joinStep2Btn].forEach((b) => b && b.classList.remove("is-loading"));
+
+    const panes = [joinPane1, joinPane2, joinPane3];
+    panes.forEach((pane, i) => {
+      if (!pane) return;
+      const active = i + 1 === step;
+      pane.hidden = !active;
+      pane.classList.toggle("is-active", active);
+    });
+
+    if (joinHead) {
+      joinHead.classList.toggle("is-hidden-title", step === 3);
+    }
+    updateJoinStepLabel();
+  }
+
+  function openJoinModal(startStep = 1) {
+    if (!joinModal) return;
+    setJoinStep(startStep);
+    joinModal.hidden = false;
+    joinModal.offsetHeight;
+    joinModal.classList.add("is-open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeJoinModal() {
+    if (!joinModal) return;
+    joinModal.classList.remove("is-open");
+    joinModal.hidden = true;
+    document.body.style.overflow = "";
+    joinBusy = false;
+  }
+
+  document.querySelectorAll("[data-open-join]").forEach((btn) => {
+    btn.addEventListener("click", () => openJoinModal(1));
+  });
+
+  closeJoinModalBtn?.addEventListener("click", closeJoinModal);
+  joinDoneBtn?.addEventListener("click", closeJoinModal);
+  joinModal?.addEventListener("click", (e) => {
+    if (e.target === joinModal) closeJoinModal();
+  });
+
+  copyWalletBtn?.addEventListener("click", () => {
+    const addr = "0x1234567890abcdef1234567890abcdef12345678";
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(addr).catch(() => {});
+    }
+    copyWalletBtn.classList.add("is-copied");
+    showToast(T().toastCopiedAddr);
+    setTimeout(() => copyWalletBtn.classList.remove("is-copied"), 1200);
+  });
+
+  joinStep1Btn?.addEventListener("click", () => {
+    if (joinBusy) return;
+    joinBusy = true;
+    joinStep1Btn.classList.add("is-loading");
+    setTimeout(() => {
+      setJoinStep(2);
+    }, 520);
+  });
+
+  joinStep2Btn?.addEventListener("click", () => {
+    if (joinBusy) return;
+    joinBusy = true;
+    joinStep2Btn.classList.add("is-loading");
+    setTimeout(() => {
+      setJoinStep(3);
+    }, 620);
+  });
+
+  /* ---- Prompt Copy (02 TRY) ---- */
+  document.querySelectorAll(".prompt-row").forEach((row) => {
+    row.addEventListener("click", () => {
+      const text = row.getAttribute("data-copy") || "";
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      row.classList.add("is-copied");
+      showToast(T().toastCopiedPrompt);
+      setTimeout(() => row.classList.remove("is-copied"), 1200);
+    });
+  });
+
+  /* ---- Full Rules Modal ---- */
   function openRulesModal() {
     if (!rulesModal) return;
     rulesModal.hidden = false;
@@ -326,298 +468,279 @@
     document.body.style.overflow = "";
   }
 
-  document.querySelectorAll("#openRules, [data-open-rules]").forEach((el) => {
-    el.addEventListener("click", openRulesModal);
-  });
+  document.getElementById("openRules")?.addEventListener("click", openRulesModal);
+  document.querySelectorAll("[data-open-rules]").forEach((btn) => btn.addEventListener("click", openRulesModal));
   document.getElementById("closeRules")?.addEventListener("click", closeRulesModal);
   document.getElementById("okRules")?.addEventListener("click", closeRulesModal);
   document.getElementById("goRules")?.addEventListener("click", () => {
     closeRulesModal();
-    document.getElementById("cta")?.scrollIntoView({ behavior: "smooth" });
+    openJoinModal(1);
   });
   rulesModal?.addEventListener("click", (e) => {
     if (e.target === rulesModal) closeRulesModal();
   });
-  window.addEventListener("keydown", (e) => {
+
+  document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
+      if (langMenu && !langMenu.hidden) toggleLangMenu(false);
+      if (joinModal && !joinModal.hidden) closeJoinModal();
       if (rulesModal && !rulesModal.hidden) closeRulesModal();
       if (stateDrawer && !stateDrawer.hidden) toggleStateDrawer(false);
     }
   });
 
-  /* ---- Copy Prompts ---- */
-  let toastTimer = null;
-  function showToast(msg) {
-    if (!copyToast) return;
-    copyToast.textContent = msg;
-    copyToast.hidden = false;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { copyToast.hidden = true; }, 1900);
-  }
-
-  document.querySelectorAll(".prompt-row[data-copy]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const text = btn.getAttribute("data-copy") || "";
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).catch(() => {});
-      }
-      const badge = btn.querySelector(".prompt-copy");
-      btn.classList.add("is-copied");
-      if (badge) badge.textContent = "已复制 ✓";
-      showToast("已复制提示词");
-      setTimeout(() => {
-        btn.classList.remove("is-copied");
-        if (badge) badge.textContent = "复制";
-      }, 1800);
-    });
-  });
-
-  /* ---- Login / Check Order Buttons ---- */
+  /* ---- Check Order (Login Preview) ---- */
   function openCheckOrder() {
-    applyState("deposit");
+    applyState("pay");
     window.scrollTo({ top: 0, behavior: "smooth" });
+    showToast(T().toastCheckOrder);
   }
   document.getElementById("heroCheckOrder")?.addEventListener("click", openCheckOrder);
   document.getElementById("finaleCheckOrder")?.addEventListener("click", openCheckOrder);
 
-  /* ---- Scroll Tracking -> 3D Purple Particle Terrain + Curved Index + Reveal ---- */
+  /* ---- Scroll Tracking -> 3D Particle Morphs + Curved Right Index ---- */
   function getVisibleChapters() {
     return chapters.filter((c) => !c.hidden);
   }
 
   function updateScroll() {
     const vis = getVisibleChapters();
+    if (!vis.length) return;
     const vh = window.innerHeight || 900;
-    const scrollMid = window.scrollY + vh * 0.48;
+    const mid = window.scrollY + vh * 0.48;
 
-    let activeChapter = vis[0];
-    let continuousMorph = 0;
+    let activeIdx = 0;
+    let continuous = 0;
+
+    const centers = vis.map((el) => el.offsetTop + Math.max(1, el.offsetHeight) * 0.5);
+    const screens = vis.map((el, i) => Number(el.dataset.screen || i));
 
     for (let i = 0; i < vis.length; i++) {
-      const el = vis[i];
-      const top = el.offsetTop;
-      const height = el.offsetHeight || vh;
-      const screenNum = Number(el.dataset.screen || i);
+      if (mid >= vis[i].offsetTop) activeIdx = i;
+    }
 
-      // Reveal states
-      const rect = el.getBoundingClientRect();
-      if (rect.top < vh * 0.78 && rect.bottom > vh * 0.16) {
-        el.classList.add("is-in");
-        el.classList.remove("is-past");
-      } else if (rect.bottom <= vh * 0.16) {
-        el.classList.add("is-past");
-        el.classList.remove("is-in");
-      } else {
-        el.classList.remove("is-in", "is-past");
-      }
-
-      if (scrollMid >= top && scrollMid < top + height) {
-        activeChapter = el;
-        const nextEl = vis[i + 1];
-        if (nextEl) {
-          const nextNum = Number(nextEl.dataset.screen || i + 1);
-          const localProg = Math.max(0, Math.min(1, (scrollMid - (top + height * 0.45)) / (height * 0.65)));
-          continuousMorph = screenNum + (nextNum - screenNum) * localProg;
-        } else {
-          continuousMorph = screenNum;
+    if (mid <= centers[0]) {
+      continuous = screens[0];
+    } else if (mid >= centers[centers.length - 1]) {
+      continuous = screens[screens.length - 1];
+    } else {
+      for (let i = 0; i < vis.length - 1; i++) {
+        if (mid >= centers[i] && mid <= centers[i + 1]) {
+          const raw = (mid - centers[i]) / Math.max(1, centers[i + 1] - centers[i]);
+          // Plateau around each chapter center so sculptures lock razor-sharp while reading
+          const p = Math.max(0, Math.min(1, (raw - 0.18) / 0.64));
+          const eased = p * p * (3 - 2 * p);
+          continuous = screens[i] + (screens[i + 1] - screens[i]) * eased;
+          break;
         }
       }
     }
 
-    if (window.scrollY + vh >= document.documentElement.scrollHeight - 40) {
-      const last = vis[vis.length - 1];
-      activeChapter = last;
-      continuousMorph = Number(last.dataset.screen || 5);
+    if (window.__v86Particles) {
+      window.__v86Particles.setScrollTarget(continuous);
     }
 
-    const activeId = activeChapter ? activeChapter.id : "hero";
+    const activeChapter = vis[activeIdx];
+    const activeId = activeChapter?.id || "hero";
     document.body.classList.toggle("is-hero", activeId === "hero" && window.scrollY < vh * 0.25);
 
-    navItems.forEach((item) => {
-      const id = item.dataset.navId;
-      item.classList.toggle("is-active", id === activeId);
+    vis.forEach((ch, idx) => {
+      const rect = ch.getBoundingClientRect();
+      const inView = rect.top < vh * 0.72 && rect.bottom > vh * 0.22;
+      ch.classList.toggle("is-in", inView || idx === activeIdx);
+      ch.classList.toggle("is-past", rect.bottom <= vh * 0.22);
     });
 
-    if (window.__v86Particles) {
-      window.__v86Particles.setScrollTarget(continuousMorph);
-    }
+    navItems.forEach((item) => {
+      const navId = item.dataset.navId;
+      const hiddenTarget = navId === "how" && howSection?.hidden;
+      item.style.display = hiddenTarget ? "none" : "";
+      item.classList.toggle("is-active", navId === activeId);
+    });
   }
 
-  window.addEventListener("scroll", updateScroll, { passive: true });
+  let scrollRaf = null;
+  window.addEventListener("scroll", () => {
+    if (!scrollRaf) {
+      scrollRaf = requestAnimationFrame(() => {
+        scrollRaf = null;
+        updateScroll();
+      });
+    }
+  }, { passive: true });
   window.addEventListener("resize", updateScroll, { passive: true });
-  updateScroll();
 
-  /* ---- PRODUCT-6134 State Preview Switcher ---- */
+  /* ---- PRODUCT-6134 7-State Preview Drawer ---- */
   function fmtSec(sec) {
-    const h = String(Math.floor(sec / 3600)).padStart(2, "0");
-    const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
-    const s = String(sec % 60).padStart(2, "0");
-    return `${h}:${m}:${s}`;
+    const s = Math.max(0, Math.floor(sec));
+    const hh = String(Math.floor(s / 3600)).padStart(2, "0");
+    const mm = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+    const ss = String(s % 60).padStart(2, "0");
+    return `${hh}:${mm}:${ss}`;
   }
 
   function renderStatusCard() {
-    if (!statusCard) return;
-    if (currentState === "intro") {
-      if (heroIntroView) heroIntroView.hidden = false;
-      if (heroStatusView) heroStatusView.hidden = true;
-      if (howSection) howSection.hidden = false;
-      navItems.forEach((n) => { if (n.dataset.navId === "how") n.hidden = false; });
-      updateScroll();
-      return;
+    if (!statusCard || currentState === "intro") return;
+    const t = T();
+    const stObj = PRIMARY_STATES.find((s) => s.id === currentState);
+    if (!stObj || !stObj.substates) return;
+
+    const subKey = currentSubMap[currentState] || stObj.substates[0].key;
+    const subObj = stObj.substates.find((s) => s.key === subKey) || stObj.substates[0];
+    const defId = subObj.defId;
+    const meta = STATUS_META[defId] || {};
+    const copy = t.statusDefs[defId];
+    if (!copy) return;
+
+    let title = copy.title;
+    let desc = copy.desc;
+    let reasonTabsHtml = "";
+    if (meta.hasReasons && copy.reasons) {
+      const rObj = copy.reasons.find((r) => r.id === currentInvalidReason) || copy.reasons[0];
+      title = rObj.title;
+      desc = rObj.desc;
+      reasonTabsHtml = `
+        <div class="status-subtabs">
+          ${copy.reasons.map((r) => `
+            <button type="button" class="status-subtab${r.id === rObj.id ? " is-active" : ""}" data-reason-id="${r.id}">${r.label}</button>
+          `).join("")}
+        </div>
+      `;
     }
 
-    if (heroIntroView) heroIntroView.hidden = true;
-    if (heroStatusView) heroStatusView.hidden = false;
-    if (howSection) howSection.hidden = true;
-    navItems.forEach((n) => { if (n.dataset.navId === "how") n.hidden = true; });
-
-    const def = STATUS_DEFS[currentState];
-    if (!def) return;
-
-    let activeReason = null;
-    if (def.reasons && def.reasons.length) {
-      const rid = currentReasonMap[currentState] || def.reasons[0].id;
-      activeReason = def.reasons.find((r) => r.id === rid) || def.reasons[0];
+    let subTabsHtml = "";
+    if (stObj.substates.length > 1) {
+      subTabsHtml = `
+        <div class="status-subtabs">
+          ${stObj.substates.map((sb) => `
+            <button type="button" class="status-subtab${sb.key === subObj.key ? " is-active" : ""}" data-sub-key="${sb.key}">${t.substateLabels[sb.key] || sb.key}</button>
+          `).join("")}
+        </div>
+      `;
     }
 
-    const title = activeReason ? activeReason.title : def.title;
-    const desc = activeReason ? activeReason.desc : def.desc;
-    const actions = (activeReason && activeReason.actions) || def.actions || [];
-    const cdType = activeReason && "countdown" in activeReason ? activeReason.countdown : def.countdown;
-
-    let metaHtml = "";
-    const metaParts = [];
-    if (cdType === "72h") {
-      metaParts.push(sub24hOn ? `下单截止倒计时：${fmtSec(cd72Sec)}` : "下单截止：北京时间 2027/1/13 14:20");
-    } else if (cdType === "30m") {
-      metaParts.push(`订单支付剩余：${fmtSec(cd30Sec)}`);
-    }
-    if (def.orderId) metaParts.push(`订单号：${def.orderId}`);
-    if (def.expiry) metaParts.push(`会员有效期至：${def.expiry}`);
-    if (metaParts.length) {
-      metaHtml = `<div class="sc-meta">${metaParts.map((m) => `<span>${m}</span>`).join("")}</div>`;
+    let cdHtml = "";
+    if (meta.countdown === "72h") {
+      const val = sub24hOn ? fmtSec(cd72Sec) : t.countdown72Long;
+      cdHtml = `<div class="status-meta-row"><span>${t.countdown72Label}</span><strong>${val}</strong></div>`;
+    } else if (meta.countdown === "30m") {
+      cdHtml = `<div class="status-meta-row"><span>${t.countdown30Label}</span><strong>${fmtSec(cd30Sec)}</strong></div>`;
     }
 
-    const reasonsHtml = def.reasons && def.reasons.length > 1 ? `
-      <div class="sc-reasons">
-        ${def.reasons.map((r) => `
-          <button type="button" class="sc-reason-btn${activeReason && r.id === activeReason.id ? " is-active" : ""}" data-reason="${r.id}">${r.label}</button>
-        `).join("")}
-      </div>
-    ` : "";
+    let orderHtml = "";
+    if (meta.orderNo) {
+      orderHtml = `
+        <div class="status-meta-row">
+          <span>${t.orderNoLabel}</span>
+          <strong class="status-order-no">${meta.orderNo}</strong>
+          <button type="button" class="status-mini-copy" data-copy-order="${meta.orderNo}">${t.orderCopyBtn}</button>
+        </div>
+      `;
+    }
+
+    const lowBadge = meta.allowLowStock && lowStockOn
+      ? `<span class="status-badge status-badge-warm">${t.lowStockBadge}</span>`
+      : "";
+
+    const actionsHtml = (meta.actions || []).map((aMeta, i) => {
+      const aCopy = (copy.actions && copy.actions[i]) || { label: "" };
+      return `<button type="button" class="${aMeta.primary ? "btn-primary" : "btn-secondary"}" data-st-action="${aMeta.action || ""}" data-st-fb="${aCopy.feedback || ""}">${aCopy.label}</button>`;
+    }).join("");
 
     statusCard.innerHTML = `
-      <div class="sc-top">
-        <span class="sc-badge" data-tone="${def.tone || "neutral"}">${def.badge}</span>
-        ${lowStockOn && def.allowLowStock ? '<span class="sc-lowstock">即将售罄</span>' : ""}
+      <div class="status-top">
+        <div class="status-badges">
+          <span class="status-badge status-badge-${meta.tone || "neutral"}">${copy.badge}</span>
+          ${lowBadge}
+        </div>
+        <button type="button" class="status-back" id="statusBackBtn">${t.backToIntroBtn}</button>
       </div>
-      ${reasonsHtml}
-      <h2 class="sc-title">${title}</h2>
-      <p class="sc-desc">${desc}</p>
-      ${metaHtml}
-      <div class="sc-actions">
-        ${actions.map((a, i) => `
-          <button type="button" class="${a.primary ? "btn-primary" : "btn-secondary"} btn-sm" data-sc-act="${i}">${a.label}</button>
-        `).join("")}
-        <button type="button" class="btn-secondary btn-sm" data-sc-reset>返回未登录介绍</button>
-      </div>
-      <p class="sc-feedback" id="scFeedback" hidden></p>
+      ${subTabsHtml}
+      ${reasonTabsHtml}
+      <h2 class="status-title">${title}</h2>
+      <p class="status-desc">${desc}</p>
+      ${cdHtml || orderHtml ? `<div class="status-meta">${cdHtml}${orderHtml}</div>` : ""}
+      <div class="status-actions">${actionsHtml}</div>
     `;
 
-    statusCard.querySelectorAll("[data-reason]").forEach((b) => {
-      b.addEventListener("click", () => {
-        currentReasonMap[currentState] = b.dataset.reason;
+    statusCard.querySelector("#statusBackBtn")?.addEventListener("click", () => {
+      applyState("intro");
+      showToast(T().toastBackIntro);
+    });
+
+    statusCard.querySelectorAll("[data-sub-key]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentSubMap[currentState] = btn.dataset.subKey;
         renderStatusCard();
       });
     });
 
-    statusCard.querySelectorAll("[data-sc-act]").forEach((b) => {
-      b.addEventListener("click", () => {
-        const a = actions[Number(b.dataset.scAct)];
-        if (!a) return;
-        if (a.action === "rules") { openRulesModal(); return; }
-        if (a.action && a.action.startsWith("goto:")) {
-          applyState(a.action.slice(5));
-          return;
-        }
-        const fb = document.getElementById("scFeedback");
-        if (fb && a.feedback) {
-          fb.textContent = a.feedback;
-          fb.hidden = false;
-        }
+    statusCard.querySelectorAll("[data-reason-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentInvalidReason = btn.dataset.reasonId;
+        renderStatusCard();
       });
     });
 
-    statusCard.querySelector("[data-sc-reset]")?.addEventListener("click", () => applyState("intro"));
-    updateScroll();
+    statusCard.querySelectorAll("[data-copy-order]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const no = btn.dataset.copyOrder;
+        if (navigator.clipboard?.writeText) navigator.clipboard.writeText(no).catch(() => {});
+        showToast(T().toastCopiedOrder + ": " + no);
+      });
+    });
+
+    statusCard.querySelectorAll("[data-st-action]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const act = btn.dataset.stAction;
+        const fb = btn.dataset.stFb;
+        if (act === "open-join") openJoinModal(1);
+        else if (act === "open-join-pay") openJoinModal(2);
+        else if (act === "open-rules") openRulesModal();
+        else if (act === "goto:ready-to-pay") { currentSubMap.pay = "ready-to-pay"; applyState("pay"); }
+        else if (act === "goto:activating") { currentSubMap.confirming = "activating"; applyState("confirming"); }
+        else if (act === "goto:activated") applyState("activated");
+        else if (fb) showToast(fb);
+      });
+    });
   }
 
   function renderStateGroups() {
     if (!stateGroups) return;
-    stateGroups.innerHTML = PRIMARY_STATES.map((p) => {
-      const isAct = p.id === currentPrimary;
-      const subs = p.substates && p.substates.length > 1 ? `
-        <div class="sg-subs">
-          ${p.substates.map((s) => `
-            <button type="button" class="sg-sub-btn${isAct && currentSubMap[p.id] === s.key ? " is-active" : ""}" data-prim="${p.id}" data-sub="${s.key}">${s.label}</button>
-          `).join("")}
-        </div>
-      ` : "";
-      return `
-        <div class="sg-group">
-          <button type="button" class="sg-primary-btn${isAct ? " is-active" : ""}" data-prim="${p.id}">
-            <span>${p.label}</span>
-          </button>
-          ${subs}
-        </div>
-      `;
-    }).join("");
+    const t = T();
+    stateGroups.innerHTML = PRIMARY_STATES.map((st) => `
+      <button type="button" class="state-chip${st.id === currentState ? " is-active" : ""}" data-state-id="${st.id}">
+        ${t.primaryStates[st.id]?.label || st.id}
+      </button>
+    `).join("");
 
-    stateGroups.querySelectorAll("[data-prim]").forEach((b) => {
-      b.addEventListener("click", () => {
-        const pid = b.dataset.prim;
-        const subKey = b.dataset.sub;
-        currentPrimary = pid;
-        const pDef = PRIMARY_STATES.find((x) => x.id === pid);
-        if (!pDef || !pDef.substates) {
-          currentState = "intro";
-        } else {
-          const chosenKey = subKey || currentSubMap[pid] || pDef.substates[0].key;
-          currentSubMap[pid] = chosenKey;
-          const sDef = pDef.substates.find((x) => x.key === chosenKey) || pDef.substates[0];
-          currentState = sDef.defId;
-          if (sDef.reason) currentReasonMap[currentState] = sDef.reason;
-        }
-        if (statePillLabel && pDef) statePillLabel.textContent = pDef.pillLabel;
-        renderStateGroups();
-        renderStatusCard();
+    stateGroups.querySelectorAll("[data-state-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyState(btn.dataset.stateId);
       });
     });
   }
 
   function applyState(stateId) {
-    const mapped = LEGACY_TO_PRIMARY[stateId] || { primary: "intro" };
-    currentPrimary = mapped.primary;
-    const pDef = PRIMARY_STATES.find((x) => x.id === currentPrimary);
-    if (!pDef || !pDef.substates) {
-      currentState = "intro";
-    } else {
-      const subKey = mapped.sub || pDef.substates[0].key;
-      currentSubMap[currentPrimary] = subKey;
-      const sDef = pDef.substates.find((x) => x.key === subKey) || pDef.substates[0];
-      currentState = sDef.defId;
-      if (sDef.reason) currentReasonMap[currentState] = sDef.reason;
+    currentState = stateId;
+    const isIntro = stateId === "intro";
+    if (heroIntroView) heroIntroView.hidden = !isIntro;
+    if (heroStatusView) heroStatusView.hidden = isIntro;
+    if (howSection) howSection.hidden = !isIntro;
+
+    if (statePillLabel) {
+      statePillLabel.textContent = T().primaryStates[stateId]?.pill || "";
     }
-    if (statePillLabel && pDef) statePillLabel.textContent = pDef.pillLabel;
     renderStateGroups();
-    renderStatusCard();
+    if (!isIntro) renderStatusCard();
+    updateScroll();
   }
 
   function toggleStateDrawer(force) {
     if (!stateDrawer || !statePill) return;
-    const open = typeof force === "boolean" ? force : stateDrawer.hidden;
-    stateDrawer.hidden = !open;
-    statePill.setAttribute("aria-expanded", open ? "true" : "false");
+    const next = typeof force === "boolean" ? force : stateDrawer.hidden;
+    stateDrawer.hidden = !next;
+    statePill.setAttribute("aria-expanded", next ? "true" : "false");
   }
 
   statePill?.addEventListener("click", () => toggleStateDrawer());
@@ -637,7 +760,9 @@
     if (currentState !== "intro") renderStatusCard();
   }, 1000);
 
-  renderStateGroups();
+  // Initialize locale & scroll state
+  applyLocale(currentLocale, false);
+  updateScroll();
 
   /* ---- Custom Spring-Lag Cursor (Desktop pointer:fine only) ---- */
   if (window.matchMedia("(pointer: fine)").matches) {
