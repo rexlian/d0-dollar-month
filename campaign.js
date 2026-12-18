@@ -1,10 +1,9 @@
 (() => {
   "use strict";
 
+  /* v74: rules + FAQ share one screen. "最后一天注册" and "付款后没有开通" moved into 完整规则. */
   const FAQ = [
-    ["最后一天注册，还有完整 72 小时吗？", "有。北京时间 1 月 21 日 23:30 注册，截止时间是 1 月 24 日 23:30。"],
     ["已经有 D0 会员，还能参加吗？", "可以。会员还剩 10 天时，从原到期时间起再加 30 天；已到期的，从开通时起算 30 天。持有 Pro 不能参加。"],
-    ["付款后没有开通怎么办？", "请用同一账号回到活动页查看原订单。显示「订单需处理」时，凭订单号联系支持，不要重新付款。"],
     ["到期会自动扣费吗？", "不会。活动会员只收一次费用，每个账号限购一次。购买后不能再领取试用权益。"]
   ];
 
@@ -14,10 +13,19 @@
     ["名额", "数量有限，入金后也可能售罄；售罄时入金仍在你的钱包里，不扣会员费。"],
     ["下单截止", "注册后 72 小时内完成入金和下单，最晚北京时间 2027/1/25 00:00。"],
     ["付款与开通", "在 Infini 用加密货币另付 1 美元，付款确认后开通 30 天 D0 会员。"],
-    ["已有会员与到期", "已有 D0 会员的，从原到期时间起再加 30 天；已到期的，从开通时起算。购买后不能再领取试用。到期不自动续费。"]
+    ["已有会员与到期", "已有 D0 会员的，从原到期时间起再加 30 天；已到期的，从开通时起算。购买后不能再领取试用。到期不自动续费。"],
+    ["最后一天注册", "北京时间 1 月 21 日 23:30 注册，也有完整 72 小时，截止时间是 1 月 24 日 23:30。"],
+    ["付款后没有开通", "请用同一账号回到活动页查看原订单。显示「订单需处理」时，凭订单号联系支持，不要重新付款。"]
   ];
 
-  const SCREEN_IDS = ["hero", "how", "try", "rules", "faq", "cta"];
+  const SCREEN_IDS = ["hero", "how", "try", "rules", "cta"];
+  /* v74: rules + FAQ merged into one screen. Clip per remaining screen keeps each
+     screen on its own expression; finale keeps pet-s5 (was screen 5). */
+  const CLIP_FOR_SCREEN = [0, 1, 2, 3, 5];
+  function clipForScreen(i) {
+    i = Math.max(0, Math.min(CLIP_FOR_SCREEN.length - 1, Math.round(i) | 0));
+    return CLIP_FOR_SCREEN[i];
+  }
 
   const PALETTES = [
     /* 0 hero — Deep D0 Violet */
@@ -28,8 +36,6 @@
     { bg: [0.018, 0.055, 0.100], core: [0.48, 0.82, 0.95], dust: [0.10, 0.36, 0.52], accent: [0.32, 0.72, 0.90] },
     /* 3 rules — Deep Obsidian-Plum */
     { bg: [0.040, 0.022, 0.070], core: [0.82, 0.55, 0.92], dust: [0.32, 0.14, 0.42], accent: [0.70, 0.38, 0.88] },
-    /* 4 faq — Midnight Cobalt-Indigo */
-    { bg: [0.020, 0.035, 0.110], core: [0.52, 0.58, 0.98], dust: [0.12, 0.26, 0.62], accent: [0.38, 0.52, 1.0] },
     /* 5 finale — Luminous D0 Amethyst */
     { bg: [0.055, 0.025, 0.110], core: [0.92, 0.72, 0.98], dust: [0.42, 0.20, 0.62], accent: [0.78, 0.48, 0.98] }
   ];
@@ -39,7 +45,6 @@
     /* 1 Explorer */      { x: 0.76, y: 0.50, scale: 1.05, sx: 1.08, sy: 0.94, rx: 8,  ry: -24, rz: -9,  halo: "rgba(255,140,170,0.55)" },
     /* 2 Listening */     { x: 0.24, y: 0.50, scale: 1.05, sx: 0.93, sy: 1.09, rx: -7, ry: 24,  rz: 12,  halo: "rgba(120,230,240,0.55)" },
     /* 3 Sentinel */      { x: 0.76, y: 0.48, scale: 1.05, sx: 1.00, sy: 1.00, rx: 10, ry: -15, rz: 0,   halo: "rgba(255,220,160,0.52)" },
-    /* 4 Thinker */       { x: 0.24, y: 0.52, scale: 1.02, sx: 1.06, sy: 0.95, rx: -8, ry: 20,  rz: -14, halo: "rgba(140,180,255,0.55)" },
     /* 5 Supernova */     { x: 0.50, y: 0.54, scale: 1.16, sx: 1.00, sy: 1.00, rx: 0,  ry: 0,   rz: 0,   halo: "rgba(255,180,220,0.70)" }
   ];
 
@@ -543,9 +548,22 @@
       if (!narrow) return Object.assign({}, base, { x: 0.5, y: 0.556, scale: 0.84 });
       return Object.assign({}, base, { x: 0.5, y: Math.min(0.56, Math.max(0.48, a.y + 0.02)), scale: 0.88 });
     }
-    if (idx === 5) {
+    if (idx === SCREEN_IDS.length - 1) {
       const a = slotAnchor("#ctaSlot", kf);
       return Object.assign({}, base, { x: 0.5, y: Math.min(0.60, Math.max(0.52, a.y + 0.02)), scale: narrow ? 0.92 : 1.10 });
+    }
+    if (narrow && idx === 3) {
+      /* v74: rules + FAQ share this screen, so on phones the pet sits lower and smaller
+         to leave room for the rows (and one open answer). Short phones scale it further. */
+      const vh = Math.max(1, window.innerHeight);
+      const sc = vh <= 700 ? 0.36 : Math.min(0.52, Math.max(0.34, 0.52 * (vh / 844)));
+      return Object.assign({}, base, {
+        x: vh <= 700 ? 0.64 : 0.5,
+        y: vh <= 700 ? 0.93 : 0.865,
+        scale: sc,
+        ry: kf.ry * 0.4,
+        rz: kf.rz * 0.5
+      });
     }
     if (narrow) {
       return Object.assign({}, base, {
@@ -617,9 +635,9 @@
     }
     if (petActor) {
       const fi = (typeof petPos.form === "number") ? petPos.form : Math.round(scrollProgress);
-      petActor.setAttribute("data-form", String(Math.max(0, Math.min(5, fi))));
+      petActor.setAttribute("data-form", String(clipForScreen(fi)));
       var screenIdx = frozen ? freezeIdx : Math.round(scrollProgress);
-      setPetClip(Math.max(0, Math.min(5, screenIdx)));
+      setPetClip(clipForScreen(screenIdx));
       document.body.classList.toggle("is-hero", screenIdx === 0);
     }
 
@@ -880,7 +898,7 @@
     });
   }
   function syncPetFace() {
-    setPetClip(frozen ? freezeIdx : Math.round(scrollProgress));
+    setPetClip(clipForScreen(frozen ? freezeIdx : Math.round(scrollProgress)));
   }
 
   /* ---- Freeze API for screenshots ---- */
@@ -906,7 +924,7 @@
     drawNebula(performance.now());
     drawStars(performance.now());
     if (petRig) { petRig.style.mixBlendMode = "normal"; petRig.style.filter = "none"; petRig.style.opacity = "1"; }
-    setPetClip(freezeIdx, { instant: true });
+    setPetClip(clipForScreen(freezeIdx), { instant: true });
     document.body.classList.toggle("is-hero", freezeIdx === 0);
     syncPetFace();
   }

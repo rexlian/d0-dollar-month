@@ -2062,3 +2062,136 @@ body.is-hero-revealed .screen-hero .sparkles {
 @media (prefers-reduced-motion: reduce) {
   .modal-donut { animation: none; }
 }
+
+/* ============================================================
+   v74 — Timeless Text titles + Geist body; rules + FAQ merged screen
+   Timeless Text has no Chinese glyphs: Chinese titles fall back to Geist / PingFang SC.
+   ============================================================ */
+@font-face {
+  font-family: "Timeless Text";
+  src: url("./assets/TimelessTextVF.ttf?v=74") format("truetype-variations"), url("./assets/TimelessTextVF.ttf?v=74") format("truetype");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist";
+  src: url("./assets/Geist-Variable.woff2?v=74") format("woff2-variations"), url("./assets/Geist-Variable.woff2?v=74") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --title: "Timeless Text", "Geist", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --body: "Geist", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --serif: var(--title);
+  --sans: var(--body);
+  --cn: var(--body);
+}
+
+html, body,
+button, a, input, textarea,
+.eyebrow, .eyebrow-tag, .micro, .lead,
+.punk-row, .punk-row strong, .punk-row span, .punk-row div > span,
+.ladder span, .ladder strong,
+.prompt-q, .prompt-a,
+.spec-k, .spec p,
+.faq-q, .faq-a, .faq-a-inner, .faq-a-inner p,
+.rail > a, .rail > a span,
+.top-cta, .btn-primary, .linkish, .step-guide, .intro-skip,
+.barcode, .cm,
+.modal, .modal-body, .modal-body p, .modal-head h2,
+.modal-eyebrow, .modal-summary, .modal-footnote,
+.modal-item p, .modal-body .modal-item p, .modal-item-n,
+.modal-main .modal-foot .modal-ok {
+  font-family: var(--body) !important;
+}
+
+.display,
+.hero-title, .hero-zh,
+.price, .finale-price, .finale-title,
+.ladder .num, .punk-row .num,
+.modal-visual h2, .modal h2#rulesTitle,
+.modal-item h3, .modal-body .modal-item h3,
+.qa-q,
+.ghost-num {
+  font-family: var(--title) !important;
+}
+
+/* anchor alias so #faq still lands on the merged rules/FAQ screen */
+.screen-rulesfaq { position: relative; }
+.anchor-alias { position: absolute; top: 0; left: 0; width: 1px; height: 1px; pointer-events: none; }
+
+/* merged rules + FAQ: single-layer hairline list, no cards */
+.screen-rulesfaq .panel { width: min(540px, 44vw); }
+.rule-lines { margin: 0; padding: 0; }
+.rule-line {
+  display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 16px; align-items: baseline;
+  padding: 13px 0;
+  border-top: 1px solid rgba(255, 251, 242, 0.12);
+}
+.rule-line:last-child { border-bottom: 1px solid rgba(255, 251, 242, 0.12); }
+.rule-line dt {
+  font-family: var(--body); font-size: 13px; font-weight: 500; line-height: 1.6;
+  letter-spacing: 0.08em; color: rgba(255, 251, 242, 0.55);
+}
+.rule-line dd {
+  margin: 0; font-family: var(--body); font-size: 15px; font-weight: 400; line-height: 1.6;
+  color: rgba(255, 251, 242, 0.92);
+}
+.rule-line dd b { font-weight: 600; color: #FFFBF2; }
+.qa-block { margin-top: 26px; }
+.qa-label {
+  margin: 0 0 4px; font-family: var(--body); font-size: 12px; font-weight: 500;
+  letter-spacing: 0.16em; color: rgba(255, 251, 242, 0.5);
+}
+.qa-item { padding: 12px 0; border-bottom: 1px solid rgba(255, 251, 242, 0.08); }
+.qa-item:last-child { border-bottom: 0; padding-bottom: 0; }
+.qa-q {
+  margin: 0 0 4px; font-size: 16px; font-weight: 500; line-height: 1.5;
+  color: #FFFBF2;
+}
+.qa-a {
+  margin: 0; font-family: var(--body); font-size: 14px; font-weight: 400; line-height: 1.65;
+  color: rgba(255, 251, 242, 0.78);
+}
+.screen-rulesfaq .linkish { margin-top: 22px !important; }
+
+@media (max-width: 860px) {
+  .screen-rulesfaq .stage { align-items: flex-start; }
+  .screen-rulesfaq .panel { width: 100%; }
+  .screen-rulesfaq .display { margin-bottom: 12px; }
+  .rule-line { grid-template-columns: 40px minmax(0, 1fr); gap: 10px; padding: 9px 0; }
+  .rule-line dt { font-size: 12px; }
+  .rule-line dd { font-size: 13.5px; line-height: 1.55; }
+  .qa-block { margin-top: 16px; }
+  .qa-item { padding: 8px 0; }
+  .qa-q { font-size: 14.5px; }
+  .qa-a { font-size: 12.5px; line-height: 1.55; }
+  .screen-rulesfaq .linkish { margin-top: 14px !important; height: 32px !important; }
+}
+
+/* v74b — merged rules/FAQ back to the v73 row style (spec punk-row + FAQ accordion) */
+.screen-rulesfaq .specs { margin-bottom: 0; }
+.rulesfaq-sub {
+  margin: 22px 0 10px; font-family: var(--body); font-size: 13px; font-weight: 500;
+  letter-spacing: 0.14em; color: rgba(255, 251, 242, 0.6);
+}
+@media (max-width: 860px) {
+  .screen-rulesfaq .specs { gap: 6px; }
+  .screen-rulesfaq .spec { padding: 10px 14px; }
+  .screen-rulesfaq .spec p { line-height: 1.5; }
+  .rulesfaq-sub { margin: 14px 0 8px; font-size: 12px; }
+  .screen-rulesfaq .faq-list { gap: 6px; }
+  .screen-rulesfaq .faq-q { padding: 11px 14px; }
+  .screen-rulesfaq .linkish { margin-top: 12px !important; }
+  /* short phones: keep the old row style, tighten rhythm so rows + one open answer clear the pet */
+  .screen-rulesfaq .stage { padding-top: calc(var(--topbar-h) + 4px); }
+  .screen-rulesfaq .display { margin-bottom: 10px; }
+  .screen-rulesfaq .spec { padding: 8px 14px; }
+  .screen-rulesfaq .faq-q { padding: 9px 14px; }
+  .screen-rulesfaq .faq-a-inner p { padding-bottom: 10px; }
+  .rulesfaq-sub { margin: 10px 0 6px; }
+  .screen-rulesfaq .linkish { margin-top: 10px !important; }
+}

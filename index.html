@@ -5,18 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>1 美元用 D0 一个月</title>
 <meta name="description" content="新用户限时专享：转入 5 USDC/USDT 至自己钱包，再付 $1 开通 D0 一个月。" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="preload" as="image" href="assets/intro-poster.jpg?v=73" />
-<link rel="icon" href="./assets/d0-logomark-white.svg?v=73" type="image/svg+xml" />
-<link rel="stylesheet" href="./styles.css?v=73" />
+<link rel="preload" as="font" type="font/ttf" href="./assets/TimelessTextVF.ttf?v=74" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="./assets/Geist-Variable.woff2?v=74" crossorigin />
+<link rel="preload" as="image" href="assets/intro-poster.jpg?v=74" />
+<link rel="icon" href="./assets/d0-logomark-white.svg?v=74" type="image/svg+xml" />
+<link rel="stylesheet" href="./styles.css?v=74" />
 </head>
 <body class="is-hero is-intro is-intro-active">
 
   <!-- v70 opening: 3.0s refined 3D intro -->
   <div class="intro-stage" id="introStage" aria-hidden="true">
-    <video id="introVideo" class="intro-video" muted playsinline webkit-playsinline autoplay preload="auto" poster="assets/intro-poster.jpg?v=73"><source src="assets/intro-3d.mp4?v=73" type="video/mp4"></video>
+    <video id="introVideo" class="intro-video" muted playsinline webkit-playsinline autoplay preload="auto" poster="assets/intro-poster.jpg?v=74"><source src="assets/intro-3d.mp4?v=74" type="video/mp4"></video>
     <button type="button" class="intro-skip" id="introSkip">跳过</button>
   </div>
   <canvas id="nebula" class="layer-nebula" aria-hidden="true"></canvas>
@@ -41,7 +40,7 @@
 
   <header class="topbar">
     <a class="brand" href="#hero" aria-label="D0">
-      <img class="brand-mark" src="./assets/d0-logomark-white.svg?v=73" width="34" height="34" alt="" />
+      <img class="brand-mark" src="./assets/d0-logomark-white.svg?v=74" width="34" height="34" alt="" />
     </a>
     <a class="top-cta" href="#how">立即参加</a>
   </header>
@@ -62,12 +61,12 @@
       <span class="orb-diamond"></span>
     </div>
     <div class="pet-rig" id="petRig">
-      <img class="pet-clip pet-clip-0 is-active" data-clip="0" src="./assets/pet-s0.webp?v=73" width="384" height="384" alt="" decoding="async" loading="eager" />
-      <img class="pet-clip pet-clip-1" data-clip="1" data-src="./assets/pet-s1.webp?v=73" width="384" height="384" alt="" decoding="async" />
-      <img class="pet-clip pet-clip-2" data-clip="2" data-src="./assets/pet-s2.webp?v=73" width="384" height="384" alt="" decoding="async" />
-      <img class="pet-clip pet-clip-3" data-clip="3" data-src="./assets/pet-s3.webp?v=73" width="384" height="384" alt="" decoding="async" />
-      <img class="pet-clip pet-clip-4" data-clip="4" data-src="./assets/pet-s4.webp?v=73" width="384" height="384" alt="" decoding="async" />
-      <img class="pet-clip pet-clip-5" data-clip="5" data-src="./assets/pet-s5.webp?v=73" width="384" height="384" alt="" decoding="async" />
+      <img class="pet-clip pet-clip-0 is-active" data-clip="0" src="./assets/pet-s0.webp?v=74" width="384" height="384" alt="" decoding="async" loading="eager" />
+      <img class="pet-clip pet-clip-1" data-clip="1" data-src="./assets/pet-s1.webp?v=74" width="384" height="384" alt="" decoding="async" />
+      <img class="pet-clip pet-clip-2" data-clip="2" data-src="./assets/pet-s2.webp?v=74" width="384" height="384" alt="" decoding="async" />
+      <img class="pet-clip pet-clip-3" data-clip="3" data-src="./assets/pet-s3.webp?v=74" width="384" height="384" alt="" decoding="async" />
+      <img class="pet-clip pet-clip-4" data-clip="4" data-src="./assets/pet-s4.webp?v=74" width="384" height="384" alt="" decoding="async" />
+      <img class="pet-clip pet-clip-5" data-clip="5" data-src="./assets/pet-s5.webp?v=74" width="384" height="384" alt="" decoding="async" />
     </div>
 </div>
 
@@ -98,7 +97,6 @@
     <section class="screen screen-how layout-left" id="how" data-screen="1">
       <div class="stage">
 <div class="panel reveal">
-          <p class="eyebrow eyebrow-tag">5U STILL YOURS</p>
           <h2 class="display">三步开通</h2>
           <ol class="ladder">
             <li class="punk-row">
@@ -137,7 +135,6 @@
     <section class="screen screen-try layout-right" id="try" data-screen="2">
       <div class="stage">
 <div class="panel reveal">
-          <p class="eyebrow eyebrow-tag">24/7 AI</p>
           <h2 class="display">直接问 D0</h2>
           <div class="prompts">
             <button type="button" class="prompt punk-row" data-copy="过去 24 小时，哪些消息影响了 BTC？">
@@ -160,11 +157,11 @@
       </div>
     </section>
 
-    <!-- 04 RULES -->
-    <section class="screen screen-rules layout-left" id="rules" data-screen="3">
+    <!-- 04 RULES + FAQ (v74 merged) -->
+    <section class="screen screen-rules screen-rulesfaq layout-left" id="rules" data-screen="3">
+      <span class="anchor-alias" id="faq" aria-hidden="true"></span>
       <div class="stage">
 <div class="panel reveal">
-          <p class="eyebrow eyebrow-tag">ZERO AUTO-RENEW</p>
           <h2 class="display">核心规则</h2>
           <div class="specs">
             <article class="spec punk-row">
@@ -175,7 +172,12 @@
             <article class="spec punk-row">
               <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
               <span class="spec-k">入金</span>
-              <p>外部单笔 ≥5 USDC/USDT，多笔不合并</p>
+              <p>外部单笔 ≥5 USDC/USDT，多笔不合并。转入的 5U 留在你自己的钱包里，不会被扣作会员费。</p>
+            </article>
+            <article class="spec punk-row">
+              <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+              <span class="spec-k">付款</span>
+              <p>$1 需要在 Infini 用加密货币另付，不会从这 5U 里扣除。</p>
             </article>
             <article class="spec punk-row">
               <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
@@ -183,23 +185,15 @@
               <p>限量发售，售罄不扣费，入金仍在钱包</p>
             </article>
           </div>
+          <p class="rulesfaq-sub">常见问题</p>
+          <div class="faq-list" id="faqList"></div>
           <button type="button" class="linkish" id="openRules">完整规则</button>
         </div>
       </div>
     </section>
 
-    <!-- 05 FAQ -->
-    <section class="screen screen-faq layout-right" id="faq" data-screen="4">
-      <div class="stage">
-<div class="panel reveal">
-          <h2 class="display">常见问题</h2>
-          <div class="faq-list" id="faqList"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 06 CTA -->
-    <section class="screen screen-cta" id="cta" data-screen="5">
+    <!-- 05 CTA -->
+    <section class="screen screen-cta" id="cta" data-screen="4">
       <div class="stage">
 <div class="sparkles" aria-hidden="true"><span>✦</span><span>✸</span><span>✴</span></div>
         <div class="finale">
@@ -223,13 +217,12 @@
     <a href="#how" data-nav="1"><span>02</span></a>
     <a href="#try" data-nav="2"><span>03</span></a>
     <a href="#rules" data-nav="3"><span>04</span></a>
-    <a href="#faq" data-nav="4"><span>05</span></a>
-    <a href="#cta" data-nav="5"><span>06</span></a>
+    <a href="#cta" data-nav="4"><span>05</span></a>
   </nav>
 <div class="modal-backdrop" id="rulesModal" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
       <aside class="modal-visual">
-        <div class="modal-donut" aria-hidden="true"><img class="modal-donut-img" data-src="./assets/pet-s1.webp?v=73" width="168" height="168" alt="" decoding="async" /></div>
+        <div class="modal-donut" aria-hidden="true"><img class="modal-donut-img" data-src="./assets/pet-s1.webp?v=74" width="168" height="168" alt="" decoding="async" /></div>
         <div class="modal-visual-copy">
           <p class="modal-eyebrow">$1 · 30 DAYS</p>
           <h2 id="rulesTitle">完整活动规则</h2>
@@ -250,6 +243,6 @@
 
   <script src="./assets/gsap.min.js"></script>
   <script src="./assets/ScrollTrigger.min.js"></script>
-  <script src="./campaign.js?v=73"></script>
+  <script src="./campaign.js?v=74"></script>
 </body>
 </html>
