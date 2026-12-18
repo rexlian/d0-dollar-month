@@ -4225,3 +4225,66 @@ body.is-logged-state .status-card .status-countdown {
     font-size: 12.5px !important;
   }
 }
+
+/* ============================================================
+   v85b — remove viewport frame + corner crosses; desktop hero left text / right $1 coin
+   ============================================================ */
+.cropmarks, .barcode { display: none !important; }
+
+@media (min-width: 861px) {
+  body:not(.is-logged-state) .screen-hero .hero-grid {
+    width: min(1200px, 100%) !important;
+    height: auto !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: center;
+    justify-items: start;
+    column-gap: 40px;
+    row-gap: 0;
+    text-align: left !important;
+  }
+  body:not(.is-logged-state) .screen-hero .hero-top {
+    grid-column: 1; grid-row: 1;
+    align-items: flex-start !important;
+    align-self: end;
+    gap: 22px !important;
+  }
+  body:not(.is-logged-state) .screen-hero .hero-bottom {
+    grid-column: 1; grid-row: 2;
+    align-items: flex-start !important;
+    align-self: start;
+    margin-top: 36px !important;
+    gap: 22px !important;
+  }
+  body:not(.is-logged-state) .screen-hero .hero-slot {
+    grid-column: 2; grid-row: 1 / span 2;
+    justify-self: center;
+    align-self: center;
+    width: min(440px, 34vw) !important;
+    height: min(440px, 52vh) !important;
+    margin: 0 !important;
+  }
+  body:not(.is-logged-state) .screen-hero .hero-title {
+    align-items: flex-start !important;
+    gap: 14px !important;
+  }
+  body:not(.is-logged-state) .screen-hero .hero-title .price {
+    font-size: clamp(104px, 9.4vw, 136px) !important;
+  }
+  body:not(.is-logged-state) .screen-hero .hero-title .hero-zh {
+    font-size: clamp(28px, 2.6vw, 38px) !important;
+    letter-spacing: 0.06em !important;
+  }
+  body:not(.is-logged-state) .screen-hero .hero-bottom .lead {
+    text-align: left !important;
+    font-size: 18px !important;
+  }
+  body:not(.is-logged-state) .screen-hero .hero-actions {
+    justify-content: flex-start !important;
+  }
+  body:not(.is-logged-state) .screen-hero .hero-meta {
+    justify-content: flex-start !important;
+    font-size: 13px;
+  }
+}

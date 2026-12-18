@@ -986,7 +986,14 @@
         return Object.assign({}, base, { x: 0.5, y: 0.19, scale: 0.54, ry: -4, rz: 0 });
       }
       const a = slotAnchor("#heroSlot", kf);
-      if (!narrow) return Object.assign({}, base, { x: 0.5, y: 0.556, scale: 0.84 });
+      /* v85b: desktop hero is left text / right coin — follow the right-column slot.
+         The hero stage scrolls away with the page, so measure the slot as it sits at scroll 0. */
+      if (!narrow) {
+        const heroEl = document.getElementById("hero");
+        const heroTop = heroEl ? heroEl.getBoundingClientRect().top + (window.scrollY || 0) : 0;
+        const slotRestY = a.y + ((window.scrollY || 0) - heroTop) / vh;
+        return Object.assign({}, base, { x: a.x, y: slotRestY, scale: 1.12, rx: 4, ry: -14, rz: -6 });
+      }
       return Object.assign({}, base, { x: 0.5, y: Math.min(0.54, Math.max(0.46, a.y + 0.01)), scale: 0.86 });
     }
     if (screen.id === "cta") {
@@ -1023,7 +1030,14 @@
     const f = p - i;
     const a = poseForActiveIndex(Math.min(i, list.length - 1));
     const b = poseForActiveIndex(Math.min(i + 1, list.length - 1));
-    return bezierPose(a, b, f);
+    const pose = bezierPose(a, b, f);
+    /* v85b: desktop hero coin sits on the right; the default upward arc would carry it off the top
+       between hero and how, so glide straight from the hero pose to the how pose instead. */
+    if (i === 0 && f > 0 && window.innerWidth > 860 && list[0] && list[0].id === "hero") {
+      const u = f * f * f * (f * (f * 6 - 15) + 10);
+      pose.y = a.y + (b.y - a.y) * u;
+    }
+    return pose;
   }
 
   /* ---- Pet render ---- */

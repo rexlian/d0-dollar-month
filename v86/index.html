@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>$1 用 D0 一个月 · Donut Labs</title>
+<meta name="description" content="新用户限时专享：外部单笔转入 ≥5U（不会扣除，可随时转出），1 美元会员费另付，付款确认后开通 D0 一个月。" />
+<link rel="preload" as="font" type="font/woff2" href="./assets/Geist-Variable.woff2" crossorigin />
+<link rel="preload" as="font" type="font/ttf" href="./assets/TimelessTextVF.ttf" crossorigin />
+<link rel="icon" href="./assets/d0-logomark-white.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="./styles.css?v=86" />
+</head>
+<body class="is-hero">
+
+  <!-- Real-time 3D Luminous Purple Particle Terrain -->
+  <canvas id="particleField" class="layer-particles" aria-hidden="true"></canvas>
+  <div class="layer-atmosphere" aria-hidden="true"></div>
+  <div class="layer-grain" aria-hidden="true"></div>
+
+  <!-- Custom Cursor (desktop pointer:fine only) -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- Persistent Minimalist Top Bar -->
+  <header class="topbar">
+    <a class="brand" href="#hero" aria-label="D0 首页">
+      <img class="brand-mark" src="./assets/d0-logomark-white.svg" width="26" height="26" alt="" />
+      <span class="brand-name">D0</span>
+    </a>
+    <div class="top-scroll-hint" id="topScrollHint" aria-hidden="true">
+      <span class="scroll-dot"></span>
+      <span>向下滚动探索</span>
+    </div>
+    <a class="top-cta" id="topCta" href="#how">立即参加</a>
+  </header>
+
+  <!-- Signature Right-Side Concave Curved Index (00–05) -->
+  <nav class="curved-index" id="curvedIndex" aria-label="章节导航">
+    <svg class="curved-arc" viewBox="0 0 60 320" fill="none" aria-hidden="true">
+      <path d="M 46 16 Q 14 160 46 304" stroke="url(#arcGrad)" stroke-width="1" />
+      <defs>
+        <linearGradient id="arcGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="rgba(216,180,254,0.03)" />
+          <stop offset="50%" stop-color="rgba(168,85,247,0.22)" />
+          <stop offset="100%" stop-color="rgba(216,180,254,0.03)" />
+        </linearGradient>
+      </defs>
+    </svg>
+    <a class="c-item is-active" href="#hero" data-nav-id="hero" data-idx="0" style="--curve-x: 0px;">
+      <span class="c-label">首屏</span>
+      <span class="c-num">00</span>
+      <span class="c-dot" aria-hidden="true"></span>
+    </a>
+    <a class="c-item" href="#how" data-nav-id="how" data-idx="1" style="--curve-x: -14px;">
+      <span class="c-label">开通</span>
+      <span class="c-num">01</span>
+      <span class="c-dot" aria-hidden="true"></span>
+    </a>
+    <a class="c-item" href="#try" data-nav-id="try" data-idx="2" style="--curve-x: -22px;">
+      <span class="c-label">体验</span>
+      <span class="c-num">02</span>
+      <span class="c-dot" aria-hidden="true"></span>
+    </a>
+    <a class="c-item" href="#rules" data-nav-id="rules" data-idx="3" style="--curve-x: -22px;">
+      <span class="c-label">规则</span>
+      <span class="c-num">03</span>
+      <span class="c-dot" aria-hidden="true"></span>
+    </a>
+    <a class="c-item" href="#faq" data-nav-id="faq" data-idx="4" style="--curve-x: -14px;">
+      <span class="c-label">问答</span>
+      <span class="c-num">04</span>
+      <span class="c-dot" aria-hidden="true"></span>
+    </a>
+    <a class="c-item" href="#cta" data-nav-id="cta" data-idx="5" style="--curve-x: 0px;">
+      <span class="c-label">参与</span>
+      <span class="c-num">05</span>
+      <span class="c-dot" aria-hidden="true"></span>
+    </a>
+  </nav>
+
+  <!-- Main Scroll Chapters -->
+  <main class="scroll-root" id="scrollRoot">
+
+    <!-- 00 HERO -->
+    <section class="chapter chapter-hero is-in" id="hero" data-screen="0">
+      <div class="chapter-inner hero-inner" id="heroIntroView">
+        <div class="hero-left reveal-item">
+          <h1 class="hero-display" aria-label="$1 用 D0 一个月">
+            <span class="hd-line hd-line-1">$1</span>
+            <span class="hd-line hd-line-2">用 D0</span>
+            <span class="hd-line hd-line-3">一个月</span>
+          </h1>
+        </div>
+        <div class="hero-right reveal-item">
+          <p class="hero-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>新用户限时 · 北京时间 1/22 00:00 截止</span>
+          </p>
+          <p class="hero-lead">转入 <strong>≥5U</strong> 留自己钱包，另付 <strong>$1</strong> 开通。不会扣除，可随时转出，到期不续费。</p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#how">立即参加</a>
+            <button type="button" class="btn-secondary" id="heroCheckOrder">登录查单</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Logged-in / Campaign Status View (PRODUCT-6134 State Preview) -->
+      <div class="chapter-inner hero-status-wrap" id="heroStatusView" hidden>
+        <div class="status-card" id="statusCard" role="region" aria-live="polite" aria-label="活动状态"></div>
+      </div>
+    </section>
+
+    <!-- 01 HOW (hidden when logged in) -->
+    <section class="chapter chapter-how" id="how" data-screen="1">
+      <div class="chapter-inner editorial-left">
+        <div class="ed-head reveal-item">
+          <p class="ed-eyebrow"><span class="ed-idx">01</span><span class="ed-sep">/</span><span>新用户限时 · 3 分钟内完成</span></p>
+          <h2 class="ed-title">三步开通</h2>
+        </div>
+        <ol class="hairline-list step-list reveal-item">
+          <li class="hl-row">
+            <span class="hl-num">01</span>
+            <div class="hl-body">
+              <strong class="hl-title">登录 Donut</strong>
+              <p class="hl-desc">登录后查看本人资格与下单截止时间</p>
+            </div>
+            <button type="button" class="hl-action" data-open-rules>查看资格 <span aria-hidden="true">→</span></button>
+          </li>
+          <li class="hl-row">
+            <span class="hl-num">02</span>
+            <div class="hl-body">
+              <strong class="hl-title">转入 5U</strong>
+              <p class="hl-desc">外部单笔 ≥5 USDC/USDT，不会扣除，可随时转出</p>
+            </div>
+            <button type="button" class="hl-action" data-open-rules>入金说明 <span aria-hidden="true">→</span></button>
+          </li>
+          <li class="hl-row">
+            <span class="hl-num">03</span>
+            <div class="hl-body">
+              <strong class="hl-title">付 $1 开通</strong>
+              <p class="hl-desc">1 美元会员费另付，付款确认后开通</p>
+            </div>
+            <a class="hl-action hl-action-accent" href="#cta">去开通 <span aria-hidden="true">→</span></a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 02 TRY -->
+    <section class="chapter chapter-try" id="try" data-screen="2">
+      <div class="chapter-inner editorial-left">
+        <div class="ed-head reveal-item">
+          <p class="ed-eyebrow"><span class="ed-idx">02</span><span class="ed-sep">/</span><span>开通即用 · 一句话开始</span></p>
+          <h2 class="ed-title">直接问 D0</h2>
+        </div>
+        <div class="hairline-list prompt-list reveal-item">
+          <button type="button" class="hl-row prompt-row" data-copy="过去 24 小时，哪些消息影响了 BTC？">
+            <span class="hl-num">Q1</span>
+            <span class="prompt-q">过去 24 小时，哪些消息影响了 BTC？</span>
+            <span class="hl-action prompt-copy">复制</span>
+          </button>
+          <button type="button" class="hl-row prompt-row" data-copy="BTC 一小时跌超 3% 就提醒我，并说明原因。">
+            <span class="hl-num">Q2</span>
+            <span class="prompt-q">BTC 一小时跌超 3% 就提醒我，并说明原因。</span>
+            <span class="hl-action prompt-copy">复制</span>
+          </button>
+          <button type="button" class="hl-row prompt-row" data-copy="每天早 9 点发我 BTC / ETH 隔夜简报。">
+            <span class="hl-num">Q3</span>
+            <span class="prompt-q">每天早 9 点发我 BTC / ETH 隔夜简报。</span>
+            <span class="hl-action prompt-copy">复制</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 RULES -->
+    <section class="chapter chapter-rules" id="rules" data-screen="3">
+      <div class="chapter-inner editorial-left">
+        <div class="ed-head reveal-item">
+          <p class="ed-eyebrow"><span class="ed-idx">03</span><span class="ed-sep">/</span><span>透明规则 · 无隐性扣费</span></p>
+          <h2 class="ed-title">核心规则</h2>
+        </div>
+        <div class="hairline-list rule-list reveal-item">
+          <article class="hl-row rule-row">
+            <span class="rule-k">资格</span>
+            <p class="rule-v">活动期新用户（不含 Pro / 曾付费 / 7 天试用）</p>
+          </article>
+          <article class="hl-row rule-row">
+            <span class="rule-k">入金</span>
+            <p class="rule-v">外部单笔 ≥5 USDC/USDT，多笔不合并；不会扣除，可随时转出。</p>
+          </article>
+          <article class="hl-row rule-row">
+            <span class="rule-k">付款</span>
+            <p class="rule-v">1 美元会员费在 Infini 用加密货币另付，付款确认后开通。</p>
+          </article>
+          <article class="hl-row rule-row">
+            <span class="rule-k">名额</span>
+            <p class="rule-v">限量发售，售罄不扣费，入金仍在本人钱包。</p>
+          </article>
+        </div>
+        <div class="ed-foot reveal-item">
+          <button type="button" class="text-link" id="openRules">查看完整规则 <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 FAQ (Saffron Section 04 Makers Two-Column Split) -->
+    <section class="chapter chapter-faq" id="faq" data-screen="4">
+      <div class="chapter-inner faq-split">
+        <div class="faq-left reveal-item">
+          <p class="ed-eyebrow"><span class="ed-idx">04</span><span class="ed-sep">/</span><span>常见疑问</span></p>
+          <h2 class="ed-title">常见问题</h2>
+          <p class="faq-sub">关于新用户资格、订单确认与到期扣费的说明。点击问题展开详情。</p>
+        </div>
+        <div class="faq-right reveal-item">
+          <div class="faq-list" id="faqList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 CTA -->
+    <section class="chapter chapter-cta" id="cta" data-screen="5">
+      <div class="chapter-inner cta-inner">
+        <p class="ed-eyebrow cta-eyebrow reveal-item"><span class="ed-idx">05</span><span class="ed-sep">/</span><span>限时开启</span></p>
+        <h2 class="cta-display reveal-item">$1 开启你的 D0</h2>
+        <p class="cta-lead reveal-item">转入 ≥5U 留自己钱包，另付 $1 开通 30 天会员。不会扣除，可随时转出，到期不续费。</p>
+        <div class="cta-actions reveal-item">
+          <a class="btn-primary btn-lg" id="finaleCta" href="#how">立即参加</a>
+          <button type="button" class="btn-secondary btn-lg" id="finaleCheckOrder">登录查单</button>
+        </div>
+        <p class="cta-micro reveal-item">北京时间 1/22 00:00 报名截止 · 到期不自动续费</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Persistent Minimalist Bottom Bar -->
+  <footer class="bottombar">
+    <div class="state-switcher" id="stateSwitcher">
+      <div class="state-drawer" id="stateDrawer" hidden role="dialog" aria-label="状态预览切换器">
+        <div class="state-drawer-head">
+          <span class="state-drawer-title">状态预览 · 7 态</span>
+          <button type="button" class="state-drawer-close" id="stateDrawerClose" aria-label="收起">收起</button>
+        </div>
+        <div class="state-drawer-toggles" id="stateToggles">
+          <label class="state-toggle">
+            <input type="checkbox" id="toggleLowStock" />
+            <span>「即将售罄」标</span>
+          </label>
+          <label class="state-toggle">
+            <input type="checkbox" id="toggleSub24h" checked />
+            <span>最后 24h 按秒倒计时</span>
+          </label>
+        </div>
+        <div class="state-groups" id="stateGroups"></div>
+      </div>
+      <button type="button" class="state-pill" id="statePill" aria-expanded="false" aria-controls="stateDrawer">
+        <span class="state-pill-dot" aria-hidden="true"></span>
+        <span class="state-pill-k">状态预览</span>
+        <span class="state-pill-v" id="statePillLabel">未登录 · 活动介绍</span>
+        <span class="state-pill-chev" aria-hidden="true">▴</span>
+      </button>
+    </div>
+
+    <div class="bottom-right">
+      <button type="button" class="bottom-link" data-open-rules>完整规则</button>
+      <span class="bottom-sep" aria-hidden="true">·</span>
+      <span class="bottom-brand">D0 · Donut Labs</span>
+    </div>
+  </footer>
+
+  <!-- Full Rules Modal -->
+  <div class="modal-backdrop" id="rulesModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+      <div class="modal-head">
+        <div>
+          <p class="modal-eyebrow">$1 · 30 DAYS · PRODUCT-6134</p>
+          <h2 id="rulesTitle">完整活动规则</h2>
+        </div>
+        <button type="button" class="modal-close" id="closeRules" aria-label="关闭">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="fullRules"></div>
+      <footer class="modal-foot">
+        <span class="modal-footnote">单笔转入 ≥5U · 另付 $1 · 到期不自动续费</span>
+        <div class="modal-foot-btns">
+          <button type="button" class="btn-secondary btn-sm" id="okRules">我知道了</button>
+          <button type="button" class="btn-primary btn-sm" id="goRules">去开通</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Copy Toast -->
+  <div class="toast" id="copyToast" role="status" aria-live="polite" hidden>已复制到剪贴板</div>
+
+  <script src="./particles.js?v=86"></script>
+  <script src="./campaign.js?v=86"></script>
+</body>
+</html>
