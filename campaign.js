@@ -935,13 +935,20 @@
         if (!narrow) {
           return Object.assign({}, base, { x: 0.76, y: 0.50, scale: 0.94, rx: 4, ry: -16, rz: -4 });
         }
-        return Object.assign({}, base, {
-          x: 0.82,
-          y: vh <= 720 ? 0.91 : 0.87,
-          scale: vh <= 720 ? 0.30 : 0.38,
-          ry: -10,
-          rz: 0
-        });
+        const slot = document.getElementById("statusPetSlot");
+        const baseSize = Math.min(window.innerWidth * 0.54, 260);
+        if (slot && slot.getClientRects().length) {
+          const sr = slot.getBoundingClientRect();
+          const sc = Math.max(0.42, Math.min(0.66, (sr.height * 0.98) / baseSize));
+          return Object.assign({}, base, {
+            x: (sr.left + sr.width / 2) / Math.max(1, window.innerWidth),
+            y: (sr.top + sr.height / 2) / vh,
+            scale: sc,
+            ry: -6,
+            rz: 0
+          });
+        }
+        return Object.assign({}, base, { x: 0.5, y: 0.17, scale: 0.5, ry: -6, rz: 0 });
       }
       const a = slotAnchor("#heroSlot", kf);
       if (!narrow) return Object.assign({}, base, { x: 0.5, y: 0.556, scale: 0.84 });
@@ -1296,12 +1303,10 @@
     if (heroStatusView) heroStatusView.hidden = isIntro;
 
     const pDef = getPrimaryDef(currentPrimary);
-    if (statePillLabelEl) {
+    if (statePillLabelEl && isIntro) {
       statePillLabelEl.textContent = pDef.pillLabel;
     }
-    document.querySelectorAll(".state-opt").forEach(function(btn) {
-      btn.classList.toggle("is-active", btn.getAttribute("data-state-id") === currentPrimary);
-    });
+    if (typeof renderDrawerSubs === "function") renderDrawerSubs();
 
     if (isIntro) {
       statusCardEl.innerHTML = "";
@@ -1354,29 +1359,10 @@
     }
     html += '</div>';
 
-    if (subs.length > 1) {
-      html += '<div class="status-subtabs" role="tablist" aria-label="切换子状态">';
-      subs.forEach(function(s) {
-        const on = activeSub && s.key === activeSub.key;
-        html += '<button type="button" class="status-subtab' + (on ? " is-active" : "") + '" data-sub-key="' + s.key + '">' + s.label + '</button>';
-      });
-      html += '</div>';
-    }
-
     html += renderStepperHtml(vis);
 
     html += '<h2 class="status-title">' + title + '</h2>';
     html += '<p class="status-desc">' + desc + '</p>';
-
-    // Show reason pills for multi-reason states (skip not-started since 未开始/已结束 are already top subtabs)
-    if (def.reasons && def.reasons.length && defId !== "not-started") {
-      html += '<div class="status-reasons" role="tablist" aria-label="切换细分原因">';
-      def.reasons.forEach(function(r) {
-        const on = activeReason && r.id === activeReason.id;
-        html += '<button type="button" class="status-reason-pill' + (on ? " is-active" : "") + '" data-reason-id="' + r.id + '">' + r.label + '</button>';
-      });
-      html += '</div>';
-    }
 
     if (def.orderId) {
       html += '<div class="status-meta">' +
@@ -1406,20 +1392,6 @@
     html += '<p class="status-feedback" id="statusFeedback"></p>';
 
     statusCardEl.innerHTML = html;
-
-    statusCardEl.querySelectorAll("[data-sub-key]").forEach(function(btn) {
-      btn.addEventListener("click", function() {
-        currentSubMap[currentPrimary] = btn.getAttribute("data-sub-key");
-        renderStatusCard();
-      });
-    });
-
-    statusCardEl.querySelectorAll("[data-reason-id]").forEach(function(btn) {
-      btn.addEventListener("click", function() {
-        currentReasonMap[defId] = btn.getAttribute("data-reason-id");
-        renderStatusCard();
-      });
-    });
 
     const copyOrderBtn = statusCardEl.querySelector("[data-copy-order]");
     if (copyOrderBtn) {
@@ -1500,6 +1472,50 @@
     statePillEl.setAttribute("aria-expanded", next ? "true" : "false");
   }
 
+  function activeSubFor(pDef) {
+    const subs = pDef.substates || [];
+    const key = currentSubMap[pDef.id] || (subs[0] && subs[0].key);
+    return subs.find(function(s) { return s.key === key; }) || subs[0] || null;
+  }
+
+  function renderDrawerSubs() {
+    if (!stateGroupsEl) return;
+    const box = stateGroupsEl.querySelector(".state-subs");
+    if (!box) return;
+    const pDef = getPrimaryDef(currentPrimary);
+    const subs = pDef.substates || [];
+    const activeSub = activeSubFor(pDef);
+    let html = "";
+    if (subs.length > 1) {
+      html += '<p class="state-subs-k">' + pDef.label + ' · 子状态</p><div class="state-subs-row">';
+      subs.forEach(function(s) {
+        const on = activeSub && s.key === activeSub.key;
+        html += '<button type="button" class="state-sub' + (on ? " is-active" : "") + '" data-drawer-sub="' + s.key + '">' + s.label + '</button>';
+      });
+      html += '</div>';
+    }
+    const defId = activeSub ? activeSub.defId : null;
+    const def = defId ? STATUS_DEFS[defId] : null;
+    if (def && def.reasons && def.reasons.length && defId !== "not-started") {
+      const rid = currentReasonMap[defId] || def.reasons[0].id;
+      html += '<p class="state-subs-k">' + (activeSub ? activeSub.label : "") + ' · 原因</p><div class="state-subs-row">';
+      def.reasons.forEach(function(r) {
+        html += '<button type="button" class="state-sub' + (r.id === rid ? " is-active" : "") + '" data-drawer-reason="' + r.id + '" data-drawer-def="' + defId + '">' + r.label + '</button>';
+      });
+      html += '</div>';
+    }
+    box.innerHTML = html;
+    box.hidden = !html;
+    stateGroupsEl.querySelectorAll(".state-opt").forEach(function(btn) {
+      btn.classList.toggle("is-active", btn.getAttribute("data-state-id") === currentPrimary);
+    });
+    if (statePillLabelEl && currentPrimary !== "intro") {
+      let lab = pDef.pillLabel;
+      if (activeSub && subs.length > 1) lab += " · " + activeSub.label;
+      statePillLabelEl.textContent = lab;
+    }
+  }
+
   function buildStateSwitcher() {
     if (!stateGroupsEl) return;
     stateGroupsEl.innerHTML = '<div class="state-list-7">' +
@@ -1509,17 +1525,33 @@
           '<span class="state-opt-name">' + st.label + '</span>' +
         '</button>';
       }).join("") +
-      '</div>';
+      '</div><div class="state-subs" hidden></div>';
 
     stateGroupsEl.addEventListener("click", function(e) {
+      const sub = e.target.closest("[data-drawer-sub]");
+      if (sub) {
+        currentSubMap[currentPrimary] = sub.getAttribute("data-drawer-sub");
+        renderStatusCard();
+        renderDrawerSubs();
+        return;
+      }
+      const rs = e.target.closest("[data-drawer-reason]");
+      if (rs) {
+        currentReasonMap[rs.getAttribute("data-drawer-def")] = rs.getAttribute("data-drawer-reason");
+        renderStatusCard();
+        renderDrawerSubs();
+        return;
+      }
       const btn = e.target.closest(".state-opt");
       if (!btn) return;
       const id = btn.getAttribute("data-state-id");
+      const pDef = getPrimaryDef(id);
       setState(id, { updateUrl: true });
-      toggleSwitcher(false);
+      renderDrawerSubs();
+      if (!pDef.substates || pDef.substates.length <= 1) toggleSwitcher(false);
     });
 
-    statePillEl && statePillEl.addEventListener("click", function() { toggleSwitcher(); });
+    statePillEl && statePillEl.addEventListener("click", function() { renderDrawerSubs(); toggleSwitcher(); });
     stateDrawerCloseEl && stateDrawerCloseEl.addEventListener("click", function() { toggleSwitcher(false); });
     toggleLowStockEl && toggleLowStockEl.addEventListener("change", function() {
       lowStockOn = !!toggleLowStockEl.checked;
@@ -1533,8 +1565,10 @@
     if (heroCheckOrder) {
       heroCheckOrder.addEventListener("click", function() {
         setState("deposit", { updateUrl: true });
+        renderDrawerSubs();
       });
     }
+    renderDrawerSubs();
   }
 
   /* ---- HUD / reveals ---- */
@@ -1556,35 +1590,20 @@
       if (on) {
         sec.querySelectorAll(".reveal").forEach(function(el) {
           el.classList.add("is-shown");
-          if (typeof gsap !== "undefined") gsap.set(el, { autoAlpha: 1, y: 0 });
         });
       }
     });
   }
 
   function setupReveals() {
-    if (gsapOk && !reduceMotion) {
-      gsap.utils.toArray(".reveal").forEach(function(el) {
-        gsap.fromTo(el,
-          { autoAlpha: 0, y: 36 },
-          {
-            autoAlpha: 1, y: 0, duration: 1.05, ease: "power3.out",
-            scrollTrigger: { trigger: el, start: "top 82%", toggleActions: "play none none reverse" }
-          }
-        );
-      });
-      gsap.utils.toArray(".price, .finale-price, .ladder .num").forEach(function(el) {
-        gsap.fromTo(el,
-          { autoAlpha: 0, y: 48, scale: 0.92 },
-          {
-            autoAlpha: 1, y: 0, scale: 1, duration: 1.15, ease: "power4.out",
-            scrollTrigger: { trigger: el, start: "top 88%", toggleActions: "play none none reverse" }
-          }
-        );
-      });
-    } else {
-      document.querySelectorAll(".reveal").forEach(function(el) { el.classList.add("is-shown"); });
-    }
+    /* v78: no scroll-driven opacity fades. Every screen's copy is painted at full
+       opacity as soon as it scrolls into view, so mid-scroll text is never gray. */
+    document.querySelectorAll(".reveal, .price, .finale-price, .ladder .num").forEach(function(el) {
+      el.classList.add("is-shown");
+      el.style.removeProperty("opacity");
+      el.style.removeProperty("visibility");
+      el.style.removeProperty("transform");
+    });
   }
 
   /* ---- Animated WebP clip switcher ---- */
@@ -1676,7 +1695,6 @@
     if (sec) {
       sec.querySelectorAll(".reveal").forEach(function(el) {
         el.classList.add("is-shown");
-        if (typeof gsap !== "undefined") gsap.set(el, { autoAlpha: 1, y: 0 });
       });
     }
     renderPet();
@@ -1758,9 +1776,15 @@
   try {
     const qs = new URLSearchParams(window.location.search);
     const initState = qs.get("state");
+    const initReason = qs.get("reason");
+    const initLow = qs.get("lowStock") === "1" ? true : undefined;
     if (initState) {
-      setState(initState, { instant: true, scrollTop: false });
-    } else {
+      setState(initState, { reason: initReason || undefined, lowStock: initLow, instant: true, scrollTop: false });
+    } else if (initLow) {
+      lowStockOn = true;
+      if (toggleLowStockEl) toggleLowStockEl.checked = true;
+    }
+    if (!initState) {
       syncRailForState();
     }
   } catch (e) {
