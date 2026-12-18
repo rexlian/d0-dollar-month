@@ -246,12 +246,12 @@
       if (t.nav[idx]) el.textContent = t.nav[idx];
     });
 
-    // Hero display lines (supports 2-line Chinese / 3-line English Saffron stagger)
+    // Hero display lines with two-tone $1 focal anchor
     const heroDisplay = document.getElementById("heroDisplay");
     if (heroDisplay && Array.isArray(t.heroLines)) {
       heroDisplay.setAttribute("aria-label", t.heroAria);
       heroDisplay.innerHTML = t.heroLines
-        .map((line) => `<span class="hd-line${line.indent ? " hd-line-indent" : ""}">${line.text}</span>`)
+        .map((line) => `<span class="hd-line${line.indent ? " hd-line-indent" : ""}">${line.html || line.text}</span>`)
         .join("");
     }
     const heroLead = document.getElementById("heroLead");
@@ -261,7 +261,7 @@
     const ctaDisplay = document.getElementById("ctaDisplay");
     if (ctaDisplay && Array.isArray(t.ctaLines)) {
       ctaDisplay.innerHTML = t.ctaLines
-        .map((line) => `<span class="hd-line${line.indent ? " hd-line-indent" : ""}">${line.text}</span>`)
+        .map((line) => `<span class="hd-line${line.indent ? " hd-line-indent" : ""}">${line.html || line.text}</span>`)
         .join("");
     }
 
@@ -271,7 +271,10 @@
       const de = document.querySelector(`[data-step-desc="${i}"]`);
       const ac = document.querySelector(`[data-step-action="${i}"]`);
       if (ti) ti.textContent = st.title;
-      if (de) de.textContent = st.desc;
+      if (de) {
+        if (st.descHtml) de.innerHTML = st.descHtml;
+        else de.textContent = st.desc || "";
+      }
       if (ac) ac.textContent = st.action;
     });
 
@@ -288,8 +291,16 @@
       const kEl = document.querySelector(`[data-rule-k="${i}"]`);
       const vEl = document.querySelector(`[data-rule-v="${i}"]`);
       if (kEl) kEl.textContent = r.k;
-      if (vEl) vEl.textContent = r.v;
+      if (vEl) {
+        if (r.vHtml) vEl.innerHTML = r.vHtml;
+        else vEl.textContent = r.v || "";
+      }
     });
+
+    // Refresh Pet micro-captions, companion reply & sound toggle label
+    updateHowPet(activeHowStep);
+    updateTryPet(activeTryPrompt);
+    syncSoundUi();
 
     // Aria labels on modal close & wallet copy
     document.getElementById("closeJoinModal")?.setAttribute("aria-label", t.close);
@@ -345,35 +356,110 @@
     }
   });
 
-  /* ---- 3-Step Interactive Join Modal ("立即参加") ---- */
+  /* ---- Curated D0 Pet Interactions (01 How + 02 Try) ---- */
+  let activeHowStep = 0;
+  let activeTryPrompt = -1;
+
+  const howPetImg = document.getElementById("howPetImg");
+  const howPetTag = document.getElementById("howPetTag");
+  const howPetText = document.getElementById("howPetText");
+  const stepRows = Array.from(document.querySelectorAll(".step-row"));
+
+  function updateHowPet(idx) {
+    activeHowStep = Math.max(0, Math.min(2, idx));
+    stepRows.forEach((r, i) => r.classList.toggle("is-active", i === activeHowStep));
+    const cap = T().howPetCaptions?.[activeHowStep];
+    if (!cap) return;
+    if (howPetTag) howPetTag.textContent = cap.tag;
+    if (howPetText) howPetText.textContent = cap.text;
+    if (howPetImg && howPetImg.getAttribute("src") !== cap.img) {
+      howPetImg.setAttribute("src", cap.img);
+    }
+  }
+
+  stepRows.forEach((row) => {
+    const idx = Number(row.getAttribute("data-step-idx") || 0);
+    row.addEventListener("mouseenter", () => updateHowPet(idx));
+    row.addEventListener("focusin", () => updateHowPet(idx));
+  });
+
+  const tryPetImg = document.getElementById("tryPetImg");
+  const tryPetReply = document.getElementById("tryPetReply");
+  const tryPetCompanion = document.getElementById("tryPetCompanion");
+
+  function updateTryPet(idx) {
+    activeTryPrompt = idx;
+    const t = T();
+    if (idx < 0 || !t.tryPetReplies?.[idx]) {
+      if (tryPetReply) tryPetReply.textContent = t.tryPetDefault || "";
+      if (tryPetImg && tryPetImg.getAttribute("src") !== "./assets/pet-responding.webp") {
+        tryPetImg.setAttribute("src", "./assets/pet-responding.webp");
+      }
+      return;
+    }
+    const rep = t.tryPetReplies[idx];
+    if (tryPetReply) tryPetReply.textContent = rep.text;
+    if (tryPetImg && tryPetImg.getAttribute("src") !== rep.img) {
+      tryPetImg.setAttribute("src", rep.img);
+    }
+    if (tryPetCompanion) {
+      tryPetCompanion.classList.remove("is-reacting");
+      void tryPetCompanion.offsetWidth;
+      tryPetCompanion.classList.add("is-reacting");
+    }
+  }
+
+  /* ---- 4-Step Interactive Join Modal ("立即参加"): Connect Wallet -> Deposit -> Pay $1 -> Success ---- */
   const joinModal = document.getElementById("joinModal");
   const joinHead = document.getElementById("joinHead");
+  const joinHeadPet = document.getElementById("joinHeadPet");
+  const joinStepKicker = document.getElementById("joinStepKicker");
   const joinStepLabel = document.getElementById("joinStepLabel");
   const joinPane1 = document.getElementById("joinPane1");
   const joinPane2 = document.getElementById("joinPane2");
   const joinPane3 = document.getElementById("joinPane3");
-  const joinStep1Btn = document.getElementById("joinStep1Btn");
+  const joinPane4 = document.getElementById("joinPane4");
   const joinStep2Btn = document.getElementById("joinStep2Btn");
+  const joinStep3Btn = document.getElementById("joinStep3Btn");
   const joinDoneBtn = document.getElementById("joinDoneBtn");
   const closeJoinModalBtn = document.getElementById("closeJoinModal");
   const copyWalletBtn = document.getElementById("copyWalletBtn");
+  const switchWalletBtn = document.getElementById("switchWalletBtn");
+  const connectedWalletName = document.getElementById("connectedWalletName");
+  const walletOptions = Array.from(document.querySelectorAll(".wallet-option"));
 
   let currentJoinStep = 1;
   let joinBusy = false;
+  let selectedWallet = "Donut Wallet";
 
   function updateJoinStepLabel() {
-    if (!joinStepLabel) return;
     const t = T();
-    if (currentJoinStep === 1) joinStepLabel.textContent = t.joinStep1Title;
-    else if (currentJoinStep === 2) joinStepLabel.textContent = t.joinStep2Title;
+    const kickers = t.joinStepKickers || ["STEP 1 / 3", "STEP 2 / 3", "STEP 3 / 3"];
+    if (joinStepKicker && currentJoinStep >= 1 && currentJoinStep <= 3) {
+      joinStepKicker.textContent = kickers[currentJoinStep - 1];
+    }
+    if (joinStepLabel) {
+      if (currentJoinStep === 1) joinStepLabel.textContent = t.joinStep1Title;
+      else if (currentJoinStep === 2) joinStepLabel.textContent = t.joinStep2Title;
+      else if (currentJoinStep === 3) joinStepLabel.textContent = t.joinStep3Title;
+    }
+    if (joinHeadPet) {
+      const petSrc = currentJoinStep === 1
+        ? "./assets/pet-intro.webp"
+        : currentJoinStep === 2
+        ? "./assets/pet-s0.webp"
+        : "./assets/pet-responding.webp";
+      if (joinHeadPet.getAttribute("src") !== petSrc) joinHeadPet.setAttribute("src", petSrc);
+    }
   }
 
   function setJoinStep(step) {
     currentJoinStep = step;
     joinBusy = false;
-    [joinStep1Btn, joinStep2Btn].forEach((b) => b && b.classList.remove("is-loading"));
+    [joinStep2Btn, joinStep3Btn].forEach((b) => b && b.classList.remove("is-loading"));
+    walletOptions.forEach((opt) => opt.classList.remove("is-loading"));
 
-    const panes = [joinPane1, joinPane2, joinPane3];
+    const panes = [joinPane1, joinPane2, joinPane3, joinPane4];
     panes.forEach((pane, i) => {
       if (!pane) return;
       const active = i + 1 === step;
@@ -382,7 +468,10 @@
     });
 
     if (joinHead) {
-      joinHead.classList.toggle("is-hidden-title", step === 3);
+      joinHead.classList.toggle("is-hidden-title", step === 4);
+    }
+    if (connectedWalletName) {
+      connectedWalletName.textContent = selectedWallet;
     }
     updateJoinStepLabel();
   }
@@ -414,6 +503,25 @@
     if (e.target === joinModal) closeJoinModal();
   });
 
+  // Step 1: Connect Wallet selection
+  walletOptions.forEach((opt) => {
+    opt.addEventListener("click", () => {
+      if (joinBusy) return;
+      joinBusy = true;
+      selectedWallet = opt.getAttribute("data-wallet") || "Donut Wallet";
+      opt.classList.add("is-loading");
+      setTimeout(() => {
+        showToast(T().toastConnectedWallet || "Wallet connected");
+        setJoinStep(2);
+      }, 420);
+    });
+  });
+
+  switchWalletBtn?.addEventListener("click", () => {
+    if (joinBusy) return;
+    setJoinStep(1);
+  });
+
   copyWalletBtn?.addEventListener("click", () => {
     const addr = "0x1234567890abcdef1234567890abcdef12345678";
     if (navigator.clipboard?.writeText) {
@@ -424,31 +532,37 @@
     setTimeout(() => copyWalletBtn.classList.remove("is-copied"), 1200);
   });
 
-  joinStep1Btn?.addEventListener("click", () => {
-    if (joinBusy) return;
-    joinBusy = true;
-    joinStep1Btn.classList.add("is-loading");
-    setTimeout(() => {
-      setJoinStep(2);
-    }, 520);
-  });
-
+  // Step 2: Deposit confirmed -> Step 3 Pay $1
   joinStep2Btn?.addEventListener("click", () => {
     if (joinBusy) return;
     joinBusy = true;
     joinStep2Btn.classList.add("is-loading");
     setTimeout(() => {
       setJoinStep(3);
-    }, 620);
+    }, 500);
   });
 
-  /* ---- Prompt Copy (02 TRY) ---- */
+  // Step 3: Pay $1 confirmed -> Step 4 Celebration
+  joinStep3Btn?.addEventListener("click", () => {
+    if (joinBusy) return;
+    joinBusy = true;
+    joinStep3Btn.classList.add("is-loading");
+    setTimeout(() => {
+      setJoinStep(4);
+    }, 580);
+  });
+
+  /* ---- Prompt Copy & Pet Reaction (02 TRY) ---- */
   document.querySelectorAll(".prompt-row").forEach((row) => {
+    const idx = Number(row.getAttribute("data-prompt-idx") || 0);
+    row.addEventListener("mouseenter", () => updateTryPet(idx));
+    row.addEventListener("focusin", () => updateTryPet(idx));
     row.addEventListener("click", () => {
       const text = row.getAttribute("data-copy") || "";
       if (navigator.clipboard?.writeText) {
         navigator.clipboard.writeText(text).catch(() => {});
       }
+      updateTryPet(idx);
       row.classList.add("is-copied");
       showToast(T().toastCopiedPrompt);
       setTimeout(() => row.classList.remove("is-copied"), 1200);
@@ -695,7 +809,7 @@
         const act = btn.dataset.stAction;
         const fb = btn.dataset.stFb;
         if (act === "open-join") openJoinModal(1);
-        else if (act === "open-join-pay") openJoinModal(2);
+        else if (act === "open-join-pay") openJoinModal(3);
         else if (act === "open-rules") openRulesModal();
         else if (act === "goto:ready-to-pay") { currentSubMap.pay = "ready-to-pay"; applyState("pay"); }
         else if (act === "goto:activating") { currentSubMap.confirming = "activating"; applyState("confirming"); }
@@ -759,6 +873,27 @@
     if (cd30Sec > 0) cd30Sec--;
     if (currentState !== "intro") renderStatusCard();
   }, 1000);
+
+  /* ---- Topbar Background Music Toggle (Web Audio API) ---- */
+  const soundToggle = document.getElementById("soundToggle");
+  const soundLabel = document.getElementById("soundLabel");
+
+  function syncSoundUi() {
+    if (!soundToggle || !soundLabel) return;
+    const playing = !!(window.__v86Audio && window.__v86Audio.isPlaying());
+    const t = T();
+    soundToggle.classList.toggle("is-playing", playing);
+    soundToggle.setAttribute("aria-pressed", playing ? "true" : "false");
+    soundToggle.setAttribute("aria-label", t.soundAria || "Toggle sound");
+    soundLabel.textContent = playing ? (t.soundOn || "Sound on") : (t.soundOff || "Sound off");
+  }
+
+  soundToggle?.addEventListener("click", () => {
+    if (window.__v86Audio) {
+      window.__v86Audio.toggle();
+    }
+    syncSoundUi();
+  });
 
   // Initialize locale & scroll state
   applyLocale(currentLocale, false);
