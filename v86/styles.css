@@ -2521,55 +2521,181 @@ h1, h2, h3,
 .pass-card {
   --tilt-x: 0deg;
   --tilt-y: 0deg;
+  --mx: 62%;
+  --my: 38%;
+  --foil-ang: 126deg;
   position: relative;
   width: 100%;
   aspect-ratio: 1.60 / 1;
   border-radius: 22px;
-  overflow: hidden;
-  transform: rotate(-4.5deg) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  perspective: 1400px;
+  transform: rotate(-4deg) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
   transform-style: preserve-3d;
-  /* Deep obsidian-amethyst luxury glass: controlled translucency so silk glows around/along rim, never muddies the face */
-  background:
-    radial-gradient(ellipse 92% 78% at 14% 12%, rgba(92, 62, 178, 0.30) 0%, rgba(28, 16, 62, 0.0) 58%),
-    radial-gradient(ellipse 84% 76% at 88% 88%, rgba(164, 88, 255, 0.24) 0%, rgba(236, 134, 198, 0.08) 42%, transparent 72%),
-    linear-gradient(138deg, rgba(16, 10, 34, 0.88) 0%, rgba(24, 14, 52, 0.84) 44%, rgba(34, 18, 68, 0.82) 76%, rgba(22, 12, 46, 0.88) 100%);
-  -webkit-backdrop-filter: blur(28px) saturate(1.18);
-  backdrop-filter: blur(28px) saturate(1.18);
-  border: 1px solid rgba(226, 206, 255, 0.24);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.48),
-    inset 1px 0 0 rgba(228, 208, 255, 0.22),
-    inset 0 -1px 0 rgba(255, 205, 155, 0.20),
-    inset -1px 0 0 rgba(200, 160, 255, 0.16),
-    0 38px 82px -18px rgba(4, 1, 14, 0.88),
-    0 12px 34px -10px rgba(126, 64, 240, 0.28),
-    0 0 0 0.5px rgba(235, 214, 255, 0.24);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   color: #fff;
+}
+.pass-card:focus-visible {
+  box-shadow: 0 0 0 2px rgba(255, 214, 168, 0.7), 0 0 0 6px rgba(164, 110, 255, 0.25);
+}
+.pass-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  transform-style: preserve-3d;
+  transition: transform 0.82s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pass-card.is-flipped .pass-card-inner {
+  transform: rotateY(180deg);
+}
+.pass-face {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  /* Matte Obsidian-Titanium physical body (NOT a generic flat purple rectangle) */
+  background:
+    radial-gradient(ellipse 80% 72% at 14% 12%, rgba(92, 68, 148, 0.20) 0%, transparent 58%),
+    radial-gradient(ellipse 68% 66% at 88% 88%, rgba(255, 178, 120, 0.10) 0%, rgba(188, 86, 224, 0.08) 40%, transparent 72%),
+    linear-gradient(142deg, #100d18 0%, #151021 42%, #110d1b 74%, #0b0812 100%);
+  border: 1px solid rgba(232, 218, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 1px 0 0 rgba(235, 220, 255, 0.18),
+    inset 0 -1px 0 rgba(255, 206, 152, 0.22),
+    inset -1px 0 0 rgba(190, 154, 255, 0.14),
+    0 40px 84px -18px rgba(3, 1, 10, 0.92),
+    0 14px 36px -10px rgba(128, 66, 240, 0.26);
   isolation: isolate;
+}
+.pass-back {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+}
+/* Micro-etched brushed titanium + subtle diagonal guilloché hairlines */
+.pass-guilloche {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.32;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 1px, transparent 1px, transparent 3px),
+    repeating-linear-gradient(-32deg, rgba(214, 188, 255, 0.03) 0px, rgba(214, 188, 255, 0.03) 1px, transparent 1px, transparent 11px);
+}
+/* Dynamic pointer-reactive iridescent purple-pink-gold holographic foil */
+.pass-foil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(circle 220px at var(--mx) var(--my), rgba(255, 224, 186, 0.14) 0%, rgba(232, 118, 214, 0.10) 32%, rgba(138, 86, 255, 0.07) 58%, transparent 78%),
+    linear-gradient(var(--foil-ang), transparent 24%, rgba(176, 120, 255, 0.09) 40%, rgba(255, 138, 206, 0.11) 48%, rgba(255, 208, 148, 0.12) 55%, transparent 72%);
+  mix-blend-mode: screen;
+  opacity: 0.88;
 }
 .pass-sheen {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(122deg, rgba(255, 255, 255, 0.15) 0%, rgba(232, 216, 255, 0.04) 22%, transparent 44%),
-    linear-gradient(112deg, transparent 36%, rgba(255, 255, 255, 0.065) 47%, rgba(255, 242, 255, 0.015) 53%, transparent 62%),
-    radial-gradient(ellipse 68% 64% at 80% 48%, rgba(164, 112, 255, 0.20), transparent 72%),
-    radial-gradient(ellipse 46% 36% at 92% 96%, rgba(255, 194, 138, 0.14), transparent 68%);
+    linear-gradient(122deg, rgba(255, 255, 255, 0.11) 0%, rgba(232, 216, 255, 0.02) 22%, transparent 42%);
   z-index: 1;
+}
+/* Precision corner registration crosshairs */
+.pass-reg {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0.36;
+}
+.pass-reg-tl {
+  top: 13px;
+  left: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.7);
+  border-left: 1px solid rgba(255, 255, 255, 0.7);
+}
+.pass-reg-br {
+  bottom: 13px;
+  right: 14px;
+  border-bottom: 1px solid rgba(255, 214, 166, 0.75);
+  border-right: 1px solid rgba(255, 214, 166, 0.75);
+}
+.pass-meta-top {
+  position: absolute;
+  top: 11%;
+  left: 8.5%;
+  right: 8%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.pass-serial,
+.pass-edition {
+  font-family: var(--font-body);
+  font-size: clamp(8px, 0.65vw, 9.5px);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: rgba(218, 208, 242, 0.46);
+  text-transform: uppercase;
+}
+.pass-edition {
+  color: rgba(255, 216, 174, 0.56);
+}
+/* Recessed Dark Sapphire Aperture Window housing the Kinetic 3D Metallic Gyroscope */
+.pass-aperture {
+  position: absolute;
+  right: 5.5%;
+  top: 50%;
+  transform: translateY(-48%);
+  width: 47%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  z-index: 2;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 38% 32%, rgba(36, 22, 68, 0.78) 0%, rgba(12, 7, 26, 0.94) 58%, rgba(5, 2, 12, 0.98) 100%);
+  box-shadow:
+    inset 0 8px 22px rgba(0, 0, 0, 0.90),
+    inset 0 -2px 10px rgba(178, 124, 255, 0.16),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.18),
+    0 0 28px -6px rgba(154, 92, 255, 0.28);
+  pointer-events: none;
+}
+.pass-aperture-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: conic-gradient(from 30deg, rgba(255, 255, 255, 0.45) 0deg, rgba(190, 146, 255, 0.18) 80deg, rgba(255, 212, 162, 0.42) 170deg, rgba(130, 88, 220, 0.10) 260deg, rgba(255, 255, 255, 0.45) 360deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
+  opacity: 0.75;
 }
 .pass-torus {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 2;
+  z-index: 1;
   pointer-events: none;
 }
 .pass-brand {
   position: absolute;
   left: 8.5%;
-  top: 13.5%;
+  top: 23.5%;
   z-index: 3;
   display: flex;
   flex-direction: column;
@@ -2578,21 +2704,21 @@ h1, h2, h3,
 .pass-d0 {
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: clamp(26px, 2.45vw, 35px);
-  line-height: 0.98;
+  font-size: clamp(26px, 2.4vw, 34px);
+  line-height: 0.96;
   letter-spacing: -0.025em;
-  background: linear-gradient(180deg, #ffffff 10%, #e7dcff 100%);
+  background: linear-gradient(180deg, #ffffff 10%, #e4d8ff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 2px 10px rgba(10, 4, 24, 0.45));
+  filter: drop-shadow(0 2px 10px rgba(4, 2, 12, 0.65));
 }
 .pass-member {
   font-family: var(--font-body);
-  font-size: clamp(9px, 0.74vw, 10.5px);
+  font-size: clamp(8.5px, 0.72vw, 10px);
   font-weight: 500;
   letter-spacing: 0.26em;
-  color: rgba(232, 222, 255, 0.76);
+  color: rgba(232, 222, 255, 0.72);
   padding-left: 1px;
 }
 .pass-days {
@@ -2602,48 +2728,176 @@ h1, h2, h3,
   z-index: 3;
   display: flex;
   align-items: flex-end;
-  gap: 9px;
+  gap: 8px;
 }
 .pass-30 {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(64px, 6.4vw, 94px);
+  font-size: clamp(60px, 6.0vw, 88px);
   line-height: 0.80;
   letter-spacing: -0.035em;
-  background: linear-gradient(180deg, #ffffff 16%, #f0e6ff 72%, #d8c2ff 100%);
+  background: linear-gradient(180deg, #ffffff 14%, #f4ebff 68%, #ffdcb8 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 4px 22px rgba(168, 120, 255, 0.28));
+  filter: drop-shadow(0 4px 18px rgba(168, 120, 255, 0.24));
 }
 .pass-days-label {
   font-family: var(--font-body);
-  font-size: clamp(10px, 0.80vw, 11.5px);
+  font-size: clamp(9.5px, 0.78vw, 11px);
   font-weight: 500;
   letter-spacing: 0.24em;
-  color: rgba(238, 228, 255, 0.82);
-  padding-bottom: 0.32em;
+  color: rgba(238, 228, 255, 0.78);
+  padding-bottom: 0.30em;
+}
+.pass-flip-hint {
+  position: absolute;
+  right: 6.5%;
+  bottom: 7.5%;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: rgba(232, 222, 255, 0.56);
+  transition: color 0.22s ease;
+}
+.pass-card:hover .pass-flip-hint {
+  color: rgba(255, 226, 188, 0.92);
+}
+/* ---- BACK FACE: Luxury Black-Card Spec Sheet ---- */
+.pass-magstripe {
+  position: relative;
+  z-index: 2;
+  margin-top: 7.5%;
+  height: 15.5%;
+  width: 100%;
+  background:
+    linear-gradient(108deg, #1b1130 0%, #4d268a 18%, #b342b8 38%, #f29a6a 56%, #6e3bc4 78%, #1d1332 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.65),
+    0 2px 12px rgba(0, 0, 0, 0.45);
+  opacity: 0.92;
+}
+.pass-back-body {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 5.5% 8% 6.5%;
+}
+.pass-back-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 3%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+.pass-back-title {
+  font-family: var(--font-body);
+  font-size: clamp(10px, 0.85vw, 12px);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.92);
+}
+.pass-back-badge {
+  font-family: var(--font-body);
+  font-size: clamp(9px, 0.72vw, 10.5px);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 206, 152, 0.14);
+  border: 1px solid rgba(255, 206, 152, 0.34);
+  color: #ffd8b0;
+}
+.pass-specs {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 5px;
+}
+.pass-spec-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-body);
+  font-size: clamp(10.5px, 0.86vw, 12px);
+  line-height: 1.35;
+}
+.pass-spec-row dt {
+  color: rgba(214, 202, 240, 0.56);
+  font-weight: 500;
+  letter-spacing: 0.10em;
+  flex-shrink: 0;
+}
+.pass-spec-row dd {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 500;
+  text-align: right;
+}
+.pass-back-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 3%;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.pass-barcode {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 14px;
+  opacity: 0.42;
+}
+.pass-barcode i {
+  display: block;
+  height: 100%;
+  width: 1.5px;
+  background: #e6dcff;
+}
+.pass-barcode i:nth-child(3n) { width: 3px; }
+.pass-barcode i:nth-child(4n) { width: 1px; opacity: 0.6; }
+.pass-barcode i:nth-child(5n) { width: 2.5px; }
+.pass-back-serial {
+  font-family: var(--font-body);
+  font-size: 9.5px;
+  letter-spacing: 0.20em;
+  color: rgba(218, 208, 242, 0.44);
+  margin-right: auto;
+}
+.pass-flip-hint-back {
+  position: static;
 }
 .pass-edge {
   position: absolute;
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  z-index: 4;
+  z-index: 5;
   background: linear-gradient(
-    148deg,
-    rgba(255, 255, 255, 0.88) 0%,
-    rgba(222, 200, 255, 0.42) 18%,
-    rgba(180, 146, 255, 0.08) 44%,
-    rgba(205, 168, 255, 0.10) 68%,
-    rgba(255, 214, 162, 0.72) 100%
+    144deg,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(218, 196, 255, 0.36) 18%,
+    rgba(164, 134, 240, 0.08) 45%,
+    rgba(198, 158, 255, 0.12) 70%,
+    rgba(255, 212, 160, 0.78) 100%
   );
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
   padding: 1.25px;
-  opacity: 0.92;
+  opacity: 0.94;
 }
 .pass-glow {
   position: absolute;

@@ -222,7 +222,7 @@
     "  vNormal = N;",
     "  vWorldPos = wp;",
     "  vSweep = smoothstep(0.18, 0.94, aGrid.x);",
-    "  float camY = 0.86 + uMouse.y * 0.14 - uScroll * 0.025;",
+    "  float camY = 0.86 + uMouse.y * 0.14 - uScroll * 0.032 + sin(uScroll * 1.15) * 0.05;",
     "  float camX = uMouse.x * 0.30;",
     "  float camZ = 4.65;",
     "  vec3 rel = wp - vec3(camX, camY, camZ);",
@@ -411,7 +411,7 @@
     "  float mDrop = mix(2.38, 1.82, hMob);",
     "  float secDrop = (1.0 - heroW) * mix(0.42, 0.15, uIsMobile);",
     "  vec3 wp = vec3(xSw, h * mix(0.78, 0.55, heroW) + hDesk * (leftDrop + yLift) + hMob * mobRamp - mix(0.18, mDrop, uIsMobile) - secDrop + yOffset + 0.08, z);",
-    "  float camY = 0.86 + uMouse.y * 0.14 - uScroll * 0.025;",
+    "  float camY = 0.86 + uMouse.y * 0.14 - uScroll * 0.032 + sin(uScroll * 1.15) * 0.05;",
     "  float camX = uMouse.x * 0.30;",
     "  float camZ = 4.65;",
     "  vec3 rel = wp - vec3(camX, camY, camZ);",
@@ -607,7 +607,7 @@
     "  pos.y += sin(uTime * 0.85 + aMeta.z * 6.2831) * 0.022;",
     "  vec3 worldPos = pos + centerOffset;",
     "  worldPos.y -= (1.0 - smoothstep(0.18, 0.95, uIntro)) * 0.32 * isHero;",
-    "  float camY = 0.86 + uMouse.y * 0.14 - uScroll * 0.025;",
+    "  float camY = 0.86 + uMouse.y * 0.14 - uScroll * 0.032 + sin(uScroll * 1.15) * 0.05;",
     "  float camX = uMouse.x * 0.30;",
     "  float camZ = 4.65;",
     "  vec3 rel = worldPos - vec3(camX, camY, camZ);",
@@ -1231,23 +1231,8 @@
         gl.enable(gl.BLEND);
       }
 
-      // PASS 3: 28,000 True-Bokeh 3D Floating Sculptures
-      gl.useProgram(particleProg);
-      gl.uniform1f(pLoc.uTime, state.time);
-      gl.uniform1f(pLoc.uScroll, state.currentScroll);
-      gl.uniform2f(pLoc.uMouse, state.mouseX, state.mouseY);
-      gl.uniform1f(pLoc.uAspect, aspect);
-      gl.uniform1f(pLoc.uDpr, state.dpr);
-      gl.uniform1f(pLoc.uIsMobile, isMobile);
-      gl.uniform1f(pLoc.uIntro, state.intro);
-      bindAttr(particleGeo.pos0, pLoc.aPos0, 3);
-      bindAttr(particleGeo.pos1, pLoc.aPos1, 3);
-      bindAttr(particleGeo.pos2, pLoc.aPos2, 3);
-      bindAttr(particleGeo.pos3, pLoc.aPos3, 3);
-      bindAttr(particleGeo.pos4, pLoc.aPos4, 3);
-      bindAttr(particleGeo.pos5, pLoc.aPos5, 3);
-      bindAttr(particleGeo.meta, pLoc.aMeta, 4);
-      gl.drawArrays(gl.POINTS, 0, particleGeo.count);
+      // v86v: PASS 3 (01-05 floating dot-cloud sculptures) intentionally disabled —
+      // 01-05 chapters stay ultra-clean with pure 6-layer 紫粉金 volumetric silk + laminar stardust.
 
       requestAnimationFrame(frame);
     }
