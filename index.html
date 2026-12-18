@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>1 美元用 D0 一个月</title>
 <meta name="description" content="新用户限时专享：外部单笔转入 ≥5U（不会扣除，可随时转出），1 美元会员费另付，付款确认后开通 D0 一个月。" />
-<link rel="preload" as="font" type="font/ttf" href="./assets/TimelessTextVF.ttf?v=75" crossorigin />
-<link rel="preload" as="font" type="font/woff2" href="./assets/Geist-Variable.woff2?v=75" crossorigin />
-<link rel="preload" as="image" href="assets/intro-poster.jpg?v=75" />
-<link rel="icon" href="./assets/d0-logomark-white.svg?v=75" type="image/svg+xml" />
-<link rel="stylesheet" href="./styles.css?v=75" />
+<link rel="preload" as="font" type="font/ttf" href="./assets/TimelessTextVF.ttf?v=76" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="./assets/Geist-Variable.woff2?v=76" crossorigin />
+<link rel="preload" as="image" href="assets/intro-poster.jpg?v=76" />
+<link rel="icon" href="./assets/d0-logomark-white.svg?v=76" type="image/svg+xml" />
+<link rel="stylesheet" href="./styles.css?v=76" />
 </head>
 <body class="is-hero is-intro is-intro-active">
 
-  <!-- v70 opening: 3.0s refined 3D intro -->
+  <!-- v76 opening: dot-free deep cosmic mist + assistant Donut intro -->
   <div class="intro-stage" id="introStage" aria-hidden="true">
-    <video id="introVideo" class="intro-video" muted playsinline webkit-playsinline autoplay preload="auto" poster="assets/intro-poster.jpg?v=75"><source src="assets/intro-3d.mp4?v=75" type="video/mp4"></video>
+    <video id="introVideo" class="intro-video" muted playsinline webkit-playsinline autoplay preload="auto" poster="assets/intro-poster.jpg?v=76"><source src="assets/intro-3d.mp4?v=76" type="video/mp4"></video>
     <button type="button" class="intro-skip" id="introSkip">跳过</button>
   </div>
   <canvas id="nebula" class="layer-nebula" aria-hidden="true"></canvas>
@@ -38,12 +38,12 @@
 
   <header class="topbar">
     <a class="brand" href="#hero" aria-label="D0">
-      <img class="brand-mark" src="./assets/d0-logomark-white.svg?v=75" width="34" height="34" alt="" />
+      <img class="brand-mark" src="./assets/d0-logomark-white.svg?v=76" width="34" height="34" alt="" />
     </a>
     <a class="top-cta" id="topCta" href="#how">立即参加</a>
   </header>
 
-  <!-- Persistent living pet -->
+  <!-- Persistent living pet (3 assistant expressions: responding / admiring / mischievous) -->
   <div class="pet-actor" id="petActor" aria-hidden="true" data-form="0">
     <div class="pet-halo" id="petHalo"></div>
     <div class="pet-orbit" id="petOrbit">
@@ -57,12 +57,9 @@
       <span class="orb-diamond"></span>
     </div>
     <div class="pet-rig" id="petRig">
-      <img class="pet-clip pet-clip-0 is-active" data-clip="0" src="./assets/pet-s0.webp?v=75" data-src="./assets/pet-s0.webp?v=75" width="384" height="384" alt="" decoding="async" loading="eager" />
-      <img class="pet-clip pet-clip-1" data-clip="1" data-src="./assets/pet-s1.webp?v=75" width="384" height="384" alt="" decoding="async" />
-      <img class="pet-clip pet-clip-2" data-clip="2" data-src="./assets/pet-s2.webp?v=75" width="384" height="384" alt="" decoding="async" />
-      <img class="pet-clip pet-clip-3" data-clip="3" data-src="./assets/pet-s3.webp?v=75" width="384" height="384" alt="" decoding="async" />
-      <img class="pet-clip pet-clip-4" data-clip="4" data-src="./assets/pet-s4.webp?v=75" width="384" height="384" alt="" decoding="async" />
-      <img class="pet-clip pet-clip-5" data-clip="5" data-src="./assets/pet-s5.webp?v=75" width="384" height="384" alt="" decoding="async" />
+      <img class="pet-clip pet-clip-0 is-active" data-clip="0" src="./assets/pet-responding.webp?v=76" data-src="./assets/pet-responding.webp?v=76" width="384" height="384" alt="" decoding="async" loading="eager" />
+      <img class="pet-clip pet-clip-1" data-clip="1" data-src="./assets/pet-admiring.webp?v=76" width="384" height="384" alt="" decoding="async" />
+      <img class="pet-clip pet-clip-2" data-clip="2" data-src="./assets/pet-mischievous.webp?v=76" width="384" height="384" alt="" decoding="async" />
     </div>
   </div>
 
@@ -81,16 +78,15 @@
           </div>
           <div class="hero-slot" id="heroSlot" aria-hidden="true"></div>
           <div class="hero-bottom reveal">
-            <p class="lead">外部单笔转入 ≥5U（不会扣除，可随时转出），1 美元会员费另付</p>
+            <p class="lead">转入 ≥5U 留自己钱包，另付 $1 开通</p>
             <div class="hero-actions">
               <a class="btn-primary" href="#how">立即参加</a>
             </div>
-            <div class="hero-sublinks">
-              <button type="button" class="hero-sublink" data-open-rules>看规则</button>
-              <span class="hero-subsep" aria-hidden="true">·</span>
-              <button type="button" class="hero-sublink" id="heroCheckOrder">登录查单</button>
-            </div>
-            <p class="micro">北京时间 1/22 00:00 报名截止 · 到期不续费</p>
+            <p class="hero-meta">
+              <span>不会扣除 · 可随时转出 · 到期不续费</span>
+              <span class="hero-meta-sep" aria-hidden="true">·</span>
+              <button type="button" class="hero-meta-link" id="heroCheckOrder">登录查单</button>
+            </p>
           </div>
         </div>
 
@@ -172,9 +168,8 @@
       </div>
     </section>
 
-    <!-- 04 RULES + FAQ (v74 merged) -->
-    <section class="screen screen-rules screen-rulesfaq layout-left" id="rules" data-screen="3">
-      <span class="anchor-alias" id="faq" aria-hidden="true"></span>
+    <!-- 04 RULES -->
+    <section class="screen screen-rules layout-left" id="rules" data-screen="3">
       <div class="stage">
         <div class="panel reveal">
           <h2 class="display">核心规则</h2>
@@ -200,15 +195,23 @@
               <p>限量发售，售罄不扣费，入金仍在本人钱包。</p>
             </article>
           </div>
-          <p class="rulesfaq-sub">常见问题</p>
-          <div class="faq-list" id="faqList"></div>
           <button type="button" class="linkish" id="openRules">完整规则</button>
         </div>
       </div>
     </section>
 
-    <!-- 05 CTA -->
-    <section class="screen screen-cta" id="cta" data-screen="4">
+    <!-- 05 FAQ -->
+    <section class="screen screen-faq layout-right" id="faq" data-screen="4">
+      <div class="stage">
+        <div class="panel reveal">
+          <h2 class="display">常见问题</h2>
+          <div class="faq-list" id="faqList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 CTA -->
+    <section class="screen screen-cta" id="cta" data-screen="5">
       <div class="stage">
         <div class="sparkles" aria-hidden="true"><span>✦</span><span>✸</span><span>✴</span></div>
         <div class="finale">
@@ -232,7 +235,8 @@
     <a href="#how" data-nav-id="how" data-nav="1"><span>02</span></a>
     <a href="#try" data-nav-id="try" data-nav="2"><span>03</span></a>
     <a href="#rules" data-nav-id="rules" data-nav="3"><span>04</span></a>
-    <a href="#cta" data-nav-id="cta" data-nav="4"><span>05</span></a>
+    <a href="#faq" data-nav-id="faq" data-nav="4"><span>05</span></a>
+    <a href="#cta" data-nav-id="cta" data-nav="5"><span>06</span></a>
   </nav>
 
   <!-- Embedded State Preview Switcher (PRODUCT-6134) -->
@@ -265,7 +269,7 @@
   <div class="modal-backdrop" id="rulesModal" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
       <aside class="modal-visual">
-        <div class="modal-donut" aria-hidden="true"><img class="modal-donut-img" data-src="./assets/pet-s1.webp?v=75" width="168" height="168" alt="" decoding="async" /></div>
+        <div class="modal-donut" aria-hidden="true"><img class="modal-donut-img" data-src="./assets/pet-admiring.webp?v=76" width="168" height="168" alt="" decoding="async" /></div>
         <div class="modal-visual-copy">
           <p class="modal-eyebrow">$1 · 30 DAYS</p>
           <h2 id="rulesTitle">完整活动规则</h2>
@@ -286,6 +290,6 @@
 
   <script src="./assets/gsap.min.js"></script>
   <script src="./assets/ScrollTrigger.min.js"></script>
-  <script src="./campaign.js?v=75"></script>
+  <script src="./campaign.js?v=76"></script>
 </body>
 </html>

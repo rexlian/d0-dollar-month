@@ -1,9 +1,10 @@
 (() => {
   "use strict";
 
-  /* v75: PRODUCT-6134 copy alignment (no existing-member extension, clear 5U + $1 rules) */
+  /* v76: PRODUCT-6134 copy alignment, split #rules & #faq (6 screens), v74 deep purple-blue palette, 3 assistant pet clips */
   const FAQ = [
     ["最后一天注册，还有完整 72 小时吗？", "有。北京时间 1 月 21 日 23:30 注册，下单截止时间是 1 月 24 日 23:30。"],
+    ["付款后没有开通怎么办？", "请用同一账号回到活动页查看原订单。显示「订单需处理」时，凭订单号联系支持，不要重新付款。"],
     ["到期会自动扣费吗？", "不会。活动会员只收一次费用，每个账号限购一次。购买后不能再领取 7 天试用。"]
   ];
 
@@ -11,10 +12,9 @@
     ["参加资格", "仅限北京时间 2027/1/8 00:00 至 1/22 00:00 注册的新用户，每个账号限一次。持有 Pro、曾付费订阅或用过 7 天试用的账号不能参加。"],
     ["有效入金", "从外部钱包或交易所转入你的 Donut 钱包，单笔到账至少 5 USDC 或 5 USDT，多笔不合并。Donut 账号之间的转账不计入。转入的 5U 不会扣除，可随时转出；转账可能产生网络费。"],
     ["名额", "数量有限，入金后也可能售罄；售罄时入金仍在你的钱包里，不扣会员费。"],
-    ["下单截止", "注册后 72 小时内完成入金和下单，最晚北京时间 2027/1/25 00:00。"],
+    ["下单截止", "注册后 72 小时内完成入金和下单（最后一天北京时间 1 月 21 日 23:30 注册也有完整 72 小时，截止 1 月 24 日 23:30），最晚北京时间 2027/1/25 00:00。"],
     ["付款与开通", "1 美元会员费需在 Infini 用加密货币另付，不会从入金中扣除；付款确认后开通 30 天 D0 会员。"],
     ["试用与到期", "购买后不能再领取 7 天试用。到期不自动续费，没有催款和宽限。"],
-    ["最后一天注册", "北京时间 1 月 21 日 23:30 注册，也有完整 72 小时，截止时间是 1 月 24 日 23:30。"],
     ["付款后没有开通", "请用同一账号回到活动页查看原订单。显示「订单需处理」时，凭订单号联系支持，不要重新付款。"]
   ];
 
@@ -22,30 +22,34 @@
     { id: "hero",  kfIdx: 0, palIdx: 0, clip: 0 },
     { id: "how",   kfIdx: 1, palIdx: 1, clip: 1 },
     { id: "try",   kfIdx: 2, palIdx: 2, clip: 2 },
-    { id: "rules", kfIdx: 3, palIdx: 3, clip: 3 },
-    { id: "cta",   kfIdx: 4, palIdx: 4, clip: 5 }
+    { id: "rules", kfIdx: 3, palIdx: 3, clip: 0 },
+    { id: "faq",   kfIdx: 4, palIdx: 4, clip: 2 },
+    { id: "cta",   kfIdx: 5, palIdx: 5, clip: 1 }
   ];
 
-  /* v75: Warm cosmic campaign spectrum (coral-rose, apricot-amber, sunset-terracotta, warm plum, gold-coral) */
+  /* Restored v73/v74 deep cosmic purple-indigo-blue spectrum */
   const PALETTES = [
-    /* 0 hero — Sunset Coral & Rose-Gold */
-    { bg: [0.095, 0.036, 0.062], core: [1.00, 0.64, 0.46], dust: [0.56, 0.18, 0.30], accent: [0.98, 0.44, 0.40] },
-    /* 1 how — Warm Apricot-Amber & Plum */
-    { bg: [0.090, 0.038, 0.055], core: [1.00, 0.72, 0.44], dust: [0.52, 0.22, 0.20], accent: [0.96, 0.50, 0.30] },
-    /* 2 try — Warm Sunset-Rose & Terracotta-Amber */
-    { bg: [0.088, 0.035, 0.050], core: [0.98, 0.60, 0.48], dust: [0.54, 0.18, 0.24], accent: [0.96, 0.46, 0.36] },
-    /* 3 rules — Rich Warm Plum & Rose-Amber */
-    { bg: [0.082, 0.032, 0.060], core: [0.96, 0.58, 0.62], dust: [0.46, 0.16, 0.30], accent: [0.95, 0.52, 0.38] },
-    /* 4 finale — Celebratory Warm Gold-Coral & Vibrant Rose */
-    { bg: [0.105, 0.038, 0.062], core: [1.00, 0.76, 0.52], dust: [0.60, 0.20, 0.32], accent: [1.00, 0.48, 0.38] }
+    /* 0 hero — Deep D0 Violet */
+    { bg: [0.030, 0.022, 0.090], core: [0.78, 0.62, 0.98], dust: [0.28, 0.16, 0.55], accent: [0.62, 0.42, 0.95] },
+    /* 1 how — Indigo Dusk */
+    { bg: [0.025, 0.030, 0.100], core: [0.62, 0.58, 0.98], dust: [0.18, 0.22, 0.58], accent: [0.48, 0.52, 0.98] },
+    /* 2 try — Cool Nebula Teal-Blue */
+    { bg: [0.018, 0.055, 0.100], core: [0.48, 0.82, 0.95], dust: [0.10, 0.36, 0.52], accent: [0.32, 0.72, 0.90] },
+    /* 3 rules — Deep Obsidian-Plum */
+    { bg: [0.040, 0.022, 0.070], core: [0.82, 0.55, 0.92], dust: [0.32, 0.14, 0.42], accent: [0.70, 0.38, 0.88] },
+    /* 4 faq — Midnight Cobalt-Indigo */
+    { bg: [0.020, 0.035, 0.110], core: [0.52, 0.58, 0.98], dust: [0.12, 0.26, 0.62], accent: [0.38, 0.52, 1.00] },
+    /* 5 finale — Luminous D0 Amethyst */
+    { bg: [0.055, 0.025, 0.110], core: [0.92, 0.72, 0.98], dust: [0.42, 0.20, 0.62], accent: [0.78, 0.48, 0.98] }
   ];
 
   const KEYFRAMES = [
-    /* 0 Hero orb */      { x: 0.50, y: 0.52, scale: 1.00, sx: 1.00, sy: 1.00, rx: 0,  ry: 0,   rz: 0,   halo: "rgba(255,146,108,0.62)" },
-    /* 1 Explorer */      { x: 0.76, y: 0.50, scale: 1.05, sx: 1.08, sy: 0.94, rx: 8,  ry: -24, rz: -9,  halo: "rgba(255,168,112,0.58)" },
-    /* 2 Listening */     { x: 0.24, y: 0.50, scale: 1.05, sx: 0.93, sy: 1.09, rx: -7, ry: 24,  rz: 12,  halo: "rgba(255,134,132,0.56)" },
-    /* 3 Sentinel */      { x: 0.76, y: 0.48, scale: 1.05, sx: 1.00, sy: 1.00, rx: 10, ry: -15, rz: 0,   halo: "rgba(255,190,136,0.54)" },
-    /* 4 Supernova */     { x: 0.50, y: 0.54, scale: 1.16, sx: 1.00, sy: 1.00, rx: 0,  ry: 0,   rz: 0,   halo: "rgba(255,166,120,0.68)" }
+    /* 0 Hero orb */      { x: 0.50, y: 0.52, scale: 1.00, sx: 1.00, sy: 1.00, rx: 0,  ry: 0,   rz: 0,   halo: "rgba(200,150,255,0.62)" },
+    /* 1 Explorer */      { x: 0.76, y: 0.50, scale: 1.05, sx: 1.08, sy: 0.94, rx: 8,  ry: -24, rz: -9,  halo: "rgba(154,136,255,0.56)" },
+    /* 2 Listening */     { x: 0.24, y: 0.50, scale: 1.05, sx: 0.93, sy: 1.09, rx: -7, ry: 24,  rz: 12,  halo: "rgba(120,230,240,0.55)" },
+    /* 3 Sentinel */      { x: 0.76, y: 0.48, scale: 1.05, sx: 1.00, sy: 1.00, rx: 10, ry: -15, rz: 0,   halo: "rgba(206,158,255,0.52)" },
+    /* 4 Thinker */       { x: 0.24, y: 0.52, scale: 1.02, sx: 1.06, sy: 0.95, rx: -8, ry: 20,  rz: -14, halo: "rgba(140,180,255,0.55)" },
+    /* 5 Supernova */     { x: 0.50, y: 0.54, scale: 1.16, sx: 1.00, sy: 1.00, rx: 0,  ry: 0,   rz: 0,   halo: "rgba(216,170,255,0.68)" }
   ];
 
   /* ---- PRODUCT-6134: 16 Campaign & Logged-in States ---- */
@@ -667,7 +671,7 @@
   /* ---- 3D Starfield Warp (warm champagne/gold tones) ---- */
   const STAR_COUNT = 1800;
   const STAR_COLORS = [
-    [255, 244, 224], [255, 220, 172], [255, 204, 186], [255, 250, 238], [255, 194, 152]
+    [255, 246, 230], [255, 228, 180], [210, 230, 255], [255, 255, 245], [200, 210, 255]
   ];
 
   function buildStars() {
@@ -755,7 +759,7 @@
         life: 1,
         decay: 0.012 + Math.random() * 0.02,
         r: 1 + Math.random() * 2.5,
-        hue: Math.random() > 0.5 ? "255,196,134" : "255,126,136"
+        hue: Math.random() > 0.5 ? "240,201,141" : "170,150,255"
       });
     }
     if (trailParts.length > 260) trailParts.splice(0, trailParts.length - 260);
@@ -772,7 +776,7 @@
         life: 1,
         decay: 0.01 + Math.random() * 0.018,
         r: 1.2 + Math.random() * 3,
-        hue: Math.random() > 0.45 ? "255,196,134" : "255,130,144"
+        hue: Math.random() > 0.45 ? "240,201,141" : "180,140,255"
       });
     }
   }
