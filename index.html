@@ -3,25 +3,26 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>$1 用 D0 一个月 · THE $1 D0 PASS</title>
+  <title>$1 用 D0 一个月 · D0 30 天正式会员</title>
   <meta name="description" content="新用户限时专享：往自己的 Donut 钱包单笔转入 ≥5 USDC 或 USDT（不会扣除，可随时转出），再另付 $1 开通 30 天正式 D0 会员。" />
-  <link rel="preload" as="font" type="font/ttf" href="./assets/TimelessTextVF.ttf?v=80" crossorigin />
-  <link rel="preload" as="font" type="font/woff2" href="./assets/Geist-Variable.woff2?v=80" crossorigin />
-  <link rel="icon" href="./assets/d0-logomark-white.svg?v=80" type="image/svg+xml" />
-  <link rel="stylesheet" href="./styles.css?v=80" />
+  <link rel="preload" as="font" type="font/ttf" href="./assets/TimelessTextVF.ttf?v=81" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="./assets/Geist-Variable.woff2?v=81" crossorigin />
+  <link rel="icon" href="./assets/d0-logomark-white.svg?v=81" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css?v=81" />
 </head>
 <body class="view-intro">
   <!-- Subtle architectural backdrop: obsidian canvas + fine technical grid + ambient vignette -->
   <div class="bg-grid" aria-hidden="true"></div>
+  <canvas class="hero-aurora" id="heroAurora" aria-hidden="true"></canvas>
   <div class="bg-glow" aria-hidden="true"></div>
 
   <!-- Top Navigation -->
   <header class="topbar" id="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#hero" data-act="public" aria-label="D0 $1 Pass 首页">
-        <img class="brand-mark" src="./assets/d0-logomark-white.svg?v=80" width="28" height="28" alt="" />
+        <img class="brand-mark" src="./assets/d0-logomark-white.svg?v=81" width="28" height="28" alt="" />
         <span class="brand-name">D0</span>
-        <span class="brand-tag">THE $1 PASS</span>
+        <span class="brand-tag">$1 · 30 DAYS</span>
       </a>
       <nav class="topnav" id="topNav" aria-label="页面导航">
         <a href="#how">如何参加</a>
@@ -69,80 +70,22 @@
           </ul>
         </div>
 
-        <!-- Tactile Centerpiece: THE $1 D0 PASS -->
-        <div class="hero-pass-wrap">
-          <div class="pass-stage" id="heroPassStage">
-            <div class="pass-card" id="heroPassCard" role="img" aria-label="D0 30天正式会员限量通票，$1 一次性付费">
-              <div class="pass-sheen" aria-hidden="true"></div>
-              <!-- Fine SVG Guilloché & Banknote Registration Marks -->
-              <svg class="pass-guilloche" viewBox="0 0 540 340" fill="none" aria-hidden="true">
-                <g opacity="0.16" stroke="url(#goldLine)" stroke-width="0.75">
-                  <ellipse cx="420" cy="170" rx="190" ry="118" />
-                  <ellipse cx="420" cy="170" rx="164" ry="96" />
-                  <ellipse cx="420" cy="170" rx="138" ry="74" />
-                  <ellipse cx="420" cy="170" rx="112" ry="52" />
-                  <path d="M24 238 C 140 190, 260 288, 516 218" />
-                  <path d="M24 248 C 145 202, 265 298, 516 228" />
-                  <path d="M24 258 C 150 214, 270 308, 516 238" />
-                </g>
-                <!-- Registration corners -->
-                <g stroke="#E5CFA3" stroke-opacity="0.45" stroke-width="1">
-                  <path d="M16 26V16H26" />
-                  <path d="M524 26V16H514" />
-                  <path d="M16 314V324H26" />
-                  <path d="M524 314V324H514" />
-                </g>
-                <defs>
-                  <linearGradient id="goldLine" x1="0" y1="0" x2="540" y2="340" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#E5CFA3" />
-                    <stop offset="55%" stop-color="#D4D8E2" />
-                    <stop offset="100%" stop-color="#8B5CF6" />
-                  </linearGradient>
-                </defs>
-              </svg>
-
-              <div class="pass-top">
-                <div class="pass-brand">
-                  <img src="./assets/d0-logomark-white.svg?v=80" width="22" height="22" alt="" />
-                  <span>D0 MEMBER PASS</span>
-                </div>
-                <span class="pass-pill">30 DAYS · FULL ACCESS</span>
-              </div>
-
-              <div class="pass-mid">
-                <div class="pass-amount-row">
-                  <span class="pass-currency">$</span>
-                  <span class="pass-num">1</span>
-                  <div class="pass-amount-meta">
-                    <span class="pass-one-time">ONE-TIME PASS</span>
-                    <span class="pass-cn">30 天正式 D0 会员</span>
-                  </div>
-                </div>
-                <p class="pass-serial">EDITION · 2027/01/08 — 01/22 UTC+8 · LIMITED QUOTA</p>
-              </div>
-
-              <div class="pass-divider"></div>
-
-              <div class="pass-bottom">
-                <div class="pass-specs">
-                  <div class="pass-spec">
-                    <span class="pass-spec-k">钱包入金要求</span>
-                    <span class="pass-spec-v">≥5U 留在本人钱包</span>
-                  </div>
-                  <div class="pass-spec">
-                    <span class="pass-spec-k">付款方式</span>
-                    <span class="pass-spec-v">Infini 加密货币 · 不续费</span>
-                  </div>
-                </div>
-                <!-- Donut mascot strictly as a 44px auxiliary edition charm -->
-                <div class="pass-charm" title="D0 伴随助手">
-                  <img src="./assets/pet-admiring.webp?v=80" width="44" height="44" alt="" decoding="async" />
-                </div>
+        <!-- New original centerpiece: $1 · 30-Day Orbital Prism Dial -->
+        <div class="hero-dial-wrap">
+          <div class="dial-stage" id="heroDialStage">
+            <div class="dial" id="heroDial" role="img" aria-label="$1 开通 30 天正式 D0 会员 · 30 天日轨棱镜盘">
+              <div class="dial-aura" aria-hidden="true"></div>
+              <canvas class="dial-canvas" id="dialCanvas" aria-hidden="true"></canvas>
+              <div class="dial-core" aria-hidden="true">
+                <span class="dial-core-k">D0 · ONE-TIME</span>
+                <span class="dial-core-price"><span class="dial-core-cur">$</span>1</span>
+                <span class="dial-core-days">30 DAYS</span>
+                <span class="dial-core-cn">正式 D0 会员</span>
               </div>
             </div>
-            <div class="pass-caption">
-              <span>限量发售 · 售完即止</span>
-              <span>仅限活动期新注册账号</span>
+            <div class="dial-callouts" aria-hidden="true">
+              <span class="dial-callout dial-callout-l"><i></i>5U 留自己钱包</span>
+              <span class="dial-callout dial-callout-r"><i></i>到期不续费</span>
             </div>
           </div>
         </div>
@@ -204,7 +147,7 @@
             <h2 class="section-title">开通后，把这些直接交给 D0</h2>
           </div>
           <div class="assistant-badge">
-            <img src="./assets/pet-responding.webp?v=80" width="48" height="48" alt="" decoding="async" />
+            <img src="./assets/pet-responding.webp?v=81" width="48" height="48" alt="" decoding="async" />
             <div>
               <strong>D0 智能研究助手</strong>
               <span>点击任一示例即可复制提问</span>
@@ -292,7 +235,7 @@
       <div class="container">
         <div class="closing-banner">
           <div class="closing-left">
-            <p class="section-kicker">THE $1 D0 PASS · 限量发售</p>
+            <p class="section-kicker">$1 · 30 DAYS · 限量发售</p>
             <h2 class="closing-title">$1 用 D0 一个月</h2>
             <p class="closing-sub">报名期：北京时间 2027/1/8 00:00 – 1/22 00:00 · 5U 留在本人钱包 · 到期不续费</p>
           </div>
@@ -361,6 +304,7 @@
   <!-- Toast -->
   <div class="toast is-hidden" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./campaign.js?v=80"></script>
+  <script src="./campaign.js?v=81"></script>
+  <script src="./dial.js?v=81"></script>
 </body>
 </html>

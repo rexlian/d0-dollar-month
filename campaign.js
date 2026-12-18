@@ -6,9 +6,9 @@
   "use strict";
 
   const PET_ASSETS = {
-    responding: "./assets/pet-responding.webp?v=80",
-    admiring: "./assets/pet-admiring.webp?v=80",
-    mischievous: "./assets/pet-mischievous.webp?v=80"
+    responding: "./assets/pet-responding.webp?v=81",
+    admiring: "./assets/pet-admiring.webp?v=81",
+    mischievous: "./assets/pet-mischievous.webp?v=81"
   };
 
   // Full rules reconciled with PRODUCT-6134:
@@ -338,7 +338,7 @@
     const v = state.view;
     let tone = "default";
     let mood = "responding";
-    let kicker = "THE $1 D0 PASS";
+    let kicker = "$1 · 30 DAYS";
     let quotaPill = "";
     let statusPill = "";
     let stepsHtml = "";
@@ -701,7 +701,7 @@
     openModal("Infini 加密货币收银台（模拟）",
       '<p style="margin:0 0 14px;">支付界面由 Infini 提供。完成支付后将自动返回活动页并开通 30 天正式 D0 会员。</p>' +
       '<div class="console-ledger" style="margin-bottom:18px;">' +
-        '<div class="ledger-row"><span class="ledger-k">商品</span><span class="ledger-v">THE $1 D0 PASS · 30 天</span></div>' +
+        '<div class="ledger-row"><span class="ledger-k">商品</span><span class="ledger-v">$1 · 30 天正式 D0 会员</span></div>' +
         '<div class="ledger-row"><span class="ledger-k">应付金额</span><span class="ledger-v is-gold">$1.00（USDC / USDT）</span></div>' +
         '<div class="ledger-row"><span class="ledger-k">订单保留</span><span class="ledger-v">30 分钟内有效</span></div>' +
       '</div>' +
@@ -873,7 +873,7 @@
     });
   }, 1000);
 
-  const passCard = document.getElementById("heroPassCard");
+  const passCard = document.getElementById("heroDial");
   if (passCard && window.matchMedia("(pointer: fine)").matches) {
     passCard.addEventListener("pointermove", function (e) {
       const rect = passCard.getBoundingClientRect();
