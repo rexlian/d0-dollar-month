@@ -612,64 +612,96 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
       const t = time * 0.001;
-      const cx = W * 0.56, cy = H * 0.50;
-      const scale = Math.min(W, H) * 0.33;
-      const rx = 0.62 + (reduce ? 0 : Math.sin(t * 0.3) * 0.025);
-      const ry = 0.18;
-      const rz = -0.42;
-      const spin = reduce ? 0 : t * 0.10;
+      const cx = W * 0.78, cy = H * 0.51;
+      const scale = Math.min(W, H) * 0.465;
+      const rx = 0.70 + (reduce ? 0 : Math.sin(t * 0.26) * 0.022);
+      const ry = 0.24 + (reduce ? 0 : Math.cos(t * 0.21) * 0.015);
+      const rz = -0.36;
+      const spin = reduce ? 0 : t * 0.075;
 
-      // violet halo behind the sculpture
-      const halo = ctx.createRadialGradient(cx, cy, scale * 0.2, cx, cy, scale * 1.9);
-      halo.addColorStop(0, "rgba(120, 80, 220, 0.06)");
-      halo.addColorStop(0.5, "rgba(150, 100, 240, 0.20)");
-      halo.addColorStop(0.72, "rgba(140, 90, 235, 0.10)");
+      // Rich ambient amethyst aura behind the sculpture
+      const halo = ctx.createRadialGradient(cx, cy, scale * 0.18, cx, cy, scale * 1.85);
+      halo.addColorStop(0, "rgba(18, 8, 46, 0.52)");
+      halo.addColorStop(0.36, "rgba(138, 84, 245, 0.26)");
+      halo.addColorStop(0.68, "rgba(186, 98, 255, 0.12)");
       halo.addColorStop(1, "rgba(120, 70, 220, 0)");
       ctx.fillStyle = halo;
       ctx.fillRect(0, 0, W, H);
 
-      const Ln = [0.45, -0.5, 0.74];
-      const ll = Math.hypot(Ln[0], Ln[1], Ln[2]);
-      const light = Ln.map((v) => v / ll);
+      // Deep shadowed cavity for the center hole so it reads with crisp architectural depth
+      const hole = ctx.createRadialGradient(cx + scale * 0.05, cy - scale * 0.02, 0, cx + scale * 0.05, cy - scale * 0.02, scale * 0.68);
+      hole.addColorStop(0, "rgba(6, 2, 18, 0.92)");
+      hole.addColorStop(0.55, "rgba(14, 6, 36, 0.70)");
+      hole.addColorStop(1, "rgba(14, 6, 36, 0)");
+      ctx.fillStyle = hole;
+      ctx.fillRect(0, 0, W, H);
+
+      // Key light (upper-right-front pearlescent highlight) + warm rim bounce (lower-right/left)
+      const norm = (v) => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0]/l, v[1]/l, v[2]/l]; };
+      const L1 = norm([0.52, -0.56, 0.64]);
+      const H1 = norm([L1[0], L1[1], L1[2] + 1.0]);
+      const L2 = norm([-0.55, 0.62, 0.56]);
+      const L3 = norm([0.68, 0.42, 0.60]);
 
       const P = (u, v) => {
         const cu = Math.cos(u), su = Math.sin(u), cv = Math.cos(v), sv = Math.sin(v);
         const p = [(R + r * cv) * cu, (R + r * cv) * su, r * sv];
         const n = rot([cv * cu, cv * su, sv], rx, ry, rz);
         const q = rot(p, rx, ry, rz);
-        const persp = 4.2 / (4.2 - q[2]);
-        const lam = Math.max(0, n[0] * light[0] + n[1] * light[1] + n[2] * light[2]);
-        return { x: cx + q[0] * scale * persp, y: cy + q[1] * scale * persp, z: q[2], nz: n[2], lam, v };
+        const persp = 4.0 / (4.0 - q[2]);
+        const lam = Math.max(0, n[0] * L1[0] + n[1] * L1[1] + n[2] * L1[2]);
+        const spec = Math.pow(Math.max(0, n[0] * H1[0] + n[1] * H1[1] + n[2] * H1[2]), 14);
+        const rim2 = Math.max(0, n[0] * L2[0] + n[1] * L2[1] + n[2] * L2[2]);
+        const warm = Math.max(0, n[0] * L3[0] + n[1] * L3[1] + n[2] * L3[2]);
+        const fres = Math.pow(1.0 - Math.max(0, n[2]), 2.4);
+        // Inner cavity ambient occlusion (darker inside the hole where cv < 0)
+        const ao = 0.28 + 0.72 * (0.5 + 0.5 * cv);
+        return { x: cx + q[0] * scale * persp, y: cy + q[1] * scale * persp, z: q[2], nz: n[2], lam, spec, rim2, warm, fres, ao };
       };
 
-      // solid body (occludes back ribs) — painter-sorted quads
-      const QU = 72, QV = 36;
+      // Sculpted solid metallic-violet core body (occludes back ribs & creates velvety base shading)
+      const QU = 84, QV = 40;
       const quads = [];
       for (let i = 0; i < QU; i++) {
         const u0 = (i / QU) * Math.PI * 2, u1 = ((i + 1) / QU) * Math.PI * 2;
         for (let j = 0; j < QV; j++) {
           const v0 = (j / QV) * Math.PI * 2, v1 = ((j + 1) / QV) * Math.PI * 2;
           const a = P(u0, v0), b = P(u1, v0), c = P(u1, v1), d = P(u0, v1);
-          quads.push({ p: [a, b, c, d], z: (a.z + b.z + c.z + d.z) / 4, lam: (a.lam + b.lam + c.lam + d.lam) / 4 });
+          const nz = (a.nz + b.nz + c.nz + d.nz) * 0.25;
+          if (nz < -0.18) continue;
+          quads.push({
+            p: [a, b, c, d],
+            z: (a.z + b.z + c.z + d.z) * 0.25,
+            lam: (a.lam + b.lam + c.lam + d.lam) * 0.25,
+            spec: (a.spec + b.spec + c.spec + d.spec) * 0.25,
+            rim2: (a.rim2 + b.rim2 + c.rim2 + d.rim2) * 0.25,
+            warm: (a.warm + b.warm + c.warm + d.warm) * 0.25,
+            fres: (a.fres + b.fres + c.fres + d.fres) * 0.25,
+            ao: (a.ao + b.ao + c.ao + d.ao) * 0.25
+          });
         }
       }
       quads.sort((a, b) => a.z - b.z);
       for (const q of quads) {
         ctx.beginPath();
-        q.p.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+        q.p.forEach((pt, i) => (i ? ctx.lineTo(pt.x, pt.y) : ctx.moveTo(pt.x, pt.y)));
         ctx.closePath();
-        const k = q.lam;
-        const col = "rgb(" + Math.round(22 + 44 * k) + "," + Math.round(12 + 24 * k) + "," + Math.round(46 + 70 * k) + ")";
+        const k = q.lam * q.ao;
+        const rr = Math.min(255, Math.round(14 + 78 * k + 155 * q.spec + 42 * q.warm * q.ao + 36 * q.fres));
+        const gg = Math.min(255, Math.round(7 + 44 * k + 138 * q.spec + 18 * q.warm * q.ao + 24 * q.fres));
+        const bb = Math.min(255, Math.round(34 + 132 * k + 175 * q.spec + 52 * q.rim2 * q.ao + 68 * q.fres));
+        const col = "rgb(" + rr + "," + gg + "," + bb + ")";
         ctx.fillStyle = col;
         ctx.strokeStyle = col;
-        ctx.lineWidth = 1;
+        ctx.lineWidth = 0.85;
         ctx.fill();
         ctx.stroke();
       }
 
-      // fine meridional ribs (constant u), only front-facing parts
-      const RIBS = 132, SEG = 120;
+      // 192 ultra-fine silky metallic meridional ribs with blazing pearlescent specular sheen
+      const RIBS = 192, SEG = 128;
       ctx.lineCap = "round";
+      const lwBase = Math.min(1.45, Math.max(0.72, scale / 118));
       for (let i = 0; i < RIBS; i++) {
         const u = (i / RIBS) * Math.PI * 2 + spin;
         let prev = null;
@@ -677,17 +709,19 @@
           const v = (j / SEG) * Math.PI * 2;
           const p = P(u, v);
           if (prev && p.nz > -0.02 && prev.nz > -0.02) {
-            const lam = (p.lam + prev.lam) / 2;
-            const depth = Math.min(1, Math.max(0, ((p.z + prev.z) / 2 + R + r) / (2 * (R + r))));
-            // warm coral rim on the lower-left outer edge, like the reference
-            const warm = Math.max(0, Math.sin(v - 1.9)) * Math.max(0, -Math.cos(u - 2.4)) * 0.9;
-            const k = Math.min(1, 0.22 + lam * 0.95) * (0.55 + depth * 0.45);
-            const rr = Math.round(168 + 87 * k + 60 * warm * k);
-            const gg = Math.round(126 + 112 * k - 10 * warm);
-            const bb = Math.round(255 - 70 * warm * k);
-            const alpha = (0.30 + 0.68 * k) * (0.55 + 0.45 * depth);
-            ctx.strokeStyle = "rgba(" + Math.min(255, rr) + ", " + gg + ", " + bb + ", " + alpha.toFixed(3) + ")";
-            ctx.lineWidth = (0.55 + 0.75 * k) * Math.min(1.6, Math.max(0.8, scale / 110));
+            const lam = (p.lam + prev.lam) * 0.5;
+            const spec = (p.spec + prev.spec) * 0.5;
+            const warm = (p.warm + prev.warm) * 0.5;
+            const fres = (p.fres + prev.fres) * 0.5;
+            const ao = (p.ao + prev.ao) * 0.5;
+            const depth = Math.min(1, Math.max(0, ((p.z + prev.z) * 0.5 + R + r) / (2 * (R + r))));
+            const lum = Math.min(1.25, (0.14 + lam * 0.88 + fres * 0.34) * (0.45 + 0.55 * ao) * (0.58 + 0.42 * depth));
+            const rr = Math.min(255, Math.round(138 + 98 * lum + 95 * spec + 62 * warm * ao));
+            const gg = Math.min(255, Math.round(98 + 114 * lum + 105 * spec + 14 * warm * ao));
+            const bb = Math.min(255, Math.round(238 + 25 * lum + 65 * spec - 46 * warm * ao));
+            const alpha = Math.min(0.96, (0.16 + 0.56 * lum + 0.55 * spec) * (0.48 + 0.52 * depth));
+            ctx.strokeStyle = "rgba(" + rr + "," + gg + "," + bb + "," + alpha.toFixed(3) + ")";
+            ctx.lineWidth = (0.46 + 0.62 * Math.min(1, lum) + 0.48 * spec) * lwBase;
             ctx.beginPath();
             ctx.moveTo(prev.x, prev.y);
             ctx.lineTo(p.x, p.y);
@@ -697,16 +731,19 @@
         }
       }
 
-      // specular bloom on the upper-right inner rim
+      // Luminous pearlescent specular bloom on upper-right crest + subtle warm champagne-rose rim bounce
       ctx.globalCompositeOperation = "lighter";
-      const sp = ctx.createRadialGradient(cx + scale * 0.55, cy - scale * 0.55, 0, cx + scale * 0.55, cy - scale * 0.55, scale * 0.8);
-      sp.addColorStop(0, "rgba(236, 214, 255, 0.26)");
-      sp.addColorStop(1, "rgba(236, 214, 255, 0)");
+      const sp = ctx.createRadialGradient(cx + scale * 0.46, cy - scale * 0.48, 0, cx + scale * 0.46, cy - scale * 0.48, scale * 0.86);
+      sp.addColorStop(0, "rgba(246, 232, 255, 0.42)");
+      sp.addColorStop(0.45, "rgba(192, 146, 255, 0.16)");
+      sp.addColorStop(1, "rgba(180, 126, 255, 0)");
       ctx.fillStyle = sp;
       ctx.fillRect(0, 0, W, H);
-      const cw = ctx.createRadialGradient(cx - scale * 0.7, cy + scale * 0.6, 0, cx - scale * 0.7, cy + scale * 0.6, scale * 0.7);
-      cw.addColorStop(0, "rgba(255, 150, 140, 0.12)");
-      cw.addColorStop(1, "rgba(255, 150, 140, 0)");
+
+      const cw = ctx.createRadialGradient(cx + scale * 0.52, cy + scale * 0.62, 0, cx + scale * 0.52, cy + scale * 0.62, scale * 0.78);
+      cw.addColorStop(0, "rgba(255, 178, 138, 0.22)");
+      cw.addColorStop(0.55, "rgba(236, 118, 192, 0.10)");
+      cw.addColorStop(1, "rgba(236, 118, 192, 0)");
       ctx.fillStyle = cw;
       ctx.fillRect(0, 0, W, H);
       ctx.globalCompositeOperation = "source-over";

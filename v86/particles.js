@@ -24,6 +24,7 @@
     height: window.innerHeight,
     dpr: Math.min(window.devicePixelRatio || 1, 2),
     time: 0,
+    intro: 0,
     mode: "none"
   };
 
@@ -153,6 +154,7 @@
     "uniform float uAspect;",
     "uniform float uIsMobile;",
     "uniform float uLayer;",
+    "uniform float uIntro;",
     "varying float vElev;",
     "varying float vRidge;",
     "varying float vLayer;",
@@ -204,6 +206,10 @@
     "  float L = uLayer;",
     "  vLayer = L;",
     "  vec3 wp = silkWorldPos(aGrid, L, uTime, uScroll, uIsMobile);",
+    "  float silkIn = smoothstep(0.0, 0.78, uIntro);",
+    "  float easeSilk = silkIn * silkIn * (3.0 - 2.0 * silkIn);",
+    "  wp.y -= (1.0 - easeSilk) * (0.48 + L * 0.08);",
+    "  wp.z -= (1.0 - easeSilk) * 0.35;",
     "  float du = 0.008;",
     "  vec3 wpU = silkWorldPos(aGrid + vec2(du, 0.0), L, uTime, uScroll, uIsMobile);",
     "  vec3 wpV = silkWorldPos(aGrid + vec2(0.0, du), L, uTime, uScroll, uIsMobile);",
@@ -237,6 +243,7 @@
     "uniform float uTime;",
     "uniform float uScroll;",
     "uniform float uIsMobile;",
+    "uniform float uIntro;",
     "varying float vElev;",
     "varying float vRidge;",
     "varying float vLayer;",
@@ -297,6 +304,8 @@
     "  vec3 col = (baseCol * bodyGlow + rimCol * foldRim + edgeCol * silkEdge) * threads * veil;",
     "  float layerW = (vLayer > 3.5) ? 0.34 : ((vLayer > 1.5) ? 0.28 : 0.32);",
     "  float heroBoost = mix(0.72, 1.24, 1.0 - smoothstep(0.0, 0.9, uScroll));",
+    "  float silkFade = smoothstep(0.0, 0.72, uIntro - vLayer * 0.035);",
+    "  heroBoost *= silkFade * silkFade;",
     "  float nearSink = mix(0.38, 1.0, smoothstep(3.0, -0.3, vWorldPos.z));",
     "  float fade = vDepthFade * nearSink * layerW * heroBoost;",
     "  col *= fade;",
@@ -320,6 +329,7 @@
     "uniform float uDpr;",
     "uniform float uIsMobile;",
     "  uniform float uGlow;",
+    "  uniform float uIntro;",
     "varying float vKind;",
     "varying float vHue;",
     "varying float vAlpha;",
@@ -334,15 +344,16 @@
     SHARED_HEIGHT_GLSL,
     "void main() {",
     "  float spanX = mix(14.4, 9.0, uIsMobile);",
-    "  float u = aTData.x;",
-    "  float v = aTData.y;",
     "  float kind = aTData.z;",
     "  float sd = aTData.w;",
+    "  // Laminar flowing stardust: particles glide smoothly along the diagonal silk currents",
+    "  float flowSpeed = mix(0.011, 0.022, fract(sd * 5.73)) * (kind > 1.5 ? 1.45 : 1.0);",
+    "  float u = fract(aTData.x + uTime * flowSpeed);",
+    "  float v = fract(aTData.y - uTime * flowSpeed * 0.28 + sin(u * 6.28318 + sd * 12.0) * 0.008);",
     "  float x = (u - 0.5) * spanX;",
-    "  // bias density toward the foreground so near dunes stay grainy rather than sparse",
     "  float z = mix(2.6, -8.6, pow(v, 0.92));",
-    "  x += sin(uTime * 0.21 + sd * 41.0) * 0.018;",
-    "  z += cos(uTime * 0.17 + sd * 27.0) * 0.014;",
+    "  x += sin(uTime * 0.32 + u * 5.0 + sd * 19.0) * 0.045;",
+    "  z += cos(uTime * 0.24 + v * 4.0 + sd * 13.0) * 0.035;",
     "  vec2 xz = vec2(x, z);",
     "  float h = terrainHeight(xz, uTime, uScroll);",
     "  float elevNorm = clamp((h + 1.42) / 2.75, 0.0, 1.0);",
@@ -381,11 +392,11 @@
     "    x += sin(sd * 50.0 + uTime * 0.08) * 0.05;",
     "  } else {",
     "    yOffset = 0.004 + (grain - 0.5) * 0.035;",
-    "    // scatter crest grains across a band so the ridge edge is a soft spread of grains, not a drawn contour",
-    "    float crestPre = max(smoothstep(0.004, 0.060, -lapW * 11.5), bandW * 0.85);",
-    "    yOffset += crestPre * (fract(sd * 31.7) - 0.30) * 0.22;",
-    "    z += crestPre * (fract(sd * 47.3) - 0.5) * 0.30;",
-    "    x += crestPre * (fract(sd * 13.9) - 0.5) * 0.10;",
+    "    // Keep dust gently hugging the silk folds with soft laminar layering (zero noisy static scatter)",
+    "    float crestPre = max(smoothstep(0.004, 0.060, -lapW * 11.5), bandW * 0.72);",
+    "    yOffset += crestPre * (fract(sd * 31.7) - 0.35) * 0.085;",
+    "    z += crestPre * (fract(sd * 47.3) - 0.5) * 0.10;",
+    "    x += crestPre * (fract(sd * 13.9) - 0.5) * 0.04;",
     "  }",
     "  // Match Layer A's sweeping hero silk composition so fine 3D dust rides right over the luminous silk folds",
     "  float heroW = 1.0 - smoothstep(0.0, 0.92, uScroll);",
@@ -414,7 +425,9 @@
     "  float persp = clamp(4.8 / depth, 0.45, 1.85);",
     "  float twinkle = 0.88 + 0.12 * sin(uTime * (1.1 + fract(sd * 5.3) * 1.5) + sd * 29.0);",
     "  float heroQuiet = mix(1.0, 0.40, (1.0 - smoothstep(0.0, 0.9, uScroll)) * smoothstep(0.25, -0.40, ndc.x) * smoothstep(0.50, -0.30, ndc.y));",
-    "  float sideFade = smoothstep(0.0, 0.10, u) * smoothstep(1.0, 0.90, u);",
+    "  float sideFade = smoothstep(0.0, 0.14, u) * smoothstep(1.0, 0.86, u) * smoothstep(0.0, 0.10, v) * smoothstep(1.0, 0.90, v);",
+    "  float ptsWave = smoothstep(0.16, 0.96, uIntro * 1.32 - (1.0 - u) * 0.30 - fract(sd * 9.13) * 0.18);",
+    "  sideFade *= ptsWave * ptsWave;",
     "  float depthFade = smoothstep(13.2, 4.2, depth) * smoothstep(0.0, 0.10, v) * smoothstep(1.0, 0.84, v);",
     "  // troughs dark, slopes mid, dune tops brighter",
     "  float valley = smoothstep(0.00, 0.80, elevNorm);",
@@ -509,7 +522,7 @@
     "  float intensity;",
     "  if (vTier < 0.5) {",
     "    // pinpoint dust grain",
-    "    intensity = exp(-r2 * mix(6.8, 3.2, soft)) * 0.92 + exp(-r2 * 2.0) * 0.08;",
+    "    intensity = exp(-r2 * mix(5.2, 2.8, soft)) * 0.84 + exp(-r2 * 1.7) * 0.16;",
     "  } else if (vTier < 1.5) {",
     "    intensity = exp(-r2 * mix(6.0, 3.0, soft)) * 0.80 + exp(-r2 * 2.2) * 0.08;",
     "  } else {",
@@ -519,7 +532,7 @@
     "  float glowI = exp(-r2 * 2.4) * (1.0 - smoothstep(0.55, 1.0, r2));",
     "  intensity = mix(intensity, glowI, uGlow);",
     "  float outA = clamp(intensity * vAlpha * vSub * 1.95 * 0.86, 0.0, 0.92);",
-    "  outA *= mix(0.92, 0.055, uGlow);",
+    "  outA *= mix(0.56, 0.055, uGlow);",
     "  gl_FragColor = vec4(col * outA, outA);",
     "}",
 ].join("\n");
@@ -542,6 +555,7 @@
     "uniform float uAspect;",
     "uniform float uDpr;",
     "uniform float uIsMobile;",
+    "uniform float uIntro;",
     "varying float vTier;",
     "varying float vHue;",
     "varying float vAlpha;",
@@ -592,6 +606,7 @@
     "  // desktop: shrink FAQ sculpture so it stays inside the left title column\n  float dFaq = smoothstep(3.3, 3.9, s) * (1.0 - smoothstep(4.1, 4.6, s));\n  pos *= mix(1.0, 0.66, dFaq * (1.0 - step(0.5, uIsMobile)));\n  float isMandala = smoothstep(4.2, 4.9, s);\n  float s02r = smoothstep(1.35, 1.8, s) * (1.0 - smoothstep(2.2, 2.65, s));\n  float s04r = smoothstep(3.3, 3.9, s) * (1.0 - smoothstep(4.1, 4.6, s));\n  float flatR = max(s02r, s04r);\n  pos.xz = rot2(uTime * rotSpeed * (1.0 - isMandala) * (1.0 - s04r) + uTime * 0.10 * s02r) * pos.xz;\n  pos.xy = rot2(uTime * 0.10 * isMandala + uTime * 0.22 * s04r) * pos.xy;\n  pos.yz = rot2(sin(uTime * 0.24) * 0.05 * (1.0 - flatR)) * pos.yz;",
     "  pos.y += sin(uTime * 0.85 + aMeta.z * 6.2831) * 0.022;",
     "  vec3 worldPos = pos + centerOffset;",
+    "  worldPos.y -= (1.0 - smoothstep(0.18, 0.95, uIntro)) * 0.32 * isHero;",
     "  float camY = 0.86 + uMouse.y * 0.14 - uScroll * 0.025;",
     "  float camX = uMouse.x * 0.30;",
     "  float camZ = 4.65;",
@@ -605,7 +620,8 @@
     "  gl_Position = vec4(ndc, clamp((depth - 0.5) / 16.0, 0.0, 0.999), 1.0);",
     "  float perspScale = clamp(4.65 / depth, 0.55, 1.65);",
     "  float twinkle = 0.86 + 0.14 * sin(uTime * (1.35 + aMeta.z * 1.4) + aMeta.z * 19.3);",
-    "  float heroDim = mix(1.0, 0.68, isHero);",
+    "  float cIntro = smoothstep(0.24, 1.0, uIntro - aMeta.z * 0.22);",
+    "  float heroDim = mix(1.0, 0.44, isHero) * mix(1.0, cIntro * cIntro, isHero);",
     "  float mText = smoothstep(2.5, 3.0, s);",
     "  heroDim *= mix(1.0, 0.62, step(0.5, uIsMobile) * mText);",
     "  float ptSize = aMeta.y * perspScale * uDpr * mix(0.96, 1.04, twinkle);",
@@ -1034,7 +1050,8 @@
       uMouse: gl.getUniformLocation(terrainProg, "uMouse"),
       uAspect: gl.getUniformLocation(terrainProg, "uAspect"),
       uIsMobile: gl.getUniformLocation(terrainProg, "uIsMobile"),
-      uLayer: gl.getUniformLocation(terrainProg, "uLayer")
+      uLayer: gl.getUniformLocation(terrainProg, "uLayer"),
+      uIntro: gl.getUniformLocation(terrainProg, "uIntro")
     };
     const tpLoc = {
       aTData: gl.getAttribLocation(terrainPtsProg, "aTData"),
@@ -1045,7 +1062,8 @@
       uAspect: gl.getUniformLocation(terrainPtsProg, "uAspect"),
       uDpr: gl.getUniformLocation(terrainPtsProg, "uDpr"),
       uIsMobile: gl.getUniformLocation(terrainPtsProg, "uIsMobile"),
-      uGlow: gl.getUniformLocation(terrainPtsProg, "uGlow")
+      uGlow: gl.getUniformLocation(terrainPtsProg, "uGlow"),
+      uIntro: gl.getUniformLocation(terrainPtsProg, "uIntro")
     };
 
     const blurProg = createProgram(gl, POST_VS, BLUR_FS);
@@ -1107,7 +1125,8 @@
       uMouse: gl.getUniformLocation(particleProg, "uMouse"),
       uAspect: gl.getUniformLocation(particleProg, "uAspect"),
       uDpr: gl.getUniformLocation(particleProg, "uDpr"),
-      uIsMobile: gl.getUniformLocation(particleProg, "uIsMobile")
+      uIsMobile: gl.getUniformLocation(particleProg, "uIsMobile"),
+      uIntro: gl.getUniformLocation(particleProg, "uIntro")
     };
 
     function resize() {
@@ -1123,7 +1142,8 @@
 
     state.mode = "webgl-silk-3layer";
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let lastTs = performance.now();
+    const startTs = performance.now();
+    let lastTs = startTs;
 
     function bindAttr(buf, loc, size) {
       if (loc < 0) return;
@@ -1135,7 +1155,7 @@
     function frame(now) {
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
       lastTs = now;
-      if (!reduceMotion) state.time += dt;
+      if (!reduceMotion) { state.time += dt; state.intro = Math.min(1, (now - startTs) / 1800); } else { state.intro = 1; }
       state.currentScroll += (state.targetScroll - state.currentScroll) * Math.min(1, dt * 6.5);
       state.mouseX += (state.targetMouseX - state.mouseX) * Math.min(1, dt * 4.5);
       state.mouseY += (state.targetMouseY - state.mouseY) * Math.min(1, dt * 4.5);
@@ -1159,6 +1179,7 @@
       gl.uniform2f(tLoc.uMouse, state.mouseX, state.mouseY);
       gl.uniform1f(tLoc.uAspect, aspect);
       gl.uniform1f(tLoc.uIsMobile, isMobile);
+      gl.uniform1f(tLoc.uIntro, state.intro);
       bindAttr(terrainGeo.vbo, tLoc.aGrid, 2);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, terrainGeo.ibo);
       gl.depthMask(false);
@@ -1176,6 +1197,7 @@
       gl.uniform1f(tpLoc.uAspect, aspect);
       gl.uniform1f(tpLoc.uDpr, state.dpr);
       gl.uniform1f(tpLoc.uIsMobile, isMobile);
+      gl.uniform1f(tpLoc.uIntro, state.intro);
       bindAttr(terrainPtsGeo.bData, tpLoc.aTData, 4);
       bindAttr(terrainPtsGeo.bSize, tpLoc.aTSize, 2);
       gl.uniform1f(tpLoc.uGlow, 0.0);
@@ -1217,6 +1239,7 @@
       gl.uniform1f(pLoc.uAspect, aspect);
       gl.uniform1f(pLoc.uDpr, state.dpr);
       gl.uniform1f(pLoc.uIsMobile, isMobile);
+      gl.uniform1f(pLoc.uIntro, state.intro);
       bindAttr(particleGeo.pos0, pLoc.aPos0, 3);
       bindAttr(particleGeo.pos1, pLoc.aPos1, 3);
       bindAttr(particleGeo.pos2, pLoc.aPos2, 3);
