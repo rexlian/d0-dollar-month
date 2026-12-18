@@ -1,52 +1,390 @@
 (() => {
   "use strict";
 
-  /* v74: rules + FAQ share one screen. "最后一天注册" and "付款后没有开通" moved into 完整规则. */
+  /* v75: PRODUCT-6134 copy alignment (no existing-member extension, clear 5U + $1 rules) */
   const FAQ = [
-    ["已经有 D0 会员，还能参加吗？", "可以。会员还剩 10 天时，从原到期时间起再加 30 天；已到期的，从开通时起算 30 天。持有 Pro 不能参加。"],
-    ["到期会自动扣费吗？", "不会。活动会员只收一次费用，每个账号限购一次。购买后不能再领取试用权益。"]
+    ["最后一天注册，还有完整 72 小时吗？", "有。北京时间 1 月 21 日 23:30 注册，下单截止时间是 1 月 24 日 23:30。"],
+    ["到期会自动扣费吗？", "不会。活动会员只收一次费用，每个账号限购一次。购买后不能再领取 7 天试用。"]
   ];
 
   const FULL_RULES = [
     ["参加资格", "仅限北京时间 2027/1/8 00:00 至 1/22 00:00 注册的新用户，每个账号限一次。持有 Pro、曾付费订阅或用过 7 天试用的账号不能参加。"],
-    ["有效入金", "从外部钱包或交易所转入你的 Donut 钱包，单笔到账至少 5 USDC 或 5 USDT，多笔不合并。Donut 账号之间的转账不计入。转账可能产生网络费。"],
+    ["有效入金", "从外部钱包或交易所转入你的 Donut 钱包，单笔到账至少 5 USDC 或 5 USDT，多笔不合并。Donut 账号之间的转账不计入。转入的 5U 不会扣除，可随时转出；转账可能产生网络费。"],
     ["名额", "数量有限，入金后也可能售罄；售罄时入金仍在你的钱包里，不扣会员费。"],
     ["下单截止", "注册后 72 小时内完成入金和下单，最晚北京时间 2027/1/25 00:00。"],
-    ["付款与开通", "在 Infini 用加密货币另付 1 美元，付款确认后开通 30 天 D0 会员。"],
-    ["已有会员与到期", "已有 D0 会员的，从原到期时间起再加 30 天；已到期的，从开通时起算。购买后不能再领取试用。到期不自动续费。"],
+    ["付款与开通", "1 美元会员费需在 Infini 用加密货币另付，不会从入金中扣除；付款确认后开通 30 天 D0 会员。"],
+    ["试用与到期", "购买后不能再领取 7 天试用。到期不自动续费，没有催款和宽限。"],
     ["最后一天注册", "北京时间 1 月 21 日 23:30 注册，也有完整 72 小时，截止时间是 1 月 24 日 23:30。"],
     ["付款后没有开通", "请用同一账号回到活动页查看原订单。显示「订单需处理」时，凭订单号联系支持，不要重新付款。"]
   ];
 
-  const SCREEN_IDS = ["hero", "how", "try", "rules", "cta"];
-  /* v74: rules + FAQ merged into one screen. Clip per remaining screen keeps each
-     screen on its own expression; finale keeps pet-s5 (was screen 5). */
-  const CLIP_FOR_SCREEN = [0, 1, 2, 3, 5];
-  function clipForScreen(i) {
-    i = Math.max(0, Math.min(CLIP_FOR_SCREEN.length - 1, Math.round(i) | 0));
-    return CLIP_FOR_SCREEN[i];
-  }
+  const ALL_SCREENS = [
+    { id: "hero",  kfIdx: 0, palIdx: 0, clip: 0 },
+    { id: "how",   kfIdx: 1, palIdx: 1, clip: 1 },
+    { id: "try",   kfIdx: 2, palIdx: 2, clip: 2 },
+    { id: "rules", kfIdx: 3, palIdx: 3, clip: 3 },
+    { id: "cta",   kfIdx: 4, palIdx: 4, clip: 5 }
+  ];
 
+  /* v75: Warm cosmic campaign spectrum (coral-rose, apricot-amber, sunset-terracotta, warm plum, gold-coral) */
   const PALETTES = [
-    /* 0 hero — Deep D0 Violet */
-    { bg: [0.030, 0.022, 0.090], core: [0.78, 0.62, 0.98], dust: [0.28, 0.16, 0.55], accent: [0.62, 0.42, 0.95] },
-    /* 1 how — Indigo Dusk */
-    { bg: [0.025, 0.030, 0.100], core: [0.62, 0.58, 0.98], dust: [0.18, 0.22, 0.58], accent: [0.48, 0.52, 0.98] },
-    /* 2 try — Cool Nebula Teal-Blue */
-    { bg: [0.018, 0.055, 0.100], core: [0.48, 0.82, 0.95], dust: [0.10, 0.36, 0.52], accent: [0.32, 0.72, 0.90] },
-    /* 3 rules — Deep Obsidian-Plum */
-    { bg: [0.040, 0.022, 0.070], core: [0.82, 0.55, 0.92], dust: [0.32, 0.14, 0.42], accent: [0.70, 0.38, 0.88] },
-    /* 5 finale — Luminous D0 Amethyst */
-    { bg: [0.055, 0.025, 0.110], core: [0.92, 0.72, 0.98], dust: [0.42, 0.20, 0.62], accent: [0.78, 0.48, 0.98] }
+    /* 0 hero — Sunset Coral & Rose-Gold */
+    { bg: [0.095, 0.036, 0.062], core: [1.00, 0.64, 0.46], dust: [0.56, 0.18, 0.30], accent: [0.98, 0.44, 0.40] },
+    /* 1 how — Warm Apricot-Amber & Plum */
+    { bg: [0.090, 0.038, 0.055], core: [1.00, 0.72, 0.44], dust: [0.52, 0.22, 0.20], accent: [0.96, 0.50, 0.30] },
+    /* 2 try — Warm Sunset-Rose & Terracotta-Amber */
+    { bg: [0.088, 0.035, 0.050], core: [0.98, 0.60, 0.48], dust: [0.54, 0.18, 0.24], accent: [0.96, 0.46, 0.36] },
+    /* 3 rules — Rich Warm Plum & Rose-Amber */
+    { bg: [0.082, 0.032, 0.060], core: [0.96, 0.58, 0.62], dust: [0.46, 0.16, 0.30], accent: [0.95, 0.52, 0.38] },
+    /* 4 finale — Celebratory Warm Gold-Coral & Vibrant Rose */
+    { bg: [0.105, 0.038, 0.062], core: [1.00, 0.76, 0.52], dust: [0.60, 0.20, 0.32], accent: [1.00, 0.48, 0.38] }
   ];
 
   const KEYFRAMES = [
-    /* 0 Hero orb */      { x: 0.50, y: 0.52, scale: 1.00, sx: 1.00, sy: 1.00, rx: 0,  ry: 0,   rz: 0,   halo: "rgba(200,150,255,0.62)" },
-    /* 1 Explorer */      { x: 0.76, y: 0.50, scale: 1.05, sx: 1.08, sy: 0.94, rx: 8,  ry: -24, rz: -9,  halo: "rgba(255,140,170,0.55)" },
-    /* 2 Listening */     { x: 0.24, y: 0.50, scale: 1.05, sx: 0.93, sy: 1.09, rx: -7, ry: 24,  rz: 12,  halo: "rgba(120,230,240,0.55)" },
-    /* 3 Sentinel */      { x: 0.76, y: 0.48, scale: 1.05, sx: 1.00, sy: 1.00, rx: 10, ry: -15, rz: 0,   halo: "rgba(255,220,160,0.52)" },
-    /* 5 Supernova */     { x: 0.50, y: 0.54, scale: 1.16, sx: 1.00, sy: 1.00, rx: 0,  ry: 0,   rz: 0,   halo: "rgba(255,180,220,0.70)" }
+    /* 0 Hero orb */      { x: 0.50, y: 0.52, scale: 1.00, sx: 1.00, sy: 1.00, rx: 0,  ry: 0,   rz: 0,   halo: "rgba(255,146,108,0.62)" },
+    /* 1 Explorer */      { x: 0.76, y: 0.50, scale: 1.05, sx: 1.08, sy: 0.94, rx: 8,  ry: -24, rz: -9,  halo: "rgba(255,168,112,0.58)" },
+    /* 2 Listening */     { x: 0.24, y: 0.50, scale: 1.05, sx: 0.93, sy: 1.09, rx: -7, ry: 24,  rz: 12,  halo: "rgba(255,134,132,0.56)" },
+    /* 3 Sentinel */      { x: 0.76, y: 0.48, scale: 1.05, sx: 1.00, sy: 1.00, rx: 10, ry: -15, rz: 0,   halo: "rgba(255,190,136,0.54)" },
+    /* 4 Supernova */     { x: 0.50, y: 0.54, scale: 1.16, sx: 1.00, sy: 1.00, rx: 0,  ry: 0,   rz: 0,   halo: "rgba(255,166,120,0.68)" }
   ];
+
+  /* ---- PRODUCT-6134: 16 Campaign & Logged-in States ---- */
+  const STATE_GROUPS = [
+    {
+      label: "未登录",
+      items: [
+        { id: "intro", label: "活动介绍（未登录）" }
+      ]
+    },
+    {
+      label: "活动边界与资格",
+      items: [
+        { id: "not-started", label: "未开始 / 已结束" },
+        { id: "ineligible", label: "不能参加（6 原因）" },
+        { id: "sold-out", label: "已售罄" }
+      ]
+    },
+    {
+      label: "入金与确认",
+      items: [
+        { id: "deposit", label: "去入金" },
+        { id: "deposit-not-found", label: "还没查到入金" },
+        { id: "wallet-preparing", label: "钱包准备中" },
+        { id: "deposit-confirming", label: "到账确认中" },
+        { id: "deposit-invalid", label: "这笔不算（4 原因）" },
+        { id: "ready-to-pay", label: "可以下单" }
+      ]
+    },
+    {
+      label: "付款与开通",
+      items: [
+        { id: "pending-payment", label: "待付款（30 分钟）" },
+        { id: "confirming-payment", label: "正在确认付款" },
+        { id: "payment-still-confirming", label: "付款还在确认" },
+        { id: "activating", label: "开通中" },
+        { id: "activated", label: "已开通" },
+        { id: "order-issue", label: "订单需处理（4 原因）" }
+      ]
+    }
+  ];
+
+  const STATUS_DEFS = {
+    "not-started": {
+      pillLabel: "未开始 / 已结束",
+      badge: "活动边界",
+      tone: "neutral",
+      reasons: [
+        {
+          id: "before",
+          label: "未开始",
+          title: "活动尚未开始",
+          desc: "本期「1 美元用 D0 一个月」将于北京时间 2027/1/8 00:00 开放报名，届时注册的新用户可按规则参加。",
+          actions: [
+            { label: "看规则", primary: true, action: "rules" }
+          ]
+        },
+        {
+          id: "ended",
+          label: "已结束",
+          title: "本期活动已结束",
+          desc: "活动报名已于北京时间 2027/1/22 00:00 截止。如你此前已下单或付款，仍可登录查看原订单进度。",
+          actions: [
+            { label: "登录查单", primary: true, action: "goto:activating" },
+            { label: "看规则", primary: false, action: "rules" }
+          ]
+        }
+      ]
+    },
+    "ineligible": {
+      pillLabel: "不能参加",
+      badge: "暂不符合条件",
+      tone: "neutral",
+      reasons: [
+        {
+          id: "early",
+          label: "注册太早",
+          title: "当前账号不能参加",
+          desc: "本活动仅限北京时间 2027/1/8 00:00 至 1/22 00:00 注册的新用户。如已转入资金，仍在你自己的钱包里，不会扣除，可随时转出。"
+        },
+        {
+          id: "expired",
+          label: "本人期限已过",
+          title: "下单期限已过",
+          desc: "你的 72 小时个人下单期限已结束，无法继续以 1 美元下单。如已转入资金，仍在你自己的钱包里，不会扣除，可随时转出。"
+        },
+        {
+          id: "bought",
+          label: "已买过",
+          title: "该账号已参加过活动",
+          desc: "每个账号限购一次，你已完成本次活动购买。如已转入资金，仍在你自己的钱包里，不会扣除。"
+        },
+        {
+          id: "pro",
+          label: "持有 Pro",
+          title: "当前账号不能参加",
+          desc: "持有 Pro 会员的账号不参与本次 1 美元活动。如已转入资金，仍在你自己的钱包里，不会扣除，可随时转出。"
+        },
+        {
+          id: "trial-or-paid",
+          label: "试用中或曾付费",
+          title: "当前账号不能参加",
+          desc: "正在试用、用过 7 天试用或曾付费订阅的账号不参与本次活动。如已转入资金，仍在你自己的钱包里，不会扣除，可随时转出。"
+        },
+        {
+          id: "restricted",
+          label: "账号受限",
+          title: "当前账号暂无法参加",
+          desc: "当前账号状态受限，无法参与本次活动。如有疑问请联系支持；已转入资金仍在你自己的钱包里，不会扣除。"
+        }
+      ],
+      actions: [
+        { label: "查看套餐", primary: true, feedback: "已打开常规会员套餐页（预览）" },
+        { label: "联系支持", primary: false, feedback: "已打开支持入口（预览）" }
+      ]
+    },
+    "deposit": {
+      pillLabel: "去入金",
+      badge: "有资格 · 待入金",
+      tone: "warm",
+      title: "转入 ≥5U 即可解锁 $1 下单",
+      desc: "从外部钱包或交易所单笔转入至少 5 USDC 或 5 USDT 到你的 Donut 钱包。转入的 5U 不会扣除，可随时转出；1 美元会员费另付。",
+      countdown: "72h",
+      allowLowStock: true,
+      actions: [
+        { label: "去 Donut 钱包入金", primary: true, feedback: "正在跳转 Donut 钱包入金页（预览）" },
+        { label: "我已入金", primary: false, action: "goto:deposit-confirming" }
+      ]
+    },
+    "deposit-not-found": {
+      pillLabel: "还没查到入金",
+      badge: "待核对",
+      tone: "warn",
+      title: "还没查到有效入金",
+      desc: "暂未查询到符合条件的入账记录。请核对收款地址、所选网络以及单笔到账金额是否 ≥5 USDC/USDT（多笔不合并，站内互转不计入）。",
+      countdown: "72h",
+      allowLowStock: true,
+      actions: [
+        { label: "再去入金", primary: true, feedback: "正在打开 Donut 钱包入金页（预览）" },
+        { label: "我已入金", primary: false, feedback: "正在重新查询链上入账记录…" }
+      ]
+    },
+    "wallet-preparing": {
+      pillLabel: "钱包准备中",
+      badge: "创建中",
+      tone: "neutral",
+      title: "Donut 钱包准备中",
+      desc: "你的 Donut 钱包正在初始化，暂时无法生成收款地址。请稍后再回来查看，不会影响你的 72 小时资格计算。",
+      actions: [
+        { label: "稍后再看", primary: true, feedback: "正在刷新钱包准备状态…" }
+      ]
+    },
+    "deposit-confirming": {
+      pillLabel: "到账确认中",
+      badge: "链上确认中",
+      tone: "warm",
+      title: "已查到转账，正在等待到账确认",
+      desc: "我们已监测到一笔转入交易，正在等待区块确认，请勿重复转账。确认完成后即可支付 1 美元会员费。",
+      countdown: "72h",
+      allowLowStock: true,
+      actions: [
+        { label: "重新查询", primary: true, action: "goto:ready-to-pay" }
+      ]
+    },
+    "deposit-invalid": {
+      pillLabel: "这笔不算",
+      badge: "未满足入金条件",
+      tone: "warn",
+      reasons: [
+        {
+          id: "under",
+          label: "金额不够",
+          title: "这笔入金金额不足 5U",
+          desc: "单笔实际到账需至少 5 USDC 或 5 USDT（注意扣除提币网络费）。这笔资金仍在你自己的钱包里，不会扣除；截止前再转入一笔合格的即可。",
+          countdown: "72h"
+        },
+        {
+          id: "split",
+          label: "多笔不合并",
+          title: "多笔转账不能合并计算",
+          desc: "活动仅认可单笔到账 ≥5 USDC 或 5 USDT 的记录，拆成多笔转入不计入。资金仍在你自己的钱包里，截止前可再转入一笔合格的。",
+          countdown: "72h"
+        },
+        {
+          id: "internal",
+          label: "站内互转",
+          title: "站内互转不计入活动",
+          desc: "Donut 账号之间的内部转账不计入有效入金，需从外部钱包或交易所转入。资金仍在你的钱包里，截止前可再转入一笔合格的。",
+          countdown: "72h"
+        },
+        {
+          id: "late",
+          label: "截止后到账",
+          title: "这笔到账时间已过截止线",
+          desc: "该笔转账在你的下单截止时间之后才到账，无法用于本次 1 美元活动。资金仍在你自己的钱包里，不会扣除，可随时转出。",
+          countdown: null
+        }
+      ],
+      actions: [
+        { label: "再去入金", primary: true, feedback: "正在打开 Donut 钱包入金页（预览）" },
+        { label: "查看钱包", primary: false, feedback: "正在打开我的 Donut 钱包（预览）" }
+      ]
+    },
+    "ready-to-pay": {
+      pillLabel: "可以下单",
+      badge: "已达标 · 可下单",
+      tone: "ok",
+      title: "单笔 ≥5U 已到账，可以下单",
+      desc: "转入的 5U 留在你自己的钱包里，不会扣除、可随时转出。点击下方按钮前往 Infini 另付 1 美元，付款确认后开通 30 天 D0 会员。",
+      countdown: "72h",
+      allowLowStock: true,
+      actions: [
+        { label: "支付 1 美元", primary: true, action: "goto:pending-payment" }
+      ]
+    },
+    "sold-out": {
+      pillLabel: "已售罄",
+      badge: "名额已满",
+      tone: "neutral",
+      title: "本期活动名额已售罄",
+      desc: "当前所有 1 美元活动名额已发放完毕。你转入的资金仍在你自己的钱包里，不会扣除，可随时转出。",
+      actions: [
+        { label: "稍后再看", primary: true, feedback: "若后续有释放名额，刷新页面即可查看" },
+        { label: "查看钱包", primary: false, feedback: "正在打开我的 Donut 钱包（预览）" }
+      ]
+    },
+    "pending-payment": {
+      pillLabel: "待付款",
+      badge: "待完成支付",
+      tone: "warm",
+      title: "请在 30 分钟内完成 1 美元付款",
+      desc: "你的活动订单已创建，名额暂为你保留。请在倒计时结束前前往 Infini 用加密货币完成支付，付款确认后开通。",
+      countdown: "30m",
+      actions: [
+        { label: "继续付款", primary: true, action: "goto:confirming-payment" }
+      ]
+    },
+    "confirming-payment": {
+      pillLabel: "正在确认付款",
+      badge: "查询中",
+      tone: "warm",
+      title: "正在确认你的付款结果",
+      desc: "系统正在自动查询 Infini 支付回执，通常需要几秒到数分钟。确认付清后会立即为你开通 30 天 D0 会员，请勿重复付款。",
+      actions: [
+        { label: "我已完成付款", primary: true, action: "goto:activating" }
+      ]
+    },
+    "payment-still-confirming": {
+      pillLabel: "付款还在确认",
+      badge: "确认耗时较长",
+      tone: "warn",
+      title: "付款仍在确认中，请勿重新付款",
+      desc: "跳回已约 10 分钟仍未收到最终确认结果。你的原订单仍在处理，请勿再次下单或重新付款；可稍后刷新，或凭订单号联系支持。",
+      orderId: "ORD-20270110-88421",
+      actions: [
+        { label: "我已完成付款", primary: true, feedback: "正在重新核对订单 ORD-20270110-88421 的付款状态…" },
+        { label: "联系支持", primary: false, feedback: "已携带订单号 ORD-20270110-88421 打开支持入口（预览）" }
+      ]
+    },
+    "activating": {
+      pillLabel: "开通中",
+      badge: "已付清 · 落账中",
+      tone: "ok",
+      title: "已确认付清，正在开通 30 天 D0",
+      desc: "Infini 已确认收到你的 1 美元付款，会员权益正在为你落账。你可以先离开页面，稍后回来查看开通结果。",
+      actions: [
+        { label: "刷新进度", primary: true, action: "goto:activated" }
+      ]
+    },
+    "activated": {
+      pillLabel: "已开通",
+      badge: "已生效",
+      tone: "ok",
+      title: "30 天 D0 会员已开通",
+      desc: "欢迎使用 D0。本次活动会员只收一次费用，到期不自动续费，购买后不能再领取 7 天试用。",
+      expiry: "2027/02/09 14:20 (UTC+8)",
+      actions: [
+        { label: "进入 D0", primary: true, feedback: "正在进入 D0 工作台（预览）" }
+      ]
+    },
+    "order-issue": {
+      pillLabel: "订单需处理",
+      badge: "需人工核对",
+      tone: "err",
+      orderId: "ORD-20270110-88421",
+      reasons: [
+        {
+          id: "underpaid",
+          label: "少付",
+          title: "订单实付金额不足",
+          desc: "系统收到一笔低于 1 美元应付金额的付款，订单无法自动开通。请凭下方订单号联系支持处理，不要重新付款。"
+        },
+        {
+          id: "paid-late",
+          label: "过期后才付",
+          title: "订单超时后才收到付款",
+          desc: "付款在 30 分钟订单过期后才到账，系统无法自动开通。请凭下方订单号联系支持核对处理，不要重新付款。"
+        },
+        {
+          id: "activate-failed",
+          label: "付清后开通失败",
+          title: "已付清但权益落账失败",
+          desc: "你的 1 美元付款已确认，但会员权益自动落账失败。请凭下方订单号联系支持补发，不要重新付款。"
+        },
+        {
+          id: "became-pro",
+          label: "付款期间账号变成 Pro",
+          title: "付款期间账号已升级为 Pro",
+          desc: "订单支付期间检测到账号已成为 Pro 会员，本次活动权益无法叠加落账。请凭下方订单号联系支持处理，不要重新付款。"
+        }
+      ],
+      actions: [
+        { label: "联系支持", primary: true, feedback: "已携带订单号 ORD-20270110-88421 打开支持入口（预览）" }
+      ]
+    }
+  };
+
+  let currentState = "intro";
+  let currentReasonMap = {
+    "not-started": "before",
+    "ineligible": "early",
+    "deposit-invalid": "under",
+    "order-issue": "underpaid"
+  };
+  let lowStockOn = false;
+  let sub24hOn = true;
+  let countdown72RemainingSec = 8 * 3600 + 42 * 60 + 15; // 08:42:15 for <24h ticking preview
+  let countdown30RemainingSec = 29 * 60 + 48; // 29:48 for 30m payment countdown
+
+  function getActiveScreens() {
+    if (currentState === "intro") return ALL_SCREENS;
+    return ALL_SCREENS.filter(function(s) { return s.id !== "how"; });
+  }
+
+  function clipForActiveIndex(i) {
+    const list = getActiveScreens();
+    const clamped = Math.max(0, Math.min(list.length - 1, Math.round(i) | 0));
+    return list[clamped].clip;
+  }
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const gsapOk = typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined";
@@ -61,15 +399,24 @@
   const petActor = document.getElementById("petActor");
   const petRig = document.getElementById("petRig");
   const petClips = Array.prototype.slice.call(document.querySelectorAll(".pet-clip"));
-  const petVideo = null;
-  const petPoster = null;
   const petHalo = document.getElementById("petHalo");
-  const petOrbit = document.getElementById("petOrbit");
   const faqList = document.getElementById("faqList");
   const fullRulesEl = document.getElementById("fullRules");
   const rulesModal = document.getElementById("rulesModal");
   const railFill = document.getElementById("railFill");
   const telDepth = document.getElementById("telDepth");
+  const heroIntroView = document.getElementById("heroIntroView");
+  const heroStatusView = document.getElementById("heroStatusView");
+  const statusCardEl = document.getElementById("statusCard");
+  const topCtaEl = document.getElementById("topCta");
+  const finaleCtaEl = document.getElementById("finaleCta");
+  const statePillEl = document.getElementById("statePill");
+  const statePillLabelEl = document.getElementById("statePillLabel");
+  const stateDrawerEl = document.getElementById("stateDrawer");
+  const stateDrawerCloseEl = document.getElementById("stateDrawerClose");
+  const stateGroupsEl = document.getElementById("stateGroups");
+  const toggleLowStockEl = document.getElementById("toggleLowStock");
+  const toggleSub24hEl = document.getElementById("toggleSub24h");
 
   let frozen = false;
   let freezeIdx = 0;
@@ -85,8 +432,7 @@
   let stars = [];
   let breath = 0;
 
-
-  /* ---- WebGL Retro Milky Way ---- */
+  /* ---- WebGL Warm Cosmic Nebula ---- */
   const VERT =
     "attribute vec2 a_pos;\n" +
     "void main(){ gl_Position = vec4(a_pos, 0.0, 1.0); }\n";
@@ -164,22 +510,22 @@
     "\n" +
     "  vec3 col = u_bg;\n" +
     "  col += u_dust * (milky * 0.95 + lanes * 0.45);\n" +
-    "  col += u_core * (knots * 0.48 + glow * 0.32);\n" +
-    "  col += u_accent * (glow * 0.32 + knots * 0.20);\n" +
-    "  col = mix(col, col * vec3(0.55, 0.48, 0.62), lanes * 0.55);\n" +
-    "  vec3 nebStars = vec3(0.98, 0.95, 0.88) * starField;\n" +
+    "  col += u_core * (knots * 0.48 + glow * 0.34);\n" +
+    "  col += u_accent * (glow * 0.34 + knots * 0.22);\n" +
+    "  col = mix(col, col * vec3(0.66, 0.46, 0.46), lanes * 0.50);\n" +
+    "  vec3 nebStars = vec3(1.00, 0.94, 0.84) * starField;\n" +
     "\n" +
     "  float bloom = pow(milky, 4.0) * 0.28;\n" +
     "  col += u_core * bloom * 0.5;\n" +
     "\n" +
     "  float vig = smoothstep(1.35, 0.25, length((uv - 0.5) * vec2(1.1, 1.0)));\n" +
-    "  col *= 0.62 + 0.48 * vig;\n" +
-    "  col = mix(col, col * vec3(1.08, 1.00, 0.92), 0.22);\n" +
-    "  col *= 1.18;\n" +
+    "  col *= 0.64 + 0.46 * vig;\n" +
+    "  col = mix(col, col * vec3(1.12, 1.00, 0.88), 0.26);\n" +
+    "  col *= 1.16;\n" +
     "\n" +
-    "  float grain = (hash(uv * u_res + fract(u_time * 23.0)) - 0.5) * 0.125;\n" +
+    "  float grain = (hash(uv * u_res + fract(u_time * 23.0)) - 0.5) * 0.115;\n" +
     "  col += grain;\n" +
-    "  float dither = (hash(uv * u_res * 1.7 + 3.1) - 0.5) * 0.035;\n" +
+    "  float dither = (hash(uv * u_res * 1.7 + 3.1) - 0.5) * 0.032;\n" +
     "  col += dither;\n" +
     "\n" +
     "  col = max(col, u_bg * 0.9);\n" +
@@ -190,7 +536,6 @@
     "  col += nebStars;\n" +
     "  gl_FragColor = vec4(col, 1.0);\n" +
     "}\n";
-
 
   function createGL() {
     if (!nebulaCanvas) return null;
@@ -237,10 +582,11 @@
     return [a[0] + (b[0]-a[0])*t, a[1] + (b[1]-a[1])*t, a[2] + (b[2]-a[2])*t];
   }
   function paletteAt(p) {
-    const i = Math.min(PALETTES.length - 1, Math.max(0, Math.floor(p)));
+    const list = getActiveScreens();
+    const i = Math.min(list.length - 1, Math.max(0, Math.floor(p)));
     const f = Math.min(1, Math.max(0, p - i));
-    const a = PALETTES[i];
-    const b = PALETTES[Math.min(PALETTES.length - 1, i + 1)];
+    const a = PALETTES[list[i].palIdx];
+    const b = PALETTES[list[Math.min(list.length - 1, i + 1)].palIdx];
     return {
       bg: lerp3(a.bg, b.bg, f),
       core: lerp3(a.core, b.core, f),
@@ -310,22 +656,6 @@
     ctx.translate(-cx, -cy);
     ctx.fillRect(0, 0, w, h);
     ctx.restore();
-    const g2 = ctx.createRadialGradient(cx + w*0.12, cy - h*0.1, 0, cx, cy, Math.max(w,h)*0.5);
-    g2.addColorStop(0, "rgba(" + ((pal.accent[0]*255)|0) + "," + ((pal.accent[1]*255)|0) + "," + ((pal.accent[2]*255)|0) + ",0.3)");
-    g2.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.fillStyle = g2;
-    ctx.fillRect(0, 0, w, h);
-    for (let i = 0; i < 8; i++) {
-      const seed = i * 17.13 + scrollProgress * 0.3;
-      const kx = w * (0.2 + (Math.sin(seed) * 0.5 + 0.5) * 0.6);
-      const ky = h * (0.25 + (Math.cos(seed * 1.3) * 0.5 + 0.5) * 0.5);
-      const kr = Math.max(w, h) * (0.04 + (i % 3) * 0.02);
-      const gk = ctx.createRadialGradient(kx, ky, 0, kx, ky, kr);
-      gk.addColorStop(0, "rgba(" + ((pal.core[0]*255)|0) + "," + ((pal.core[1]*255)|0) + "," + ((pal.core[2]*255)|0) + ",0.22)");
-      gk.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = gk;
-      ctx.fillRect(kx - kr, ky - kr, kr * 2, kr * 2);
-    }
     ctx.globalCompositeOperation = "source-over";
   }
 
@@ -334,10 +664,10 @@
     else drawNebulaFallback();
   }
 
-  /* ---- 3D Starfield Warp ---- */
+  /* ---- 3D Starfield Warp (warm champagne/gold tones) ---- */
   const STAR_COUNT = 1800;
   const STAR_COLORS = [
-    [255, 246, 230], [255, 228, 180], [210, 230, 255], [255, 255, 245], [200, 210, 255]
+    [255, 244, 224], [255, 220, 172], [255, 204, 186], [255, 250, 238], [255, 194, 152]
   ];
 
   function buildStars() {
@@ -413,7 +743,7 @@
     }
   }
 
-  /* ---- Cosmic trail particles ---- */
+  /* ---- Warm cosmic trail particles ---- */
   function emitTrail(px, py, speed) {
     const n = Math.min(10, 2 + Math.floor(speed * 18));
     for (let i = 0; i < n; i++) {
@@ -425,7 +755,7 @@
         life: 1,
         decay: 0.012 + Math.random() * 0.02,
         r: 1 + Math.random() * 2.5,
-        hue: Math.random() > 0.5 ? "240,201,141" : "170,150,255"
+        hue: Math.random() > 0.5 ? "255,196,134" : "255,126,136"
       });
     }
     if (trailParts.length > 260) trailParts.splice(0, trailParts.length - 260);
@@ -442,7 +772,7 @@
         life: 1,
         decay: 0.01 + Math.random() * 0.018,
         r: 1.2 + Math.random() * 3,
-        hue: Math.random() > 0.45 ? "240,201,141" : "180,140,255"
+        hue: Math.random() > 0.45 ? "255,196,134" : "255,130,144"
       });
     }
   }
@@ -469,10 +799,11 @@
 
   /* ---- Progress / pose ---- */
   function getProgress() {
+    const list = getActiveScreens();
     const y = window.scrollY || 0;
-    const last = SCREEN_IDS.length - 1;
-    const tops = SCREEN_IDS.map(function(id) {
-      const el = document.getElementById(id);
+    const last = list.length - 1;
+    const tops = list.map(function(s) {
+      const el = document.getElementById(s.id);
       return el ? el.getBoundingClientRect().top + y : 0;
     });
     if (y <= tops[0]) return 0;
@@ -486,24 +817,6 @@
     return last;
   }
 
-  function lerp(a, b, t) { return a + (b - a) * t; }
-  function lerpPose(a, b, t) {
-    const e = t * t * (3 - 2 * t);
-    return {
-      x: lerp(a.x, b.x, e),
-      y: lerp(a.y, b.y, e),
-      scale: lerp(a.scale, b.scale, e),
-      sx: lerp(a.sx || 1, b.sx || 1, e),
-      sy: lerp(a.sy || 1, b.sy || 1, e),
-      rx: lerp(a.rx, b.rx, e),
-      ry: lerp(a.ry, b.ry, e),
-      rz: lerp(a.rz, b.rz, e),
-      halo: t < 0.5 ? a.halo : b.halo,
-      form: t < 0.5 ? (a.form|0) : (b.form|0)
-    };
-  }
-
-  // Curved bezier + mid-flight squash/stretch morph
   function bezierPose(a, b, t) {
     const midY = (a.y + b.y) * 0.5 - 0.08;
     const bow = (b.x - a.x) * 0.18;
@@ -539,37 +852,53 @@
     };
   }
 
-  function poseForScreen(idx) {
-    const kf = KEYFRAMES[idx];
+  function poseForActiveIndex(activeIdx) {
+    const list = getActiveScreens();
+    const clamped = Math.max(0, Math.min(list.length - 1, activeIdx | 0));
+    const screen = list[clamped];
+    const kf = KEYFRAMES[screen.kfIdx];
     const narrow = window.innerWidth <= 860;
-    const base = Object.assign({}, kf, { form: idx, sx: kf.sx || 1, sy: kf.sy || 1 });
-    if (idx === 0) {
+    const vh = Math.max(1, window.innerHeight);
+    const base = Object.assign({}, kf, { form: screen.clip, sx: kf.sx || 1, sy: kf.sy || 1 });
+
+    if (screen.id === "hero") {
+      if (currentState !== "intro") {
+        if (!narrow) {
+          return Object.assign({}, base, { x: 0.76, y: 0.50, scale: 0.94, rx: 4, ry: -16, rz: -4 });
+        }
+        return Object.assign({}, base, {
+          x: 0.82,
+          y: vh <= 720 ? 0.91 : 0.87,
+          scale: vh <= 720 ? 0.30 : 0.38,
+          ry: -10,
+          rz: 0
+        });
+      }
       const a = slotAnchor("#heroSlot", kf);
       if (!narrow) return Object.assign({}, base, { x: 0.5, y: 0.556, scale: 0.84 });
-      return Object.assign({}, base, { x: 0.5, y: Math.min(0.56, Math.max(0.48, a.y + 0.02)), scale: 0.88 });
+      return Object.assign({}, base, { x: 0.5, y: Math.min(0.54, Math.max(0.46, a.y + 0.01)), scale: 0.86 });
     }
-    if (idx === SCREEN_IDS.length - 1) {
+    if (screen.id === "cta") {
       const a = slotAnchor("#ctaSlot", kf);
-      return Object.assign({}, base, { x: 0.5, y: Math.min(0.60, Math.max(0.52, a.y + 0.02)), scale: narrow ? 0.92 : 1.10 });
+      return Object.assign({}, base, { x: 0.5, y: Math.min(0.60, Math.max(0.52, a.y + 0.02)), scale: narrow ? 0.90 : 1.10 });
     }
-    if (narrow && idx === 3) {
-      /* v74: rules + FAQ share this screen, so on phones the pet sits lower and smaller
-         to leave room for the rows (and one open answer). Short phones scale it further. */
-      const vh = Math.max(1, window.innerHeight);
-      const sc = vh <= 700 ? 0.36 : Math.min(0.52, Math.max(0.34, 0.52 * (vh / 844)));
+    if (narrow && screen.id === "rules") {
+      /* v75: short phones (375x667) tuck pet into bottom-right so expanded FAQ + 完整规则 never collide */
+      const shortPhone = vh <= 720;
+      const sc = shortPhone ? 0.28 : Math.min(0.46, Math.max(0.32, 0.46 * (vh / 844)));
       return Object.assign({}, base, {
-        x: vh <= 700 ? 0.64 : 0.5,
-        y: vh <= 700 ? 0.93 : 0.865,
+        x: shortPhone ? 0.84 : 0.76,
+        y: shortPhone ? 0.93 : 0.88,
         scale: sc,
-        ry: kf.ry * 0.4,
-        rz: kf.rz * 0.5
+        ry: kf.ry * 0.35,
+        rz: kf.rz * 0.4
       });
     }
     if (narrow) {
       return Object.assign({}, base, {
         x: 0.5,
         y: 0.78,
-        scale: Math.min(0.72, kf.scale * 0.62),
+        scale: Math.min(0.68, kf.scale * 0.58),
         ry: kf.ry * 0.4,
         rz: kf.rz * 0.5
       });
@@ -578,10 +907,11 @@
   }
 
   function targetFromProgress(p) {
+    const list = getActiveScreens();
     const i = Math.floor(p);
     const f = p - i;
-    const a = poseForScreen(Math.min(i, KEYFRAMES.length - 1));
-    const b = poseForScreen(Math.min(i + 1, KEYFRAMES.length - 1));
+    const a = poseForActiveIndex(Math.min(i, list.length - 1));
+    const b = poseForActiveIndex(Math.min(i + 1, list.length - 1));
     return bezierPose(a, b, f);
   }
 
@@ -605,7 +935,6 @@
       sx = 1 + Math.sin(t * Math.PI * 2) * 0.06 * Math.exp(-t);
       sy = 1 - Math.sin(t * Math.PI * 2) * 0.06 * Math.exp(-t);
     }
-    // scroll squash
     const squash = Math.max(-0.1, Math.min(0.1, scrollVel * 0.0014));
     sx *= 1 + squash;
     sy *= 1 - squash;
@@ -634,14 +963,13 @@
       petHalo.style.background = "radial-gradient(circle, " + (petPos.halo || KEYFRAMES[0].halo) + " 0%, transparent 68%)";
     }
     if (petActor) {
-      const fi = (typeof petPos.form === "number") ? petPos.form : Math.round(scrollProgress);
-      petActor.setAttribute("data-form", String(clipForScreen(fi)));
+      const formVal = (typeof petPos.form === "number") ? petPos.form : clipForActiveIndex(Math.round(scrollProgress));
+      petActor.setAttribute("data-form", String(formVal));
       var screenIdx = frozen ? freezeIdx : Math.round(scrollProgress);
-      setPetClip(clipForScreen(screenIdx));
+      setPetClip(clipForActiveIndex(screenIdx));
       document.body.classList.toggle("is-hero", screenIdx === 0);
     }
 
-    // trail emission based on movement speed
     const dpr = Math.min(1.5, window.devicePixelRatio || 1);
     const speed = Math.hypot(petPos.x - petPrev.x, petPos.y - petPrev.y) * 40;
     if (speed > 0.04 && !reduceMotion) {
@@ -685,8 +1013,7 @@
 
   function buildRules() {
     if (!fullRulesEl) return;
-    /* v73: single-layer editorial list; key values emphasized by light text only */
-    var KEYS = ["2027/1/8 00:00 至 1/22 00:00", "5 USDC 或 5 USDT", "72 小时内", "2027/1/25 00:00", "1 美元", "30 天", "不自动续费"];
+    var KEYS = ["2027/1/8 00:00 至 1/22 00:00", "5 USDC 或 5 USDT", "不会扣除，可随时转出", "72 小时内", "2027/1/25 00:00", "1 美元", "30 天", "不自动续费"];
     function emphasize(text) {
       var out = text;
       KEYS.forEach(function(k) { out = out.split(k).join("<b>" + k + "</b>"); });
@@ -695,7 +1022,7 @@
     fullRulesEl.innerHTML = '<ol class="modal-list">' + FULL_RULES.map(function(pair, i) {
       var n = (i + 1 < 10 ? "0" : "") + (i + 1);
       return '<li class="modal-item"><span class="modal-item-n" aria-hidden="true">' + n + '</span><div class="modal-item-c"><h3>' + pair[0] + "</h3><p>" + emphasize(pair[1]) + "</p></div></li>";
-    }).join("") + '</ol>';
+    }).join("") + "</ol>";
   }
 
   function openFaq(index) {
@@ -707,8 +1034,6 @@
       if (btn) btn.setAttribute("aria-expanded", on ? "true" : "false");
     });
   }
-
-  function showToast(msg) { /* removed v62 — inline pill only */ }
 
   var modalLastFocus = null;
   var modalCloseTimer = 0;
@@ -738,9 +1063,9 @@
   document.getElementById("okRules") && document.getElementById("okRules").addEventListener("click", closeModal);
   document.getElementById("goRules") && document.getElementById("goRules").addEventListener("click", function() {
     closeModal();
-    var cta = document.getElementById("cta");
-    if (!cta) return;
-    var top = cta.getBoundingClientRect().top + (window.scrollY || 0);
+    var target = document.getElementById(currentState === "intro" ? "cta" : "hero");
+    if (!target) return;
+    var top = target.getBoundingClientRect().top + (window.scrollY || 0);
     try { window.scrollTo({ top: top, behavior: reduceMotion ? "auto" : "smooth" }); }
     catch (e) { window.scrollTo(0, top); }
   });
@@ -749,7 +1074,10 @@
     if (e.target === rulesModal) closeModal();
   });
   document.addEventListener("keydown", function(e) {
-    if (e.key === "Escape") closeModal();
+    if (e.key === "Escape") {
+      closeModal();
+      toggleSwitcher(false);
+    }
   });
 
   document.querySelectorAll(".prompt").forEach(function(btn) {
@@ -775,16 +1103,298 @@
     triggerBounce();
   });
 
+  /* ---- Status Card & State Switcher (PRODUCT-6134) ---- */
+  function pad2(n) { return n < 10 ? "0" + n : String(n); }
+  function formatHMS(sec) {
+    sec = Math.max(0, sec | 0);
+    const h = Math.floor(sec / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    const s = sec % 60;
+    return pad2(h) + ":" + pad2(m) + ":" + pad2(s);
+  }
+  function formatMS(sec) {
+    sec = Math.max(0, sec | 0);
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return pad2(m) + ":" + pad2(s);
+  }
+
+  function formatCountdownHtml(mode) {
+    if (mode === "72h") {
+      if (sub24hOn) {
+        return '<span class="status-countdown-dot" aria-hidden="true"></span>' +
+          '<span>剩余 <strong id="cdVal">' + formatHMS(countdown72RemainingSec) + '</strong> · 下单截止 1/12 18:00 (UTC+8)</span>';
+      }
+      return '<span class="status-countdown-dot" aria-hidden="true"></span>' +
+        '<span>剩余 <strong id="cdVal">2 天 14 小时</strong> · 下单截止 1/14 18:00 (UTC+8)</span>';
+    }
+    if (mode === "30m") {
+      return '<span class="status-countdown-dot" aria-hidden="true"></span>' +
+        '<span>付款剩余 <strong id="cdVal">' + formatMS(countdown30RemainingSec) + '</strong> · 超时将释放名额</span>';
+    }
+    return "";
+  }
+
+  function tickCountdowns() {
+    if (countdown72RemainingSec > 1) countdown72RemainingSec--;
+    if (countdown30RemainingSec > 1) countdown30RemainingSec--;
+    const cdEl = document.getElementById("cdVal");
+    if (!cdEl) return;
+    const mode = statusCardEl && statusCardEl.getAttribute("data-cd-mode");
+    if (mode === "72h" && sub24hOn) {
+      cdEl.textContent = formatHMS(countdown72RemainingSec);
+    } else if (mode === "30m") {
+      cdEl.textContent = formatMS(countdown30RemainingSec);
+    }
+  }
+  setInterval(tickCountdowns, 1000);
+
+  function syncRailForState() {
+    const list = getActiveScreens();
+    const howLink = document.querySelector('#chapterRail a[data-nav-id="how"]');
+    if (howLink) howLink.hidden = (currentState !== "intro");
+    let visibleIdx = 0;
+    document.querySelectorAll("#chapterRail a").forEach(function(a) {
+      if (a.hidden) return;
+      a.setAttribute("data-nav", String(visibleIdx));
+      const sp = a.querySelector("span");
+      if (sp) sp.textContent = "0" + (visibleIdx + 1);
+      visibleIdx++;
+    });
+    if (topCtaEl) {
+      topCtaEl.setAttribute("href", currentState === "intro" ? "#how" : "#hero");
+      topCtaEl.textContent = currentState === "intro" ? "立即参加" : "查看状态";
+    }
+    if (finaleCtaEl) {
+      finaleCtaEl.setAttribute("href", currentState === "intro" ? "#how" : "#hero");
+      finaleCtaEl.textContent = currentState === "intro" ? "立即参加" : "回到我的状态";
+    }
+    if (gsapOk && typeof ScrollTrigger !== "undefined") {
+      try { ScrollTrigger.refresh(); } catch (e) {}
+    }
+    updateHud(frozen ? Math.min(freezeIdx, list.length - 1) : getProgress());
+  }
+
+  function renderStatusCard() {
+    if (!statusCardEl) return;
+    const isIntro = currentState === "intro";
+    document.body.classList.toggle("is-logged-state", !isIntro);
+    if (heroIntroView) heroIntroView.hidden = !isIntro;
+    if (heroStatusView) heroStatusView.hidden = isIntro;
+
+    if (statePillLabelEl) {
+      statePillLabelEl.textContent = isIntro ? "未登录 · 活动介绍" : (STATUS_DEFS[currentState] ? STATUS_DEFS[currentState].pillLabel : currentState);
+    }
+    document.querySelectorAll(".state-opt").forEach(function(btn) {
+      btn.classList.toggle("is-active", btn.getAttribute("data-state-id") === currentState);
+    });
+
+    if (isIntro) {
+      statusCardEl.innerHTML = "";
+      statusCardEl.removeAttribute("data-cd-mode");
+      syncRailForState();
+      if (!frozen) Object.assign(petPos, poseForActiveIndex(0));
+      return;
+    }
+
+    const def = STATUS_DEFS[currentState];
+    if (!def) return;
+
+    let activeReason = null;
+    if (def.reasons && def.reasons.length) {
+      const rid = currentReasonMap[currentState] || def.reasons[0].id;
+      activeReason = def.reasons.find(function(r) { return r.id === rid; }) || def.reasons[0];
+    }
+
+    const title = (activeReason && activeReason.title) || def.title || "";
+    const desc = (activeReason && activeReason.desc) || def.desc || "";
+    const actions = (activeReason && activeReason.actions) || def.actions || [];
+    const cdMode = (activeReason && activeReason.countdown !== undefined) ? activeReason.countdown : (def.countdown || null);
+    const showLowStock = !!(def.allowLowStock && lowStockOn);
+
+    if (cdMode) statusCardEl.setAttribute("data-cd-mode", cdMode);
+    else statusCardEl.removeAttribute("data-cd-mode");
+
+    let html = "";
+    html += '<div class="status-top">';
+    html += '<span class="status-badge" data-tone="' + (def.tone || "neutral") + '"><i aria-hidden="true"></i>' + def.badge + '</span>';
+    if (showLowStock) {
+      html += '<span class="status-lowstock">即将售罄</span>';
+    }
+    html += '</div>';
+
+    html += '<h2 class="status-title">' + title + '</h2>';
+    html += '<p class="status-desc">' + desc + '</p>';
+
+    if (def.reasons && def.reasons.length) {
+      html += '<div class="status-reasons" role="tablist" aria-label="切换细分原因">';
+      def.reasons.forEach(function(r) {
+        const on = activeReason && r.id === activeReason.id;
+        html += '<button type="button" class="status-reason-pill' + (on ? " is-active" : "") + '" data-reason-id="' + r.id + '">' + r.label + '</button>';
+      });
+      html += '</div>';
+    }
+
+    if (def.orderId) {
+      html += '<div class="status-meta">' +
+        '<span>订单号 <span class="status-meta-val">' + def.orderId + '</span></span>' +
+        '<button type="button" class="status-copy-btn" data-copy-order="' + def.orderId + '">复制订单号</button>' +
+      '</div>';
+    }
+    if (def.expiry) {
+      html += '<div class="status-meta">' +
+        '<span>会员到期时间</span>' +
+        '<span class="status-meta-val">' + def.expiry + '</span>' +
+      '</div>';
+    }
+
+    if (cdMode) {
+      html += '<div class="status-countdown">' + formatCountdownHtml(cdMode) + '</div>';
+    }
+
+    if (actions.length) {
+      html += '<div class="status-actions">';
+      actions.forEach(function(act, i) {
+        const cls = act.primary ? "btn-primary" : "status-btn-sec";
+        html += '<button type="button" class="' + cls + '" data-act-idx="' + i + '">' + act.label + '</button>';
+      });
+      html += '</div>';
+    }
+    html += '<p class="status-feedback" id="statusFeedback"></p>';
+
+    statusCardEl.innerHTML = html;
+
+    statusCardEl.querySelectorAll("[data-reason-id]").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        currentReasonMap[currentState] = btn.getAttribute("data-reason-id");
+        renderStatusCard();
+      });
+    });
+
+    const copyOrderBtn = statusCardEl.querySelector("[data-copy-order]");
+    if (copyOrderBtn) {
+      copyOrderBtn.addEventListener("click", function() {
+        const val = copyOrderBtn.getAttribute("data-copy-order") || "";
+        const done = function() {
+          copyOrderBtn.textContent = "已复制 ✓";
+          setTimeout(function() { copyOrderBtn.textContent = "复制订单号"; }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(done).catch(done);
+        } else done();
+      });
+    }
+
+    statusCardEl.querySelectorAll("[data-act-idx]").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        const act = actions[Number(btn.getAttribute("data-act-idx"))];
+        if (!act) return;
+        if (act.action === "rules") { openModal(); return; }
+        if (act.action && act.action.indexOf("goto:") === 0) {
+          setState(act.action.slice(5), { scrollTop: false });
+          return;
+        }
+        const fb = document.getElementById("statusFeedback");
+        if (fb && act.feedback) fb.textContent = act.feedback;
+      });
+    });
+
+    syncRailForState();
+    if (!frozen) Object.assign(petPos, poseForActiveIndex(0));
+  }
+
+  function setState(id, opts) {
+    opts = opts || {};
+    if (id === "ended") {
+      currentReasonMap["not-started"] = "ended";
+      id = "not-started";
+    }
+    if (id !== "intro" && !STATUS_DEFS[id]) id = "intro";
+    currentState = id;
+    if (opts.reason && STATUS_DEFS[id] && STATUS_DEFS[id].reasons) {
+      currentReasonMap[id] = opts.reason;
+    }
+    if (typeof opts.lowStock === "boolean") {
+      lowStockOn = opts.lowStock;
+      if (toggleLowStockEl) toggleLowStockEl.checked = lowStockOn;
+    }
+    if (typeof opts.sub24h === "boolean") {
+      sub24hOn = opts.sub24h;
+      if (toggleSub24hEl) toggleSub24hEl.checked = sub24hOn;
+    }
+    renderStatusCard();
+    if (opts.scrollTop !== false) {
+      window.scrollTo({ top: 0, behavior: opts.instant ? "instant" : (reduceMotion ? "auto" : "smooth") });
+    }
+    if (opts.updateUrl && window.history && window.history.replaceState) {
+      try {
+        const u = new URL(window.location.href);
+        if (currentState === "intro") u.searchParams.delete("state");
+        else u.searchParams.set("state", currentState);
+        window.history.replaceState(null, "", u.toString());
+      } catch (e) {}
+    }
+  }
+
+  function toggleSwitcher(open) {
+    if (!stateDrawerEl || !statePillEl) return;
+    const next = typeof open === "boolean" ? open : stateDrawerEl.hidden;
+    stateDrawerEl.hidden = !next;
+    statePillEl.setAttribute("aria-expanded", next ? "true" : "false");
+  }
+
+  function buildStateSwitcher() {
+    if (!stateGroupsEl) return;
+    stateGroupsEl.innerHTML = STATE_GROUPS.map(function(g) {
+      return '<div class="state-group">' +
+        '<p class="state-group-label">' + g.label + '</p>' +
+        '<div class="state-grid">' +
+        g.items.map(function(it) {
+          return '<button type="button" class="state-opt' + (it.id === currentState ? " is-active" : "") + '" data-state-id="' + it.id + '">' + it.label + '</button>';
+        }).join("") +
+        '</div></div>';
+    }).join("");
+
+    stateGroupsEl.addEventListener("click", function(e) {
+      const btn = e.target.closest(".state-opt");
+      if (!btn) return;
+      const id = btn.getAttribute("data-state-id");
+      setState(id, { updateUrl: true });
+      toggleSwitcher(false);
+    });
+
+    statePillEl && statePillEl.addEventListener("click", function() { toggleSwitcher(); });
+    stateDrawerCloseEl && stateDrawerCloseEl.addEventListener("click", function() { toggleSwitcher(false); });
+    toggleLowStockEl && toggleLowStockEl.addEventListener("change", function() {
+      lowStockOn = !!toggleLowStockEl.checked;
+      renderStatusCard();
+    });
+    toggleSub24hEl && toggleSub24hEl.addEventListener("change", function() {
+      sub24hOn = !!toggleSub24hEl.checked;
+      renderStatusCard();
+    });
+    const heroCheckOrder = document.getElementById("heroCheckOrder");
+    if (heroCheckOrder) {
+      heroCheckOrder.addEventListener("click", function() {
+        setState("deposit", { updateUrl: true });
+      });
+    }
+  }
+
   /* ---- HUD / reveals ---- */
   function updateHud(p) {
-    const pct = (p / Math.max(1, SCREEN_IDS.length - 1)) * 100;
+    const list = getActiveScreens();
+    const pct = (p / Math.max(1, list.length - 1)) * 100;
     if (railFill) railFill.style.height = pct + "%";
     if (telDepth) telDepth.textContent = "DEPTH " + pct.toFixed(1) + "%";
     const idx = Math.round(p);
-    document.querySelectorAll(".rail a").forEach(function(a) {
+    document.querySelectorAll("#chapterRail a").forEach(function(a) {
+      if (a.hidden) return;
       a.classList.toggle("is-active", Number(a.getAttribute("data-nav")) === idx);
     });
-    document.querySelectorAll(".screen").forEach(function(sec, n) {
+    list.forEach(function(s, n) {
+      const sec = document.getElementById(s.id);
+      if (!sec) return;
       const on = Math.abs(n - p) < 0.72;
       sec.classList.toggle("is-inview", on);
       if (on) {
@@ -807,7 +1417,6 @@
           }
         );
       });
-      // kinetic numerals
       gsap.utils.toArray(".price, .finale-price, .ladder .num").forEach(function(el) {
         gsap.fromTo(el,
           { autoAlpha: 0, y: 48, scale: 0.92 },
@@ -822,19 +1431,15 @@
     }
   }
 
-
-
-  /* ---- v62 official Animated WebP clip switcher ---- */
+  /* ---- Animated WebP clip switcher ---- */
   var activeClip = -1;
   var pendingClip = -1;
   var morphBusy = false;
+  var clipToken = 0;
+  var warmed = {};
   function setPetClip(idx, opts) {
     idx = Math.max(0, Math.min(5, idx | 0));
     opts = opts || {};
-    /* v71: renderPet() calls this every frame. While the next clip is still
-       decoding, activeClip is the previous one, so re-entering here used to bump
-       clipToken on every frame and cancel the pending swap forever (expressions
-       got stuck, especially on slow networks). Ignore repeats of the in-flight clip. */
     if (idx === pendingClip) return;
     if (idx === activeClip) {
       if (pendingClip >= 0) { clipToken++; pendingClip = -1; }
@@ -842,7 +1447,7 @@
     }
     var next = petClips[idx];
     if (!next) return;
-    if (!next.getAttribute("src")) next.setAttribute("src", next.getAttribute("data-src"));
+    var ds = next.getAttribute("data-src"); if (!next.getAttribute("src") && ds) next.setAttribute("src", ds);
     var token = ++clipToken;
     pendingClip = idx;
     var doMorph = !opts.instant && !reduceMotion && activeClip >= 0 && petRig && !document.body.classList.contains("is-intro");
@@ -884,8 +1489,6 @@
     else if (next.decode) next.decode().then(show, show);
     else next.addEventListener("load", show, { once: true });
   }
-  var clipToken = 0;
-  var warmed = {};
   function warmNeighbors(idx) {
     [idx + 1, idx - 1].forEach(function (j) {
       if (j < 0 || j > 5 || warmed[j]) return;
@@ -893,26 +1496,26 @@
       var url = el && (el.getAttribute("data-src") || el.getAttribute("src"));
       if (!url) return;
       warmed[j] = true;
-      // fetch into HTTP cache only; no <img> is mounted, so nothing animates/decodes
       try { fetch(url, { credentials: "same-origin" }).then(function (r) { return r.blob(); }).catch(function () {}); } catch (e) {}
     });
   }
   function syncPetFace() {
-    setPetClip(clipForScreen(frozen ? freezeIdx : Math.round(scrollProgress)));
+    setPetClip(clipForActiveIndex(frozen ? freezeIdx : Math.round(scrollProgress)));
   }
 
   /* ---- Freeze API for screenshots ---- */
   function freezePet(idx) {
     if (typeof skipIntro === "function") skipIntro(true);
+    const list = getActiveScreens();
     frozen = true;
-    freezeIdx = Math.max(0, Math.min(KEYFRAMES.length - 1, idx | 0));
-    const pose = poseForScreen(freezeIdx);
+    freezeIdx = Math.max(0, Math.min(list.length - 1, idx | 0));
+    const pose = poseForActiveIndex(freezeIdx);
     Object.assign(petPos, pose);
     scrollProgress = freezeIdx;
     scrollVel = 0;
     bounce.active = false;
     updateHud(freezeIdx);
-    var sid = SCREEN_IDS[freezeIdx];
+    var sid = list[freezeIdx].id;
     var sec = document.getElementById(sid);
     if (sec) {
       sec.querySelectorAll(".reveal").forEach(function(el) {
@@ -924,7 +1527,7 @@
     drawNebula(performance.now());
     drawStars(performance.now());
     if (petRig) { petRig.style.mixBlendMode = "normal"; petRig.style.filter = "none"; petRig.style.opacity = "1"; }
-    setPetClip(clipForScreen(freezeIdx), { instant: true });
+    setPetClip(clipForActiveIndex(freezeIdx), { instant: true });
     document.body.classList.toggle("is-hero", freezeIdx === 0);
     syncPetFace();
   }
@@ -946,7 +1549,6 @@
     if (!frozen) {
       scrollProgress = getProgress();
       const target = targetFromProgress(scrollProgress);
-      // soft follow (spring-ish)
       const k = reduceMotion ? 1 : 1 - Math.exp(-6.4 * dt);
       petPos.x += (target.x - petPos.x) * k;
       petPos.y += (target.y - petPos.y) * k;
@@ -977,11 +1579,6 @@
     requestAnimationFrame(frame);
   }
 
-  function ensureVideo() {
-    /* v62: Animated WebP <img> clips — no <video> autoplay */
-    setPetClip(0);
-  }
-
   window.addEventListener("pointermove", function(e) {
     pointer.x = e.clientX / Math.max(1, window.innerWidth);
     pointer.y = e.clientY / Math.max(1, window.innerHeight);
@@ -995,26 +1592,38 @@
   // Init
   buildFaq();
   buildRules();
+  buildStateSwitcher();
   buildStars();
   resizeNebula();
-  ensureVideo();
   setPetClip(0);
   setupReveals();
+
+  // Check URL ?state=<id>
+  try {
+    const qs = new URLSearchParams(window.location.search);
+    const initState = qs.get("state");
+    if (initState) {
+      setState(initState, { instant: true, scrollTop: false });
+    } else {
+      syncRailForState();
+    }
+  } catch (e) {
+    syncRailForState();
+  }
+
   document.getElementById("hero") && document.getElementById("hero").classList.add("is-inview");
-  Object.assign(petPos, poseForScreen(0));
+  Object.assign(petPos, poseForActiveIndex(0));
   petPrev.x = petPos.x; petPrev.y = petPos.y;
   updateHud(0);
   drawNebula(performance.now());
   renderPet();
   requestAnimationFrame(frame);
 
-  // Show hero reveals immediately
   document.querySelectorAll(".screen-hero .reveal, .screen-cta .reveal").forEach(function(el) {
     el.classList.add("is-shown");
   });
 
-
-  /* ---- v69 opening intro: 2.65s 3D mist video, pixel-locked handoff ---- */
+  /* ---- Opening intro: 3D mist video handoff ---- */
   var introStage = document.getElementById("introStage");
   var introVideo = document.getElementById("introVideo");
   var introSkipBtn = document.getElementById("introSkip");
@@ -1090,7 +1699,7 @@
     }
   }
 
-  var noIntro = /(?:\?|&)(?:nointro|freeze)=/i.test(location.search) || reduceMotion;
+  var noIntro = /(?:\?|&)(?:nointro|freeze|state)=/i.test(location.search) || reduceMotion;
   if (noIntro) finishIntro(true, true);
   else runIntro();
 
@@ -1098,10 +1707,14 @@
     freezePet: freezePet,
     unfreezePet: unfreezePet,
     openFaq: openFaq,
+    openModal: openModal,
+    closeModal: closeModal,
     finishIntro: finishIntro,
     skipIntro: skipIntro,
+    setState: setState,
+    toggleSwitcher: toggleSwitcher,
+    getActiveScreens: getActiveScreens,
     KEYFRAMES: KEYFRAMES,
-    SCREEN_IDS: SCREEN_IDS,
-    glOk: !!glState,
+    glOk: !!glState
   };
 })();

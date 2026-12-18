@@ -4,18 +4,18 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>1 美元用 D0 一个月</title>
-<meta name="description" content="新用户限时专享：转入 5 USDC/USDT 至自己钱包，再付 $1 开通 D0 一个月。" />
-<link rel="preload" as="font" type="font/ttf" href="./assets/TimelessTextVF.ttf?v=74" crossorigin />
-<link rel="preload" as="font" type="font/woff2" href="./assets/Geist-Variable.woff2?v=74" crossorigin />
-<link rel="preload" as="image" href="assets/intro-poster.jpg?v=74" />
-<link rel="icon" href="./assets/d0-logomark-white.svg?v=74" type="image/svg+xml" />
-<link rel="stylesheet" href="./styles.css?v=74" />
+<meta name="description" content="新用户限时专享：外部单笔转入 ≥5U（不会扣除，可随时转出），1 美元会员费另付，付款确认后开通 D0 一个月。" />
+<link rel="preload" as="font" type="font/ttf" href="./assets/TimelessTextVF.ttf?v=75" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="./assets/Geist-Variable.woff2?v=75" crossorigin />
+<link rel="preload" as="image" href="assets/intro-poster.jpg?v=75" />
+<link rel="icon" href="./assets/d0-logomark-white.svg?v=75" type="image/svg+xml" />
+<link rel="stylesheet" href="./styles.css?v=75" />
 </head>
 <body class="is-hero is-intro is-intro-active">
 
   <!-- v70 opening: 3.0s refined 3D intro -->
   <div class="intro-stage" id="introStage" aria-hidden="true">
-    <video id="introVideo" class="intro-video" muted playsinline webkit-playsinline autoplay preload="auto" poster="assets/intro-poster.jpg?v=74"><source src="assets/intro-3d.mp4?v=74" type="video/mp4"></video>
+    <video id="introVideo" class="intro-video" muted playsinline webkit-playsinline autoplay preload="auto" poster="assets/intro-poster.jpg?v=75"><source src="assets/intro-3d.mp4?v=75" type="video/mp4"></video>
     <button type="button" class="intro-skip" id="introSkip">跳过</button>
   </div>
   <canvas id="nebula" class="layer-nebula" aria-hidden="true"></canvas>
@@ -36,13 +36,11 @@
   <!-- Vertical barcode strip -->
   <div class="barcode" aria-hidden="true">|||| ||| || |||| ||| ||||</div>
 
-
-
   <header class="topbar">
     <a class="brand" href="#hero" aria-label="D0">
-      <img class="brand-mark" src="./assets/d0-logomark-white.svg?v=74" width="34" height="34" alt="" />
+      <img class="brand-mark" src="./assets/d0-logomark-white.svg?v=75" width="34" height="34" alt="" />
     </a>
-    <a class="top-cta" href="#how">立即参加</a>
+    <a class="top-cta" id="topCta" href="#how">立即参加</a>
   </header>
 
   <!-- Persistent living pet -->
@@ -54,30 +52,28 @@
       <span class="orb-sparkle s1">✦</span>
       <span class="orb-sparkle s2">✸</span>
       <span class="orb-sparkle s3">✴</span>
-
-
-<span class="orb-q q1">?</span>
+      <span class="orb-q q1">?</span>
       <span class="orb-q q2">✦</span>
       <span class="orb-diamond"></span>
     </div>
     <div class="pet-rig" id="petRig">
-      <img class="pet-clip pet-clip-0 is-active" data-clip="0" src="./assets/pet-s0.webp?v=74" width="384" height="384" alt="" decoding="async" loading="eager" />
-      <img class="pet-clip pet-clip-1" data-clip="1" data-src="./assets/pet-s1.webp?v=74" width="384" height="384" alt="" decoding="async" />
-      <img class="pet-clip pet-clip-2" data-clip="2" data-src="./assets/pet-s2.webp?v=74" width="384" height="384" alt="" decoding="async" />
-      <img class="pet-clip pet-clip-3" data-clip="3" data-src="./assets/pet-s3.webp?v=74" width="384" height="384" alt="" decoding="async" />
-      <img class="pet-clip pet-clip-4" data-clip="4" data-src="./assets/pet-s4.webp?v=74" width="384" height="384" alt="" decoding="async" />
-      <img class="pet-clip pet-clip-5" data-clip="5" data-src="./assets/pet-s5.webp?v=74" width="384" height="384" alt="" decoding="async" />
+      <img class="pet-clip pet-clip-0 is-active" data-clip="0" src="./assets/pet-s0.webp?v=75" data-src="./assets/pet-s0.webp?v=75" width="384" height="384" alt="" decoding="async" loading="eager" />
+      <img class="pet-clip pet-clip-1" data-clip="1" data-src="./assets/pet-s1.webp?v=75" width="384" height="384" alt="" decoding="async" />
+      <img class="pet-clip pet-clip-2" data-clip="2" data-src="./assets/pet-s2.webp?v=75" width="384" height="384" alt="" decoding="async" />
+      <img class="pet-clip pet-clip-3" data-clip="3" data-src="./assets/pet-s3.webp?v=75" width="384" height="384" alt="" decoding="async" />
+      <img class="pet-clip pet-clip-4" data-clip="4" data-src="./assets/pet-s4.webp?v=75" width="384" height="384" alt="" decoding="async" />
+      <img class="pet-clip pet-clip-5" data-clip="5" data-src="./assets/pet-s5.webp?v=75" width="384" height="384" alt="" decoding="async" />
     </div>
-</div>
+  </div>
 
   <main class="scroll" id="scrollRoot">
     <!-- 01 HERO -->
     <section class="screen screen-hero" id="hero" data-screen="0">
       <div class="stage">
-<div class="sparkles" aria-hidden="true"><span>✦</span><span>✸</span><span>✴</span></div>
-        <div class="hero-grid">
+        <div class="sparkles" aria-hidden="true"><span>✦</span><span>✸</span><span>✴</span></div>
+        <div class="hero-grid" id="heroIntroView">
           <div class="hero-top reveal">
-            <p class="eyebrow">新用户 · 01.08–01.22</p>
+            <p class="eyebrow">新用户 · 北京时间 1/22 00:00 截止</p>
             <h1 class="hero-title">
               <span class="price" data-split>$1</span>
               <span class="hero-zh">用 D0 一个月</span>
@@ -85,18 +81,37 @@
           </div>
           <div class="hero-slot" id="heroSlot" aria-hidden="true"></div>
           <div class="hero-bottom reveal">
-            <p class="lead">转入 5U 至自己钱包，再付 $1 开通</p>
-            <a class="btn-primary" href="#how">立即参加</a>
-            <p class="micro">72h 内完成 · 到期不续费</p>
+            <p class="lead">外部单笔转入 ≥5U（不会扣除，可随时转出），1 美元会员费另付</p>
+            <div class="hero-actions">
+              <a class="btn-primary" href="#how">立即参加</a>
+            </div>
+            <div class="hero-sublinks">
+              <button type="button" class="hero-sublink" data-open-rules>看规则</button>
+              <span class="hero-subsep" aria-hidden="true">·</span>
+              <button type="button" class="hero-sublink" id="heroCheckOrder">登录查单</button>
+            </div>
+            <p class="micro">北京时间 1/22 00:00 报名截止 · 到期不续费</p>
           </div>
+        </div>
+
+        <!-- Logged-in / campaign status view (rendered when state !== 'intro') -->
+        <div class="hero-status-layout" id="heroStatusView" hidden>
+          <div class="hero-status-head">
+            <p class="eyebrow status-hero-eyebrow">新用户限时活动 · $1 用 D0 一个月</p>
+            <div class="status-hero-lockup">
+              <span class="status-hero-price">$1</span>
+              <span class="status-hero-zh">用 D0 一个月</span>
+            </div>
+          </div>
+          <div class="status-card punk-row" id="statusCard" role="region" aria-live="polite" aria-label="活动状态"></div>
         </div>
       </div>
     </section>
 
-    <!-- 02 HOW -->
+    <!-- 02 HOW (unlogged-in users only) -->
     <section class="screen screen-how layout-left" id="how" data-screen="1">
       <div class="stage">
-<div class="panel reveal">
+        <div class="panel reveal">
           <h2 class="display">三步开通</h2>
           <ol class="ladder">
             <li class="punk-row">
@@ -104,7 +119,7 @@
               <span class="num">01</span>
               <div>
                 <strong>登录 Donut</strong>
-                <span>查看资格与 72h 倒计时</span>
+                <span>登录后查看本人资格与下单截止时间</span>
               </div>
               <button type="button" class="step-guide" data-open-rules>查看资格</button>
             </li>
@@ -113,7 +128,7 @@
               <span class="num">02</span>
               <div>
                 <strong>转入 5U</strong>
-                <span>外部单笔 ≥5 USDC/USDT，仍在钱包</span>
+                <span>外部单笔 ≥5 USDC/USDT，不会扣除，可随时转出</span>
               </div>
               <button type="button" class="step-guide" data-open-rules>入金说明</button>
             </li>
@@ -122,7 +137,7 @@
               <span class="num">03</span>
               <div>
                 <strong>付 $1 开通</strong>
-                <span>加密货币支付，即刻生效</span>
+                <span>1 美元会员费另付，付款确认后开通</span>
               </div>
               <a class="step-guide step-guide-primary" href="#cta">去开通</a>
             </li>
@@ -134,7 +149,7 @@
     <!-- 03 TRY -->
     <section class="screen screen-try layout-right" id="try" data-screen="2">
       <div class="stage">
-<div class="panel reveal">
+        <div class="panel reveal">
           <h2 class="display">直接问 D0</h2>
           <div class="prompts">
             <button type="button" class="prompt punk-row" data-copy="过去 24 小时，哪些消息影响了 BTC？">
@@ -142,14 +157,14 @@
               <span class="prompt-q">过去 24 小时，哪些消息影响了 BTC？</span>
               <span class="prompt-a">复制</span>
             </button>
-            <button type="button" class="prompt punk-row" data-copy="ETH 一小时跌 3% 时提醒我">
+            <button type="button" class="prompt punk-row" data-copy="BTC 一小时跌超 3% 就提醒我，并说明原因。">
               <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-              <span class="prompt-q">ETH 一小时跌 3% 时提醒我</span>
+              <span class="prompt-q">BTC 一小时跌超 3% 就提醒我，并说明原因。</span>
               <span class="prompt-a">复制</span>
             </button>
-            <button type="button" class="prompt punk-row" data-copy="每天早 9 点发 BTC / ETH 隔夜简报">
+            <button type="button" class="prompt punk-row" data-copy="每天早 9 点发我 BTC / ETH 隔夜简报。">
               <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-              <span class="prompt-q">每天早 9 点发 BTC / ETH 隔夜简报</span>
+              <span class="prompt-q">每天早 9 点发我 BTC / ETH 隔夜简报。</span>
               <span class="prompt-a">复制</span>
             </button>
           </div>
@@ -161,7 +176,7 @@
     <section class="screen screen-rules screen-rulesfaq layout-left" id="rules" data-screen="3">
       <span class="anchor-alias" id="faq" aria-hidden="true"></span>
       <div class="stage">
-<div class="panel reveal">
+        <div class="panel reveal">
           <h2 class="display">核心规则</h2>
           <div class="specs">
             <article class="spec punk-row">
@@ -172,17 +187,17 @@
             <article class="spec punk-row">
               <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
               <span class="spec-k">入金</span>
-              <p>外部单笔 ≥5 USDC/USDT，多笔不合并。转入的 5U 留在你自己的钱包里，不会被扣作会员费。</p>
+              <p>外部单笔 ≥5 USDC/USDT，多笔不合并；不会扣除，可随时转出。</p>
             </article>
             <article class="spec punk-row">
               <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
               <span class="spec-k">付款</span>
-              <p>$1 需要在 Infini 用加密货币另付，不会从这 5U 里扣除。</p>
+              <p>1 美元会员费在 Infini 用加密货币另付，付款确认后开通。</p>
             </article>
             <article class="spec punk-row">
               <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
               <span class="spec-k">名额</span>
-              <p>限量发售，售罄不扣费，入金仍在钱包</p>
+              <p>限量发售，售罄不扣费，入金仍在本人钱包。</p>
             </article>
           </div>
           <p class="rulesfaq-sub">常见问题</p>
@@ -195,7 +210,7 @@
     <!-- 05 CTA -->
     <section class="screen screen-cta" id="cta" data-screen="4">
       <div class="stage">
-<div class="sparkles" aria-hidden="true"><span>✦</span><span>✸</span><span>✴</span></div>
+        <div class="sparkles" aria-hidden="true"><span>✦</span><span>✸</span><span>✴</span></div>
         <div class="finale">
           <div class="finale-top reveal">
             <p class="finale-price">$1</p>
@@ -203,26 +218,54 @@
           </div>
           <div class="cta-slot" id="ctaSlot" aria-hidden="true"></div>
           <div class="finale-bottom reveal">
-            <a class="btn-primary btn-finale" href="#how">立即参加</a>
-            <p class="micro">到期不续费</p>
+            <a class="btn-primary btn-finale" id="finaleCta" href="#how">立即参加</a>
+            <p class="micro">北京时间 1/22 00:00 报名截止 · 到期不续费</p>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <nav class="rail" aria-label="章节">
+  <nav class="rail" id="chapterRail" aria-label="章节">
     <div class="rail-track"><div class="rail-fill" id="railFill"></div></div>
-    <a href="#hero" data-nav="0"><span>01</span></a>
-    <a href="#how" data-nav="1"><span>02</span></a>
-    <a href="#try" data-nav="2"><span>03</span></a>
-    <a href="#rules" data-nav="3"><span>04</span></a>
-    <a href="#cta" data-nav="4"><span>05</span></a>
+    <a href="#hero" data-nav-id="hero" data-nav="0"><span>01</span></a>
+    <a href="#how" data-nav-id="how" data-nav="1"><span>02</span></a>
+    <a href="#try" data-nav-id="try" data-nav="2"><span>03</span></a>
+    <a href="#rules" data-nav-id="rules" data-nav="3"><span>04</span></a>
+    <a href="#cta" data-nav-id="cta" data-nav="4"><span>05</span></a>
   </nav>
-<div class="modal-backdrop" id="rulesModal" hidden>
+
+  <!-- Embedded State Preview Switcher (PRODUCT-6134) -->
+  <div class="state-switcher" id="stateSwitcher">
+    <div class="state-drawer" id="stateDrawer" hidden role="dialog" aria-label="状态预览切换器">
+      <div class="state-drawer-head">
+        <span class="state-drawer-title">状态预览 · 16 态</span>
+        <button type="button" class="state-drawer-close" id="stateDrawerClose" aria-label="收起">收起</button>
+      </div>
+      <div class="state-drawer-toggles" id="stateToggles">
+        <label class="state-toggle">
+          <input type="checkbox" id="toggleLowStock" />
+          <span>「即将售罄」标</span>
+        </label>
+        <label class="state-toggle">
+          <input type="checkbox" id="toggleSub24h" checked />
+          <span>最后 24h 按秒倒计时</span>
+        </label>
+      </div>
+      <div class="state-groups" id="stateGroups"></div>
+    </div>
+    <button type="button" class="state-pill" id="statePill" aria-expanded="false" aria-controls="stateDrawer">
+      <span class="state-pill-dot" aria-hidden="true"></span>
+      <span class="state-pill-k">状态预览</span>
+      <span class="state-pill-v" id="statePillLabel">未登录 · 活动介绍</span>
+      <span class="state-pill-chev" aria-hidden="true">▴</span>
+    </button>
+  </div>
+
+  <div class="modal-backdrop" id="rulesModal" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
       <aside class="modal-visual">
-        <div class="modal-donut" aria-hidden="true"><img class="modal-donut-img" data-src="./assets/pet-s1.webp?v=74" width="168" height="168" alt="" decoding="async" /></div>
+        <div class="modal-donut" aria-hidden="true"><img class="modal-donut-img" data-src="./assets/pet-s1.webp?v=75" width="168" height="168" alt="" decoding="async" /></div>
         <div class="modal-visual-copy">
           <p class="modal-eyebrow">$1 · 30 DAYS</p>
           <h2 id="rulesTitle">完整活动规则</h2>
@@ -243,6 +286,6 @@
 
   <script src="./assets/gsap.min.js"></script>
   <script src="./assets/ScrollTrigger.min.js"></script>
-  <script src="./campaign.js?v=74"></script>
+  <script src="./campaign.js?v=75"></script>
 </body>
 </html>
