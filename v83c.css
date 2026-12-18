@@ -1,0 +1,476 @@
+/* ==========================================================================
+   v83c — Restraint, editorial typography (reference-matched), single hero subject
+   ========================================================================== */
+
+:root {
+  --font-display: "Timeless Text", "Noto Serif SC", "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  --c-bg: #06021A;
+  --c-surface: #0B0721;
+  --c-line: rgba(255, 255, 255, 0.08);
+  --c-line-soft: rgba(255, 255, 255, 0.05);
+  --c-ink: #F8F7FC;
+  --c-muted: rgba(226, 222, 244, 0.66);
+  --c-subtle: rgba(214, 208, 238, 0.44);
+}
+
+html, body {
+  background: var(--c-bg) !important;
+}
+
+/* Remove legacy background grid/aurora/glow noise */
+.bg-grid, .hero-aurora, .bg-glow {
+  display: none !important;
+}
+
+/* ---------- Header: quiet, single utility action ---------- */
+.topbar {
+  background: rgba(6, 2, 26, 0.72) !important;
+  border-bottom: 1px solid var(--c-line-soft) !important;
+  backdrop-filter: blur(14px);
+}
+.brand-name {
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.02em;
+}
+.brand-tag { display: none !important; }
+#topJoinBtn { display: none !important; }
+#topLookupBtn {
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  color: rgba(248, 247, 252, 0.88) !important;
+  border-radius: 999px !important;
+  padding: 7px 18px !important;
+  font-size: 13px !important;
+}
+#topLookupBtn:hover {
+  border-color: rgba(255, 255, 255, 0.30) !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+}
+
+/* ---------- Hero: calm, focused, 2-part composition ---------- */
+.hero-section {
+  position: relative;
+  background: var(--c-bg) !important;
+  min-height: clamp(680px, 86vh, 860px);
+  padding: 112px 0 72px !important;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.hero-section::before,
+.hero-section::after {
+  display: none !important;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid !important;
+  grid-template-columns: minmax(0, 480px) minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 32px !important;
+  width: 100%;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 3;
+  max-width: 460px;
+}
+
+.hero-title {
+  margin: 0 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+/* Reference-matched $1: Timeless Text Light (300), high-contrast serif, warm peach-to-coral gradient */
+.hero-price {
+  display: block;
+  font-family: "Timeless Text", Georgia, serif !important;
+  font-weight: 300 !important;
+  font-size: clamp(96px, 9.6vw, 134px) !important;
+  line-height: 0.90 !important;
+  letter-spacing: -0.02em !important;
+  background: linear-gradient(180deg, #FFF2DC 0%, #FFB799 54%, #FF826C 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  margin: 0 !important;
+}
+
+/* Reference-matched Chinese title: Light Song (Noto Serif SC 300) + Timeless 300 for D0 */
+.hero-sub {
+  display: block;
+  font-family: var(--font-display) !important;
+  font-weight: 300 !important;
+  font-size: clamp(36px, 3.8vw, 52px) !important;
+  line-height: 1.18 !important;
+  letter-spacing: 0.06em !important;
+  color: #FFFFFF !important;
+  margin: 4px 0 0 !important;
+}
+
+.hero-lead {
+  margin: 26px 0 0 !important;
+  max-width: 390px !important;
+  font-family: var(--font-sans) !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  line-height: 1.75 !important;
+  color: var(--c-muted) !important;
+  letter-spacing: 0.01em;
+}
+
+.hero-cta-row {
+  margin: 36px 0 0 !important;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.hero-cta-row .btn-ivory.btn-lg {
+  height: 52px !important;
+  padding: 0 32px !important;
+  border-radius: 999px !important;
+  background: #FFF6EB !important;
+  color: #0D0820 !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  box-shadow: 0 12px 32px -12px rgba(255, 196, 160, 0.35) !important;
+}
+.hero-cta-row .btn-ivory.btn-lg:hover {
+  background: #FFFFFF !important;
+}
+
+/* ---------- Hero right visual: ONE unified subject ---------- */
+.hero-kv {
+  position: relative !important;
+  inset: auto !important;
+  right: auto !important;
+  top: auto !important;
+  transform: none !important;
+  width: 112% !important;
+  max-width: 820px !important;
+  margin-left: -4% !important;
+  justify-self: end;
+  z-index: 1;
+  pointer-events: none;
+  /* Softly feather only the outer edges into #06021A so there is no rectangle seam */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 18%, #000 88%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 88%, transparent 100%) !important;
+  -webkit-mask-composite: source-in !important;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 18%, #000 88%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 88%, transparent 100%) !important;
+  mask-composite: intersect !important;
+}
+
+.hero-kv-par {
+  will-change: transform;
+  transform: translate3d(calc(var(--px, 0) * -10px), calc(var(--py, 0) * -7px), 0)
+             rotateX(calc(var(--py, 0) * 1.4deg))
+             rotateY(calc(var(--px, 0) * -1.8deg));
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-kv-float {
+  animation: kvFloatCalm 8s ease-in-out infinite !important;
+}
+@keyframes kvFloatCalm {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -7px, 0) rotate(0.45deg); }
+}
+
+.hero-kv-art {
+  position: relative;
+  width: 100%;
+  margin: 0 !important;
+}
+.hero-kv-img {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  mix-blend-mode: normal !important;
+}
+
+/* Single restrained light sheen across the coin face only */
+.kv-coin {
+  position: absolute;
+  left: 52.8%; top: 17%; width: 35.6%; height: 63.5%;
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.kv-sweep {
+  position: absolute; inset: -30%;
+  background: linear-gradient(118deg, transparent 42%, rgba(255, 236, 214, 0.14) 50%, transparent 58%);
+  transform: translateX(-115%);
+  animation: coinSweepCalm 7.5s ease-in-out infinite !important;
+}
+@keyframes coinSweepCalm {
+  0%, 58% { transform: translateX(-115%); opacity: 0; }
+  66% { opacity: 1; }
+  88% { transform: translateX(115%); opacity: 0; }
+  100% { transform: translateX(115%); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-kv-float, .kv-sweep { animation: none !important; }
+  .hero-kv-par { transform: none !important; }
+  .kv-sweep { opacity: 0 !important; }
+}
+
+/* ---------- Lower sections: stripped of excess glow, orbs & clutter ---------- */
+.scene, .d0-floor { display: none !important; }
+
+.how-section, .try-section, .rules-section, .closing-section {
+  background: var(--c-bg) !important;
+  border-top: 1px solid var(--c-line-soft) !important;
+  padding: 104px 0 !important;
+}
+
+.section-kicker {
+  color: var(--c-subtle) !important;
+  letter-spacing: 0.16em !important;
+  font-size: 11px !important;
+}
+
+.ed-title, .section-title, .closing-title-xl {
+  font-family: var(--font-display) !important;
+  font-weight: 300 !important;
+  letter-spacing: 0.03em !important;
+  color: #FFFFFF !important;
+}
+
+/* How section: calm rings instead of neon glows */
+.journey::before {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14) 15%, rgba(255, 255, 255, 0.14) 85%, transparent) !important;
+  height: 1px !important;
+}
+.jy-medal {
+  background: #0B0721 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: none !important;
+}
+.jy-medal::before { display: none !important; }
+.jy-step-mint .jy-medal {
+  border-color: rgba(110, 231, 183, 0.34) !important;
+  color: #6EE7B7 !important;
+}
+.jy-step-peach .jy-medal {
+  border-color: rgba(253, 186, 116, 0.36) !important;
+  color: #FDBA74 !important;
+}
+.jy-num {
+  background: #140F30 !important;
+  color: rgba(248, 247, 252, 0.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: none !important;
+}
+.jy-title {
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+}
+
+/* Two-track money flow: crisp lines, no neon bloom */
+.channels {
+  border-top: 1px solid var(--c-line-soft) !important;
+  padding-top: 56px !important;
+}
+.ch-title {
+  font-family: var(--font-display) !important;
+  font-weight: 300 !important;
+}
+.ch-node-dot, .ch-node-orb {
+  background: #0B0721 !important;
+  box-shadow: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+.ch-row-mint .ch-node-key .ch-node-orb {
+  border-color: rgba(110, 231, 183, 0.45) !important;
+  background: rgba(52, 211, 153, 0.08) !important;
+}
+.ch-row-fee .ch-node-key .ch-node-orb {
+  border-color: rgba(253, 186, 116, 0.45) !important;
+  background: rgba(253, 186, 116, 0.08) !important;
+}
+.ch-beam {
+  height: 1px !important;
+  box-shadow: none !important;
+  opacity: 0.55 !important;
+}
+
+/* D0 chat preview: crisp window, no glow */
+.d0-window {
+  background: #0B0721 !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  box-shadow: 0 24px 60px -32px rgba(0, 0, 0, 0.8) !important;
+  transform: none !important;
+}
+.d0-tab.is-active {
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+.d0-tab-no {
+  font-family: var(--font-display) !important;
+  font-weight: 300 !important;
+}
+
+/* Rules timeline: clean thin arc, no heavy glowing fill */
+.hz-arc path:first-of-type { opacity: 0.18 !important; }
+.hz-node {
+  width: 10px !important; height: 10px !important;
+  box-shadow: 0 0 0 4px rgba(196, 181, 253, 0.12) !important;
+}
+.hz-item-peach .hz-node {
+  box-shadow: 0 0 0 4px rgba(253, 186, 116, 0.16) !important;
+}
+.hz-time {
+  font-family: var(--font-display) !important;
+  font-weight: 300 !important;
+}
+.rule-col-no {
+  font-family: var(--font-display) !important;
+  font-weight: 300 !important;
+}
+.rule-col {
+  border-color: var(--c-line-soft) !important;
+}
+
+/* FAQ: clean dividers */
+.faq-item {
+  border-color: var(--c-line-soft) !important;
+}
+
+/* Closing CTA: calm dark frame with unified KV */
+.closing-section { padding: 88px 0 96px !important; }
+.closing-scene {
+  background: #0A061E !important;
+  border: 1px solid var(--c-line) !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+.closing-scene::before, .closing-scene::after { display: none !important; }
+.closing-art {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22%, #000 92%, transparent 100%) !important;
+  mask-image: linear-gradient(to right, transparent 0%, #000 22%, #000 92%, transparent 100%) !important;
+}
+.closing-art img {
+  animation: none !important;
+}
+
+/* ---------- Responsive: tablet & mobile ---------- */
+@media (max-width: 1120px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 400px) minmax(0, 1fr) !important;
+  }
+  .hero-kv {
+    width: 118% !important;
+    margin-left: -8% !important;
+  }
+}
+
+@media (max-width: 960px) {
+  .hero-section {
+    min-height: auto !important;
+    padding: 96px 0 36px !important;
+    display: block !important;
+  }
+  .hero-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+  .hero-copy { max-width: 100% !important; }
+  .hero-kv {
+    width: calc(100% + 36px) !important;
+    max-width: none !important;
+    margin: 4px -18px 0 !important;
+    aspect-ratio: 1040 / 700 !important;
+    overflow: hidden;
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, #000 8%, #000 94%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 10%, #000 88%, transparent 100%) !important;
+    mask-image:
+      linear-gradient(to right, transparent 0%, #000 8%, #000 94%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 10%, #000 88%, transparent 100%) !important;
+  }
+  .hero-kv-art {
+    width: 124% !important;
+    margin-left: -24% !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-section { padding: 84px 0 24px !important; }
+  .hero-price { font-size: 84px !important; }
+  .hero-sub { font-size: 34px !important; letter-spacing: 0.05em !important; }
+  .hero-lead { font-size: 15px !important; margin-top: 18px !important; }
+  .hero-cta-row { margin-top: 24px !important; }
+  .hero-cta-row .btn-ivory.btn-lg { width: 100%; justify-content: center; }
+  .how-section, .try-section, .rules-section, .closing-section { padding: 72px 0 !important; }
+}
+
+/* ---------- v83c polish: balanced hero visual scale, crisp channels, seamless closing ---------- */
+.lead-line { display: block; }
+
+@media (min-width: 961px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 440px) minmax(0, 1fr) !important;
+    gap: 16px !important;
+  }
+  .hero-kv {
+    width: 108% !important;
+    max-width: 860px !important;
+    margin-left: 0 !important;
+    overflow: hidden;
+  }
+  /* crop empty left margin of source image so coin + pet sit larger and closer to the title */
+  .hero-kv-art {
+    width: 120% !important;
+    margin-left: -18% !important;
+  }
+}
+
+/* Tone down neon blooms on .channels nodes and paths */
+.ch-path::after { display: none !important; }
+.ch-path::before {
+  height: 1px !important;
+  box-shadow: none !important;
+  opacity: 0.45 !important;
+}
+.ch-dot {
+  background: #0A061E !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: none !important;
+}
+.ch-mint .ch-node-key .ch-dot {
+  border-color: rgba(110, 231, 183, 0.46) !important;
+  background: rgba(52, 211, 153, 0.08) !important;
+  box-shadow: none !important;
+}
+.ch-fee .ch-node-key .ch-dot {
+  border-color: rgba(253, 186, 116, 0.46) !important;
+  background: rgba(253, 186, 116, 0.08) !important;
+  box-shadow: none !important;
+}
+.ch-label strong {
+  font-family: var(--font-display) !important;
+  font-weight: 300 !important;
+}
+
+/* Seamless closing card background matching #06021A artwork */
+.closing-scene {
+  background: #06021A !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+}
+
+/* Clean mobile closing title & try title */
+@media (max-width: 600px) {
+  .closing-title-xl { font-size: 32px !important; white-space: nowrap; }
+  .try-section .ed-title { font-size: 30px !important; }
+}

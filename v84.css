@@ -1,0 +1,891 @@
+/* ==========================================================================
+   v84e — Full-bleed stages, mobile pet-band + copy-below, no how seam
+   ========================================================================== */
+
+:root {
+  --v84-bg: #060218;
+  --v84-ink: #F7F5FF;
+  --v84-muted: rgba(232, 226, 255, 0.72);
+  --v84-subtle: rgba(220, 214, 245, 0.58);
+  --v84-peach: #FFC9A0;
+  --v84-date-d: rgba(245, 240, 255, 0.92);
+}
+
+.how-section::before, .how-section::after,
+.try-section::before, .try-section::after,
+.rules-section::before, .rules-section::after,
+.faq-section::before, .faq-section::after,
+.closing-section::before, .closing-section::after,
+.closing-wash, .ask-pet-glow, .closing-pet-glow,
+.steps-glow, .steps-rail, .rules-ghost,
+.ask-pet-wrap, .ask-pet, .closing-pet,
+.closing-finale, .closing-pair {
+  display: none !important;
+  content: none !important;
+  opacity: 0 !important;
+}
+
+.how-section, .try-section, .rules-section, .faq-section, .closing-section {
+  border-bottom: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  overflow: hidden !important;
+}
+
+.how-section.v84-stage,
+.try-section.v84-stage,
+.rules-section.v84-stage,
+.faq-section.v84-stage,
+.closing-section.v84-stage {
+  min-height: clamp(760px, 100vh, 980px) !important;
+}
+
+.landing { background: var(--v84-bg) !important; }
+
+.v84-stage {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(760px, 100vh, 980px) !important;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  background: var(--v84-bg);
+}
+
+/* Galaxy behind scene */
+.v84-galaxy {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: #07021a;
+  background-image:
+    radial-gradient(ellipse 90% 60% at 20% 30%, rgba(78, 36, 140, 0.28), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 80% 70%, rgba(52, 22, 110, 0.30), transparent 72%),
+    radial-gradient(ellipse 100% 80% at 50% 100%, rgba(30, 12, 64, 0.45), transparent 65%),
+    linear-gradient(180deg, #0a0522 0%, #060218 45%, #08031c 100%);
+}
+.v84-galaxy::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size: 160px 160px;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+.v84-stars {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.8;
+  mix-blend-mode: screen;
+  background-image:
+    radial-gradient(1.2px 1.2px at 7% 14%, rgba(255,255,255,0.85), transparent),
+    radial-gradient(1px 1px at 12% 63%, rgba(255,255,255,0.45), transparent),
+    radial-gradient(1.3px 1.3px at 19% 28%, rgba(255,255,255,0.70), transparent),
+    radial-gradient(1px 1px at 26% 81%, rgba(255,255,255,0.35), transparent),
+    radial-gradient(1px 1px at 33% 9%, rgba(255,255,255,0.55), transparent),
+    radial-gradient(1.4px 1.4px at 41% 47%, rgba(255,255,255,0.65), transparent),
+    radial-gradient(1px 1px at 48% 72%, rgba(255,255,255,0.40), transparent),
+    radial-gradient(1px 1px at 56% 21%, rgba(255,255,255,0.58), transparent),
+    radial-gradient(1.2px 1.2px at 64% 88%, rgba(255,255,255,0.42), transparent),
+    radial-gradient(1px 1px at 71% 36%, rgba(255,255,255,0.62), transparent),
+    radial-gradient(1px 1px at 79% 58%, rgba(255,255,255,0.38), transparent),
+    radial-gradient(1.3px 1.3px at 87% 12%, rgba(255,255,255,0.72), transparent),
+    radial-gradient(1px 1px at 93% 69%, rgba(255,255,255,0.48), transparent),
+    radial-gradient(1px 1px at 97% 41%, rgba(255,255,255,0.33), transparent);
+}
+
+/* Full-bleed scene — flip on FRAME so object-position centers the pet correctly */
+.v84-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.v84-bg-frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.v84-bg--flip .v84-bg-frame {
+  transform: scaleX(-1);
+}
+.v84-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  border: 0;
+  display: block;
+  transform: none;
+}
+
+/* Focus = pet center in SOURCE image (pre-flip). Frame flip keeps pet centered. */
+.v84-stage--how .v84-bg-img { object-position: 74% 58%; }   /* pet right in source → left after flip */
+.v84-stage--try .v84-bg-img { object-position: 32% 50%; }   /* pet left → right after flip; wider silk */
+.v84-stage--rules .v84-bg-img { object-position: 72% 42%; }
+.v84-stage--faq .v84-bg-img {
+  /* Differentiate from try: tighter on wrapped pet, slightly higher */
+  object-position: 26% 40%;
+}
+.v84-stage--close .v84-bg-img { object-position: 70% 48%; }
+
+/* Veil: soft edge dissolve — NO hard horizontal band across the pet */
+.v84-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  /* Very gradual bottom fade — avoid a visible seam line */
+  background:
+    linear-gradient(90deg,
+      rgba(6,2,24,0.75) 0%,
+      transparent 18%,
+      transparent 82%,
+      rgba(6,2,24,0.75) 100%),
+    linear-gradient(180deg,
+      rgba(6,2,24,0.55) 0%,
+      transparent 14%,
+      transparent 100%);
+}
+
+/* Copy-side shade (readable type) without a hard floor under the pet */
+.v84-stage--how .v84-veil {
+  background:
+    linear-gradient(90deg,
+      transparent 0%,
+      transparent 38%,
+      rgba(6,2,24,0.18) 52%,
+      rgba(6,2,24,0.72) 70%,
+      rgba(6,2,24,0.94) 86%,
+      var(--v84-bg) 100%),
+    linear-gradient(90deg,
+      rgba(6,2,24,0.45) 0%,
+      transparent 12%,
+      transparent 100%),
+    linear-gradient(180deg,
+      rgba(6,2,24,0.35) 0%,
+      transparent 10%,
+      transparent 100%) !important;
+}
+.v84-stage--rules .v84-veil {
+  background:
+    linear-gradient(90deg,
+      transparent 0%,
+      transparent 36%,
+      rgba(6,2,24,0.20) 50%,
+      rgba(6,2,24,0.70) 68%,
+      rgba(6,2,24,0.92) 84%,
+      var(--v84-bg) 100%),
+    linear-gradient(90deg,
+      rgba(6,2,24,0.55) 0%,
+      transparent 14%,
+      transparent 100%),
+    linear-gradient(180deg,
+      rgba(6,2,24,0.45) 0%,
+      transparent 12%,
+      transparent 55%,
+      rgba(6,2,24,0.4) 75%,
+      rgba(6,2,24,0.85) 100%);
+}
+.v84-stage--try .v84-veil,
+.v84-stage--faq .v84-veil,
+.v84-stage--close .v84-veil {
+  background:
+    linear-gradient(270deg,
+      transparent 0%,
+      transparent 34%,
+      rgba(6,2,24,0.18) 48%,
+      rgba(6,2,24,0.70) 66%,
+      rgba(6,2,24,0.92) 84%,
+      var(--v84-bg) 100%),
+    linear-gradient(270deg,
+      rgba(6,2,24,0.55) 0%,
+      transparent 14%,
+      transparent 100%),
+    linear-gradient(180deg,
+      rgba(6,2,24,0.45) 0%,
+      transparent 12%,
+      transparent 78%,
+      rgba(6,2,24,0.35) 100%);
+}
+.v84-veil--rules {
+  background:
+    linear-gradient(90deg,
+      rgba(6,2,24,0.4) 0%,
+      transparent 14%,
+      transparent 100%),
+    linear-gradient(180deg,
+      rgba(6,2,24,0.4) 0%,
+      transparent 12%,
+      transparent 52%,
+      rgba(6,2,24,0.45) 68%,
+      rgba(6,2,24,0.88) 86%,
+      var(--v84-bg) 100%) !important;
+}
+
+.v84-stage-inner {
+  position: relative;
+  z-index: 4;
+  width: min(1200px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: 108px 0 88px;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+.v84-stage-inner--end { justify-content: flex-end; }
+.v84-stage-inner--start { justify-content: flex-start; }
+
+.v84-panel { width: min(440px, 100%); max-width: 100%; }
+
+.v84-h {
+  margin: 0 0 12px;
+  font-family: var(--font-display) !important;
+  font-weight: 300 !important;
+  font-size: clamp(34px, 3.5vw, 50px) !important;
+  line-height: 1.18 !important;
+  color: var(--v84-ink) !important;
+  scroll-margin-top: 84px;
+}
+.v84-h-break { display: inline; }
+.v84-h .nw { white-space: nowrap; }
+
+.v84-lead {
+  margin: 0 0 28px;
+  font-family: var(--font-sans) !important;
+  font-size: 15px !important;
+  line-height: 1.65 !important;
+  color: var(--v84-muted) !important;
+}
+
+/* HOW steps — no hairlines */
+.v84-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+.v84-step {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 12px;
+  border: 0 !important;
+  padding: 0;
+}
+.v84-step-no {
+  font-family: "Timeless Text", Georgia, serif !important;
+  font-weight: 300 !important;
+  font-size: 26px !important;
+  color: var(--v84-peach) !important;
+  -webkit-text-fill-color: var(--v84-peach) !important;
+  background: none !important;
+  padding-top: 2px;
+}
+.v84-step-t {
+  display: block;
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  font-size: 19px !important;
+  color: var(--v84-ink) !important;
+  margin-bottom: 4px;
+}
+.v84-step-d {
+  display: block;
+  font-family: var(--font-sans) !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  color: var(--v84-subtle) !important;
+}
+
+/* TRY prompts — open type */
+.v84-panel--try { width: min(460px, 100%); }
+.v84-prompts {
+  display: grid !important;
+  gap: 18px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+.v84-prompt, .ask-choice.v84-prompt {
+  display: block !important;
+  width: 100% !important;
+  text-align: left !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  color: inherit !important;
+}
+.v84-prompt-no {
+  display: block;
+  font-family: "Timeless Text", Georgia, serif !important;
+  font-size: 13px !important;
+  letter-spacing: 0.08em;
+  color: rgba(255, 201, 160, 0.45) !important;
+  -webkit-text-fill-color: rgba(255, 201, 160, 0.45) !important;
+  margin-bottom: 6px;
+}
+.v84-prompt.is-active .v84-prompt-no {
+  color: var(--v84-peach) !important;
+  -webkit-text-fill-color: var(--v84-peach) !important;
+}
+.v84-prompt-q, .ask-choice-q.v84-prompt-q {
+  display: block;
+  font-family: var(--font-display) !important;
+  font-weight: 300 !important;
+  font-size: clamp(17px, 1.45vw, 21px) !important;
+  line-height: 1.45 !important;
+  color: rgba(232, 226, 255, 0.42) !important;
+  text-shadow: none !important;
+  white-space: normal !important;
+}
+.v84-prompt.is-active .v84-prompt-q,
+.v84-prompt.is-active .ask-choice-q { color: #fff !important; }
+
+.v84-reply, .ask-reply.v84-reply {
+  margin: 22px 0 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  min-height: 4em;
+}
+.v84-reply .reply-card, #d0Thread .reply-card {
+  display: grid !important;
+  gap: 6px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  font-family: var(--font-sans) !important;
+  font-size: 14px !important;
+  line-height: 1.65 !important;
+  color: var(--v84-muted) !important;
+}
+.v84-reply .reply-card strong, #d0Thread .reply-card strong {
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  font-size: 15px !important;
+  color: var(--v84-peach) !important;
+}
+.v84-ask-copy, .ask-copy.v84-ask-copy {
+  margin-top: 14px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  font-family: var(--font-sans) !important;
+  font-size: 13px !important;
+  color: rgba(248, 247, 252, 0.78) !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* RULES — horizontal dates; readable descriptions */
+.v84-stage-inner--rules {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+  padding-top: 96px;
+  padding-bottom: 48px;
+  min-height: clamp(760px, 100vh, 980px);
+  box-sizing: border-box;
+}
+.v84-rules-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 28px;
+  padding-left: min(42%, 480px);
+  margin-bottom: auto;
+}
+.v84-rules-head .v84-h { margin-bottom: 0; }
+.v84-rule-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+.v84-dates {
+  list-style: none;
+  margin: auto 0 0;
+  padding: 28px 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px 24px;
+  width: 100%;
+}
+.v84-date { display: grid; gap: 6px; min-width: 0; border: 0; padding: 0; }
+.v84-date-t {
+  font-family: "Timeless Text", Georgia, serif !important;
+  font-weight: 300 !important;
+  font-size: clamp(28px, 2.6vw, 36px) !important;
+  color: var(--v84-peach) !important;
+  -webkit-text-fill-color: var(--v84-peach) !important;
+  background: none !important;
+}
+.v84-date-k {
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  font-size: 17px !important;
+  color: var(--v84-ink) !important;
+}
+.v84-date-d {
+  font-family: var(--font-sans) !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  color: var(--v84-date-d) !important; /* brighter than before */
+}
+.v84-note {
+  margin: 14px 0 0;
+  font-family: var(--font-sans) !important;
+  font-size: 12px !important;
+  line-height: 1.55 !important;
+  color: rgba(220, 214, 245, 0.48) !important;
+  max-width: 52em;
+}
+
+/* FAQ — operable, NOT a ruled numbered list */
+.v84-panel--faq { width: min(460px, 100%); }
+.v84-faq {
+  display: grid;
+  gap: 14px;
+  margin-top: 8px;
+}
+.v84-faq-item {
+  border: 0 !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+.v84-faq-item summary {
+  display: block;
+  list-style: none;
+  cursor: pointer;
+  padding: 0;
+  font-family: var(--font-display) !important;
+  font-weight: 300 !important;
+  font-size: clamp(17px, 1.35vw, 20px) !important;
+  line-height: 1.4 !important;
+  color: rgba(247, 245, 255, 0.72) !important;
+}
+.v84-faq-item summary::-webkit-details-marker { display: none; }
+.v84-faq-item[open] summary {
+  color: #fff !important;
+}
+.v84-faq-q, .faq-q.v84-faq-q {
+  font: inherit !important;
+  color: inherit !important;
+}
+.v84-faq-item[open] {
+  padding-bottom: 4px;
+}
+.v84-faq-item p {
+  margin: 10px 0 4px;
+  font-family: var(--font-sans) !important;
+  font-size: 14px !important;
+  line-height: 1.65 !important;
+  color: var(--v84-muted) !important;
+  max-width: 34em;
+}
+.v84-faq-item:not([open]) summary:hover {
+  color: rgba(255,255,255,0.9) !important;
+}
+.nw { white-space: nowrap; }
+
+/* Featured first open answer — editorial, not accordion chrome */
+.v84-faq-item[open] p {
+  color: rgba(236, 230, 255, 0.82) !important;
+}
+
+/* CLOSE */
+.v84-panel--close { width: min(400px, 100%); }
+.v84-close-title {
+  margin: 0 0 16px;
+  display: grid;
+  gap: 4px;
+  scroll-margin-top: 84px;
+}
+.v84-close-price {
+  font-family: "Timeless Text", Georgia, serif !important;
+  font-weight: 300 !important;
+  font-size: clamp(72px, 8vw, 108px) !important;
+  line-height: 0.92 !important;
+  background: linear-gradient(180deg, #FFF2DC 0%, #FFB799 54%, #FF826C 100%);
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+}
+.v84-close-sub {
+  font-family: var(--font-display) !important;
+  font-weight: 300 !important;
+  font-size: clamp(28px, 3vw, 40px) !important;
+  color: var(--v84-ink) !important;
+}
+.v84-close-lead {
+  margin: 0 0 8px;
+  display: grid;
+  gap: 4px;
+  font-family: var(--font-sans) !important;
+  font-size: 14px !important;
+  color: var(--v84-muted) !important;
+}
+.v84-close-kicker {
+  margin: 0 0 26px;
+  font-family: var(--font-sans) !important;
+  font-size: 13px !important;
+  color: var(--v84-subtle) !important;
+}
+.v84-stage--close .closing-cta,
+.v84-stage--close .btn-ivory.btn-lg {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  width: auto !important;
+  min-width: 168px;
+  justify-content: center;
+  background: #FFF6EB !important;
+  color: #1a1028 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  padding: 14px 26px !important;
+  font-family: var(--font-sans) !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+
+.site-footer {
+  background: var(--v84-bg) !important;
+  border-top: 1px solid rgba(255,255,255,0.06) !important;
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v84-stars { opacity: 0.5; }
+  .v84-galaxy::after { opacity: 0.03; }
+}
+
+/* ==========================================================================
+   Mobile 390 — pet band on top (whole face), copy BELOW on dark (no overlap)
+   ========================================================================== */
+@media (max-width: 860px) {
+  .v84-stage,
+  .how-section, .try-section, .rules-section, .faq-section, .closing-section {
+    overflow: visible !important;
+  }
+  .how-section.v84-stage,
+  .try-section.v84-stage,
+  .rules-section.v84-stage,
+  .faq-section.v84-stage,
+  .closing-section.v84-stage,
+  .v84-stage {
+    min-height: 0 !important;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* Scene only in upper pet band — not under the copy */
+  .v84-bg {
+    inset: auto;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 400px;
+  }
+  .v84-veil {
+    inset: auto;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 400px;
+    /* Soft fade into copy zone — no hard seam, no title-on-face */
+    background: linear-gradient(180deg,
+      rgba(6,2,24,0.15) 0%,
+      transparent 28%,
+      transparent 58%,
+      rgba(6,2,24,0.55) 82%,
+      var(--v84-bg) 100%) !important;
+  }
+  .v84-stars {
+    inset: auto;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 400px;
+  }
+
+  /* Aim object-position at SOURCE pet center; frame flip keeps face centered in band */
+  .v84-stage--how .v84-bg-img { object-position: 82% 46% !important; }
+  .v84-stage--try .v84-bg-img { object-position: 30% 46% !important; }
+  .v84-stage--rules .v84-bg-img { object-position: 72% 46% !important; }
+  .v84-stage--faq .v84-bg-img { object-position: 28% 38% !important; }
+  .v84-stage--close .v84-bg-img { object-position: 68% 44% !important; }
+
+  .v84-stage-inner,
+  .v84-stage-inner--end,
+  .v84-stage-inner--start,
+  .v84-stage-inner--rules {
+    width: calc(100% - 28px);
+    margin: 0 auto;
+    padding: 20px 0 48px !important;
+    display: block;
+    min-height: 0 !important;
+    /* Copy starts below the 360px pet band */
+    margin-top: 400px !important;
+  }
+
+  .v84-panel,
+  .v84-panel--try,
+  .v84-panel--faq,
+  .v84-panel--close { width: 100%; }
+
+  .v84-h { font-size: 30px !important; }
+  .v84-h-break { display: block; margin-top: 2px; }
+
+  .v84-steps { gap: 18px; }
+  .v84-step { grid-template-columns: 40px minmax(0, 1fr); }
+  .v84-step-no { font-size: 22px !important; }
+  .v84-step-t { font-size: 17px !important; }
+
+  .v84-prompt-q, .ask-choice-q.v84-prompt-q { font-size: 16px !important; }
+  .v84-prompts { gap: 16px !important; }
+
+  .v84-rules-head {
+    padding-left: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 22px;
+  }
+  .v84-dates {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 16px;
+    margin-top: 0;
+    padding-top: 0;
+  }
+  .v84-date-t { font-size: 26px !important; }
+  .v84-date-k { font-size: 15px !important; }
+  .v84-date-d { color: rgba(236, 230, 255, 0.82) !important; font-size: 12px !important; }
+
+  .v84-faq { gap: 16px; }
+  .v84-faq-item p { margin-left: 0; padding-left: 0; }
+  .nw { white-space: normal; }
+
+  /* Close: keep $1 off the paws — extra top gap already from pet band;
+     nudge price block with padding and keep pet focus a bit right/up */
+  .v84-stage--close .v84-bg-img { object-position: 72% 40% !important; }
+  .v84-panel--close { padding-top: 4px; }
+  .v84-close-price { font-size: 64px !important; }
+  .v84-close-sub { font-size: 26px !important; }
+  .v84-stage--close .closing-cta,
+  .v84-stage--close .btn-ivory.btn-lg { width: 100% !important; }
+
+  /* FAQ mobile: slightly taller pet band so wrapped pet face reads */
+  .v84-stage--faq .v84-bg,
+  .v84-stage--faq .v84-veil,
+  .v84-stage--faq .v84-stars { height: 420px; }
+  .v84-stage--faq .v84-stage-inner { margin-top: 420px !important; }
+}
+
+@media (max-width: 420px) {
+  .v84-stage-inner { width: calc(100% - 24px); }
+}
+
+/* v84e4: crop how silk-floor seam off the bottom of the stage */
+.how-section.v84-stage.v84-stage--how {
+  min-height: 760px !important;
+  height: auto !important;
+}
+.v84-stage--how .v84-bg-img {
+  /* taller than the stage so cover can crop the hard silk floor */
+  height: 128% !important;
+  top: -4% !important;
+  bottom: auto !important;
+  inset: auto 0 auto 0;
+  width: 100% !important;
+  object-fit: cover !important;
+  object-position: 74% 38% !important;
+}
+
+/* ==========================================================================
+   v84f — mobile: whole pet in frame, scene dissolves into copy, varied placement
+   Desktop how scene is unchanged (the v84e seam was a capture artifact).
+   ========================================================================== */
+@media (max-width: 860px) {
+  .v84-stage .v84-bg,
+  .v84-stage .v84-veil,
+  .v84-stage .v84-stars {
+    inset: 0 !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    height: auto !important;
+  }
+  .v84-stage .v84-bg { overflow: hidden; }
+
+  .v84-stage .v84-bg-img {
+    inset: auto !important;
+    top: 0 !important;
+    bottom: auto !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: 560px !important;
+    object-fit: cover !important;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 46%, rgba(0,0,0,0.72) 62%, rgba(0,0,0,0.28) 78%, transparent 94%);
+            mask-image: linear-gradient(180deg, #000 0%, #000 46%, rgba(0,0,0,0.72) 62%, rgba(0,0,0,0.28) 78%, transparent 94%);
+  }
+
+  /* veil no longer ends as a flat panel edge */
+  .v84-stage .v84-veil {
+    background: linear-gradient(180deg,
+      rgba(6,2,24,0.28) 0%,
+      transparent 16%,
+      transparent 42%,
+      rgba(6,2,24,0.18) 62%,
+      rgba(6,2,24,0.55) 82%,
+      rgba(6,2,24,0.0) 100%) !important;
+  }
+
+  .v84-stage .v84-stage-inner,
+  .v84-stage .v84-stage-inner--end,
+  .v84-stage .v84-stage-inner--start,
+  .v84-stage .v84-stage-inner--rules {
+    margin-top: 360px !important;
+    position: relative;
+    z-index: 4;
+  }
+
+  /* how: pull the flipped pet inward so the left lobes clear the screen edge */
+  .v84-stage--how .v84-bg-img {
+    height: 500px !important;
+    object-position: 96% 42% !important;
+  }
+  .v84-stage--how .v84-stage-inner { margin-top: 390px !important; }
+
+  /* try: pet stays right, scene runs lower before dissolving */
+  .v84-stage--try .v84-bg-img {
+    height: 540px !important;
+    object-position: 18% 36% !important;
+  }
+  .v84-stage--try .v84-stage-inner { margin-top: 400px !important; }
+
+  /* rules: pet left, slightly higher crop */
+  .v84-stage--rules .v84-bg-img {
+    height: 480px !important;
+    object-position: 88% 28% !important;
+  }
+  .v84-stage--rules .v84-stage-inner { margin-top: 350px !important; }
+
+  /* faq: pet nearer center, taller scene */
+  .v84-stage--faq .v84-bg-img {
+    height: 560px !important;
+    object-position: 42% 34% !important;
+  }
+  .v84-stage--faq .v84-stage-inner { margin-top: 410px !important; }
+
+  /* close: pet right, unflipped, lower silk */
+  .v84-stage--close .v84-bg-img {
+    height: 520px !important;
+    object-position: 78% 46% !important;
+  }
+  .v84-stage--close .v84-stage-inner { margin-top: 380px !important; }
+}
+
+/* v84f2 — mobile: explicit scene size/offset (object-position could not pull the
+   flipped how pet fully inside 390). Values in vw so they scale across <=860. */
+@media (max-width: 860px) {
+  .v84-stage .v84-bg-img {
+    inset: auto !important;
+    top: 0 !important;
+    right: auto !important;
+    bottom: auto !important;
+    max-width: none !important;
+    object-fit: fill !important;
+    object-position: 50% 50% !important;
+    width: 179.49vw !important;
+    height: 100.96vw !important;
+  }
+  /* flipped frames: visual left = -(310/390)vw_equiv - css left */
+  .v84-stage--how .v84-bg-img   { left: -79.49vw !important; }  /* pet left-of-center, whole */
+  .v84-stage--try .v84-bg-img   { left: -15.38vw !important; top: 4vw !important; }  /* pet right */
+  .v84-stage--rules .v84-bg-img { left: -76.92vw !important; top: 2vw !important; } /* pet left, smaller */
+  .v84-stage--faq .v84-bg-img   { left: -15.38vw !important; top: 6vw !important; }  /* pet right-of-center */
+  .v84-stage--close .v84-bg-img { left: -76.92vw !important; }  /* unflipped, pet center-right */
+
+  .v84-stage--how .v84-stage-inner   { margin-top: 104vw !important; }
+  .v84-stage--try .v84-stage-inner   { margin-top: 106vw !important; }
+  .v84-stage--rules .v84-stage-inner { margin-top: 92vw !important; }
+  .v84-stage--faq .v84-stage-inner   { margin-top: 108vw !important; }
+  .v84-stage--close .v84-stage-inner { margin-top: 102vw !important; }
+}
+
+
+/* ==========================================================================
+   v84g — desktop: scene (pet + silk) dissolves into indigo before the section
+   ends; no hairline at section tops.
+   ========================================================================== */
+@media (min-width: 861px) {
+  .v84-stage { border-top: 0 !important; }
+  .v84-stage .v84-bg,
+  .v84-stage .v84-stars {
+    -webkit-mask-image: linear-gradient(180deg,
+      transparent 0%, rgba(0,0,0,0.55) 6%, #000 14%,
+      #000 56%, rgba(0,0,0,0.86) 68%, rgba(0,0,0,0.55) 80%,
+      rgba(0,0,0,0.22) 90%, transparent 99%);
+            mask-image: linear-gradient(180deg,
+      transparent 0%, rgba(0,0,0,0.55) 6%, #000 14%,
+      #000 56%, rgba(0,0,0,0.86) 68%, rgba(0,0,0,0.55) 80%,
+      rgba(0,0,0,0.22) 90%, transparent 99%);
+  }
+}
+
+
+
+/* v84g mobile probe: continuation layer of the same scene under the copy */
+@media (max-width: 860px) {
+  .v84-stage { border-top: 0 !important; }
+  .v84-stage .v84-bg::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0;
+    top: 78vw;
+    bottom: 0;
+    background-repeat: no-repeat;
+    background-size: 179.49vw 100.96vw;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 70%, transparent 100%);
+            mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 70%, transparent 100%);
+    opacity: 0.9;
+  }
+  .v84-stage--how .v84-bg::after   { background-image: url("./assets/scene-how-v84.jpg?v=84e5");   background-position: right bottom; transform: scaleX(-1); }
+  .v84-stage--try .v84-bg::after   { background-image: url("./assets/scene-try-v84.jpg?v=84e5");   background-position: left bottom;  transform: scaleX(-1); }
+  .v84-stage--rules .v84-bg::after { background-image: url("./assets/scene-rules-v84.jpg?v=84e5"); background-position: right bottom; transform: scaleX(-1); }
+  .v84-stage--faq .v84-bg::after   { background-image: url("./assets/scene-faq-v84.jpg?v=84e5");   background-position: left bottom;  transform: scaleX(-1); }
+  .v84-stage--close .v84-bg::after { background-image: url("./assets/scene-close-v84.jpg?v=84e5"); background-position: right bottom; }
+}
+
+
+/* v84g3 — galaxy base colour continuous across section boundaries (was restarting its gradient per section) */
+.v84-stage .v84-galaxy {
+  background-image:
+    radial-gradient(ellipse 90% 60% at 20% 30%, rgba(78, 36, 140, 0.28), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 80% 70%, rgba(52, 22, 110, 0.30), transparent 72%),
+    linear-gradient(180deg, rgba(7,2,26,0) 0%, rgba(7,2,26,0) 100%) !important;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+          mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+}
