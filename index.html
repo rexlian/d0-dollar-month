@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>$1 用 D0 一个月 · D0 30 天正式会员</title>
   <meta name="description" content="新用户限时专享：往自己的 Donut 钱包单笔转入 ≥5 USDC 或 USDT（不会扣除，可随时转出），再另付 $1 开通 30 天正式 D0 会员。" />
-  <link rel="preload" as="font" type="font/ttf" href="./assets/TimelessTextVF.ttf?v=81" crossorigin />
-  <link rel="preload" as="font" type="font/woff2" href="./assets/Geist-Variable.woff2?v=81" crossorigin />
-  <link rel="icon" href="./assets/d0-logomark-white.svg?v=81" type="image/svg+xml" />
-  <link rel="stylesheet" href="./styles.css?v=81" />
+  <link rel="preload" as="font" type="font/ttf" href="./assets/TimelessTextVF.ttf?v=82" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="./assets/Geist-Variable.woff2?v=82" crossorigin />
+  <link rel="icon" href="./assets/d0-logomark-white.svg?v=82" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css?v=82" />
 </head>
 <body class="view-intro">
   <!-- Subtle architectural backdrop: obsidian canvas + fine technical grid + ambient vignette -->
@@ -20,7 +20,7 @@
   <header class="topbar" id="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#hero" data-act="public" aria-label="D0 $1 Pass 首页">
-        <img class="brand-mark" src="./assets/d0-logomark-white.svg?v=81" width="28" height="28" alt="" />
+        <img class="brand-mark" src="./assets/d0-logomark-white.svg?v=82" width="28" height="28" alt="" />
         <span class="brand-name">D0</span>
         <span class="brand-tag">$1 · 30 DAYS</span>
       </a>
@@ -53,7 +53,8 @@
             <span class="hero-sub">用 D0 一个月</span>
           </h1>
           <p class="hero-lead">
-            往自己的 Donut 钱包单笔转入 <strong>≥5 USDC 或 USDT</strong>，再另付 <strong>$1</strong> 开通 30 天正式 D0 会员。
+            <span class="lead-line">往自己的 Donut 钱包单笔转入 <strong>≥5 USDC 或 USDT</strong>，</span>
+            <span class="lead-line">再另付 <strong>$1</strong>，即可开通 30 天正式 D0 会员。</span>
           </p>
           <div class="hero-cta-row">
             <button type="button" class="btn-ivory btn-lg" data-act="signin">
@@ -62,31 +63,34 @@
             </button>
             <button type="button" class="btn-outline btn-lg" data-act="lookup">登录查单</button>
           </div>
-          <ul class="trust-strip" aria-label="核心保障">
-            <li><span class="trust-dot trust-mint" aria-hidden="true"></span>转入的 5U 仍在自己钱包</li>
-            <li><span class="trust-dot" aria-hidden="true"></span>可随时转出</li>
-            <li><span class="trust-dot" aria-hidden="true"></span>注册后 72 小时内下单</li>
-            <li><span class="trust-dot" aria-hidden="true"></span>到期不自动续费</li>
-          </ul>
+          <p class="trust-line" aria-label="核心保障">
+            <span>转入的 5U 留自己钱包，随时可转出</span>
+            <span>注册后 72 小时内下单</span>
+            <span>到期不自动续费</span>
+          </p>
         </div>
 
         <!-- New original centerpiece: $1 · 30-Day Orbital Prism Dial -->
         <div class="hero-dial-wrap">
           <div class="dial-stage" id="heroDialStage">
+            <div class="dial-float">
             <div class="dial" id="heroDial" role="img" aria-label="$1 开通 30 天正式 D0 会员 · 30 天日轨棱镜盘">
               <div class="dial-aura" aria-hidden="true"></div>
               <canvas class="dial-canvas" id="dialCanvas" aria-hidden="true"></canvas>
               <div class="dial-core" aria-hidden="true">
-                <span class="dial-core-k">D0 · ONE-TIME</span>
                 <span class="dial-core-price"><span class="dial-core-cur">$</span>1</span>
                 <span class="dial-core-days">30 DAYS</span>
-                <span class="dial-core-cn">正式 D0 会员</span>
+              </div>
+              <!-- v82: Donut companion pod on the dial's bottom-right rim -->
+              <div class="dial-companion" id="dialCompanion" aria-hidden="true">
+                <span class="dial-companion-orbit"></span>
+                <span class="dial-companion-pod">
+                  <img class="dial-companion-img is-base" src="./assets/pet-admiring.webp?v=82" width="72" height="72" alt="" decoding="async" />
+                  <img class="dial-companion-img is-alt" src="./assets/pet-mischievous.webp?v=82" width="72" height="72" alt="" decoding="async" />
+                </span>
               </div>
             </div>
-            <div class="dial-callouts" aria-hidden="true">
-              <span class="dial-callout dial-callout-l"><i></i>5U 留自己钱包</span>
-              <span class="dial-callout dial-callout-r"><i></i>到期不续费</span>
-            </div>
+          </div>
           </div>
         </div>
       </div>
@@ -147,7 +151,7 @@
             <h2 class="section-title">开通后，把这些直接交给 D0</h2>
           </div>
           <div class="assistant-badge">
-            <img src="./assets/pet-responding.webp?v=81" width="48" height="48" alt="" decoding="async" />
+            <img src="./assets/pet-responding.webp?v=82" width="48" height="48" alt="" decoding="async" />
             <div>
               <strong>D0 智能研究助手</strong>
               <span>点击任一示例即可复制提问</span>
@@ -304,7 +308,7 @@
   <!-- Toast -->
   <div class="toast is-hidden" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./campaign.js?v=81"></script>
-  <script src="./dial.js?v=81"></script>
+  <script src="./campaign.js?v=82"></script>
+  <script src="./dial.js?v=82"></script>
 </body>
 </html>

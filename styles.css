@@ -5,16 +5,16 @@
 
 @font-face {
   font-family: "Timeless Text";
-  src: url("./assets/TimelessTextVF.ttf?v=81") format("truetype-variations"),
-       url("./assets/TimelessTextVF.ttf?v=81") format("truetype");
+  src: url("./assets/TimelessTextVF.ttf?v=82") format("truetype-variations"),
+       url("./assets/TimelessTextVF.ttf?v=82") format("truetype");
   font-weight: 100 900;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Geist";
-  src: url("./assets/Geist-Variable.woff2?v=81") format("woff2-variations"),
-       url("./assets/Geist-Variable.woff2?v=81") format("woff2");
+  src: url("./assets/Geist-Variable.woff2?v=82") format("woff2-variations"),
+       url("./assets/Geist-Variable.woff2?v=82") format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }
@@ -1900,4 +1900,253 @@ body:not(.view-intro) .hero-aurora { opacity: 0.55; }
   .preview-dock { position: static; display: flex; justify-content: center; padding: 0 0 28px; }
   .preview-drawer { left: 12px; right: 12px; bottom: 12px; width: calc(100vw - 24px); max-height: min(70vh, 600px); }
   .preview-trigger { height: 34px; font-size: 12px; }
+}
+
+/* ==========================================================================
+   v82 — Donut companion pod on the 30-Day Orbital Prism Dial (auxiliary only)
+   ========================================================================== */
+.dial-companion {
+  position: absolute;
+  left: 79.3%;
+  top: 79.3%;
+  width: 18.6%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  pointer-events: none;
+}
+.dial-companion-orbit {
+  position: absolute;
+  inset: -7%;
+  border-radius: 50%;
+  border: 1px dashed rgba(214, 196, 255, 0.28);
+  animation: companionSpin 28s linear infinite;
+}
+.dial-companion-pod {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  display: block;
+  background:
+    radial-gradient(circle at 32% 26%, rgba(120, 84, 220, 0.55), rgba(30, 16, 62, 0.86) 62%, rgba(14, 7, 32, 0.94) 100%);
+  border: 1px solid rgba(226, 210, 255, 0.42);
+  box-shadow:
+    0 14px 34px rgba(40, 12, 80, 0.55),
+    0 0 26px rgba(150, 100, 255, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(255, 180, 140, 0.35);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  overflow: hidden;
+  animation: companionFloat 5.6s ease-in-out infinite;
+  transition: box-shadow 0.35s ease;
+}
+.dial-companion-pod::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 1.5px;
+  background: linear-gradient(140deg, rgba(255,255,255,0.85) 0%, rgba(184,158,255,0.55) 38%, rgba(224,102,255,0.35) 66%, rgba(255,190,150,0.85) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.dial-companion-pod::after {
+  content: "";
+  position: absolute;
+  left: 16%;
+  top: 9%;
+  width: 42%;
+  height: 22%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255,255,255,0.34), rgba(255,255,255,0) 70%);
+  transform: rotate(-24deg);
+  pointer-events: none;
+}
+.dial-companion-img {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 84%;
+  height: 84%;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.dial-companion-img.is-alt { opacity: 0; }
+
+.hero-dial-wrap:hover .dial-companion-pod,
+.hero-section:has(.hero-cta-row .btn-ivory:hover) .dial-companion-pod {
+  box-shadow:
+    0 16px 38px rgba(40, 12, 80, 0.55),
+    0 0 34px rgba(255, 176, 136, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(255, 190, 150, 0.5);
+}
+.hero-dial-wrap:hover .dial-companion-img,
+.hero-section:has(.hero-cta-row .btn-ivory:hover) .dial-companion-img {
+  transform: translate(-50%, -54%) rotate(-6deg);
+}
+.hero-dial-wrap:hover .dial-companion-img.is-base,
+.hero-section:has(.hero-cta-row .btn-ivory:hover) .dial-companion-img.is-base { opacity: 0; }
+.hero-dial-wrap:hover .dial-companion-img.is-alt,
+.hero-section:has(.hero-cta-row .btn-ivory:hover) .dial-companion-img.is-alt { opacity: 1; }
+
+@keyframes companionFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes companionSpin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dial-companion-pod, .dial-companion-orbit { animation: none; }
+}
+@media (max-width: 600px) {
+  .dial-companion { width: 19.5%; }
+}
+
+/* ==========================================================================
+   v82 — cleaner dial: levitation, breathing under-glow, simplified core
+   ========================================================================== */
+.dial-float {
+  position: relative;
+  width: 100%;
+  animation: dialLevitate 4.5s ease-in-out infinite;
+}
+.dial-stage { padding-bottom: 0; }
+.dial-aura {
+  animation: dialAuraBreathe 4.5s ease-in-out infinite;
+}
+@keyframes dialLevitate {
+  0%, 100% { transform: translateY(10px); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes dialAuraBreathe {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+.dial-core-days {
+  margin-top: 10px;
+  font-size: clamp(14px, 1.35vw, 18px);
+  letter-spacing: 0.38em;
+  padding-left: 0.38em;
+}
+.dial-companion { width: 17.6%; left: 80.5%; top: 80.5%; }
+@media (max-width: 600px) {
+  .dial-companion { width: 18.5%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dial-float, .dial-aura { animation: none; }
+}
+
+/* ==========================================================================
+   v82 — editorial typography pass
+   ========================================================================== */
+.eyebrow {
+  border: none;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #D8B4FE;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+.eyebrow-dot {
+  width: 5px;
+  height: 5px;
+  background: #F5A8C0;
+  box-shadow: 0 0 10px rgba(251, 113, 133, 0.8), 0 0 18px rgba(192, 38, 211, 0.5);
+}
+.hero-title { gap: 0; margin-bottom: 24px; }
+.hero-price {
+  font-size: clamp(96px, 9.2vw, 134px);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  background: linear-gradient(135deg, #FFF7ED 0%, #FED7AA 48%, #FB923C 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 8px 34px rgba(251, 146, 60, 0.18));
+}
+.hero-sub {
+  margin-top: 10px;
+  font-size: clamp(40px, 4.2vw, 58px);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: #F8F7FF;
+}
+.hero-lead {
+  max-width: 440px;
+  font-size: 16px;
+  line-height: 1.68;
+  color: rgba(236, 232, 255, 0.76);
+  margin-bottom: 32px;
+  text-wrap: pretty;
+}
+.hero-lead strong { color: #F8F7FF; font-weight: 600; }
+.lead-line { display: block; }
+
+.hero-cta-row .btn-lg,
+.closing-actions .btn-lg { border-radius: 999px; height: 48px; padding: 0 28px; }
+.btn-ivory { background: #FAF7F2; border-color: #FAF7F2; color: #120724; font-weight: 500; }
+.btn-ivory:hover { background: #FFFFFF; box-shadow: 0 10px 34px rgba(167, 120, 255, 0.42), 0 0 0 1px rgba(253, 186, 166, 0.45); }
+.hero-cta-row .btn-outline,
+.closing-actions .btn-outline {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.hero-cta-row .btn-outline:hover,
+.closing-actions .btn-outline:hover { background: rgba(255, 255, 255, 0.13); border-color: rgba(255, 255, 255, 0.28); }
+
+.trust-line {
+  margin: 32px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 0;
+  font-size: 13px;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  color: rgba(216, 210, 245, 0.60);
+}
+.trust-line span { display: inline-flex; align-items: center; }
+.trust-line span + span::before {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  margin: 0 14px;
+  border-radius: 50%;
+  background: rgba(216, 210, 245, 0.38);
+}
+
+.section-title, .closing-title, .console-title { text-wrap: balance; }
+.step-desc, .track-desc, .console-desc, .key-rules dd, .faq-item p { text-wrap: pretty; }
+@media (min-width: 961px) {
+  .section { padding: 112px 0; }
+  .hero-section { padding: 56px 0 72px; }
+}
+@media (max-width: 600px) {
+  .hero-price { font-size: 92px; }
+  .hero-sub { font-size: 38px; }
+  .eyebrow { font-size: 12px; margin-bottom: 18px; }
+  .lead-line { display: inline; }
+  .trust-line { margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+  .trust-line span + span::before { display: none; }
+  .trust-line span:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .hero-lead { font-size: 15px; }
+  .lead-line { display: block; }
+}
+@media (max-width: 600px) {
+  .hero-lead { font-size: 15px; }
+  .lead-line { display: block; }
 }

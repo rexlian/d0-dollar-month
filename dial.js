@@ -13,9 +13,106 @@
     return ctx;
   }
 
-  /* ---------------- Silk aurora backdrop ---------------- */
+  /* ---------------- Stripe-style fluid mesh gradient (WebGL) ---------------- */
   var aurora = document.getElementById("heroAurora");
-  var A = { ctx: null, w: 0, h: 0, heroH: 0, top: 0 };
+  var A = { gl: null, ctx: null, w: 0, h: 0, heroH: 0, u: {}, start: performance.now() };
+
+  var VS = "attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }";
+  var FS = [
+    "precision highp float;",
+    "uniform vec2 u_res;",
+    "uniform float u_time;",
+    "uniform float u_hero;",
+    "uniform float u_mobile;",
+    "vec3 mod289(vec3 x){return x - floor(x * (1.0/289.0)) * 289.0;}",
+    "vec2 mod289v2(vec2 x){return x - floor(x * (1.0/289.0)) * 289.0;}",
+    "vec3 permute(vec3 x){return mod289(((x*34.0)+1.0)*x);}",
+    "float snoise(vec2 v){",
+    "  const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);",
+    "  vec2 i = floor(v + dot(v, C.yy));",
+    "  vec2 x0 = v - i + dot(i, C.xx);",
+    "  vec2 i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);",
+    "  vec4 x12 = x0.xyxy + C.xxzz; x12.xy -= i1;",
+    "  i = mod289v2(i);",
+    "  vec3 p = permute(permute(i.y + vec3(0.0, i1.y, 1.0)) + i.x + vec3(0.0, i1.x, 1.0));",
+    "  vec3 m = max(0.5 - vec3(dot(x0,x0), dot(x12.xy,x12.xy), dot(x12.zw,x12.zw)), 0.0);",
+    "  m = m*m; m = m*m;",
+    "  vec3 x = 2.0 * fract(p * C.www) - 1.0;",
+    "  vec3 h = abs(x) - 0.5;",
+    "  vec3 ox = floor(x + 0.5);",
+    "  vec3 a0 = x - ox;",
+    "  m *= 1.79284291400159 - 0.85373472095314 * (a0*a0 + h*h);",
+    "  vec3 g; g.x = a0.x * x0.x + h.x * x0.y; g.yz = a0.yz * x12.xz + h.yz * x12.yw;",
+    "  return 130.0 * dot(m, g);",
+    "}",
+    "float fbm(vec2 p){",
+    "  float v = 0.0; float a = 0.5;",
+    "  for(int i=0;i<4;i++){ v += a * snoise(p); p = p * 2.03 + vec2(1.7, 9.2); a *= 0.5; }",
+    "  return v;",
+    "}",
+    "float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }",
+    "void main(){",
+"  vec2 uv = gl_FragCoord.xy / u_res;",
+"  uv.y = 1.0 - uv.y;",
+"  float aspect = u_res.x / u_res.y;",
+"  float t = u_time;",
+"  vec2 p = vec2(uv.x * aspect, uv.y);",
+"  vec3 base   = vec3(0.031, 0.016, 0.078);",
+"  vec3 indigo = vec3(0.263, 0.098, 0.545);",
+"  vec3 violet = vec3(0.486, 0.227, 0.929);",
+"  vec3 orchid = vec3(0.753, 0.149, 0.827);",
+"  vec3 coral  = vec3(0.984, 0.443, 0.522);",
+"  vec3 peach  = vec3(0.992, 0.729, 0.455);",
+"  float wave = 0.15 * sin(uv.y * 3.0 + t * 0.42) + 0.07 * sin(uv.y * 5.6 - t * 0.27 + 1.7);",
+"  wave += 0.07 * snoise(vec2(uv.y * 1.3 - t * 0.06, t * 0.05));",
+"  float s = (uv.x * 0.78 + uv.y * 0.42 + wave - 0.44) * 1.55;",
+"  if (u_mobile > 0.5) { s = (uv.y * 0.95 + 0.18 * uv.x + wave * 0.8 - 0.22) * 1.25; }",
+"  float w1 = exp(-pow((s - 0.10) / 0.20, 2.0));",
+"  float w2 = exp(-pow((s - 0.30) / 0.18, 2.0));",
+"  float w3 = exp(-pow((s - 0.48) / 0.17, 2.0));",
+"  float w4 = exp(-pow((s - 0.64) / 0.15, 2.0));",
+"  float w5 = exp(-pow((s - 0.80) / 0.16, 2.0));",
+"  float tail = smoothstep(0.80, 1.15, s);",
+"  float wsum = w1 + w2 + w3 + w4 + w5 + tail + 0.0001;",
+"  vec3 col = (indigo * w1 + violet * w2 + orchid * w3 + coral * w4 + peach * w5 + mix(coral, peach, 0.45) * tail) / wsum;",
+"  float cover = smoothstep(-0.06, 0.22, s);",
+"  float glow = 0.5 + 0.5 * sin(uv.y * 4.0 - uv.x * 2.0 + t * 0.5);",
+"  col = mix(col, mix(col, vec3(1.0, 0.92, 0.98), 0.22), glow * smoothstep(0.35, 0.8, s));",
+"  float heroFrac = u_hero / u_res.y;",
+"  float vfade = 1.0 - smoothstep(heroFrac * 0.70, heroFrac * 1.0, uv.y);",
+"  cover *= vfade;",
+"  vec3 outc = mix(base, col, clamp(cover, 0.0, 1.0));",
+"  vec3 pageBg = vec3(0.035, 0.020, 0.078);",
+"  outc = mix(outc, pageBg, smoothstep(heroFrac * 0.84, 1.0, uv.y));",
+"  float g = hash(gl_FragCoord.xy + fract(u_time) * 17.0) - 0.5;",
+"  outc += g * (1.5 / 255.0) * 2.0;",
+    "  gl_FragColor = vec4(outc, 1.0);",
+    "}"
+  ].join("\n");
+
+  function compile(gl, type, src) {
+    var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.warn("aurora shader", gl.getShaderInfoLog(s)); return null; }
+    return s;
+  }
+  function initGL() {
+    if (!aurora) return false;
+    var gl = null;
+    try { gl = aurora.getContext("webgl", { antialias: false, alpha: false, premultipliedAlpha: false }) || aurora.getContext("experimental-webgl"); } catch (e) { gl = null; }
+    if (!gl) return false;
+    var vs = compile(gl, gl.VERTEX_SHADER, VS), fs = compile(gl, gl.FRAGMENT_SHADER, FS);
+    if (!vs || !fs) return false;
+    var prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+    gl.useProgram(prog);
+    var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(prog, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    A.gl = gl;
+    ["u_res", "u_time", "u_hero", "u_mobile"].forEach(function (n) { A.u[n] = gl.getUniformLocation(prog, n); });
+    return true;
+  }
+
   function sizeAurora() {
     if (!aurora) return;
     var hero = document.getElementById("hero");
@@ -25,165 +122,45 @@
     A.w = w; A.h = h; A.heroH = heroH;
     aurora.style.width = w + "px";
     aurora.style.height = h + "px";
-    A.ctx = setupCanvas(aurora, w, h);
-    // dial center relative to page top
-    var dial = document.getElementById("heroDial");
-    if (dial) {
-      var r = dial.getBoundingClientRect();
-      A.dx = r.left + r.width / 2 + window.scrollX;
-      A.dy = r.top + r.height / 2 + window.scrollY;
-      A.dr = r.width / 2;
-    } else { A.dx = w * 0.72; A.dy = heroH * 0.5; A.dr = 220; }
-  }
-
-  // centerline of the silk: enters bottom-left-of-right-half, sweeps right, curves up right edge
-  function bez(p0, p1, p2, p3, t) {
-    var m = 1 - t;
-    return [
-      m*m*m*p0[0] + 3*m*m*t*p1[0] + 3*m*t*t*p2[0] + t*t*t*p3[0],
-      m*m*m*p0[1] + 3*m*m*t*p1[1] + 3*m*t*t*p2[1] + t*t*t*p3[1]
-    ];
-  }
-  function bezD(p0, p1, p2, p3, t) {
-    var m = 1 - t;
-    return [
-      3*m*m*(p1[0]-p0[0]) + 6*m*t*(p2[0]-p1[0]) + 3*t*t*(p3[0]-p2[0]),
-      3*m*m*(p1[1]-p0[1]) + 6*m*t*(p2[1]-p1[1]) + 3*t*t*(p3[1]-p2[1])
-    ];
+    var dpr = Math.min(window.devicePixelRatio || 1, A.gl ? 1.5 : 1);
+    aurora.width = Math.round(w * dpr);
+    aurora.height = Math.round(h * dpr);
+    if (A.gl) A.gl.viewport(0, 0, aurora.width, aurora.height);
+    else if (A.ctx) A.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
   function drawAurora(time) {
+    if (!aurora) return;
+    var t = reduce ? 0 : (time - A.start) / 1000;
+    if (A.gl) {
+      var gl = A.gl;
+      gl.uniform2f(A.u.u_res, aurora.width, aurora.height);
+      gl.uniform1f(A.u.u_time, t);
+      gl.uniform1f(A.u.u_hero, A.heroH * (aurora.height / A.h));
+      gl.uniform1f(A.u.u_mobile, A.w < 760 ? 1 : 0);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      return;
+    }
     var ctx = A.ctx; if (!ctx) return;
     var w = A.w, h = A.h, hh = A.heroH;
-    var mobile = w < 760;
-    var t = reduce ? 0 : time;
-    ctx.clearRect(0, 0, w, h);
-    var base = ctx.createLinearGradient(0, 0, w, h);
-    base.addColorStop(0, "#0B0418");
-    base.addColorStop(0.55, "#110626");
-    base.addColorStop(1, "#180830");
-    ctx.fillStyle = base;
-    ctx.fillRect(0, 0, w, h);
-
-    var P;
-    if (mobile) {
-      P = [[w * 0.05, hh + 60], [w * 0.55, hh * 0.98], [w * 1.08, hh * 0.80], [w * 0.92, hh * 0.50]];
-    } else {
-      P = [[w * 0.30, hh + 80], [w * 0.62, hh * 1.02], [w * 1.02, hh * 0.78], [w * 0.90, hh * -0.06]];
-    }
-    var S = mobile ? w / 390 : Math.min(w / 1440, hh / 860) * 1.0;
-    S = Math.max(0.7, S);
-
-    ctx.save();
-    ctx.globalCompositeOperation = "lighter";
-
-    // ambient bloom around the dial
-    var bloom = ctx.createRadialGradient(A.dx, A.dy, 0, A.dx, A.dy, Math.max(w, hh) * 0.48);
-    bloom.addColorStop(0, "rgba(124, 56, 245, 0.30)");
-    bloom.addColorStop(0.45, "rgba(150, 50, 230, 0.12)");
-    bloom.addColorStop(1, "rgba(110, 44, 245, 0)");
-    ctx.fillStyle = bloom;
-    ctx.fillRect(0, 0, w, h);
-
-    // bands: offset (perp), width, color, alpha, phase, blur
-    var bands = [
-      { off: -150, wid: 260, col: [98, 36, 230],  a: 0.42, ph: 0.0, blur: 46 },
-      { off: -60,  wid: 210, col: [126, 50, 250], a: 0.50, ph: 1.1, blur: 34 },
-      { off: 20,   wid: 160, col: [176, 62, 255], a: 0.52, ph: 2.0, blur: 24 },
-      { off: 80,   wid: 110, col: [214, 78, 240], a: 0.46, ph: 2.8, blur: 18 },
-      { off: 125,  wid: 64,  col: [255, 122, 110], a: 0.40, ph: 3.5, blur: 14 },
-      { off: 150,  wid: 30,  col: [255, 176, 130], a: 0.50, ph: 4.0, blur: 8 },
-      { off: 164,  wid: 10,  col: [255, 222, 190], a: 0.70, ph: 4.3, blur: 3 }
+    ctx.fillStyle = "#080414"; ctx.fillRect(0, 0, w, h);
+    ctx.save(); ctx.globalCompositeOperation = "lighter";
+    var blobs = [
+      [0.80 + 0.03 * Math.sin(t * 0.3), 0.55 + 0.04 * Math.cos(t * 0.25), 0.55, "124, 58, 237", 0.55],
+      [0.92 + 0.02 * Math.cos(t * 0.22), 0.80 + 0.03 * Math.sin(t * 0.3), 0.42, "192, 38, 211", 0.45],
+      [0.70 + 0.04 * Math.sin(t * 0.18), 0.95, 0.40, "251, 113, 133", 0.30],
+      [0.98, 0.30 + 0.05 * Math.sin(t * 0.2), 0.35, "253, 186, 116", 0.22]
     ];
-    var steps = 120;
-    for (var b = 0; b < bands.length; b++) {
-      var bd = bands[b];
-      var L = [], Rr = [];
-      for (var i = 0; i <= steps; i++) {
-        var u = i / steps;
-        var p = bez(P[0], P[1], P[2], P[3], u);
-        var d = bezD(P[0], P[1], P[2], P[3], u);
-        var dl = Math.hypot(d[0], d[1]) || 1;
-        var nx = -d[1] / dl, ny = d[0] / dl;
-        var sway = Math.sin(u * Math.PI * 2.0 + bd.ph + t * 0.00028) * 22 * S + Math.sin(u * Math.PI * 4.3 - bd.ph + t * 0.00017) * 8 * S;
-        var breathe = 1 + 0.08 * Math.sin(u * Math.PI * 3 + bd.ph * 1.3 + t * 0.0004);
-        var taper = Math.pow(Math.sin(Math.PI * Math.min(1, 0.12 + u * 0.88)), 0.6);
-        var off = (bd.off * S + sway) ;
-        var hw = bd.wid * S * breathe * (0.35 + 0.65 * taper) * 0.5;
-        var cxx = p[0] + nx * off, cyy = p[1] + ny * off;
-        L.push([cxx + nx * hw, cyy + ny * hw]);
-        Rr.push([cxx - nx * hw, cyy - ny * hw]);
-      }
-      var poly = L.concat(Rr.reverse());
-      var g = ctx.createLinearGradient(P[0][0], P[0][1], P[3][0], P[3][1]);
-      var c = bd.col;
-      g.addColorStop(0, "rgba(" + c[0] + "," + c[1] + "," + c[2] + ",0)");
-      g.addColorStop(0.22, "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + (bd.a * 0.45).toFixed(3) + ")");
-      g.addColorStop(0.55, "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + bd.a.toFixed(3) + ")");
-      g.addColorStop(1, "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + (bd.a * 0.55).toFixed(3) + ")");
-      ctx.save();
-      ctx.filter = "blur(" + Math.round(bd.blur * S) + "px)";
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.moveTo(poly[0][0], poly[0][1]);
-      for (var k = 1; k < poly.length; k++) ctx.lineTo(poly[k][0], poly[k][1]);
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
-    }
-
-    // silky caustic filaments
-    ctx.lineCap = "round";
-    for (var f = 0; f < 34; f++) {
-      var fo = (-170 + (f / 33) * 350) * S;
-      var pts = [];
-      for (var j = 0; j <= 90; j++) {
-        var u2 = j / 90;
-        var p2 = bez(P[0], P[1], P[2], P[3], u2);
-        var d2 = bezD(P[0], P[1], P[2], P[3], u2);
-        var dl2 = Math.hypot(d2[0], d2[1]) || 1;
-        var nx2 = -d2[1] / dl2, ny2 = d2[0] / dl2;
-        var wv = Math.sin(u2 * Math.PI * 2.6 + f * 0.55 + t * 0.0003) * 16 * S + Math.sin(u2 * Math.PI * 6 + f) * 4 * S;
-        var taper2 = 0.45 + 0.55 * Math.sin(Math.PI * Math.min(1, 0.1 + u2 * 0.9));
-        pts.push([p2[0] + nx2 * (fo * taper2 + wv), p2[1] + ny2 * (fo * taper2 + wv)]);
-      }
-      var warm = f > 26;
-      var lg = ctx.createLinearGradient(P[0][0], P[0][1], P[3][0], P[3][1]);
-      lg.addColorStop(0, "rgba(180,140,255,0)");
-      lg.addColorStop(0.3, warm ? "rgba(255,170,130,0.16)" : "rgba(200,150,255,0.16)");
-      lg.addColorStop(0.7, warm ? "rgba(255,220,186,0.55)" : "rgba(232,186,255,0.40)");
-      lg.addColorStop(1, warm ? "rgba(255,206,170,0.25)" : "rgba(214,160,255,0.20)");
-      ctx.strokeStyle = lg;
-      ctx.lineWidth = warm ? 1.2 : 0.8;
-      ctx.beginPath();
-      ctx.moveTo(pts[0][0], pts[0][1]);
-      for (var q = 1; q < pts.length; q++) ctx.lineTo(pts[q][0], pts[q][1]);
-      ctx.stroke();
-    }
+    blobs.forEach(function (b) {
+      var g = ctx.createRadialGradient(b[0] * w, b[1] * hh, 0, b[0] * w, b[1] * hh, b[2] * Math.max(w, hh));
+      g.addColorStop(0, "rgba(" + b[3] + "," + b[4] + ")");
+      g.addColorStop(1, "rgba(" + b[3] + ",0)");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    });
     ctx.restore();
-
-    // left-side legibility veil
-    var veil;
-    if (mobile) {
-      veil = ctx.createLinearGradient(0, 0, 0, hh * 0.66);
-      veil.addColorStop(0, "rgba(11,4,24,0.70)");
-      veil.addColorStop(0.75, "rgba(11,4,24,0.42)");
-      veil.addColorStop(1, "rgba(11,4,24,0)");
-    } else {
-      veil = ctx.createLinearGradient(0, 0, w * 0.60, 0);
-      veil.addColorStop(0, "rgba(11,4,24,0.92)");
-      veil.addColorStop(0.6, "rgba(11,4,24,0.50)");
-      veil.addColorStop(1, "rgba(11,4,24,0)");
-    }
-    ctx.fillStyle = veil;
-    ctx.fillRect(0, 0, w, h);
-
-    // fade into page background below hero
-    var fade = ctx.createLinearGradient(0, hh * 0.80, 0, h);
-    fade.addColorStop(0, "rgba(11,5,22,0)");
-    fade.addColorStop(1, "rgba(11,5,22,1)");
-    ctx.fillStyle = fade;
-    ctx.fillRect(0, hh * 0.80, w, h - hh * 0.80);
+    var fade = ctx.createLinearGradient(0, hh * 0.8, 0, h);
+    fade.addColorStop(0, "rgba(9,5,20,0)"); fade.addColorStop(1, "rgba(9,5,20,1)");
+    ctx.fillStyle = fade; ctx.fillRect(0, hh * 0.8, w, h - hh * 0.8);
   }
 
   /* ---------------- Orbital prism dial ---------------- */
@@ -203,212 +180,165 @@
     var t = reduce ? 0 : time;
     var s = D.s, c = s / 2;
     ctx.clearRect(0, 0, s, s);
-    var bezOut = s * 0.470, bezIn = s * 0.392;
-    var torOut = s * 0.384, torIn = s * 0.262;
-    var coreR = s * 0.250;
 
-    // bezel plate
-    ctx.save();
-    ctx.beginPath(); ctx.arc(c, c, bezOut, 0, TAU); ctx.arc(c, c, bezIn, 0, TAU, true);
-    var bez = ctx.createLinearGradient(c - bezOut, c - bezOut, c + bezOut, c + bezOut);
-    bez.addColorStop(0, "rgba(62, 38, 112, 0.94)");
-    bez.addColorStop(0.45, "rgba(24, 12, 50, 0.96)");
-    bez.addColorStop(1, "rgba(14, 7, 32, 0.97)");
-    ctx.fillStyle = bez; ctx.fill("evenodd");
-    // subtle brushed radial texture on bezel
-    for (var bt = 0; bt < 180; bt++) {
-      var ba = (bt / 180) * TAU;
-      ctx.beginPath();
-      ctx.moveTo(c + Math.cos(ba) * bezIn, c + Math.sin(ba) * bezIn);
-      ctx.lineTo(c + Math.cos(ba) * bezOut, c + Math.sin(ba) * bezOut);
-      ctx.strokeStyle = "rgba(220, 200, 255," + (0.015 + 0.03 * Math.abs(Math.sin(ba * 3))).toFixed(3) + ")";
-      ctx.lineWidth = 0.6; ctx.stroke();
-    }
-    ctx.restore();
+    var tickR = s * 0.470;            // outer tick ring
+    var orbitR = s * 0.440;           // comet orbit
+    var torOut = s * 0.408, torIn = s * 0.272;
+    var coreR = s * 0.262;
+    var cometA = reduce ? -Math.PI * 0.28 : -Math.PI / 2 + ((t / 5200) % 1) * TAU;
 
-    var rimG = ctx.createLinearGradient(c - bezOut, c - bezOut, c + bezOut, c + bezOut);
-    rimG.addColorStop(0, "rgba(255,255,255,0.80)");
-    rimG.addColorStop(0.3, "rgba(196,170,255,0.50)");
-    rimG.addColorStop(0.65, "rgba(224,102,255,0.36)");
-    rimG.addColorStop(1, "rgba(255,176,136,0.75)");
-    ring(ctx, c, bezOut, rimG, 1.5);
-    ring(ctx, c, bezIn, "rgba(214,196,255,0.40)", 1);
-    ring(ctx, c, bezOut - s * 0.006, "rgba(255,255,255,0.10)", 1);
-
-    // outer track + orbital progress arc
-    var orbR = bezOut + s * 0.016;
-    ring(ctx, c, orbR, "rgba(200,180,255,0.12)", 1);
-    var start = -Math.PI / 2, end = start + TAU * 0.8;
-    var arcG = ctx.createConicGradient ? ctx.createConicGradient(start, c, c) : null;
-    ctx.save();
-    ctx.shadowColor = "rgba(224,130,255,0.6)"; ctx.shadowBlur = s * 0.025;
-    if (arcG) {
-      arcG.addColorStop(0, "rgba(168,120,255,0.55)");
-      arcG.addColorStop(0.4, "rgba(214,120,255,0.9)");
-      arcG.addColorStop(0.8, "rgba(255,200,156,1)");
-      arcG.addColorStop(1, "rgba(255,200,156,1)");
-      ctx.strokeStyle = arcG;
-    } else ctx.strokeStyle = "rgba(236,160,220,0.9)";
-    ctx.beginPath(); ctx.arc(c, c, orbR, start, end);
-    ctx.lineWidth = Math.max(1.8, s * 0.0065); ctx.lineCap = "round";
-    ctx.stroke();
-    ctx.restore();
-
-    // satellite bead
-    var satA = reduce ? end : start + ((t * 0.00016) % TAU);
-    var sx = c + Math.cos(satA) * orbR, sy = c + Math.sin(satA) * orbR;
-    var sglow = ctx.createRadialGradient(sx, sy, 0, sx, sy, s * 0.04);
-    sglow.addColorStop(0, "rgba(255,244,230,1)");
-    sglow.addColorStop(0.22, "rgba(255,190,150,0.8)");
-    sglow.addColorStop(1, "rgba(255,150,120,0)");
-    ctx.fillStyle = sglow; ctx.beginPath(); ctx.arc(sx, sy, s * 0.04, 0, TAU); ctx.fill();
-    ctx.fillStyle = "#FFF6EC"; ctx.beginPath(); ctx.arc(sx, sy, Math.max(2, s * 0.007), 0, TAU); ctx.fill();
-
-    // 30 day ticks (outer part of bezel)
-    var tickOuter = bezOut - s * 0.012;
+    // ---- Layer 1: minimal 30-day precision ring (hairlines only) ----
+    ring(ctx, c, tickR + s * 0.012, "rgba(200, 182, 255, 0.10)", 1);
     for (var d = 0; d < 30; d++) {
       var ang = -Math.PI / 2 + (d / 30) * TAU;
-      var day = d + 1;
-      var accent = day === 1 || day === 10 || day === 20 || day === 30;
-      var len = accent ? s * 0.030 : s * 0.018;
+      var major = d % 5 === 0;
+      var len = major ? s * 0.026 : s * 0.015;
       ctx.beginPath();
-      ctx.moveTo(c + Math.cos(ang) * tickOuter, c + Math.sin(ang) * tickOuter);
-      ctx.lineTo(c + Math.cos(ang) * (tickOuter - len), c + Math.sin(ang) * (tickOuter - len));
-      ctx.strokeStyle = accent ? "rgba(255, 216, 186, 0.98)" : "rgba(214, 200, 255, 0.62)";
-      ctx.lineWidth = accent ? 1.8 : 1;
+      ctx.moveTo(c + Math.cos(ang) * (tickR + s * 0.006), c + Math.sin(ang) * (tickR + s * 0.006));
+      ctx.lineTo(c + Math.cos(ang) * (tickR + s * 0.006 - len), c + Math.sin(ang) * (tickR + s * 0.006 - len));
+      ctx.strokeStyle = major ? "rgba(236, 224, 255, 0.70)" : "rgba(206, 190, 255, 0.34)";
+      ctx.lineWidth = major ? 1.4 : 1;
       ctx.stroke();
-      var angH = ang + TAU / 60;
-      ctx.beginPath();
-      ctx.moveTo(c + Math.cos(angH) * tickOuter, c + Math.sin(angH) * tickOuter);
-      ctx.lineTo(c + Math.cos(angH) * (tickOuter - s * 0.009), c + Math.sin(angH) * (tickOuter - s * 0.009));
-      ctx.strokeStyle = "rgba(200, 184, 255, 0.30)"; ctx.lineWidth = 0.8; ctx.stroke();
-      if (accent) {
-      }
     }
+    // faint orbit track
+    ring(ctx, c, orbitR, "rgba(190, 170, 255, 0.16)", Math.max(1, s * 0.003));
 
-    // engraved circular micro-type on inner part of bezel
-    (function () {
-      var label = "D0 OFFICIAL ACCESS   ·   30 DAYS   ·   ONE-TIME   ·   NO AUTO-RENEW   ·   ";
-      var textR = bezIn + s * 0.0115;
-      ctx.save();
-      ctx.font = "500 " + Math.max(6.5, s * 0.0165) + "px Geist, sans-serif";
-      ctx.fillStyle = "rgba(228, 216, 255, 0.66)";
-      ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      var chars = Array.from(label);
-      var widths = chars.map(function (ch) { return ctx.measureText(ch).width; });
-      var total = widths.reduce(function (a, b) { return a + b; }, 0);
-      var arcLen = TAU * textR;
-      var gap = (arcLen - total) / chars.length; // distribute evenly around the circle
-      var theta = Math.PI / 2 + 0.15; // start lower-left, clockwise
-      for (var ci = 0; ci < chars.length; ci++) {
-        var wch = widths[ci];
-        var mid = theta + (wch / 2) / textR;
-        ctx.save();
-        ctx.translate(c + Math.cos(mid) * textR, c + Math.sin(mid) * textR);
-        ctx.rotate(mid + Math.PI / 2);
-        ctx.fillText(chars[ci], 0, 0);
-        ctx.restore();
-        theta += (wch + gap) / textR;
-      }
-      ctx.restore();
-    })();
-
-    /* Middle refractive prismatic torus — gently tilted 3D ring of filaments */
+    // ---- Layer 2: sculptural liquid-glass torus ----
     var Rm = (torOut + torIn) / 2;
-    var rt = (torOut - torIn) / 2 * 0.92;
-    var tiltX = 0.42;          // small tilt: ring stays round, depth visible
-    var rotZ = -0.35;
-    var spin = reduce ? 0.3 : t * 0.00010;
-    var N = 180;
-    var cxT = Math.cos(tiltX), sxT = Math.sin(tiltX);
-    var cz = Math.cos(rotZ), sz = Math.sin(rotZ);
-    function proj(u, v) {
-      var x = (Rm + rt * Math.cos(v)) * Math.cos(u);
-      var y = (Rm + rt * Math.cos(v)) * Math.sin(u);
-      var z = rt * Math.sin(v);
-      var y1 = y * cxT - z * sxT;
-      var z1 = y * sxT + z * cxT;
-      var x2 = x * cz - y1 * sz;
-      var y2 = x * sz + y1 * cz;
-      return [c + x2, c + y2, z1];
-    }
-    // glass body of torus
+    var thick = torOut - torIn;
     ctx.save();
     ctx.beginPath(); ctx.arc(c, c, torOut, 0, TAU); ctx.arc(c, c, torIn, 0, TAU, true);
-    var bodyG = ctx.createLinearGradient(c - torOut, c - torOut, c + torOut, c + torOut);
-    bodyG.addColorStop(0, "rgba(128, 84, 220, 0.34)");
-    bodyG.addColorStop(0.5, "rgba(70, 36, 136, 0.30)");
-    bodyG.addColorStop(1, "rgba(120, 52, 120, 0.30)");
-    ctx.fillStyle = bodyG; ctx.fill("evenodd");
+    ctx.clip("evenodd");
+    // base glass body
+    var body = ctx.createRadialGradient(c, c, torIn, c, c, torOut);
+    body.addColorStop(0, "rgba(46, 24, 92, 0.72)");
+    body.addColorStop(0.35, "rgba(104, 62, 196, 0.50)");
+    body.addColorStop(0.62, "rgba(150, 86, 226, 0.46)");
+    body.addColorStop(0.85, "rgba(92, 48, 176, 0.52)");
+    body.addColorStop(1, "rgba(34, 16, 70, 0.78)");
+    ctx.fillStyle = body;
+    ctx.fillRect(0, 0, s, s);
+    // iridescent conic sheen rotating slowly with the comet
+    if (ctx.createConicGradient) {
+      var cg = ctx.createConicGradient(cometA, c, c);
+      cg.addColorStop(0.00, "rgba(255, 214, 176, 0.55)");
+      cg.addColorStop(0.10, "rgba(255, 140, 170, 0.30)");
+      cg.addColorStop(0.24, "rgba(216, 108, 255, 0.22)");
+      cg.addColorStop(0.46, "rgba(123, 60, 255, 0.10)");
+      cg.addColorStop(0.62, "rgba(150, 120, 255, 0.20)");
+      cg.addColorStop(0.80, "rgba(110, 70, 230, 0.08)");
+      cg.addColorStop(0.93, "rgba(255, 170, 140, 0.28)");
+      cg.addColorStop(1.00, "rgba(255, 214, 176, 0.55)");
+      ctx.fillStyle = cg;
+      ctx.fillRect(0, 0, s, s);
+    }
+    // top-left light source sheen
+    var sheen = ctx.createRadialGradient(c - torOut * 0.55, c - torOut * 0.62, 0, c - torOut * 0.55, c - torOut * 0.62, torOut * 1.1);
+    sheen.addColorStop(0, "rgba(255, 255, 255, 0.26)");
+    sheen.addColorStop(0.5, "rgba(220, 200, 255, 0.06)");
+    sheen.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = sheen;
+    ctx.fillRect(0, 0, s, s);
+    // bottom-right warm refraction
+    var warm = ctx.createRadialGradient(c + torOut * 0.6, c + torOut * 0.62, 0, c + torOut * 0.6, c + torOut * 0.62, torOut * 0.9);
+    warm.addColorStop(0, "rgba(255, 160, 130, 0.30)");
+    warm.addColorStop(1, "rgba(255, 160, 130, 0)");
+    ctx.fillStyle = warm;
+    ctx.fillRect(0, 0, s, s);
+    // inner edge shading (depth)
+    var innerShade = ctx.createRadialGradient(c, c, torIn, c, c, torIn + thick * 0.28);
+    innerShade.addColorStop(0, "rgba(8, 4, 20, 0.55)");
+    innerShade.addColorStop(1, "rgba(8, 4, 20, 0)");
+    ctx.fillStyle = innerShade;
+    ctx.fillRect(0, 0, s, s);
+    // rotating glass light sweep on the torus (soft bright band)
+    var sweepA = cometA + Math.PI;
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    var hx = c + Math.cos(sweepA) * Rm, hy = c + Math.sin(sweepA) * Rm;
+    var hg = ctx.createRadialGradient(hx, hy, 0, hx, hy, thick * 1.3);
+    hg.addColorStop(0, "rgba(255, 236, 220, 0.42)");
+    hg.addColorStop(1, "rgba(255, 236, 220, 0)");
+    ctx.fillStyle = hg;
+    ctx.fillRect(0, 0, s, s);
+    ctx.restore();
     ctx.restore();
 
-    var fils = [];
-    for (var i = 0; i < N; i++) {
-      var u = (i / N) * TAU + spin;
-      fils.push(u);
-    }
-    // draw back halves first (v where depth negative), then front halves
-    function drawHalf(u, front) {
-      var M = 26;
-      ctx.beginPath();
-      var started = false, zsum = 0, cnt = 0;
-      for (var m = 0; m <= M * 2; m++) {
-        var v = (m / (M * 2)) * TAU;
-        var p = proj(u, v);
-        var isFront = p[2] >= 0;
-        if (isFront !== front) { started = false; continue; }
-        if (!started) { ctx.moveTo(p[0], p[1]); started = true; } else ctx.lineTo(p[0], p[1]);
-        zsum += p[2]; cnt++;
-      }
-      return cnt ? zsum / cnt : 0;
-    }
-    for (var pass = 0; pass < 2; pass++) {
-      var front = pass === 1;
-      for (var fi = 0; fi < fils.length; fi++) {
-        var uu = fils[fi];
-        // highlight sweeps around ring
-        var hl = Math.pow(Math.max(0, Math.cos(uu - (-Math.PI * 0.28))), 10);
-        var hl2 = Math.pow(Math.max(0, Math.cos(uu - (Math.PI * 0.78))), 8);
-        var peach = Math.pow(Math.max(0, Math.cos(uu - Math.PI * 0.18)), 3);
-        var rC = Math.round(214 + 40 * peach), gC = Math.round(196 - 26 * peach), bC = Math.round(255 - 70 * peach);
-        var alpha = front ? (0.42 + 0.45 * hl + 0.25 * hl2) : 0.14;
-        if (hl > 0.5 || hl2 > 0.6) { rC = 255; gC = 240; bC = 236; }
-        drawHalf(uu, front);
-        ctx.strokeStyle = "rgba(" + rC + "," + gC + "," + bC + "," + Math.min(1, alpha).toFixed(3) + ")";
-        ctx.lineWidth = front ? (0.75 + 0.6 * hl) : 0.6;
-        ctx.stroke();
-      }
-    }
-    // torus rims
-    var tRim = ctx.createLinearGradient(c - torOut, c - torOut, c + torOut, c + torOut);
-    tRim.addColorStop(0, "rgba(255,255,255,0.55)");
-    tRim.addColorStop(0.35, "rgba(166,117,255,0.55)");
-    tRim.addColorStop(0.7, "rgba(224,102,255,0.45)");
-    tRim.addColorStop(1, "rgba(255,170,136,0.75)");
-    ring(ctx, c, torOut - s * 0.002, tRim, 1.2);
-    ring(ctx, c, torIn + s * 0.003, "rgba(255,226,210,0.40)", 1);
+    // specular rim highlights of the glass torus
+    ctx.save();
+    var rimO = ctx.createLinearGradient(c - torOut, c - torOut, c + torOut, c + torOut);
+    rimO.addColorStop(0, "rgba(255,255,255,0.78)");
+    rimO.addColorStop(0.35, "rgba(196,170,255,0.42)");
+    rimO.addColorStop(0.7, "rgba(224,120,255,0.40)");
+    rimO.addColorStop(1, "rgba(255,186,146,0.80)");
+    ring(ctx, c, torOut, rimO, 1.4);
+    var rimI = ctx.createLinearGradient(c + torIn, c + torIn, c - torIn, c - torIn);
+    rimI.addColorStop(0, "rgba(255,214,186,0.55)");
+    rimI.addColorStop(0.5, "rgba(190,170,255,0.30)");
+    rimI.addColorStop(1, "rgba(255,255,255,0.55)");
+    ring(ctx, c, torIn, rimI, 1.2);
+    // thin inner highlight line just inside outer rim (glass edge)
+    ring(ctx, c, torOut - thick * 0.16, "rgba(255,255,255,0.10)", 1);
+    ctx.restore();
 
-    // inner core glass disc
-    var coreG = ctx.createRadialGradient(c - coreR * 0.4, c - coreR * 0.5, coreR * 0.1, c, c, coreR);
-    coreG.addColorStop(0, "rgba(54, 31, 100, 0.80)");
-    coreG.addColorStop(0.6, "rgba(22, 11, 46, 0.90)");
-    coreG.addColorStop(1, "rgba(10, 5, 24, 0.95)");
+    // ---- Layer 3: obsidian-crystal center lens ----
+    var coreG = ctx.createRadialGradient(c - coreR * 0.35, c - coreR * 0.45, coreR * 0.05, c, c, coreR);
+    coreG.addColorStop(0, "rgba(50, 28, 96, 0.86)");
+    coreG.addColorStop(0.55, "rgba(22, 11, 46, 0.92)");
+    coreG.addColorStop(1, "rgba(9, 4, 22, 0.96)");
     ctx.beginPath(); ctx.arc(c, c, coreR, 0, TAU); ctx.fillStyle = coreG; ctx.fill();
     ctx.save();
     ctx.beginPath(); ctx.arc(c, c, coreR, 0, TAU); ctx.clip();
-    var conc = ctx.createRadialGradient(c, c, coreR * 0.7, c, c, coreR);
+    var conc = ctx.createRadialGradient(c, c, coreR * 0.62, c, c, coreR);
     conc.addColorStop(0, "rgba(0,0,0,0)");
-    conc.addColorStop(1, "rgba(0,0,0,0.55)");
+    conc.addColorStop(1, "rgba(0,0,0,0.50)");
     ctx.fillStyle = conc; ctx.fillRect(c - coreR, c - coreR, coreR * 2, coreR * 2);
-    ctx.beginPath(); ctx.arc(c, c, coreR * 0.86, Math.PI * 1.08, Math.PI * 1.62);
-    ctx.strokeStyle = "rgba(255,255,255,0.45)"; ctx.lineWidth = Math.max(1.2, s * 0.006); ctx.lineCap = "round";
-    ctx.stroke();
+    // periodic diagonal shimmer across the lens
+    var period = 6000;
+    var ph = reduce ? 0.5 : ((t % period) / period);
+    if (ph < 0.45) {
+      var k = ph / 0.45;
+      var sx0 = c - coreR * 1.6 + k * coreR * 3.2;
+      ctx.save();
+      ctx.translate(sx0, c);
+      ctx.rotate(-Math.PI / 5);
+      var sg = ctx.createLinearGradient(-coreR * 0.22, 0, coreR * 0.22, 0);
+      sg.addColorStop(0, "rgba(255,255,255,0)");
+      sg.addColorStop(0.5, "rgba(255, 236, 226, 0.16)");
+      sg.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = sg;
+      ctx.fillRect(-coreR * 0.22, -coreR * 1.4, coreR * 0.44, coreR * 2.8);
+      ctx.restore();
+    }
     ctx.restore();
-    var coreRim = ctx.createLinearGradient(c - coreR, c - coreR, c + coreR, c + coreR);
-    coreRim.addColorStop(0, "rgba(255,255,255,0.62)");
-    coreRim.addColorStop(0.5, "rgba(184,158,255,0.35)");
-    coreRim.addColorStop(1, "rgba(255,186,146,0.60)");
-    ring(ctx, c, coreR, coreRim, 1.2);
+
+    // ---- Comet light-arc orbiting the perimeter ----
+    var tail = Math.PI * 0.62;
+    var segs = 70;
+    ctx.save();
+    ctx.lineCap = "round";
+    for (var i = 0; i < segs; i++) {
+      var f0 = i / segs, f1 = (i + 1.15) / segs;
+      var a0 = cometA - tail * (1 - f0), a1 = cometA - tail * (1 - f1);
+      var alpha = Math.pow(f0, 1.6);
+      var rC, gC, bC;
+      if (f0 > 0.72) { var q = (f0 - 0.72) / 0.28; rC = 216 + 39 * q; gC = 108 + 116 * q; bC = 255 - 74 * q; }
+      else { var q2 = f0 / 0.72; rC = 123 + 93 * q2; gC = 60 + 48 * q2; bC = 255; }
+      ctx.beginPath();
+      ctx.arc(c, c, orbitR, a0, a1);
+      ctx.strokeStyle = "rgba(" + Math.round(rC) + "," + Math.round(gC) + "," + Math.round(bC) + "," + (alpha * 0.95).toFixed(3) + ")";
+      ctx.lineWidth = Math.max(1.6, s * 0.0075) * (0.55 + 0.45 * f0);
+      if (f0 > 0.6) { ctx.shadowColor = "rgba(230, 130, 255, 0.55)"; ctx.shadowBlur = s * 0.03; } else { ctx.shadowBlur = 0; }
+      ctx.stroke();
+    }
+    ctx.restore();
+    // comet head
+    var hx2 = c + Math.cos(cometA) * orbitR, hy2 = c + Math.sin(cometA) * orbitR;
+    var head = ctx.createRadialGradient(hx2, hy2, 0, hx2, hy2, s * 0.05);
+    head.addColorStop(0, "rgba(255, 248, 236, 1)");
+    head.addColorStop(0.2, "rgba(255, 224, 181, 0.85)");
+    head.addColorStop(1, "rgba(255, 170, 130, 0)");
+    ctx.fillStyle = head; ctx.beginPath(); ctx.arc(hx2, hy2, s * 0.05, 0, TAU); ctx.fill();
   }
 
   function frame(t) {
@@ -416,6 +346,7 @@
     drawDial(t);
     if (!reduce) requestAnimationFrame(frame);
   }
+  if (aurora && !initGL()) { A.ctx = aurora.getContext("2d"); }
   function resize() {
     sizeAurora(); sizeDial();
     drawAurora(performance.now()); drawDial(performance.now());
@@ -428,13 +359,22 @@
 
   var dial = document.getElementById("heroDial");
   var stage = document.getElementById("heroDialStage");
+  var pod = document.getElementById("dialCompanion");
   if (dial && stage && window.matchMedia("(pointer: fine)").matches && !reduce) {
+    var tx = 0, ty = 0, cxr = 0, cyr = 0, raf = 0;
+    function spring() {
+      cxr += (tx - cxr) * 0.08; cyr += (ty - cyr) * 0.08;
+      dial.style.transform = "rotateX(" + (-cyr * 12).toFixed(2) + "deg) rotateY(" + (cxr * 14).toFixed(2) + "deg)";
+      if (pod) pod.style.transform = "translate(calc(-50% + " + (cxr * 14).toFixed(1) + "px), calc(-50% + " + (cyr * 14).toFixed(1) + "px))";
+      if (Math.abs(tx - cxr) > 0.001 || Math.abs(ty - cyr) > 0.001) raf = requestAnimationFrame(spring); else raf = 0;
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(spring); }
     stage.addEventListener("pointermove", function (e) {
       var rect = dial.getBoundingClientRect();
-      var x = (e.clientX - rect.left) / rect.width - 0.5;
-      var y = (e.clientY - rect.top) / rect.height - 0.5;
-      dial.style.transform = "rotateX(" + (-y * 10).toFixed(2) + "deg) rotateY(" + (x * 12).toFixed(2) + "deg)";
+      tx = (e.clientX - rect.left) / rect.width - 0.5;
+      ty = (e.clientY - rect.top) / rect.height - 0.5;
+      kick();
     });
-    stage.addEventListener("pointerleave", function () { dial.style.transform = ""; });
+    stage.addEventListener("pointerleave", function () { tx = 0; ty = 0; kick(); });
   }
 })();

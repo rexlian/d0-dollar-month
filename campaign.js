@@ -6,9 +6,9 @@
   "use strict";
 
   const PET_ASSETS = {
-    responding: "./assets/pet-responding.webp?v=81",
-    admiring: "./assets/pet-admiring.webp?v=81",
-    mischievous: "./assets/pet-mischievous.webp?v=81"
+    responding: "./assets/pet-responding.webp?v=82",
+    admiring: "./assets/pet-admiring.webp?v=82",
+    mischievous: "./assets/pet-mischievous.webp?v=82"
   };
 
   // Full rules reconciled with PRODUCT-6134:
@@ -873,7 +873,7 @@
     });
   }, 1000);
 
-  const passCard = document.getElementById("heroDial");
+  const passCard = null; // v82: spring tilt handled in dial.js
   if (passCard && window.matchMedia("(pointer: fine)").matches) {
     passCard.addEventListener("pointermove", function (e) {
       const rect = passCard.getBoundingClientRect();
