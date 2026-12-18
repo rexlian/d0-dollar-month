@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>1 美元用 D0 一个月</title>
 <meta name="description" content="新用户限时专享：外部单笔转入 ≥5U（不会扣除，可随时转出），1 美元会员费另付，付款确认后开通 D0 一个月。" />
-<link rel="preload" as="font" type="font/ttf" href="./assets/TimelessTextVF.ttf?v=76" crossorigin />
-<link rel="preload" as="font" type="font/woff2" href="./assets/Geist-Variable.woff2?v=76" crossorigin />
-<link rel="preload" as="image" href="assets/intro-poster.jpg?v=76" />
-<link rel="icon" href="./assets/d0-logomark-white.svg?v=76" type="image/svg+xml" />
-<link rel="stylesheet" href="./styles.css?v=76" />
+<link rel="preload" as="font" type="font/ttf" href="./assets/TimelessTextVF.ttf?v=77" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="./assets/Geist-Variable.woff2?v=77" crossorigin />
+<link rel="preload" as="image" href="assets/intro-poster.jpg?v=77" />
+<link rel="icon" href="./assets/d0-logomark-white.svg?v=77" type="image/svg+xml" />
+<link rel="stylesheet" href="./styles.css?v=77" />
 </head>
 <body class="is-hero is-intro is-intro-active">
 
-  <!-- v76 opening: dot-free deep cosmic mist + assistant Donut intro -->
+  <!-- v77 opening: starry violet-amethyst cosmos matching Screen 01 + assistant Donut intro -->
   <div class="intro-stage" id="introStage" aria-hidden="true">
-    <video id="introVideo" class="intro-video" muted playsinline webkit-playsinline autoplay preload="auto" poster="assets/intro-poster.jpg?v=76"><source src="assets/intro-3d.mp4?v=76" type="video/mp4"></video>
+    <video id="introVideo" class="intro-video" muted playsinline webkit-playsinline autoplay preload="auto" poster="assets/intro-poster.jpg?v=77"><source src="assets/intro-3d.mp4?v=77" type="video/mp4"></video>
     <button type="button" class="intro-skip" id="introSkip">跳过</button>
   </div>
   <canvas id="nebula" class="layer-nebula" aria-hidden="true"></canvas>
@@ -38,7 +38,7 @@
 
   <header class="topbar">
     <a class="brand" href="#hero" aria-label="D0">
-      <img class="brand-mark" src="./assets/d0-logomark-white.svg?v=76" width="34" height="34" alt="" />
+      <img class="brand-mark" src="./assets/d0-logomark-white.svg?v=77" width="34" height="34" alt="" />
     </a>
     <a class="top-cta" id="topCta" href="#how">立即参加</a>
   </header>
@@ -57,9 +57,9 @@
       <span class="orb-diamond"></span>
     </div>
     <div class="pet-rig" id="petRig">
-      <img class="pet-clip pet-clip-0 is-active" data-clip="0" src="./assets/pet-responding.webp?v=76" data-src="./assets/pet-responding.webp?v=76" width="384" height="384" alt="" decoding="async" loading="eager" />
-      <img class="pet-clip pet-clip-1" data-clip="1" data-src="./assets/pet-admiring.webp?v=76" width="384" height="384" alt="" decoding="async" />
-      <img class="pet-clip pet-clip-2" data-clip="2" data-src="./assets/pet-mischievous.webp?v=76" width="384" height="384" alt="" decoding="async" />
+      <img class="pet-clip pet-clip-0 is-active" data-clip="0" src="./assets/pet-responding.webp?v=77" data-src="./assets/pet-responding.webp?v=77" width="384" height="384" alt="" decoding="async" loading="eager" />
+      <img class="pet-clip pet-clip-1" data-clip="1" data-src="./assets/pet-admiring.webp?v=77" width="384" height="384" alt="" decoding="async" />
+      <img class="pet-clip pet-clip-2" data-clip="2" data-src="./assets/pet-mischievous.webp?v=77" width="384" height="384" alt="" decoding="async" />
     </div>
   </div>
 
@@ -70,7 +70,10 @@
         <div class="sparkles" aria-hidden="true"><span>✦</span><span>✸</span><span>✴</span></div>
         <div class="hero-grid" id="heroIntroView">
           <div class="hero-top reveal">
-            <p class="eyebrow">新用户 · 北京时间 1/22 00:00 截止</p>
+            <div class="hero-eyebrow-pill">
+              <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+              <span>新用户限时 · 北京时间 1/22 00:00 截止</span>
+            </div>
             <h1 class="hero-title">
               <span class="price" data-split>$1</span>
               <span class="hero-zh">用 D0 一个月</span>
@@ -78,14 +81,17 @@
           </div>
           <div class="hero-slot" id="heroSlot" aria-hidden="true"></div>
           <div class="hero-bottom reveal">
-            <p class="lead">转入 ≥5U 留自己钱包，另付 $1 开通</p>
+            <p class="lead">转入 <strong>≥5U</strong> 留自己钱包，另付 <strong>$1</strong> 开通</p>
             <div class="hero-actions">
               <a class="btn-primary" href="#how">立即参加</a>
+              <button type="button" class="btn-hero-sec" id="heroCheckOrder">登录查单</button>
             </div>
-            <p class="hero-meta">
-              <span>不会扣除 · 可随时转出 · 到期不续费</span>
+            <p class="hero-meta" aria-label="核心保障">
+              <span>不会扣除</span>
               <span class="hero-meta-sep" aria-hidden="true">·</span>
-              <button type="button" class="hero-meta-link" id="heroCheckOrder">登录查单</button>
+              <span>可随时转出</span>
+              <span class="hero-meta-sep" aria-hidden="true">·</span>
+              <span>到期不续费</span>
             </p>
           </div>
         </div>
@@ -93,13 +99,12 @@
         <!-- Logged-in / campaign status view (rendered when state !== 'intro') -->
         <div class="hero-status-layout" id="heroStatusView" hidden>
           <div class="hero-status-head">
-            <p class="eyebrow status-hero-eyebrow">新用户限时活动 · $1 用 D0 一个月</p>
-            <div class="status-hero-lockup">
-              <span class="status-hero-price">$1</span>
-              <span class="status-hero-zh">用 D0 一个月</span>
-            </div>
+            <span class="status-hero-kicker">
+              <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+              <span>D0 新用户 $1 限时活动</span>
+            </span>
           </div>
-          <div class="status-card punk-row" id="statusCard" role="region" aria-live="polite" aria-label="活动状态"></div>
+          <div class="status-card" id="statusCard" role="region" aria-live="polite" aria-label="活动状态"></div>
         </div>
       </div>
     </section>
@@ -243,7 +248,7 @@
   <div class="state-switcher" id="stateSwitcher">
     <div class="state-drawer" id="stateDrawer" hidden role="dialog" aria-label="状态预览切换器">
       <div class="state-drawer-head">
-        <span class="state-drawer-title">状态预览 · 16 态</span>
+        <span class="state-drawer-title">状态预览 · 7 态</span>
         <button type="button" class="state-drawer-close" id="stateDrawerClose" aria-label="收起">收起</button>
       </div>
       <div class="state-drawer-toggles" id="stateToggles">
@@ -269,7 +274,7 @@
   <div class="modal-backdrop" id="rulesModal" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
       <aside class="modal-visual">
-        <div class="modal-donut" aria-hidden="true"><img class="modal-donut-img" data-src="./assets/pet-admiring.webp?v=76" width="168" height="168" alt="" decoding="async" /></div>
+        <div class="modal-donut" aria-hidden="true"><img class="modal-donut-img" data-src="./assets/pet-admiring.webp?v=77" width="168" height="168" alt="" decoding="async" /></div>
         <div class="modal-visual-copy">
           <p class="modal-eyebrow">$1 · 30 DAYS</p>
           <h2 id="rulesTitle">完整活动规则</h2>
@@ -290,6 +295,6 @@
 
   <script src="./assets/gsap.min.js"></script>
   <script src="./assets/ScrollTrigger.min.js"></script>
-  <script src="./campaign.js?v=76"></script>
+  <script src="./campaign.js?v=77"></script>
 </body>
 </html>

@@ -53,44 +53,109 @@
   ];
 
   /* ---- PRODUCT-6134: 16 Campaign & Logged-in States ---- */
-  const STATE_GROUPS = [
+  const PRIMARY_STATES = [
     {
+      id: "intro",
       label: "未登录",
-      items: [
-        { id: "intro", label: "活动介绍（未登录）" }
+      pillLabel: "未登录 · 活动介绍",
+      substates: null
+    },
+    {
+      id: "deposit",
+      label: "第 1 步 · 去入金",
+      pillLabel: "第 1 步 · 去入金",
+      substates: [
+        { key: "deposit", label: "去入金", defId: "deposit" },
+        { key: "wallet-preparing", label: "钱包准备中", defId: "wallet-preparing" },
+        { key: "deposit-not-found", label: "还没查到入金", defId: "deposit-not-found" },
+        { key: "deposit-confirming", label: "到账确认中", defId: "deposit-confirming" },
+        { key: "deposit-invalid", label: "这笔不算", defId: "deposit-invalid" }
       ]
     },
     {
-      label: "活动边界与资格",
-      items: [
-        { id: "not-started", label: "未开始 / 已结束" },
-        { id: "ineligible", label: "不能参加（6 原因）" },
-        { id: "sold-out", label: "已售罄" }
+      id: "pay",
+      label: "第 2 步 · 去付 $1",
+      pillLabel: "第 2 步 · 去付 $1",
+      substates: [
+        { key: "ready-to-pay", label: "可以下单", defId: "ready-to-pay" },
+        { key: "pending-payment", label: "待付款", defId: "pending-payment" }
       ]
     },
     {
-      label: "入金与确认",
-      items: [
-        { id: "deposit", label: "去入金" },
-        { id: "deposit-not-found", label: "还没查到入金" },
-        { id: "wallet-preparing", label: "钱包准备中" },
-        { id: "deposit-confirming", label: "到账确认中" },
-        { id: "deposit-invalid", label: "这笔不算（4 原因）" },
-        { id: "ready-to-pay", label: "可以下单" }
+      id: "confirming",
+      label: "确认与开通中",
+      pillLabel: "确认与开通中",
+      substates: [
+        { key: "confirming-payment", label: "正在确认付款", defId: "confirming-payment" },
+        { key: "payment-still-confirming", label: "付款还在确认", defId: "payment-still-confirming" },
+        { key: "activating", label: "开通中", defId: "activating" }
       ]
     },
     {
-      label: "付款与开通",
-      items: [
-        { id: "pending-payment", label: "待付款（30 分钟）" },
-        { id: "confirming-payment", label: "正在确认付款" },
-        { id: "payment-still-confirming", label: "付款还在确认" },
-        { id: "activating", label: "开通中" },
-        { id: "activated", label: "已开通" },
-        { id: "order-issue", label: "订单需处理（4 原因）" }
+      id: "activated",
+      label: "已开通",
+      pillLabel: "已开通",
+      substates: [
+        { key: "activated", label: "已开通", defId: "activated" }
+      ]
+    },
+    {
+      id: "order-issue",
+      label: "订单需处理",
+      pillLabel: "订单需处理",
+      substates: [
+        { key: "order-issue", label: "订单需处理", defId: "order-issue" }
+      ]
+    },
+    {
+      id: "unavailable",
+      label: "不可参与 / 已结束",
+      pillLabel: "不可参与 / 已结束",
+      substates: [
+        { key: "before", label: "未开始", defId: "not-started", reason: "before" },
+        { key: "ended", label: "已结束", defId: "not-started", reason: "ended" },
+        { key: "sold-out", label: "已售罄", defId: "sold-out" },
+        { key: "ineligible", label: "不能参加", defId: "ineligible" }
       ]
     }
   ];
+
+  const LEGACY_TO_PRIMARY = {
+    "intro":                    { primary: "intro" },
+    "deposit":                  { primary: "deposit", sub: "deposit" },
+    "wallet-preparing":         { primary: "deposit", sub: "wallet-preparing" },
+    "deposit-not-found":        { primary: "deposit", sub: "deposit-not-found" },
+    "deposit-confirming":       { primary: "deposit", sub: "deposit-confirming" },
+    "deposit-invalid":          { primary: "deposit", sub: "deposit-invalid" },
+    "pay":                      { primary: "pay", sub: "ready-to-pay" },
+    "ready-to-pay":             { primary: "pay", sub: "ready-to-pay" },
+    "pending-payment":          { primary: "pay", sub: "pending-payment" },
+    "confirming":               { primary: "confirming", sub: "confirming-payment" },
+    "confirming-payment":       { primary: "confirming", sub: "confirming-payment" },
+    "payment-still-confirming": { primary: "confirming", sub: "payment-still-confirming" },
+    "activating":               { primary: "confirming", sub: "activating" },
+    "activated":                { primary: "activated", sub: "activated" },
+    "order-issue":              { primary: "order-issue", sub: "order-issue" },
+    "unavailable":              { primary: "unavailable", sub: "ineligible" },
+    "not-started":              { primary: "unavailable", sub: "before" },
+    "ended":                    { primary: "unavailable", sub: "ended" },
+    "sold-out":                 { primary: "unavailable", sub: "sold-out" },
+    "ineligible":               { primary: "unavailable", sub: "ineligible" }
+  };
+
+  let currentPrimary = "intro";
+  let currentSubMap = {
+    "deposit": "deposit",
+    "pay": "ready-to-pay",
+    "confirming": "confirming-payment",
+    "activated": "activated",
+    "order-issue": "order-issue",
+    "unavailable": "ineligible"
+  };
+
+  function getPrimaryDef(pid) {
+    return PRIMARY_STATES.find(function(p) { return p.id === pid; }) || PRIMARY_STATES[0];
+  }
 
   const STATUS_DEFS = {
     "not-started": {
@@ -1179,34 +1244,92 @@
     updateHud(frozen ? Math.min(freezeIdx, list.length - 1) : getProgress());
   }
 
+  const STATE_VISUALS = {
+    "not-started":              { accent: "slate",  clip: 0, step: 0 },
+    "ineligible":               { accent: "slate",  clip: 2, step: 0 },
+    "sold-out":                 { accent: "slate",  clip: 2, step: 0 },
+    "wallet-preparing":         { accent: "slate",  clip: 0, step: 0 },
+    "deposit":                  { accent: "violet", clip: 0, step: 1 },
+    "deposit-not-found":        { accent: "amber",  clip: 2, step: 1 },
+    "deposit-confirming":       { accent: "amber",  clip: 0, step: 1 },
+    "deposit-invalid":          { accent: "rose",   clip: 2, step: 1, warn: true },
+    "ready-to-pay":             { accent: "violet", clip: 1, step: 2 },
+    "pending-payment":          { accent: "violet", clip: 0, step: 2 },
+    "confirming-payment":       { accent: "amber",  clip: 0, step: 2 },
+    "payment-still-confirming": { accent: "amber",  clip: 0, step: 2 },
+    "order-issue":              { accent: "rose",   clip: 2, step: 2, warn: true },
+    "activating":               { accent: "mint",   clip: 1, step: 3 },
+    "activated":                { accent: "mint",   clip: 1, step: 4 }
+  };
+
+  function renderStepperHtml(vis) {
+    if (!vis || !vis.step) return "";
+    const steps = [
+      { n: 1, label: "入金 ≥5U" },
+      { n: 2, label: "付 $1" },
+      { n: 3, label: "开通 30 天" }
+    ];
+    return '<div class="status-stepper" aria-label="开通进度">' + steps.map(function(st, idx) {
+      let cls = "st-step";
+      let dotText = String(st.n);
+      if (vis.step > st.n) {
+        cls += " is-done";
+        dotText = "✓";
+      } else if (vis.step === st.n) {
+        cls += vis.warn ? " is-warn" : " is-active";
+      }
+      const line = idx < steps.length - 1
+        ? '<span class="st-line' + (vis.step > st.n ? " is-done" : "") + '" aria-hidden="true"></span>'
+        : "";
+      return '<div class="' + cls + '">' +
+        '<span class="st-dot" aria-hidden="true">' + dotText + '</span>' +
+        '<span class="st-label">' + st.label + '</span>' +
+      '</div>' + line;
+    }).join("") + '</div>';
+  }
+
   function renderStatusCard() {
     if (!statusCardEl) return;
-    const isIntro = currentState === "intro";
+    const isIntro = currentPrimary === "intro";
     document.body.classList.toggle("is-logged-state", !isIntro);
     if (heroIntroView) heroIntroView.hidden = !isIntro;
     if (heroStatusView) heroStatusView.hidden = isIntro;
 
+    const pDef = getPrimaryDef(currentPrimary);
     if (statePillLabelEl) {
-      statePillLabelEl.textContent = isIntro ? "未登录 · 活动介绍" : (STATUS_DEFS[currentState] ? STATUS_DEFS[currentState].pillLabel : currentState);
+      statePillLabelEl.textContent = pDef.pillLabel;
     }
     document.querySelectorAll(".state-opt").forEach(function(btn) {
-      btn.classList.toggle("is-active", btn.getAttribute("data-state-id") === currentState);
+      btn.classList.toggle("is-active", btn.getAttribute("data-state-id") === currentPrimary);
     });
 
     if (isIntro) {
       statusCardEl.innerHTML = "";
       statusCardEl.removeAttribute("data-cd-mode");
+      statusCardEl.removeAttribute("data-accent");
+      document.body.removeAttribute("data-state-accent");
+      setPetClip(0);
       syncRailForState();
       if (!frozen) Object.assign(petPos, poseForActiveIndex(0));
       return;
     }
 
-    const def = STATUS_DEFS[currentState];
+    const subs = pDef.substates || [];
+    const activeSubKey = currentSubMap[currentPrimary] || (subs[0] && subs[0].key);
+    const activeSub = subs.find(function(s) { return s.key === activeSubKey; }) || subs[0];
+    const defId = activeSub ? activeSub.defId : currentState;
+    currentState = defId;
+    if (activeSub && activeSub.reason) {
+      currentReasonMap[defId] = activeSub.reason;
+    }
+
+    const def = STATUS_DEFS[defId];
     if (!def) return;
+    const vis = STATE_VISUALS[defId] || { accent: "violet", clip: 0, step: 0 };
 
     let activeReason = null;
     if (def.reasons && def.reasons.length) {
-      const rid = currentReasonMap[currentState] || def.reasons[0].id;
+      const rid = currentReasonMap[defId] || def.reasons[0].id;
       activeReason = def.reasons.find(function(r) { return r.id === rid; }) || def.reasons[0];
     }
 
@@ -1216,21 +1339,37 @@
     const cdMode = (activeReason && activeReason.countdown !== undefined) ? activeReason.countdown : (def.countdown || null);
     const showLowStock = !!(def.allowLowStock && lowStockOn);
 
+    statusCardEl.setAttribute("data-accent", vis.accent);
+    document.body.setAttribute("data-state-accent", vis.accent);
+    setPetClip(vis.clip);
+
     if (cdMode) statusCardEl.setAttribute("data-cd-mode", cdMode);
     else statusCardEl.removeAttribute("data-cd-mode");
 
     let html = "";
     html += '<div class="status-top">';
-    html += '<span class="status-badge" data-tone="' + (def.tone || "neutral") + '"><i aria-hidden="true"></i>' + def.badge + '</span>';
+    html += '<span class="status-badge" data-accent="' + vis.accent + '"><i aria-hidden="true"></i>' + def.badge + '</span>';
     if (showLowStock) {
-      html += '<span class="status-lowstock">即将售罄</span>';
+      html += '<span class="status-lowstock"><i aria-hidden="true"></i>即将售罄</span>';
     }
     html += '</div>';
+
+    if (subs.length > 1) {
+      html += '<div class="status-subtabs" role="tablist" aria-label="切换子状态">';
+      subs.forEach(function(s) {
+        const on = activeSub && s.key === activeSub.key;
+        html += '<button type="button" class="status-subtab' + (on ? " is-active" : "") + '" data-sub-key="' + s.key + '">' + s.label + '</button>';
+      });
+      html += '</div>';
+    }
+
+    html += renderStepperHtml(vis);
 
     html += '<h2 class="status-title">' + title + '</h2>';
     html += '<p class="status-desc">' + desc + '</p>';
 
-    if (def.reasons && def.reasons.length) {
+    // Show reason pills for multi-reason states (skip not-started since 未开始/已结束 are already top subtabs)
+    if (def.reasons && def.reasons.length && defId !== "not-started") {
       html += '<div class="status-reasons" role="tablist" aria-label="切换细分原因">';
       def.reasons.forEach(function(r) {
         const on = activeReason && r.id === activeReason.id;
@@ -1241,13 +1380,13 @@
 
     if (def.orderId) {
       html += '<div class="status-meta">' +
-        '<span>订单号 <span class="status-meta-val">' + def.orderId + '</span></span>' +
+        '<span class="status-meta-k">订单号 <span class="status-meta-val">' + def.orderId + '</span></span>' +
         '<button type="button" class="status-copy-btn" data-copy-order="' + def.orderId + '">复制订单号</button>' +
       '</div>';
     }
     if (def.expiry) {
       html += '<div class="status-meta">' +
-        '<span>会员到期时间</span>' +
+        '<span class="status-meta-k">会员到期时间</span>' +
         '<span class="status-meta-val">' + def.expiry + '</span>' +
       '</div>';
     }
@@ -1268,9 +1407,16 @@
 
     statusCardEl.innerHTML = html;
 
+    statusCardEl.querySelectorAll("[data-sub-key]").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        currentSubMap[currentPrimary] = btn.getAttribute("data-sub-key");
+        renderStatusCard();
+      });
+    });
+
     statusCardEl.querySelectorAll("[data-reason-id]").forEach(function(btn) {
       btn.addEventListener("click", function() {
-        currentReasonMap[currentState] = btn.getAttribute("data-reason-id");
+        currentReasonMap[defId] = btn.getAttribute("data-reason-id");
         renderStatusCard();
       });
     });
@@ -1309,14 +1455,21 @@
 
   function setState(id, opts) {
     opts = opts || {};
-    if (id === "ended") {
-      currentReasonMap["not-started"] = "ended";
-      id = "not-started";
+    const mapped = LEGACY_TO_PRIMARY[id] || { primary: "intro" };
+    currentPrimary = mapped.primary;
+    if (mapped.sub) {
+      currentSubMap[currentPrimary] = mapped.sub;
     }
-    if (id !== "intro" && !STATUS_DEFS[id]) id = "intro";
-    currentState = id;
-    if (opts.reason && STATUS_DEFS[id] && STATUS_DEFS[id].reasons) {
-      currentReasonMap[id] = opts.reason;
+    if (currentPrimary === "intro") {
+      currentState = "intro";
+    } else {
+      const pDef = getPrimaryDef(currentPrimary);
+      const subObj = (pDef.substates || []).find(function(s) { return s.key === currentSubMap[currentPrimary]; }) || (pDef.substates && pDef.substates[0]);
+      currentState = subObj ? subObj.defId : "deposit";
+      if (subObj && subObj.reason) currentReasonMap[currentState] = subObj.reason;
+      if (opts.reason && STATUS_DEFS[currentState] && STATUS_DEFS[currentState].reasons) {
+        currentReasonMap[currentState] = opts.reason;
+      }
     }
     if (typeof opts.lowStock === "boolean") {
       lowStockOn = opts.lowStock;
@@ -1333,8 +1486,8 @@
     if (opts.updateUrl && window.history && window.history.replaceState) {
       try {
         const u = new URL(window.location.href);
-        if (currentState === "intro") u.searchParams.delete("state");
-        else u.searchParams.set("state", currentState);
+        if (currentPrimary === "intro") u.searchParams.delete("state");
+        else u.searchParams.set("state", currentPrimary);
         window.history.replaceState(null, "", u.toString());
       } catch (e) {}
     }
@@ -1349,15 +1502,14 @@
 
   function buildStateSwitcher() {
     if (!stateGroupsEl) return;
-    stateGroupsEl.innerHTML = STATE_GROUPS.map(function(g) {
-      return '<div class="state-group">' +
-        '<p class="state-group-label">' + g.label + '</p>' +
-        '<div class="state-grid">' +
-        g.items.map(function(it) {
-          return '<button type="button" class="state-opt' + (it.id === currentState ? " is-active" : "") + '" data-state-id="' + it.id + '">' + it.label + '</button>';
-        }).join("") +
-        '</div></div>';
-    }).join("");
+    stateGroupsEl.innerHTML = '<div class="state-list-7">' +
+      PRIMARY_STATES.map(function(st, idx) {
+        return '<button type="button" class="state-opt' + (st.id === currentPrimary ? " is-active" : "") + '" data-state-id="' + st.id + '">' +
+          '<span class="state-opt-idx">0' + (idx + 1) + '</span>' +
+          '<span class="state-opt-name">' + st.label + '</span>' +
+        '</button>';
+      }).join("") +
+      '</div>';
 
     stateGroupsEl.addEventListener("click", function(e) {
       const btn = e.target.closest(".state-opt");
