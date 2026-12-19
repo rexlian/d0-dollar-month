@@ -4086,3 +4086,502 @@ h1, h2, h3,
     padding-top: 84px;
   }
 }
+
+/* === v86y: Global Button System Unification & Editorial Typography Polish === */
+:root {
+  --btn-h-md: 44px;
+  --btn-h-sm: 36px;
+  --btn-h-xs: 30px;
+  --btn-radius: 999px;
+  --btn-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --btn-primary-bg: #faf7f2;
+  --btn-primary-bg-hover: #ffffff;
+  --btn-primary-fg: #0d0914;
+  --btn-primary-border: rgba(255, 255, 255, 0.9);
+
+  --btn-secondary-bg: rgba(255, 255, 255, 0.06);
+  --btn-secondary-bg-hover: rgba(255, 255, 255, 0.12);
+  --btn-secondary-fg: #ffffff;
+  --btn-secondary-border: rgba(255, 255, 255, 0.18);
+  --btn-secondary-border-hover: rgba(255, 255, 255, 0.36);
+
+  --btn-ghost-bg: rgba(255, 255, 255, 0.04);
+  --btn-ghost-bg-hover: rgba(255, 255, 255, 0.10);
+  --btn-ghost-fg: rgba(255, 255, 255, 0.80);
+  --btn-ghost-border: rgba(255, 255, 255, 0.12);
+  --btn-ghost-border-hover: rgba(255, 255, 255, 0.28);
+}
+
+/* 1. Unified Primary Button (Hero, Status Cards, Section 05, Join Flow, Modals) */
+.btn-primary,
+.btn-primary.btn-lg,
+.status-actions .btn-primary,
+.mp-btn.mp-btn-white,
+.mp-btn.mp-btn-cream,
+.dep-sheet .mp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--btn-h-md);
+  padding: 0 24px;
+  border-radius: var(--btn-radius);
+  border: 1px solid var(--btn-primary-border);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 8px 24px -8px rgba(250, 247, 242, 0.28), 0 4px 14px rgba(0, 0, 0, 0.32);
+  transition: background 0.2s var(--btn-ease), border-color 0.2s var(--btn-ease), color 0.2s var(--btn-ease), transform 0.2s var(--btn-ease), box-shadow 0.22s var(--btn-ease);
+}
+
+.btn-primary:hover,
+.btn-primary.btn-lg:hover,
+.status-actions .btn-primary:hover,
+.mp-btn.mp-btn-white:hover,
+.mp-btn.mp-btn-cream:hover,
+.dep-sheet .mp-btn:hover {
+  background: var(--btn-primary-bg-hover);
+  border-color: #ffffff;
+  color: var(--btn-primary-fg);
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 #ffffff, 0 12px 30px -6px rgba(255, 247, 236, 0.40), 0 6px 18px rgba(0, 0, 0, 0.36);
+}
+
+.btn-primary:active,
+.mp-btn:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* 2. Unified Secondary Button (Smoked Obsidian Glass — Hero, Status Cards, Section 05, Topbar CTA) */
+.btn-secondary,
+.btn-secondary.btn-lg,
+.status-actions .btn-secondary,
+.top-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--btn-h-md);
+  padding: 0 22px;
+  border-radius: var(--btn-radius);
+  border: 1px solid var(--btn-secondary-border);
+  background: var(--btn-secondary-bg);
+  color: var(--btn-secondary-fg);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: background 0.2s var(--btn-ease), border-color 0.2s var(--btn-ease), color 0.2s var(--btn-ease), transform 0.2s var(--btn-ease), box-shadow 0.2s var(--btn-ease);
+}
+
+.btn-secondary:hover,
+.btn-secondary.btn-lg:hover,
+.status-actions .btn-secondary:hover,
+.top-cta:hover {
+  background: var(--btn-secondary-bg-hover);
+  border-color: var(--btn-secondary-border-hover);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 20px rgba(0, 0, 0, 0.24);
+}
+
+.btn-secondary:active,
+.top-cta:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Compact sm tier (36px): Topbar CTA, Modal sm buttons */
+.top-cta,
+.btn-primary.btn-sm,
+.btn-secondary.btn-sm {
+  height: var(--btn-h-sm);
+  padding: 0 16px;
+  font-size: 13px;
+}
+
+/* 3. Unified Ghost / Utility Pills (Topbar icons/lang, Bottombar state pill, inline actions, back/copy/close) */
+.lang-btn,
+.sound-btn,
+.state-pill,
+.status-back,
+.status-mini-copy,
+.hl-action,
+.text-link,
+.state-drawer-close,
+.mp-back,
+.dep-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: var(--btn-radius);
+  border: 1px solid var(--btn-ghost-border);
+  background: var(--btn-ghost-bg);
+  color: var(--btn-ghost-fg);
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background 0.2s var(--btn-ease), border-color 0.2s var(--btn-ease), color 0.2s var(--btn-ease), transform 0.2s var(--btn-ease);
+}
+
+.lang-btn:hover,
+.lang-btn[aria-expanded="true"],
+.sound-btn:hover,
+.state-pill:hover,
+.status-back:hover,
+.status-mini-copy:hover,
+.hl-action:hover,
+.prompt-row:hover .prompt-copy,
+.text-link:hover,
+.state-drawer-close:hover,
+.mp-back:hover,
+.dep-back:hover {
+  background: var(--btn-ghost-bg-hover);
+  border-color: var(--btn-ghost-border-hover);
+  color: #ffffff;
+}
+
+.lang-btn:active,
+.sound-btn:active,
+.state-pill:active,
+.status-back:active,
+.status-mini-copy:active,
+.hl-action:active,
+.text-link:active,
+.state-drawer-close:active {
+  transform: scale(0.985);
+}
+
+/* sm tier (36px) for Topbar & Bottombar pills */
+.lang-btn {
+  height: var(--btn-h-sm);
+  padding: 0 13px;
+  font-size: 13px;
+}
+
+.sound-btn {
+  width: var(--btn-h-sm);
+  height: var(--btn-h-sm);
+  padding: 0;
+}
+
+.state-pill {
+  height: var(--btn-h-sm);
+  padding: 0 14px;
+  font-size: 12.5px;
+  background: rgba(12, 8, 22, 0.58);
+}
+
+/* xs tier (30px) for inline utilities & row actions */
+.status-back,
+.status-mini-copy,
+.hl-action,
+.text-link,
+.state-drawer-close,
+.mp-back,
+.dep-back {
+  height: var(--btn-h-xs);
+  padding: 0 12px;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.hl-action.hl-action-accent {
+  border-color: rgba(253, 214, 168, 0.28);
+  background: rgba(253, 214, 168, 0.08);
+  color: #fde3c2;
+}
+
+.hl-action.hl-action-accent:hover {
+  border-color: rgba(253, 214, 168, 0.52);
+  background: rgba(253, 214, 168, 0.16);
+  color: #ffffff;
+}
+
+.text-link {
+  border-bottom: 1px solid var(--btn-ghost-border);
+  padding: 0 14px;
+}
+
+.text-link:hover {
+  gap: 8px;
+}
+
+.modal-close,
+.mp-close {
+  width: var(--btn-h-xs);
+  height: var(--btn-h-xs);
+  border-radius: var(--btn-radius);
+  border: 1px solid var(--btn-ghost-border);
+  background: var(--btn-ghost-bg);
+  color: var(--btn-ghost-fg);
+  transition: background 0.2s var(--btn-ease), border-color 0.2s var(--btn-ease), color 0.2s var(--btn-ease);
+}
+
+.modal-close:hover,
+.mp-close:hover {
+  background: var(--btn-ghost-bg-hover);
+  border-color: var(--btn-ghost-border-hover);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Site-Wide Copy & Editorial Typography Polish (00–05, Status Cards, Modals)
+   ========================================================================== */
+.hero-display,
+.ed-title,
+.cta-display,
+.status-title,
+.hl-title,
+.faq-q-text,
+.mp-title {
+  text-wrap: balance;
+}
+
+.hero-lead,
+.hero-sub,
+.hero-note,
+.hl-desc,
+.prompt-q,
+.rule-v,
+.faq-sub,
+.faq-a,
+.cta-lead,
+.cta-micro,
+.status-desc,
+.mp-sub {
+  text-wrap: pretty;
+}
+
+.hero-eyebrow,
+.hero-lead,
+.hero-note,
+.ed-eyebrow,
+.hl-num,
+.hl-title,
+.hl-desc,
+.prompt-q,
+.rule-v,
+.faq-q-text,
+.faq-a,
+.cta-lead,
+.cta-micro,
+.status-title,
+.status-desc,
+.status-meta-row,
+.pass-specs,
+.pass-days {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Eyebrows & Section Headings */
+.ed-eyebrow,
+.hero-eyebrow {
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: rgba(255, 242, 226, 0.72);
+}
+
+.ed-head {
+  margin-bottom: 26px;
+}
+
+.ed-title {
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+}
+
+/* 00 Hero copy vertical rhythm */
+.hero-display {
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.hero-lead {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.86);
+  max-width: 34ch;
+}
+
+.hero-sub {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.60);
+  letter-spacing: 0.015em;
+}
+
+.hero-actions {
+  gap: 12px;
+}
+
+.hero-note {
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.52);
+}
+
+/* 01 HOW, 02 TRY, 03 RULES — crisp hierarchy & readability over silk */
+.hairline-list .hl-row {
+  padding: 20px 0;
+  border-color: rgba(255, 255, 255, 0.10);
+}
+
+.hl-num {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: rgba(255, 232, 206, 0.62);
+}
+
+.hl-title {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.hl-desc {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.76);
+  max-width: 44ch;
+}
+
+.hl-desc strong,
+.rule-v strong,
+.hero-lead strong {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.prompt-q {
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.90);
+}
+
+.rule-k {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.rule-v {
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: rgba(255, 255, 255, 0.84);
+  max-width: 46ch;
+}
+
+.ed-foot {
+  margin-top: 22px;
+}
+
+/* 04 FAQ — refined two-column rhythm & contrast */
+.faq-sub {
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: rgba(255, 255, 255, 0.66);
+  max-width: 28ch;
+  margin-top: 14px;
+}
+
+.faq-item {
+  border-color: rgba(255, 255, 255, 0.10);
+}
+
+.faq-q {
+  padding: 20px 0;
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.faq-a {
+  font-size: 14.5px;
+  line-height: 1.70;
+  color: rgba(255, 255, 255, 0.76);
+  padding-bottom: 20px;
+  max-width: 46ch;
+}
+
+/* 05 CTA — closing poster cadence */
+.cta-display {
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.cta-lead {
+  font-size: 15.5px;
+  line-height: 1.68;
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 34ch;
+}
+
+.cta-actions {
+  gap: 12px;
+}
+
+.cta-micro {
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.54);
+  margin-top: 16px;
+}
+
+/* Mobile button & typography fit (390px) */
+@media (max-width: 760px) {
+  .btn-primary,
+  .btn-primary.btn-lg,
+  .btn-secondary,
+  .btn-secondary.btn-lg,
+  .status-actions .btn-primary,
+  .status-actions .btn-secondary {
+    height: 42px;
+    padding: 0 20px;
+    font-size: 13.5px;
+  }
+  .top-cta,
+  .lang-btn,
+  .state-pill {
+    height: 34px;
+    font-size: 12.5px;
+  }
+  .sound-btn {
+    width: 34px;
+    height: 34px;
+  }
+  .hl-title {
+    font-size: 15px;
+  }
+  .hl-desc,
+  .rule-v,
+  .faq-a {
+    font-size: 13.5px;
+  }
+  .prompt-q,
+  .faq-q {
+    font-size: 14.5px;
+  }
+}
