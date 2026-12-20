@@ -138,53 +138,34 @@
           <div class="pass-float" id="passFloat">
             <div class="pass-card" id="passCard" role="button" tabindex="0" aria-pressed="false" aria-label="翻转查看权益详情">
               <div class="pass-card-inner">
-                <!-- FRONT FACE: Obsidian-Titanium Holographic Pass + Recessed Kinetic Gyroscope Window -->
+                <!-- Gold side-wall thickness: the back plate of the metal slab, offset down-right.
+                     Sits inside the 3D inner so it follows tilt and flip; side faces bridge it to both faces. -->
+              <span class="pass-slab" aria-hidden="true">
+                <img class="pass-slab-img pass-slab-img-front" src="assets/pass-slab-front.webp" alt="" draggable="false" />
+                <img class="pass-slab-img pass-slab-img-back" src="assets/pass-slab-back.webp" alt="" draggable="false" />
+                <span class="pass-slab-glint"></span>
+              </span>
+                <!-- FRONT FACE: Black Titanium + Champagne-Gold plate (text baked into the plate) -->
                 <div class="pass-face pass-front">
-                  <span class="pass-guilloche" aria-hidden="true"></span>
-                  <span class="pass-foil" aria-hidden="true"></span>
-                  <span class="pass-sheen" aria-hidden="true"></span>
-                  <span class="pass-reg pass-reg-tl" aria-hidden="true"></span>
-                  <span class="pass-reg pass-reg-br" aria-hidden="true"></span>
-                  <span class="pass-inner-frame" aria-hidden="true"></span>
-                  <canvas class="pass-torus" id="passTorus"></canvas>
-                  <span class="pass-hover-border" aria-hidden="true"></span>
-                  <div class="pass-meta-top">
-                    <span class="pass-serial" aria-hidden="true">NO. 001 · LIMITED</span>
-                    <span class="pass-flip-cue">
-                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
-                      <span data-i18n="passFlipFront">翻转背面</span>
-                    </span>
-                  </div>
+                  <img class="pass-plate-img pass-plate-front" src="assets/pass-front-blackgold.webp" alt="" aria-hidden="true" draggable="false" />
+                  <span class="pass-metal-sheen" aria-hidden="true"></span>
+                  <span class="pass-edge-light" aria-hidden="true"></span>
+                  <span class="pass-days-divider" aria-hidden="true"></span>
                   <div class="pass-brand">
                     <span class="pass-d0">D0</span>
                     <span class="pass-member">MEMBER PASS</span>
-                  </div>
-                  <div class="pass-chip" aria-hidden="true">
-                    <svg viewBox="0 0 42 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <rect x="0.75" y="0.75" width="40.5" height="28.5" rx="5.5" stroke="url(#chipG)" stroke-width="1.1"/>
-                      <path d="M14.5 1V29M27.5 1V29M1 10.5H14.5M27.5 10.5H41M1 19.5H14.5M27.5 19.5H41M14.5 15H27.5" stroke="url(#chipG)" stroke-width="0.9" stroke-opacity="0.72"/>
-                      <defs>
-                        <linearGradient id="chipG" x1="0" y1="0" x2="42" y2="30" gradientUnits="userSpaceOnUse">
-                          <stop stop-color="#FFF2DF" stop-opacity="0.9"/>
-                          <stop offset="0.5" stop-color="#D8C2FF" stop-opacity="0.65"/>
-                          <stop offset="1" stop-color="#F6C89F" stop-opacity="0.85"/>
-                        </linearGradient>
-                      </defs>
-                    </svg>
                   </div>
                   <div class="pass-days">
                     <span class="pass-30">30</span>
                     <span class="pass-days-label">DAYS</span>
                   </div>
-
-                  <span class="pass-edge" aria-hidden="true"></span>
                 </div>
 
-                <!-- BACK FACE: Holographic Foil Stripe + Engraved Pass Specifications -->
+                <!-- BACK FACE: Matching Black Titanium plate + specs overlay -->
                 <div class="pass-face pass-back">
-                  <span class="pass-guilloche" aria-hidden="true"></span>
-                  <span class="pass-foil" aria-hidden="true"></span>
-                  <div class="pass-magstripe" aria-hidden="true"></div>
+                  <img class="pass-plate-img pass-plate-back" src="assets/pass-back-blackgold.webp" alt="" aria-hidden="true" draggable="false" />
+                  <span class="pass-metal-sheen" aria-hidden="true"></span>
+                  <span class="pass-edge-light" aria-hidden="true"></span>
                   <div class="pass-back-body">
                     <div class="pass-back-head">
                       <span class="pass-back-title">D0 MEMBER PASS</span>
@@ -209,9 +190,6 @@
                       </div>
                     </dl>
                     <div class="pass-back-foot">
-                      <div class="pass-barcode" aria-hidden="true">
-                        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-                      </div>
                       <span class="pass-back-serial">DONUT LABS · 001</span>
                       <span class="pass-flip-hint pass-flip-hint-back">
                         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
@@ -219,11 +197,7 @@
                       </span>
                     </div>
                   </div>
-                  <span class="pass-edge" aria-hidden="true"></span>
                 </div>
-              </div>
-            </div>
-          </div>
           <!-- Join flow card: replaces the D0 MEMBER PASS card on the hero right side (no modal backdrop) -->
           <div class="hero-flow" id="joinModal" hidden>
           <div class="mp-dialog" id="joinDialog" tabindex="-1" role="region" aria-labelledby="joinStepLabel">
@@ -463,7 +437,7 @@
 
   <!-- Persistent Minimalist Bottom Bar -->
   <footer class="bottombar">
-    <div class="state-switcher" id="stateSwitcher">
+    <div class="state-switcher" id="stateSwitcher" hidden>
       <div class="state-drawer" id="stateDrawer" hidden role="dialog" aria-label="状态预览切换器">
         <div class="state-drawer-head">
           <span class="state-drawer-title" data-i18n="stateDrawerTitle">状态预览 · 7 态</span>
@@ -578,5 +552,6 @@
   <script src="./audio.js?v=86f"></script>
   <script src="./i18n.js?v=86f"></script>
   <script src="./campaign.js?v=86f"></script>
+<script src="./particle-mask.js?v=86af"></script>
 </body>
 </html>

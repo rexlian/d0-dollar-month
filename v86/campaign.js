@@ -130,6 +130,12 @@
   const heroStatusView = document.getElementById("heroStatusView");
   const statusCard = document.getElementById("statusCard");
   const howSection = document.getElementById("how");
+  // v86af: the internal state preview stays hidden unless ?preview=1 (state logic unchanged)
+  try {
+    const previewOn = new URLSearchParams(window.location.search).get("preview") === "1";
+    const sw = document.getElementById("stateSwitcher");
+    if (sw) sw.hidden = !previewOn;
+  } catch {}
   const stateDrawer = document.getElementById("stateDrawer");
   const statePill = document.getElementById("statePill");
   const statePillLabel = document.getElementById("statePillLabel");
@@ -577,11 +583,10 @@
     setTimeout(() => setJoinStep(3), 560);
   });
 
-  /* ---- Hero main visual: WebGL SDF-Raymarched PBR Metallic-Iridescent Fluted Torus + Tactile Hover FX + 180° Flip ---- */
+  /* ---- Hero Member Pass: Frosted Smoked Obsidian Glass Plate + Spring 3D Hover FX + 180° Flip ---- */
   (() => {
-    const canvas = document.getElementById("passTorus");
     const card = document.getElementById("passCard");
-    if (!canvas || !card) return;
+    if (!card) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let ptrX = 0, ptrY = 0, targetPtrX = 0, targetPtrY = 0;
@@ -600,196 +605,26 @@
       }
     });
 
-    // Dedicated WebGL PBR SDF-Raymarched Fluted Metallic Torus
-    const gl = canvas.getContext("webgl", { alpha: true, antialias: false, depth: false, stencil: false, premultipliedAlpha: true });
-    let prog = null, uRes = null, uTime = null, uPtr = null, uHover = null;
+    function tick() {
+      ptrX += (targetPtrX - ptrX) * 0.16;
+      ptrY += (targetPtrY - ptrY) * 0.16;
+      hoverAmt += (targetHover - hoverAmt) * 0.14;
 
-    if (gl) {
-      const VS = "attribute vec2 aPos; varying vec2 vUv; void main(){ vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }";
-      const FS = [
-        "precision highp float;",
-        "varying vec2 vUv;",
-        "uniform vec2 uRes;",
-        "uniform float uTime;",
-        "uniform vec2 uPtr;",
-        "uniform float uHover;",
-        "mat2 rot(float a){ float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }",
-        "float sdTorusFluted(vec3 p) {",
-        "  // Rotate torus with gentle idle sway + responsive cursor turn on hover",
-        "  p.yz = rot(0.66 + sin(uTime * 0.28) * 0.035 - uPtr.y * (0.14 + 0.16 * uHover)) * p.yz;",
-        "  p.xz = rot(0.28 + cos(uTime * 0.22) * 0.030 + uPtr.x * (0.16 + 0.18 * uHover)) * p.xz;",
-        "  p.xy = rot(-0.34) * p.xy;",
-        "  float R = 0.86, r = 0.355;",
-        "  float qx = length(p.xz) - R;",
-        "  float d = length(vec2(qx, p.y)) - r;",
-        "  // 68 precision CNC-milled helical metallic flutes (Swiss guilloche relief)",
-        "  float angU = atan(p.z, p.x) + uTime * 0.09;",
-        "  float angV = atan(p.y, qx);",
-        "  float flutes = sin(angU * 68.0 + angV * 14.0) * 0.0085;",
-        "  float micro = sin(angU * 204.0 + angV * 28.0) * 0.0014;",
-        "  return d + flutes + micro;",
-        "}",
-        "vec3 calcNormal(vec3 p) {",
-        "  const float e = 0.0018;",
-        "  vec2 k = vec2(1.0, -1.0);",
-        "  return normalize(",
-        "    k.xyy * sdTorusFluted(p + k.xyy * e) +",
-        "    k.yyx * sdTorusFluted(p + k.yyx * e) +",
-        "    k.yxy * sdTorusFluted(p + k.yxy * e) +",
-        "    k.xxx * sdTorusFluted(p + k.xxx * e)",
-        "  );",
-        "}",
-        "// Cook-Torrance GGX specular term for realistic brushed dark-titanium & bullion reflection",
-        "float ggxSpec(vec3 N, vec3 V, vec3 L, float rough) {",
-        "  vec3 H = normalize(L + V);",
-        "  float ndh = max(dot(N, H), 0.0);",
-        "  float ndl = max(dot(N, L), 0.0);",
-        "  float a = rough * rough;",
-        "  float a2 = a * a;",
-        "  float denom = ndh * ndh * (a2 - 1.0) + 1.0;",
-        "  float D = a2 / (3.14159265 * denom * denom + 0.0001);",
-        "  return D * ndl;",
-        "}",
-        "void main() {",
-        "  vec2 aspect = vec2(uRes.x / max(1.0, uRes.y), 1.0);",
-        "  // Position sculptural torus seamlessly on the right half of the card",
-        "  vec2 uv = (vUv - vec2(0.755, 0.49)) * aspect * 2.15;",
-        "  vec3 ro = vec3(0.0, 0.0, 3.05);",
-        "  vec3 rd = normalize(vec3(uv, -1.85));",
-        "  float t = 0.0;",
-        "  float hit = 0.0;",
-        "  float minD = 99.0;",
-        "  for (int i = 0; i < 44; i++) {",
-        "    vec3 p = ro + rd * t;",
-        "    float d = sdTorusFluted(p);",
-        "    minD = min(minD, d);",
-        "    if (d < 0.0012) { hit = 1.0; break; }",
-        "    if (t > 6.0) break;",
-        "    t += d * 0.86;",
-        "  }",
-        "  // Soft concentric horology dial hairlines + subtle ambient cavity glow",
-        "  float rad = length(uv);",
-        "  float dialRing = smoothstep(0.008, 0.001, abs(rad - 0.89)) * 0.14;",
-        "  float outerArc = smoothstep(0.006, 0.001, abs(rad - 0.99)) * smoothstep(-0.3, 0.6, uv.y) * 0.09;",
-        "  float halo = exp(-rad * rad * 1.9) * (0.14 + 0.08 * uHover);",
-        "  vec3 bgCol = vec3(0.46, 0.28, 0.88) * halo + vec3(0.92, 0.84, 1.0) * dialRing + vec3(1.0, 0.82, 0.62) * outerArc;",
-        "  float bgA = clamp(halo + dialRing + outerArc, 0.0, 0.45);",
-        "  if (hit < 0.5) {",
-        "    gl_FragColor = vec4(bgCol, bgA);",
-        "    return;",
-        "  }",
-        "  vec3 p = ro + rd * t;",
-        "  vec3 N = calcNormal(p);",
-        "  vec3 V = -rd;",
-        "  float ndv = max(dot(N, V), 0.0);",
-        "  float fres = pow(1.0 - ndv, 3.2);",
-        "  // Inner cavity ambient occlusion (darkens inner tunnel realistically)",
-        "  float ao = clamp(0.28 + 0.72 * smoothstep(-0.55, 0.55, p.z + 0.35), 0.0, 1.0);",
-        "  // Pointer-tracking 3D key light (moves dramatically on hover across every metal flute!)",
-        "  vec3 Lkey = normalize(vec3(0.45 + uPtr.x * (0.55 + 0.45 * uHover), 0.68 - uPtr.y * (0.50 + 0.40 * uHover), 0.85));",
-        "  vec3 Lwarm = normalize(vec3(0.82 - uPtr.x * 0.35, -0.62 + uPtr.y * 0.28, 0.58));",
-        "  vec3 Lrim = normalize(vec3(-0.85, 0.35, 0.45));",
-        "  // Base brushed dark-titanium-amethyst metal albedo",
-        "  vec3 baseMetal = vec3(0.11, 0.08, 0.19);",
-        "  // Thin-film purple-pink-champagne iridescence on grazing angles",
-        "  vec3 irid = 0.5 + 0.5 * cos(6.28318 * (fres * 0.65 + uPtr.x * 0.12 + vec3(0.02, 0.18, 0.36)));",
-        "  irid = mix(vec3(0.55, 0.32, 0.96), irid, 0.65);",
-        "  float diffKey = max(dot(N, Lkey), 0.0);",
-        "  float diffWarm = max(dot(N, Lwarm), 0.0);",
-        "  float specKey = ggxSpec(N, V, Lkey, mix(0.28, 0.20, uHover));",
-        "  float specWarm = ggxSpec(N, V, Lwarm, 0.32);",
-        "  float specRim = ggxSpec(N, V, Lrim, 0.36);",
-        "  // Studio environment reflection approximation",
-        "  vec3 R = reflect(-V, N);",
-        "  float envBand = smoothstep(-0.2, 0.75, R.y) * (0.35 + 0.65 * smoothstep(0.1, 0.8, R.x + 0.3));",
-        "  vec3 envCol = mix(vec3(0.14, 0.07, 0.28), vec3(0.92, 0.84, 1.0), envBand);",
-        "  vec3 col = baseMetal * (0.45 + 1.15 * diffKey) * ao;",
-        "  col += envCol * (0.28 + 0.55 * fres) * ao;",
-        "  col += vec3(0.96, 0.92, 1.00) * specKey * (0.42 + 0.22 * uHover);",
-        "  col += vec3(1.00, 0.74, 0.48) * (diffWarm * 0.24 + specWarm * 0.32) * ao;",
-        "  col += vec3(0.88, 0.34, 0.88) * (specRim * 0.28 + fres * 0.38) * ao;",
-        "  col += irid * fres * (0.32 + 0.24 * uHover);",
-        "  // Hue-preserving soft-knee ACES-like tonemap so metal stays rich & never clips flat white",
-        "  col = col / (col + vec3(0.68));",
-        "  col = pow(max(col, 0.0), vec3(0.90));",
-        "  // Smooth edge AA",
-        "  float edgeAA = smoothstep(0.012, 0.0, max(0.0, minD));",
-        "  vec3 finalCol = mix(bgCol, col, edgeAA);",
-        "  float finalA = max(bgA, edgeAA);",
-        "  gl_FragColor = vec4(finalCol * finalA, finalA);",
-        "}"
-      ].join("\n");
-
-      const sh = (type, src) => {
-        const s = gl.createShader(type);
-        gl.shaderSource(s, src);
-        gl.compileShader(s);
-        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.error(gl.getShaderInfoLog(s)); return null; }
-        return s;
-      };
-      const vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS);
-      if (vs && fs) {
-        prog = gl.createProgram();
-        gl.attachShader(prog, vs); gl.attachShader(prog, fs);
-        gl.linkProgram(prog);
-        if (gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-          const buf = gl.createBuffer();
-          gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-          const loc = gl.getAttribLocation(prog, "aPos");
-          gl.enableVertexAttribArray(loc);
-          gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-          uRes = gl.getUniformLocation(prog, "uRes");
-          uTime = gl.getUniformLocation(prog, "uTime");
-          uPtr = gl.getUniformLocation(prog, "uPtr");
-          uHover = gl.getUniformLocation(prog, "uHover");
-        } else { prog = null; }
-      }
-    }
-
-    let W = 0, H = 0, dpr = 1;
-    function resize() {
-      W = canvas.offsetWidth; H = canvas.offsetHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 1.35);
-      canvas.width = Math.max(1, Math.round(W * dpr));
-      canvas.height = Math.max(1, Math.round(H * dpr));
-      if (gl) gl.viewport(0, 0, canvas.width, canvas.height);
-    }
-
-    let lastDrawTs = -999;
-    function render(ts) {
-      ptrX += (targetPtrX - ptrX) * 0.11;
-      ptrY += (targetPtrY - ptrY) * 0.11;
-      hoverAmt += (targetHover - hoverAmt) * 0.10;
-
-      // Update CSS tactile hover variables (tilt, parallax, border light-chase, foil sweep)
-      const tiltX = (-ptrY * (targetHover > 0.5 ? 11.5 : 5.5)).toFixed(3) + "deg";
-      const tiltY = (ptrX * (targetHover > 0.5 ? 14.5 : 7.0)).toFixed(3) + "deg";
+      const tiltX = (-ptrY * (targetHover > 0.5 ? 22.0 : 5.5)).toFixed(3) + "deg";
+      const tiltY = (ptrX * (targetHover > 0.5 ? 26.0 : 6.5)).toFixed(3) + "deg";
       card.style.setProperty("--tilt-x", tiltX);
       card.style.setProperty("--tilt-y", tiltY);
-      card.style.setProperty("--px", (ptrX * hoverAmt * 7.5).toFixed(2) + "px");
-      card.style.setProperty("--py", (ptrY * hoverAmt * 5.5).toFixed(2) + "px");
-      card.style.setProperty("--mx", (50 + ptrX * 48).toFixed(1) + "%");
-      card.style.setProperty("--my", (50 + ptrY * 48).toFixed(1) + "%");
-      card.style.setProperty("--foil-ang", (126 + ptrX * 42 - ptrY * 22).toFixed(1) + "deg");
+      card.style.setProperty("--px", (ptrX * hoverAmt * 10.0).toFixed(2) + "px");
+      card.style.setProperty("--py", (ptrY * hoverAmt * 7.5).toFixed(2) + "px");
+      card.style.setProperty("--mx", (50 + ptrX * 52).toFixed(1) + "%");
+      card.style.setProperty("--my", (50 + ptrY * 52).toFixed(1) + "%");
+      card.style.setProperty("--foil-ang", (118 + ptrX * 55 - ptrY * 30).toFixed(1) + "deg");
+      card.style.setProperty("--disp-shift", (ptrX * 55 - ptrY * 32).toFixed(1) + "deg");
       card.style.setProperty("--hover-amt", hoverAmt.toFixed(3));
 
-      const minInterval = targetHover > 0.5 ? 16 : 66;
-      if (gl && prog && W > 0 && H > 0 && (ts - lastDrawTs >= minInterval || lastDrawTs < 0)) {
-        lastDrawTs = ts;
-        gl.useProgram(prog);
-        gl.clearColor(0, 0, 0, 0);
-        gl.clear(gl.COLOR_BUFFER_BIT);
-        gl.uniform2f(uRes, canvas.width, canvas.height);
-        gl.uniform1f(uTime, reduce ? 0 : ts * 0.001);
-        gl.uniform2f(uPtr, ptrX, ptrY);
-        gl.uniform1f(uHover, hoverAmt);
-        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      }
-      if (!reduce) requestAnimationFrame(render);
+      if (!reduce) requestAnimationFrame(tick);
     }
 
-    // Card-local pointer tracking for rich tactile hover FX
     card.addEventListener("pointerenter", () => {
       targetHover = 1;
       card.classList.add("is-hovered");
@@ -808,10 +643,7 @@
       card.classList.remove("is-hovered");
     }, { passive: true });
 
-    resize();
-    render(0);
-    if (document.fonts?.ready) document.fonts.ready.then(() => { resize(); render(performance.now()); });
-    window.addEventListener("resize", () => { resize(); if (reduce) render(performance.now()); });
+    if (!reduce) requestAnimationFrame(tick);
   })();
 
   /* ---- Prompt Copy (02 TRY) ---- */
