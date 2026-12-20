@@ -1013,4 +1013,80 @@
   applyLocale(currentLocale, false);
   updateScroll();
 
+
+  /* ---- Card back: official D0 motion videos (idle loop; expression once on flip, then back to idle) ---- */
+  (() => {
+    const card = document.getElementById("passCard");
+    const idle = document.getElementById("passPetIdle");
+    const expr = document.getElementById("passPetExpr");
+    if (!card || !idle || !expr) return;
+    const wrap = idle.parentElement;
+    const reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const expressions = ["admiring", "mischievous", "opportunity"];
+    let exprIdx = 0;
+    let playingExpr = false;
+    let wasFlipped = card.classList.contains("is-flipped");
+
+    const safePlay = (v) => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+    const showIdle = () => {
+      playingExpr = false;
+      expr.classList.remove("is-active");
+      idle.classList.add("is-active");
+      expr.pause();
+      if (!reduceMQ.matches) safePlay(idle);
+    };
+    idle.querySelector("source")?.addEventListener("error", () => wrap.classList.add("pet-video-failed"));
+    idle.addEventListener("error", () => wrap.classList.add("pet-video-failed"));
+
+    let token = 0;
+    function playExpression() {
+      if (reduceMQ.matches || playingExpr) return;
+      const id = expressions[exprIdx % expressions.length];
+      exprIdx += 1;
+      playingExpr = true;
+      const my = ++token;
+      expr.dataset.clip = id;
+      const reveal = () => {
+        if (!playingExpr || my !== token) return;
+        expr.classList.add("is-active");
+        idle.classList.remove("is-active");
+      };
+      const start = () => {
+        if (my !== token) return;
+        const pr = expr.play();
+        // reveal as soon as playback starts (first frame is already decoded at loadeddata);
+        // requestVideoFrameCallback can be delayed for an opacity:0 video, so only use it as a fallback
+        const after = () => { reveal(); };
+        if (pr && pr.then) pr.then(after).catch(() => { if (my === token) showIdle(); });
+        else after();
+      };
+      expr.addEventListener("loadeddata", start, { once: true });
+      expr.src = "./assets/pet/" + id + ".webm";
+      expr.load();
+    }
+    expr.addEventListener("ended", showIdle);
+    expr.addEventListener("error", showIdle);
+
+    if (reduceMQ.matches) { idle.pause(); idle.removeAttribute("autoplay"); }
+    else safePlay(idle);
+
+    const mo = new MutationObserver(() => {
+      const flipped = card.classList.contains("is-flipped");
+      if (flipped && !wasFlipped) setTimeout(playExpression, 260);
+      wasFlipped = flipped;
+    });
+    mo.observe(card, { attributes: true, attributeFilter: ["class"] });
+
+    // tap on the already-visible back (touch) plays the next expression
+    card.addEventListener("click", () => {
+      if (card.classList.contains("is-flipped") && wasFlipped && !playingExpr) playExpression();
+    });
+
+    reduceMQ.addEventListener?.("change", () => {
+      if (reduceMQ.matches) { idle.pause(); expr.pause(); }
+      else safePlay(idle);
+    });
+    window.__v86Pet = { idle, expr, expressions };
+  })();
+
 })();

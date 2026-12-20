@@ -8,7 +8,7 @@
 <link rel="preload" as="font" type="font/ttf" href="./assets/TimelessTextVF.ttf" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="./assets/Geist-Variable.woff2" crossorigin />
 <link rel="icon" href="./assets/d0-logomark-white.svg" type="image/svg+xml" />
-<link rel="stylesheet" href="./styles.css?v=86o" />
+<link rel="stylesheet" href="./styles.css?v=86p" />
 </head>
 <body class="is-hero">
 
@@ -155,7 +155,11 @@
                   <span class="pass-metal-sheen" aria-hidden="true"></span>
                   <div class="pass-pet-wrap" aria-hidden="true">
                     <span class="pass-pet-glow"></span>
-                    <img class="pass-pet" src="./assets/d0-pet-light.png" width="384" height="384" alt="" draggable="false" />
+                    <img class="pass-pet pass-pet-poster" src="./assets/d0-pet-light.png" width="384" height="384" alt="" draggable="false" />
+                    <video class="pass-pet pass-pet-video is-active" id="passPetIdle" muted loop autoplay playsinline preload="auto" poster="./assets/d0-pet-light.png" disablepictureinpicture disableremoteplayback tabindex="-1">
+                      <source src="./assets/pet/idle.webm" type="video/webm" />
+                    </video>
+                    <video class="pass-pet pass-pet-video" id="passPetExpr" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1"></video>
                   </div>
                 </div>
               </div>
@@ -506,7 +510,7 @@
   <script src="./particles.js?v=86f"></script>
   <script src="./audio.js?v=86f"></script>
   <script src="./i18n.js?v=86f"></script>
-  <script src="./campaign.js?v=86f"></script>
+  <script src="./campaign.js?v=86p"></script>
 <script src="./particle-mask.js?v=86af"></script>
 </body>
 </html>

@@ -6483,3 +6483,92 @@ html[lang="en"] .hero-left .hero-copy { max-width: 620px; }
   .hero-flow .mp-stepper li + li::before { margin: 0 8px; }
 }
 .hero-flow .mp-pane-success .mp-success-sub { text-wrap: balance; }
+
+/* ==========================================================================
+   v86ap-A: card back — official D0 transparent motion videos (idle loop + expressions)
+   ========================================================================== */
+.pass-back .pass-pet-wrap {
+  display: grid;
+  place-items: center;
+}
+.pass-back .pass-pet-wrap .pass-pet-glow { grid-area: 1 / 1; }
+.pass-back .pass-pet-wrap .pass-pet {
+  grid-area: 1 / 1;
+  position: relative;
+  width: 58%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  display: block;
+  background: transparent !important;
+  animation: none !important;
+  transform: none !important;
+  z-index: 2;
+  pointer-events: none;
+}
+.pass-back .pass-pet-video {
+  opacity: 0;
+  transition: opacity 0.1s linear;
+  filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.42));
+}
+.pass-back .pass-pet-video.is-active { opacity: 1; }
+.pass-back .pass-pet-poster { display: none; }
+.pass-back .pass-pet-wrap.pet-video-failed .pass-pet-video { display: none; }
+.pass-back .pass-pet-wrap.pet-video-failed .pass-pet-poster { display: block; }
+
+/* static, subtle ground shadow + ambient glow (no bounce) */
+.pass-back .pass-pet-wrap::after {
+  top: 78.5%;
+  width: 32%;
+  height: 5.5%;
+  animation: none !important;
+  opacity: 0.8;
+  filter: blur(5px);
+}
+.pass-back .pass-pet-glow { animation: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pass-back .pass-pet-video { display: none !important; }
+  .pass-back .pass-pet-poster { display: block !important; animation: none !important; }
+}
+
+/* ==========================================================================
+   v86ap-B2: hero eyebrow — editorial hairline prefix (no pill, no dot)
+   ========================================================================== */
+.hero-left .hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.68);
+  font-variant-numeric: tabular-nums;
+}
+.hero-left .hero-eyebrow::before {
+  content: "";
+  width: 16px;
+  height: 1px;
+  border-radius: 0;
+  flex-shrink: 0;
+  background: rgba(230, 206, 176, 0.55);
+  box-shadow: none;
+}
+html[lang="en"] .hero-left .hero-eyebrow {
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+@media (max-width: 860px) {
+  .hero-left .hero-eyebrow { margin-bottom: 14px; font-size: 12px; }
+}
