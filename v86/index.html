@@ -24,10 +24,6 @@
       <img class="brand-mark" src="./assets/d0-logomark-white.svg" width="24" height="24" alt="" />
       <span class="brand-name">D0</span>
     </a>
-    <div class="top-scroll-hint" id="topScrollHint" aria-hidden="true">
-      <span class="scroll-dot"></span>
-      <span data-i18n="scrollHint">向下滚动探索</span>
-    </div>
     <div class="top-actions">
       <button type="button" class="sound-btn" id="soundToggle" aria-pressed="false" aria-label="背景音乐开关" title="背景音乐开关">
         <svg class="sound-ico sound-ico-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>
@@ -108,7 +104,6 @@
       <div class="chapter-inner hero-inner" id="heroIntroView">
         <div class="hero-left">
           <p class="hero-eyebrow reveal-item">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
             <span data-i18n="heroEyebrow">新用户限时 · 北京时间 1/22 00:00 截止</span>
           </p>
           <h1 class="hero-display reveal-item" id="heroDisplay" aria-label="$1 用 D0 开启一个月">
@@ -116,8 +111,8 @@
             <span class="hd-line">开启一个月</span>
           </h1>
           <div class="hero-copy reveal-item">
-            <p class="hero-lead" id="heroLead">外部单笔转入 <strong>≥5U</strong> 留自己钱包，另付 <strong>$1</strong> 开通。</p>
-            <p class="hero-sublead" data-i18n="heroSublead">不会扣除 · 可随时转出 · 到期不续费</p>
+            <p class="hero-lead" id="heroLead">外部单笔转入 <strong>≥5U</strong> 留自己钱包，另付 <strong>$1</strong> 开通</p>
+            <p class="hero-sublead" data-i18n="heroSublead">不扣除、可随时转出 · 到期不续费 · 注册后 72 小时内完成</p>
           </div>
           <div class="hero-actions reveal-item">
             <button type="button" class="btn-primary" id="heroJoinBtn" data-open-join>
@@ -125,15 +120,12 @@
             </button>
             <button type="button" class="btn-secondary" id="heroCheckOrder" data-i18n="checkOrder">登录查单</button>
           </div>
-          <div class="hero-focal-strip reveal-item" id="heroFocalStrip">
-            <span class="focal-pill" data-i18n="heroNote">注册后 72 小时内转入并下单。</span>
-          </div>
         </div>
 
         <!-- Hero main visual: floating D0 MEMBER PASS · 30 DAYS glass card -->
         <div class="hero-visual reveal-item" id="heroVisual">
           <div class="pass-float" id="passFloat">
-            <div class="pass-card" id="passCard" role="button" tabindex="0" aria-pressed="false" aria-label="翻转查看权益详情">
+            <div class="pass-card" id="passCard" role="button" tabindex="0" aria-pressed="false" aria-label="翻转查看 D0 形象">
               <div class="pass-card-inner">
                 <!-- FRONT FACE: minimal obsidian member pass, real DOM type -->
                 <div class="pass-face pass-front">
@@ -144,16 +136,11 @@
                       <img class="pass-mark" src="./assets/d0-logomark-white.svg" width="22" height="22" alt="" draggable="false" />
                       <span class="pass-brand-name">D0</span>
                     </span>
-                    <span class="pass-kind">MEMBER PASS</span>
                   </div>
                   <div class="pass-hero-figure">
                     <span class="pass-price">$1</span>
                     <span class="pass-slash" aria-hidden="true"></span>
                     <span class="pass-term"><span class="pass-term-num">30</span><span class="pass-term-unit">DAYS</span></span>
-                  </div>
-                  <div class="pass-bottom">
-                    <span class="pass-bottom-l">DONUT LABS</span>
-                    <span class="pass-bottom-r" data-i18n="passFlipFront">翻转背面</span>
                   </div>
                 </div>
 
@@ -161,33 +148,9 @@
                 <div class="pass-face pass-back">
                   <span class="pass-light" aria-hidden="true"></span>
                   <span class="pass-metal-sheen" aria-hidden="true"></span>
-                  <div class="pass-back-body">
-                    <div class="pass-back-head">
-                      <span class="pass-back-title">D0 MEMBER PASS</span>
-                      <span class="pass-back-badge">30 DAYS · $1</span>
-                    </div>
-                    <dl class="pass-specs">
-                      <div class="pass-spec-row">
-                        <dt data-i18n="passSpecAccessK">权益</dt>
-                        <dd data-i18n="passSpecAccessV">D0 Pro · 30 天</dd>
-                      </div>
-                      <div class="pass-spec-row">
-                        <dt data-i18n="passSpecDepositK">入金</dt>
-                        <dd data-i18n="passSpecDepositV">≥ 5 USDC/USDT（留自己钱包）</dd>
-                      </div>
-                      <div class="pass-spec-row">
-                        <dt data-i18n="passSpecFeeK">费用</dt>
-                        <dd data-i18n="passSpecFeeV">$1 · 到期不自动续费</dd>
-                      </div>
-                      <div class="pass-spec-row">
-                        <dt data-i18n="passSpecWindowK">窗口</dt>
-                        <dd data-i18n="passSpecWindowV">注册后 72 小时内</dd>
-                      </div>
-                    </dl>
-                    <div class="pass-back-foot">
-                      <span class="pass-back-serial">DONUT LABS</span>
-                      <span class="pass-flip-hint pass-flip-hint-back" data-i18n="passFlipBack">返回正面</span>
-                    </div>
+                  <div class="pass-pet-wrap" aria-hidden="true">
+                    <span class="pass-pet-glow"></span>
+                    <img class="pass-pet" src="./assets/d0-pet-light.png" width="384" height="384" alt="" draggable="false" />
                   </div>
                 </div>
               </div>
@@ -283,7 +246,7 @@
           </div>
       </div>
 
-      <!-- Logged-in / Campaign Status View (PRODUCT-6134 State Preview) -->
+      <!-- Logged-in / Campaign Status View -->
       <div class="chapter-inner hero-status-wrap" id="heroStatusView" hidden>
         <div class="status-card" id="statusCard" role="region" aria-live="polite" aria-label="活动状态"></div>
       </div>
@@ -463,7 +426,6 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
       <div class="modal-head">
         <div>
-          <p class="modal-eyebrow">$1 · 30 DAYS · PRODUCT-6134</p>
           <h2 id="rulesTitle" data-i18n="rulesModalTitle">完整活动规则</h2>
         </div>
         <button type="button" class="modal-close" id="closeRules" aria-label="关闭">

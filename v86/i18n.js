@@ -1,6 +1,6 @@
 /* ==========================================================================
    D0 "$1 用 D0 一个月" — v86d Complete Multilingual Dictionary (zh-CN / zh-TW / en)
-   100% PRODUCT-6134 compliant across all 3 locales.
+   100% campaign compliant across all 3 locales.
    ========================================================================== */
 window.V86_I18N = {
   "zh-CN": {
@@ -34,7 +34,7 @@ window.V86_I18N = {
         "indent": false
       }
     ],
-    "heroLeadHtml": "外部单笔转入 <strong>≥5U</strong> 留自己钱包，另付 <strong>$1</strong> 开通。",
+    "heroLeadHtml": "外部单笔转入 <strong>≥5U</strong> 留自己钱包，另付 <strong>$1</strong> 开通",
     "joinNow": "立即参加",
     "checkOrder": "登录查单",
     "howEyebrow": "新用户限时 · 3 分钟内完成",
@@ -451,7 +451,7 @@ window.V86_I18N = {
     "heroChip1": "留自己钱包",
     "heroChip2": "另付开通 30 天",
     "heroChip3": "到期不自动续费",
-    "heroSublead": "不会扣除 · 可随时转出 · 到期不续费",
+    "heroSublead": "不扣除、可随时转出 · 到期不续费 · 注册后 72 小时内完成",
     "joinStepKickers": [
       "STEP 1 / 3",
       "STEP 2 / 3",
@@ -558,7 +558,7 @@ window.V86_I18N = {
         "indent": false
       }
     ],
-    "heroLeadHtml": "外部單筆轉入 <strong>≥5U</strong> 留自己錢包，另付 <strong>$1</strong> 開通。",
+    "heroLeadHtml": "外部單筆轉入 <strong>≥5U</strong> 留自己錢包，另付 <strong>$1</strong> 開通",
     "joinNow": "立即參加",
     "checkOrder": "登入查單",
     "howEyebrow": "新用戶限時 · 3 分鐘內完成",
@@ -975,7 +975,7 @@ window.V86_I18N = {
     "heroChip1": "留自己錢包",
     "heroChip2": "另付開通 30 天",
     "heroChip3": "到期不自動續費",
-    "heroSublead": "不會扣除 · 可隨時轉出 · 到期不續費",
+    "heroSublead": "不扣除、可隨時轉出 · 到期不續費 · 註冊後 72 小時內完成",
     "joinStepKickers": [
       "STEP 1 / 3",
       "STEP 2 / 3",
@@ -1082,7 +1082,7 @@ window.V86_I18N = {
         "indent": false
       }
     ],
-    "heroLeadHtml": "Deposit <strong>≥5U</strong> in one external transfer (stays in your wallet), pay <strong>$1</strong> separately.",
+    "heroLeadHtml": "Deposit <strong>≥5U</strong> in one external transfer (stays in your wallet), pay <strong>$1</strong> separately",
     "joinNow": "Join Now",
     "checkOrder": "Check Order",
     "howEyebrow": "New Users Only · Under 3 Minutes",
@@ -1499,7 +1499,7 @@ window.V86_I18N = {
     "heroChip1": "stays in your wallet",
     "heroChip2": "separately for 30 days",
     "heroChip3": "No auto-renewal",
-    "heroSublead": "Never deducted · Withdraw anytime · No auto-renewal",
+    "heroSublead": "Never deducted, withdraw anytime · No auto-renewal · Complete within 72 hours of signing up",
     "joinStepKickers": [
       "STEP 1 / 3",
       "STEP 2 / 3",

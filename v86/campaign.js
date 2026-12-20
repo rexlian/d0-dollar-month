@@ -202,10 +202,13 @@
   function renderFullRules() {
     if (!fullRulesEl) return;
     const t = T();
-    fullRulesEl.innerHTML = t.fullRules.map(([k, v]) => `
+    fullRulesEl.innerHTML = t.fullRules.map(([k, v], i) => `
       <div class="rule-block">
+        <span class="rule-idx" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
+        <div class="rule-text">
         <h4>${k}</h4>
         <p>${v}</p>
+        </div>
       </div>
     `).join("");
   }
@@ -597,7 +600,23 @@
       const flipped = card.classList.toggle("is-flipped");
       card.setAttribute("aria-pressed", flipped ? "true" : "false");
     }
-    card.addEventListener("click", toggleFlip);
+    const hoverFlip = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const floatEl = document.getElementById("passFloat") || card;
+    card.addEventListener("click", (e) => {
+      // desktop hover devices flip on hover; ignore mouse clicks so they don't fight the hover state
+      if (hoverFlip.matches && e.detail > 0) return;
+      toggleFlip(e);
+    });
+    floatEl.addEventListener("pointerenter", (e) => {
+      if (!hoverFlip.matches || e.pointerType === "touch") return;
+      card.classList.add("is-flipped");
+      card.setAttribute("aria-pressed", "true");
+    });
+    floatEl.addEventListener("pointerleave", (e) => {
+      if (!hoverFlip.matches || e.pointerType === "touch") return;
+      card.classList.remove("is-flipped");
+      card.setAttribute("aria-pressed", "false");
+    });
     card.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
@@ -778,7 +797,7 @@
   }, { passive: true });
   window.addEventListener("resize", updateScroll, { passive: true });
 
-  /* ---- PRODUCT-6134 7-State Preview Drawer ---- */
+  /* ---- campaign 7-State Preview Drawer ---- */
   function fmtSec(sec) {
     const s = Math.max(0, Math.floor(sec));
     const hh = String(Math.floor(s / 3600)).padStart(2, "0");
