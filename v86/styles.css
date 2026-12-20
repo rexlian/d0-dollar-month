@@ -6041,67 +6041,150 @@ html[lang="en"] .hero-left .hero-copy { max-width: 620px; }
 
 
 /* ==========================================================================
-   Chromatic Purple (彩色紫) Architectural 62/38 Titanium Pass — Studio Plate
+   v86n: Minimal Obsidian-Black Top → Background-Echo Silk Gradient Bottom Card
    ========================================================================== */
 .pass-card,
+.pass-card-inner,
+.pass-card .pass-face,
 .pass-card .pass-front,
 .pass-card .pass-back {
-  border-radius: 10px !important;
+  border-radius: 18px !important;
 }
 @media (max-width: 860px) {
   .pass-card,
+  .pass-card-inner,
+  .pass-card .pass-face,
   .pass-card .pass-front,
   .pass-card .pass-back {
-    border-radius: 9px !important;
+    border-radius: 14px !important;
   }
 }
 
-.pass-card .pass-front {
-  background-color: #210d42 !important;
+.pass-card .pass-front,
+.pass-card .pass-back {
+  background-color: #08070d !important;
   background-image:
-    radial-gradient(64% 58% at var(--mx, 50%) var(--my, 38%), rgba(255, 224, 255, 0.22) 0%, rgba(186, 132, 255, 0.08) 38%, rgba(0, 0, 0, 0) 70%),
-    url("./assets/pass-chroma-front.webp") !important;
-  background-size: 100% 100%, cover !important;
-  background-position: center, center !important;
-  background-repeat: no-repeat, no-repeat !important;
-  border: 1px solid rgba(232, 198, 255, 0.34) !important;
+    /* Subtle cursor specular highlight */
+    radial-gradient(56% 52% at var(--mx, 50%) var(--my, 30%), rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 68%),
+    /* Bottom-right warm champagne-gold echo */
+    radial-gradient(72% 62% at 86% 106%, rgba(246, 168, 78, 0.62) 0%, rgba(224, 98, 128, 0.34) 36%, rgba(0, 0, 0, 0) 72%),
+    /* Bottom-center orchid magenta silk bloom */
+    radial-gradient(88% 66% at 50% 108%, rgba(214, 70, 198, 0.68) 0%, rgba(132, 46, 226, 0.38) 44%, rgba(0, 0, 0, 0) 78%),
+    /* Bottom-left deep royal violet echo */
+    radial-gradient(78% 62% at 14% 104%, rgba(118, 52, 245, 0.66) 0%, rgba(68, 26, 158, 0.28) 42%, rgba(0, 0, 0, 0) 74%),
+    /* Clean obsidian-black upper body seamlessly fading into silk violet bottom */
+    linear-gradient(180deg, #07060b 0%, #09070f 44%, #150b24 72%, #291042 100%) !important;
+  background-size: 100% 100% !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 240, 255, 0.42),
-    inset 0 -1px 0 rgba(18, 6, 40, 0.78),
-    inset 1px 0 0 rgba(220, 178, 255, 0.22),
-    0 2px 0 rgba(74, 34, 132, 0.92),
-    0 4px 0 rgba(24, 10, 48, 0.96),
-    0 34px 72px rgba(8, 2, 22, 0.82),
-    0 14px 32px rgba(68, 22, 136, 0.36) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.20),
+    inset 0 -1px 0 rgba(236, 156, 255, 0.24),
+    0 28px 68px rgba(4, 1, 14, 0.80),
+    0 12px 32px rgba(142, 44, 212, 0.26) !important;
 }
 
-/* Baked studio-rendered 3D chrome $1 + D0 + 30 DAYS on pass-chroma-front.webp; keep DOM accessible for screen readers */
+/* Remove old 62/38 seam and extra pseudo layers */
 .pass-card .pass-front::before,
-.pass-card .pass-front::after {
+.pass-card .pass-front::after,
+.pass-card .pass-back::before,
+.pass-card .pass-back::after,
+.pass-card .pass-arch-seam {
   content: none !important;
   display: none !important;
 }
-.pass-card .pass-front > * {
-  opacity: 0 !important;
-  pointer-events: none !important;
+
+/* Soften legacy sheen streak so obsidian-to-silk gradient stays pure */
+.pass-card .pass-metal-sheen {
+  opacity: 0.24 !important;
 }
 
-.pass-card .pass-back {
-  background-color: #1c0c3a !important;
-  background-image:
-    radial-gradient(60% 56% at var(--mx, 50%) var(--my, 42%), rgba(246, 210, 255, 0.16) 0%, rgba(164, 108, 255, 0.06) 40%, rgba(0, 0, 0, 0) 70%),
-    url("./assets/pass-chroma-back.webp") !important;
-  background-size: 100% 100%, cover !important;
-  background-position: center, center !important;
-  background-repeat: no-repeat, no-repeat !important;
-  border: 1px solid rgba(232, 198, 255, 0.32) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 240, 255, 0.36),
-    inset 0 -1px 0 rgba(18, 6, 40, 0.78),
-    0 2px 0 rgba(74, 34, 132, 0.92),
-    0 4px 0 rgba(24, 10, 48, 0.96),
-    0 34px 72px rgba(8, 2, 22, 0.82),
-    0 14px 32px rgba(68, 22, 136, 0.36) !important;
+/* Restore crisp front typography — balanced Swiss editorial grid */
+.pass-card .pass-front > * {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+.pass-card .pass-front .pass-top {
+  left: 9%;
+  top: 11%;
+  right: auto;
+  z-index: 3;
+}
+.pass-card .pass-front .pass-brand-lockup {
+  gap: 9px;
+}
+.pass-card .pass-front .pass-mark {
+  width: clamp(18px, 4.4cqw, 21px);
+  height: clamp(18px, 4.4cqw, 21px);
+  opacity: 0.94;
+  filter: none;
+}
+.pass-card .pass-front .pass-brand-name {
+  color: rgba(255, 255, 255, 0.94);
+  font-size: clamp(15px, 3.8cqw, 19px);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-shadow: none;
+}
+.pass-card .pass-front .pass-hero-figure {
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: space-between !important;
+  padding: 0 9% 10.5% 9% !important;
+}
+.pass-card .pass-front .pass-zone-left,
+.pass-card .pass-front .pass-zone-right {
+  padding: 0 !important;
+}
+.pass-card .pass-front .pass-zone-right {
+  padding-bottom: 0.4% !important;
+}
+.pass-card .pass-front .pass-price {
+  font-family: "Timeless", var(--font-display);
+  font-size: clamp(70px, 23.5cqw, 114px);
+  font-weight: 400;
+  line-height: 0.80;
+  letter-spacing: -0.025em;
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  filter: none !important;
+  text-shadow: 0 6px 24px rgba(18, 4, 36, 0.34);
+}
+.pass-card .pass-front .pass-term {
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  justify-content: flex-end !important;
+  gap: 5px !important;
+  white-space: nowrap;
+}
+.pass-card .pass-front .pass-term-num {
+  font-family: "Timeless", var(--font-display) !important;
+  font-size: clamp(32px, 10.5cqw, 48px) !important;
+  font-weight: 400 !important;
+  line-height: 0.86 !important;
+  letter-spacing: -0.02em !important;
+  color: #ffffff !important;
+  text-shadow: 0 4px 18px rgba(14, 4, 30, 0.32) !important;
+}
+.pass-card .pass-front .pass-term-unit {
+  font-family: var(--font-body) !important;
+  font-size: clamp(12px, 3.2cqw, 14.5px) !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  letter-spacing: 0.22em !important;
+  text-indent: 0.22em;
+  color: rgba(255, 255, 255, 0.80) !important;
+  text-shadow: 0 2px 10px rgba(12, 4, 24, 0.30) !important;
+}
+
+/* Back: subtle ambient glow behind animated D0 pet */
+.pass-card .pass-back .pass-pet-glow {
+  background: radial-gradient(closest-side, rgba(214, 120, 255, 0.22) 0%, rgba(154, 78, 245, 0.08) 52%, rgba(0, 0, 0, 0) 76%);
 }
 
 /* ==========================================================================
