@@ -1,6 +1,7 @@
 /* ==========================================================================
-   D0 "$1 用 D0 一个月" — v86d Complete Multilingual Dictionary (zh-CN / zh-TW / en)
-   100% campaign compliant across all 3 locales.
+   D0 "$1 用 D0 一个月" — v86r Complete i18n Dictionary (zh-CN / zh-TW / en)
+   Includes all 21 PRD states, 7 ineligible reasons, 4 invalid deposit reasons,
+   and 4 order-issue reasons.
    ========================================================================== */
 window.V86_I18N = {
   "zh-CN": {
@@ -9,7 +10,7 @@ window.V86_I18N = {
     "name": "简体中文",
     "title": "$1 用 D0 一个月 · Donut Labs",
     "metaDesc": "新用户限时专享：外部单笔转入 ≥5U（不会扣除，可随时转出），1 美元会员费另付，付款确认后开通 D0 一个月。",
-    "brandAria": "D0 首页",
+    "brandAria": "D0",
     "scrollHint": "向下滚动探索",
     "topCta": "立即参加",
     "langAria": "切换语言",
@@ -22,7 +23,7 @@ window.V86_I18N = {
       "问答",
       "参与"
     ],
-    "heroEyebrow": "新用户限时 · 北京时间 1/22 00:00 截止",
+    "heroEyebrow": "新用户限时 · 北京时间 1/22 00:00 截止",
     "heroAria": "$1 用 D0 开启一个月",
     "heroLines": [
       {
@@ -42,7 +43,7 @@ window.V86_I18N = {
     "steps": [
       {
         "title": "连接钱包并登录",
-        "descHtml": "连接 Donut 钱包，查看本人资格与 <strong>72 小时</strong> 下单截止时间",
+        "descHtml": "连接 Donut 钱包，查看本人资格与 <strong>72 小 时</strong> <span class=\"nowrap\">下单截止时间</span>",
         "action": "去连接"
       },
       {
@@ -90,8 +91,8 @@ window.V86_I18N = {
     "faqSub": "关于新用户资格、订单确认与到期扣费的说明。点击问题展开详情。",
     "faq": [
       [
-        "最后一天注册，还有完整 72 小时吗？",
-        "有。北京时间 1 月 21 日 23:30 注册，下单截止时间是 1 月 24 日 23:30。"
+        "最后一天注册，还有完整 72 小 时吗？",
+        "有。北京时间 1 月 21 日 23:30 注册，<span class=\"nowrap\">下单截止时间</span>是 1 月 24 日 23:30。"
       ],
       [
         "付款后没有开通怎么办？",
@@ -114,14 +115,14 @@ window.V86_I18N = {
       }
     ],
     "ctaLead": "转入 ≥5U 留自己钱包，另付 $1 开通 30 天会员。不会扣除，可随时转出，到期不续费。",
-    "ctaMicro": "北京时间 1/22 00:00 报名截止 · 到期不自动续费",
+    "ctaMicro": "北京时间 1/22 00:00 报名截止 · 到期不自动续费",
     "bottomRules": "完整规则",
     "statePreview": "状态预览",
-    "stateDrawerTitle": "状态预览 · 7 态",
+    "stateDrawerTitle": "状态预览 · 21 态",
     "collapse": "收起",
     "close": "关闭",
-    "toggleLowStock": "「即将售罄」标",
-    "toggleSub24h": "最后 24h 按秒倒计时",
+    "toggleLowStock": "「即将售罄」",
+    "toggleSub24h": "最后 24h 按秒",
     "joinStep1Title": "连接钱包",
     "joinStep2Title": "转入资金",
     "joinCopyAddrAria": "复制钱包地址",
@@ -141,7 +142,7 @@ window.V86_I18N = {
     "fullRules": [
       [
         "参加资格",
-        "仅限北京时间 2027/1/8 00:00 至 1/22 00:00 注册的新用户，每个账号限一次。持有 Pro、曾付费订阅或用过 7 天试用的账号不能参加。"
+        "仅限北京时间 2027/1/8 00:00 至 1/22 00:00 注册的新用户，每个账号限一次。持有 Pro、曾付费订阅或用过 7 天试用的账号不能参加。"
       ],
       [
         "有效入金",
@@ -153,11 +154,11 @@ window.V86_I18N = {
       ],
       [
         "下单截止",
-        "注册后 72 小时内完成入金和下单（最后一天北京时间 1 月 21 日 23:30 注册也有完整 72 小时，截止 1 月 24 日 23:30），最晚北京时间 2027/1/25 00:00。"
+        "注册后 72 小 时内 完 成入金和下单（最后一天北京时间 1 月 21 日 23:30 注册也有完整 72 小 时，截止 1 月 24 日 23:30），最晚北京时间 2027/1/25 00:00。"
       ],
       [
         "付款与开通",
-        "1 美元会员费需在 Infini 用加密货币另付，不会从入金中扣除；付款确认后开通 30 天 D0 会员。"
+        "1 美元会员费需在 Infini 用加密货币另付，不会从入金中扣除；付款确认后开通 30 天 <span class=\"nowrap\">D0 会员</span>。"
       ],
       [
         "试用与到期",
@@ -172,14 +173,14 @@ window.V86_I18N = {
     "toastCopiedPrompt": "已复制问题，开通 D0 后可直接粘贴提问",
     "toastCopiedOrder": "已复制订单号",
     "toastBackIntro": "已切回未登录状态",
-    "toastCheckOrder": "已切换至登录查单示例，可用左下角切换其他状态",
+    "toastCheckOrder": "已进入登录查单，请使用原账号查看订单状态",
     "lowStockBadge": "即将售罄",
     "countdown72Label": "距离下单截止",
     "countdown72Long": "2 天 14 小时",
     "countdown30Label": "订单支付剩余",
     "orderNoLabel": "订单号",
     "orderCopyBtn": "复制",
-    "backToIntroBtn": "返回活动介绍",
+    "backToIntroBtn": "返回活动页",
     "statusRegionAria": "活动状态",
     "primaryStates": {
       "intro": {
@@ -232,10 +233,172 @@ window.V86_I18N = {
       "service-unavailable": "服务暂不可用"
     },
     "statusDefs": {
+      "not-started": {
+        "badge": "活动未开始",
+        "title": "活动尚未开启，敬请期待",
+        "desc": "本次新用户 $1 用 D0 一个月活动将于北京时间 2027/1/8 00:00 正式开启。开启后注册的新用户，72 小时内单笔转入 ≥5 USDC/USDT 并另付 $1 即可开通。",
+        "actions": [
+          {
+            "label": "查看完整规则"
+          },
+          {
+            "label": "开启提醒",
+            "feedback": "已记录开售提醒（北京时间 2027/1/8 00:00 开启）"
+          }
+        ]
+      },
+      "ended": {
+        "badge": "活动已结束",
+        "title": "本期活动已结束",
+        "desc": "新用户报名通道已于北京时间 2027/1/22 00:00 关闭。如果你此前已参与下单或完成付款，仍可登录原账号查询订单进度与会员状态。",
+        "actions": [
+          {
+            "label": "登录查单"
+          },
+          {
+            "label": "查看完整规则"
+          }
+        ]
+      },
+      "sold-out": {
+        "badge": "名额已售罄",
+        "title": "本期活动名额已售罄",
+        "desc": "本期限量名额已全部发放完毕。如果你此前已转入资金，资金仍完整保留在你自己的 Donut 钱包中，不会扣除会员费，可随时转出。",
+        "actions": [
+          {
+            "label": "登录查单"
+          },
+          {
+            "label": "查看完整规则"
+          }
+        ]
+      },
+      "lookup": {
+        "badge": "订单查询",
+        "title": "登录原账号查询活动订单",
+        "desc": "无论活动是否已截止或售罄，使用你当时参加活动的 Donut 账号登录，即可查看入金记录、$1 订单状态与 30 天会员权益。",
+        "actions": [
+          {
+            "label": "使用 Google 登录查单"
+          },
+          {
+            "label": "返回活动页"
+          }
+        ]
+      },
+      "no-order": {
+        "badge": "未查到订单",
+        "title": "当前账号暂无活动订单",
+        "desc": "当前登录账号下没有查到本次 $1 活动的下单或付款记录。如果你曾用其他邮箱或钱包参加，请切换原账号后重新查询。",
+        "actions": [
+          {
+            "label": "返回活动页"
+          },
+          {
+            "label": "切换账号查单"
+          }
+        ]
+      },
+      "login-incomplete": {
+        "badge": "登录未完成",
+        "title": "登录流程已中断，请重新登录",
+        "desc": "刚才的授权未完成或已过期，我们暂时无法确认你的账号资格与订单状态。你的钱包资金与活动进度不受影响。",
+        "actions": [
+          {
+            "label": "重新登录"
+          },
+          {
+            "label": "返回活动页"
+          }
+        ]
+      },
+      "ineligible": {
+        "badge": "不可参加",
+        "title": "当前账号不符合本次活动资格",
+        "desc": "活动仅限北京时间 2027/1/8 00:00 – 1/22 00:00 注册的新用户参加。",
+        "reasons": [
+          {
+            "id": "registered-early",
+            "label": "注册太早",
+            "title": "你的账号注册时间早于活动开启",
+            "desc": "本次活动仅限北京时间 2027/1/8 00:00 至 1/22 00:00 期间注册的新用户参加。无需为本次活动入金。",
+            "primaryAction": {
+              "label": "查看完整规则",
+              "action": "open-rules"
+            }
+          },
+          {
+            "id": "expired-72h",
+            "label": "超过 72 小时",
+            "title": "你的 72 小时下单窗口已过期",
+            "desc": "注册后 72 小时内未完成有效入金并下单。如此前已转入资金，资金仍完整保留在你自己的钱包中，不会扣除。",
+            "primaryAction": {
+              "label": "查看完整规则",
+              "action": "open-rules"
+            }
+          },
+          {
+            "id": "already-purchased",
+            "label": "已买过",
+            "title": "当前账号已购买过本次活动",
+            "desc": "每个账号仅限参与一次本次 $1 活动。你的原订单与 30 天会员权益仍可随时登录查询。",
+            "primaryAction": {
+              "label": "登录查单",
+              "action": "goto:lookup"
+            }
+          },
+          {
+            "id": "active-pro",
+            "label": "持有 Pro",
+            "title": "当前 Pro 会员不参加本次活动",
+            "desc": "你当前的 Pro 会员权益与有效期不受任何影响，无需为本次新用户活动入金。",
+            "primaryAction": {
+              "label": "查看完整规则",
+              "action": "open-rules"
+            }
+          },
+          {
+            "id": "active-trial",
+            "label": "正在 7 天试用",
+            "title": "当前账号正在使用 7 天试用",
+            "desc": "7 天试用不可与新用户 $1 活动叠加，你的原试用期与权益不受影响，无需为活动入金。",
+            "primaryAction": {
+              "label": "查看完整规则",
+              "action": "open-rules"
+            }
+          },
+          {
+            "id": "past-paid-or-trial",
+            "label": "曾付费或用过试用",
+            "title": "当前账号已有付费或试用记录",
+            "desc": "曾付费订阅 D0 或使用过 7 天试用的账号不参加本次新用户 $1 活动，无需为活动入金。",
+            "primaryAction": {
+              "label": "查看完整规则",
+              "action": "open-rules"
+            }
+          },
+          {
+            "id": "account-restricted",
+            "label": "账号受限",
+            "title": "当前账号暂时无法参加活动",
+            "desc": "当前账号状态受限，暂无法验证活动资格。请先不要为活动入金，可联系支持团队协助核对。",
+            "primaryAction": {
+              "label": "联系支持",
+              "action": "support",
+              "feedback": "请联系 Donut 客服支持核对账号状态"
+            }
+          }
+        ],
+        "actions": [
+          {
+            "label": "查看完整规则"
+          }
+        ]
+      },
       "deposit": {
-        "badge": "第 1 步 · 待入金",
+        "badge": "第 1 步 · 去入金",
         "title": "先往你的 Donut 钱包转入至少 5U",
-        "desc": "从外部钱包或交易所单笔转入 ≥5 USDC 或 USDT，多笔不合并。这笔钱留在你自己的钱包里，不会扣除，可随时转出。",
+        "desc": "从外部钱包或交易所单笔转入 ≥5 USDC 或 5 USDT，多笔不合并。这笔钱留在你自己的钱包里，不会扣除，可随时转出。",
         "actions": [
           {
             "label": "去入金",
@@ -248,12 +411,12 @@ window.V86_I18N = {
         ]
       },
       "wallet-preparing": {
-        "badge": "创建中",
+        "badge": "准备中",
         "title": "Donut 钱包准备中",
         "desc": "你的 Donut 钱包正在初始化，暂时无法生成收款地址。请稍后再回来查看，不会影响你的 72 小时资格计算。",
         "actions": [
           {
-            "label": "稍后再看",
+            "label": "刷新状态",
             "feedback": "正在刷新钱包准备状态…"
           }
         ]
@@ -261,7 +424,7 @@ window.V86_I18N = {
       "deposit-not-found": {
         "badge": "未查到入账",
         "title": "暂时还没查到有效入金",
-        "desc": "可能还在链上打包，或转账未通过外部单笔 ≥5 USDC/USDT。请稍后重新查询，或检查转账记录。",
+        "desc": "可能还在链上打包，或转账未满足外部单笔 ≥5 USDC/USDT。请稍后重新查询，或检查转入地址与网络是否一致。",
         "actions": [
           {
             "label": "重新查询",
@@ -274,48 +437,75 @@ window.V86_I18N = {
         ]
       },
       "deposit-confirming": {
-        "badge": "链上确认中",
+        "badge": "确认中",
         "title": "已查到转账，正在等待到账确认",
-        "desc": "我们已监测到一笔转入交易，正在等待区块确认，请勿重复转账。确认完成后即可支付 1 美元会员费。",
+        "desc": "已监测到一笔转入交易，正在等待区块最终确认，请勿重复转账。确认完成后即可支付 $1 会员费。",
         "actions": [
           {
-            "label": "重新查询"
+            "label": "刷新状态"
           }
         ]
       },
       "deposit-invalid": {
-        "badge": "未满足入金条件",
+        "badge": "这笔不算",
+        "title": "这笔入金未满足活动条件",
+        "desc": "资金仍在你自己的钱包里，不会扣除。",
         "reasons": [
           {
-            "id": "under",
-            "label": "金额不够",
-            "title": "这笔入金金额不足 5U",
-            "desc": "单笔实际到账需至少 5 USDC 或 5 USDT（注意扣除提币网络费）。这笔资金仍在你自己的钱包里，不会扣除；截止前再转入一笔合格的即可。"
+            "id": "under-amount",
+            "label": "金额不足 <5U",
+            "title": "单笔实际到账金额不足 5U",
+            "desc": "最近一笔实到 4.80 USDC，未达单笔 ≥5 USDC 或 5 USDT 门槛（网络费另算，多笔不合并）。原有资金仍在你的钱包内，截止前再单笔转入达标金额即可。",
+            "detail": "最近一笔实到 4.80 USDC · 需单笔 ≥ 5U",
+            "primaryAction": {
+              "label": "重新入金",
+              "action": "open-join"
+            }
           },
           {
-            "id": "split",
-            "label": "多笔不合并",
-            "title": "多笔转账不能合并计算",
-            "desc": "活动仅认可单笔到账 ≥5 USDC 或 5 USDT 的记录，拆成多笔转入不计入。资金仍在你自己的钱包里，截止前可再转入一笔合格的。"
+            "id": "internal-transfer",
+            "label": "站内划转",
+            "title": "非外部转入，站内划转不计入",
+            "desc": "Donut 账号之间的内部划转不计入活动有效入金，需从外部钱包或交易所单笔转入至少 5 USDC 或 5 USDT。原有资金仍在你的钱包里。",
+            "detail": "来源为 Donut 站内划转 · 需外部转入",
+            "primaryAction": {
+              "label": "重新入金",
+              "action": "open-join"
+            }
           },
           {
-            "id": "internal",
-            "label": "站内互转",
-            "title": "站内互转不计入活动",
-            "desc": "Donut 账号之间的内部转账不计入有效入金，需从外部钱包或交易所转入。资金仍在你自己的钱包里，截止前可再转入一笔合格的。"
+            "id": "wrong-token",
+            "label": "币种不符",
+            "title": "转入币种不是 USDC 或 USDT",
+            "desc": "检测到转入币种为 SOL / ETH，本次活动仅认可单笔实际到账 ≥5 USDC 或 5 USDT。原转入资产完整保留在你的钱包中，不会扣除。",
+            "detail": "转入币种非 USDC / USDT · 资产留在钱包",
+            "primaryAction": {
+              "label": "转入 USDC / USDT",
+              "action": "open-join"
+            }
+          },
+          {
+            "id": "late-deposit",
+            "label": "超时到账",
+            "title": "入金已到账，但已超过下单截止时间",
+            "desc": "这笔入金在个人 72 小时窗口结束后才链上到账，无法再下单。入金完整保留在你自己的钱包里，未扣会员费。",
+            "detail": "到账时间晚于个人 72 小时截止窗口",
+            "primaryAction": {
+              "label": "查看完整规则",
+              "action": "open-rules"
+            }
           }
         ],
         "actions": [
           {
-            "label": "重新入金",
-            "feedback": "即将打开你的 Donut 钱包收款地址"
+            "label": "重新入金"
           }
         ]
       },
       "ready-to-pay": {
         "badge": "第 2 步 · 可下单",
         "title": "已满足入金条件，现在可付 $1 开通",
-        "desc": "1 美元会员费需在 Infini 用加密货币另付，不会从你转入的 5U 中扣除。付款确认后即开通 30 天 D0 会员。",
+        "desc": "1 美元会员费需在 Infini 用加密货币另付，不会从你转入的 ≥5U 中扣除。付款确认后即开通 30 天 D0 正式会员。",
         "actions": [
           {
             "label": "立即支付 $1"
@@ -325,7 +515,7 @@ window.V86_I18N = {
       "pending-payment": {
         "badge": "待付款",
         "title": "你有一笔待付款的 $1 活动订单",
-        "desc": "请在 30 分钟内完成付款；超时后订单自动关闭，可在 72 小时资格期内重新下单。",
+        "desc": "请在 30 分钟内完成付款；超时后订单将自动关闭，届时可在 72 小时资格期内重新下单。",
         "actions": [
           {
             "label": "继续去付款"
@@ -333,9 +523,9 @@ window.V86_I18N = {
         ]
       },
       "confirming-payment": {
-        "badge": "确认中",
+        "badge": "确认付款中",
         "title": "正在确认你的 $1 付款",
-        "desc": "我们已收到付款回执，正在等待链上与支付通道最终确认，通常 1–3 分钟完成。请勿重复付款。",
+        "desc": "已收到付款回执，正在等待链上与支付通道最终确认，通常 1–3 分钟完成。请勿重复付款。",
         "actions": [
           {
             "label": "刷新状态"
@@ -345,7 +535,7 @@ window.V86_I18N = {
       "payment-still-confirming": {
         "badge": "仍在确认",
         "title": "付款确认耗时比平时稍长",
-        "desc": "你的原订单仍在确认队列中，请勿重新下单或重复付款。可稍后刷新查看，或保留订单号以便需要时联系支持。",
+        "desc": "你的原订单仍在确认队列中，请勿重新下单或重复付款。请保留下方订单号，稍后刷新查看或联系支持。",
         "actions": [
           {
             "label": "刷新状态",
@@ -356,7 +546,7 @@ window.V86_I18N = {
       "activating": {
         "badge": "开通中",
         "title": "付款已确认，正在为你开通 D0 会员",
-        "desc": "你的 30 天 D0 会员权限正在下发中，预计几秒内完成。",
+        "desc": "你的 30 天 D0 正式会员权益正在下发中，预计几秒内完成，请稍候。",
         "actions": [
           {
             "label": "刷新状态"
@@ -366,7 +556,7 @@ window.V86_I18N = {
       "activated": {
         "badge": "已开通 · 30 天",
         "title": "欢迎来到 D0，30 天会员已生效",
-        "desc": "到期不自动续费，无隐性扣费。现在就可以直接向 D0 提问、设置异动提醒或订阅隔夜简报。",
+        "desc": "入金仍留在你的 Donut 钱包里，可随时转出。会员到期不自动续费，无隐性扣费。",
         "actions": [
           {
             "label": "开始使用 D0",
@@ -375,71 +565,50 @@ window.V86_I18N = {
         ]
       },
       "order-issue": {
-        "badge": "需人工核查",
-        "title": "订单需处理，请勿重复付款",
-        "desc": "我们查到你的付款记录，但会员开通未能自动完成。请复制下方订单号联系支持团队，我们会核对并为你处理。",
+        "badge": "订单需处理",
+        "title": "订单需人工核查，请勿重复付款",
+        "desc": "请复制下方订单号联系支持团队处理。",
+        "reasons": [
+          {
+            "id": "underpaid",
+            "label": "金额不足",
+            "title": "订单需处理 · 付款金额不足",
+            "desc": "该订单实际收款金额低于 $1.00，系统无法自动开通会员。请勿重新付款，直接复制下方订单号联系支持团队处理。",
+            "detail": "实付 $0.85 / 应付 $1.00"
+          },
+          {
+            "id": "paid-after-expiry",
+            "label": "过期后付款",
+            "title": "订单需处理 · 过期后到账",
+            "desc": "这笔付款在订单 30 分钟有效期结束后才链上确认，系统无法自动开通。请勿重新付款，凭订单号联系支持核对。",
+            "detail": "订单 30 分钟有效期结束后确认收款"
+          },
+          {
+            "id": "activation-failed",
+            "label": "开通失败",
+            "title": "订单需处理 · 权益发放异常",
+            "desc": "已收到你的 $1.00 付款，但自动开通 30 天 D0 会员时发生异常。请勿重新付款，凭订单号联系支持为你补发或退款。",
+            "detail": "已收款 $1.00 · 权益待补发"
+          },
+          {
+            "id": "became-pro",
+            "label": "期间变 Pro",
+            "title": "订单需处理 · 账号已是 Pro",
+            "desc": "付款确认期间检测到当前账号已开通 Pro 会员，活动权益无法重复叠加。请勿重新付款，凭订单号联系支持退款处理。",
+            "detail": "已收款 $1.00 · 与现有 Pro 冲突"
+          }
+        ],
         "actions": [
           {
             "label": "联系支持",
-            "feedback": "请附带订单号联系 Donut 客服支持"
-          }
-        ]
-      },
-      "not-started": {
-        "badge": "未开始",
-        "title": "活动尚未开始",
-        "desc": "本次新用户 $1 用 D0 一个月活动将于北京时间 2027/1/8 00:00 开启，敬请期待。",
-        "actions": [
-          {
-            "label": "查看活动规则"
-          }
-        ]
-      },
-      "ended": {
-        "badge": "已结束",
-        "title": "本期活动已结束",
-        "desc": "报名通道已于北京时间 2027/1/22 00:00 关闭。如你此前已支付，请使用原账号查询订单状态。",
-        "actions": [
-          {
-            "label": "查看完整规则"
-          }
-        ]
-      },
-      "sold-out": {
-        "badge": "已售罄",
-        "title": "本期活动名额已售罄",
-        "desc": "所有限量名额均已被领取。如果你此前已转入资金，资金仍完整保留在你自己的 Donut 钱包中，不会扣除会员费，可随时转出。",
-        "actions": [
-          {
-            "label": "查看我的钱包",
-            "feedback": "正在前往 Donut 钱包"
-          }
-        ]
-      },
-      "ineligible": {
-        "badge": "不可参与",
-        "title": "当前账号不符合新用户活动资格",
-        "desc": "活动仅限北京时间 2027/1/8 00:00 – 1/22 00:00 注册的新用户，且未持有 Pro、未曾付费订阅或使用过 7 天试用。",
-        "actions": [
-          {
-            "label": "查看活动规则"
-          }
-        ]
-      },
-      "expired": {
-        "badge": "已过 72 小时",
-        "title": "注册后 72 小时下单窗口已过期",
-        "desc": "你的新用户 72 小时活动资格已结束。如此前已转入资金，资金仍完整保留在你的钱包中，不会扣除。",
-        "actions": [
-          {
-            "label": "查看完整规则"
+            "feedback": "已复制订单号，请附带订单号联系 Donut 客服支持"
           }
         ]
       },
       "service-unavailable": {
-        "badge": "暂不可用",
+        "badge": "服务暂不可用",
         "title": "服务暂时繁忙，请稍后再试",
-        "desc": "当前无法拉取你的活动资格与订单状态，你的账号资格和钱包资金不受影响。",
+        "desc": "当前暂时无法拉取你的活动资格与订单状态，你的账号资格和钱包资金不受任何影响。",
         "actions": [
           {
             "label": "重新加载",
@@ -451,7 +620,7 @@ window.V86_I18N = {
     "heroChip1": "留自己钱包",
     "heroChip2": "另付开通 30 天",
     "heroChip3": "到期不自动续费",
-    "heroSublead": "不扣除、可随时转出 · 到期不续费 · 注册后 72 小时内完成",
+    "heroSublead": "不扣除、可随时转出 · 到期不续费 · 注册后 72 小 时内 完 成",
     "joinStepKickers": [
       "STEP 1 / 3",
       "STEP 2 / 3",
@@ -471,7 +640,7 @@ window.V86_I18N = {
     "soundOn": "音乐开",
     "soundOff": "音乐关",
     "soundAria": "背景音乐开关",
-    "heroNote": "注册后 72 小时内转入并下单。",
+    "heroNote": "注册后 72 小 时内转入并下单。",
     "passFlipFront": "翻转背面",
     "passFlipBack": "返回正面",
     "passSpecAccessK": "权益",
@@ -481,7 +650,7 @@ window.V86_I18N = {
     "passSpecFeeK": "费用",
     "passSpecFeeV": "$1 · 到期不自动续费",
     "passSpecWindowK": "窗口",
-    "passSpecWindowV": "注册后 72 小时内",
+    "passSpecWindowV": "注册后 72 小 时内",
     "mpNotLoggedIn": "未登录",
     "mpLoginTitle": "登录后确认参加资格",
     "mpLoginSub": "仅限活动期间注册的新用户。请先登录，确认符合条件后再入金。",
@@ -498,7 +667,7 @@ window.V86_I18N = {
     "mpRowDepositK": "外部转入，单笔实际到账",
     "mpRowDepositV": "≥ 5 USDC 或 5 USDT",
     "mpRowFeeK": "之后另付会员费",
-    "mpDeadline": "下单还剩 1 天 22 小时 · 1/13 10:00 截止",
+    "mpDeadline": "下单还剩 1 天 22 小时 · 1/13 10:00 截止",
     "mpGoDeposit": "去 Donut 钱包入金",
     "mpAlready": "我已入金",
     "mpNetworkFee": "转账可能产生网络费。",
@@ -525,7 +694,142 @@ window.V86_I18N = {
     "depSimulateTpl": "模拟转入 5 {token}",
     "depArriving": "到账确认中…",
     "soundAriaOff": "播放背景音乐",
-    "soundAriaOn": "关闭背景音乐"
+    "soundAriaOn": "关闭背景音乐",
+    "toggleSignupClosed": "报名截止仍可参加",
+    "lowStockBanner": "活动名额即将售罄，请尽快完成入金与下单；若售罄，资金仍留在你自己的钱包内。",
+    "signupClosedBanner": "新用户报名已截止，你的 72 小时个人窗口仍在有效期内，仍可继续完成参加。",
+    "scheduleStartLabel": "活动开启时间",
+    "scheduleStartVal": "2027/1/8 00:00 (UTC+8)",
+    "scheduleEndLabel": "报名截止时间",
+    "scheduleEndVal": "2027/1/22 00:00 (UTC+8)",
+    "quotaStatusLabel": "当前名额状态",
+    "quotaStatusVal": "已满 · 入金资金保留在本人钱包",
+    "issueDetailLabel": "异常详情",
+    "toastReminderSet": "已记录开售提醒（北京时间 2027/1/8 00:00 开启）",
+    "toastLookupSignedIn": "已登录，已为你定位到当前活动订单",
+    "toastSupportCopied": "已复制订单号，请附带订单号联系 Donut 客服支持",
+    "stateDrawerGroups": [
+      {
+        "id": "lifecycle",
+        "title": "01 · 活动周期与查单",
+        "states": [
+          "intro",
+          "not-started",
+          "ended",
+          "sold-out",
+          "lookup",
+          "no-order",
+          "login-incomplete"
+        ]
+      },
+      {
+        "id": "eligibility",
+        "title": "02 · 资格校验",
+        "states": [
+          "ineligible"
+        ]
+      },
+      {
+        "id": "deposit",
+        "title": "03 · 入金阶段",
+        "states": [
+          "deposit",
+          "wallet-preparing",
+          "deposit-not-found",
+          "deposit-confirming",
+          "deposit-invalid"
+        ]
+      },
+      {
+        "id": "payment",
+        "title": "04 · 下单与开通",
+        "states": [
+          "ready-to-pay",
+          "pending-payment",
+          "confirming-payment",
+          "payment-still-confirming",
+          "activating",
+          "activated"
+        ]
+      },
+      {
+        "id": "errors",
+        "title": "05 · 异常与服务错误",
+        "states": [
+          "order-issue",
+          "service-unavailable"
+        ]
+      }
+    ],
+    "stateLabels": {
+      "intro": "未登录首页",
+      "not-started": "活动未开始",
+      "ended": "活动已结束",
+      "sold-out": "名额已售罄",
+      "lookup": "登录查单",
+      "no-order": "暂无活动订单",
+      "login-incomplete": "登录未完成",
+      "ineligible": "不可参加（7 种）",
+      "deposit": "去入金",
+      "wallet-preparing": "钱包准备中",
+      "deposit-not-found": "还没查到入金",
+      "deposit-confirming": "到账确认中",
+      "deposit-invalid": "这笔不算（4 种）",
+      "ready-to-pay": "可以下单",
+      "pending-payment": "待付款（30m）",
+      "confirming-payment": "正在确认付款",
+      "payment-still-confirming": "付款还在确认",
+      "activating": "开通中",
+      "activated": "已开通 30 天",
+      "order-issue": "订单需处理（4 种）",
+      "service-unavailable": "服务暂不可用"
+    },
+    "statePillLabels": {
+      "intro": "未登录",
+      "not-started": "活动未开始",
+      "ended": "活动已结束",
+      "sold-out": "名额已售罄",
+      "lookup": "登录查单",
+      "no-order": "暂无订单",
+      "login-incomplete": "登录未完成",
+      "ineligible": "不可参加",
+      "deposit": "去入金",
+      "wallet-preparing": "钱包准备中",
+      "deposit-not-found": "未查到入金",
+      "deposit-confirming": "到账确认中",
+      "deposit-invalid": "入金不算",
+      "ready-to-pay": "可以下单",
+      "pending-payment": "待付款",
+      "confirming-payment": "确认付款中",
+      "payment-still-confirming": "仍在确认",
+      "activating": "开通中",
+      "activated": "已开通",
+      "order-issue": "订单需处理",
+      "service-unavailable": "服务暂不可用"
+    },
+    "campaignOverrides": {
+      "not-started": {
+        "topCta": "活动规则",
+        "ctaLead": "本期新用户 $1 用 D0 一个月活动将于北京时间 2027/1/8 00:00 正式开启，届时注册并单笔转入 ≥5U 即可参加。",
+        "ctaPrimary": "1/8 00:00 开启",
+        "ctaSecondary": "查看完整规则",
+        "ctaMicro": "北京时间 2027/1/8 00:00 开启 · 注册后 72 小时内完成"
+      },
+      "ended": {
+        "topCta": "登录查单",
+        "ctaLead": "本期活动报名已于北京时间 2027/1/22 00:00 截止。如你此前已下单或付款，可登录原账号查询订单与会员状态。",
+        "ctaPrimary": "登录查单",
+        "ctaSecondary": "查看完整规则",
+        "ctaMicro": "北京时间 2027/1/22 00:00 已截止 · 已购用户仍可随时查单"
+      },
+      "sold-out": {
+        "topCta": "登录查单",
+        "ctaLead": "本期限量活动名额已全部领完。若此前已转入资金，资金仍完整保留在你自己的 Donut 钱包中，不会扣除会员费。",
+        "ctaPrimary": "登录查单",
+        "ctaSecondary": "查看完整规则",
+        "ctaMicro": "本期限量名额已售罄 · 转入资金保留在本人钱包"
+      }
+    }
   },
   "zh-TW": {
     "htmlLang": "zh-Hant",
@@ -533,7 +837,7 @@ window.V86_I18N = {
     "name": "繁體中文",
     "title": "$1 用 D0 一個月 · Donut Labs",
     "metaDesc": "新用戶限時專享：外部單筆轉入 ≥5U（不會扣除，可隨時轉出），1 美元會員費另付，付款確認後開通 D0 一個月。",
-    "brandAria": "D0 首頁",
+    "brandAria": "D0",
     "scrollHint": "向下滾動探索",
     "topCta": "立即參加",
     "langAria": "切換語言",
@@ -546,7 +850,7 @@ window.V86_I18N = {
       "問答",
       "參與"
     ],
-    "heroEyebrow": "新用戶限時 · 北京時間 1/22 00:00 截止",
+    "heroEyebrow": "新用戶限時 · 北京時間 1/22 00:00 截止",
     "heroAria": "$1 用 D0 開啟一個月",
     "heroLines": [
       {
@@ -566,7 +870,7 @@ window.V86_I18N = {
     "steps": [
       {
         "title": "連接錢包並登入",
-        "descHtml": "連接 Donut 錢包，查看本人資格與 <strong>72 小時</strong> 下單截止時間",
+        "descHtml": "連接 Donut 錢包，查看本人資格與 <strong>72 小 時</strong> <span class=\"nowrap\">下單截止時間</span>",
         "action": "去連接"
       },
       {
@@ -614,8 +918,8 @@ window.V86_I18N = {
     "faqSub": "關於新用戶資格、訂單確認與到期扣費的說明。點擊問題展開詳情。",
     "faq": [
       [
-        "最後一天註冊，還有完整 72 小時嗎？",
-        "有。北京時間 1 月 21 日 23:30 註冊，下單截止時間是 1 月 24 日 23:30。"
+        "最後一天註冊，還有完整 72 小 時嗎？",
+        "有。北京時間 1 月 21 日 23:30 註冊，<span class=\"nowrap\">下單截止時間</span>是 1 月 24 日 23:30。"
       ],
       [
         "付款後沒有開通怎麼辦？",
@@ -638,14 +942,14 @@ window.V86_I18N = {
       }
     ],
     "ctaLead": "轉入 ≥5U 留自己錢包，另付 $1 開通 30 天會員。不會扣除，可隨時轉出，到期不續費。",
-    "ctaMicro": "北京時間 1/22 00:00 報名截止 · 到期不自動續費",
+    "ctaMicro": "北京時間 1/22 00:00 報名截止 · 到期不自動續費",
     "bottomRules": "完整規則",
     "statePreview": "狀態預覽",
-    "stateDrawerTitle": "狀態預覽 · 7 態",
+    "stateDrawerTitle": "狀態預覽 · 21 態",
     "collapse": "收起",
     "close": "關閉",
-    "toggleLowStock": "「即將售罄」標",
-    "toggleSub24h": "最後 24h 按秒倒數",
+    "toggleLowStock": "「即將售罄」",
+    "toggleSub24h": "最後 24h 按秒",
     "joinStep1Title": "連接錢包",
     "joinStep2Title": "轉入資金",
     "joinCopyAddrAria": "複製錢包地址",
@@ -665,7 +969,7 @@ window.V86_I18N = {
     "fullRules": [
       [
         "參加資格",
-        "僅限北京時間 2027/1/8 00:00 至 1/22 00:00 註冊的新用戶，每個帳號限一次。持有 Pro、曾付費訂閱或用過 7 天試用的帳號不能參加。"
+        "僅限北京時間 2027/1/8 00:00 至 1/22 00:00 註冊的新用戶，每個帳號限一次。持有 Pro、曾付費訂閱或用過 7 天試用的帳號不能參加。"
       ],
       [
         "有效入金",
@@ -677,7 +981,7 @@ window.V86_I18N = {
       ],
       [
         "下單截止",
-        "註冊後 72 小時內完成入金和下單（最後一天北京時間 1 月 21 日 23:30 註冊也有完整 72 小時，截止 1 月 24 日 23:30），最晚北京時間 2027/1/25 00:00。"
+        "註冊後 72 小 時內 完 成入金和下單（最後一天北京時間 1 月 21 日 23:30 註冊也有完整 72 小 時，截止 1 月 24 日 23:30），最晚北京時間 2027/1/25 00:00。"
       ],
       [
         "付款與開通",
@@ -696,14 +1000,14 @@ window.V86_I18N = {
     "toastCopiedPrompt": "已複製問題，開通 D0 後可直接貼上提問",
     "toastCopiedOrder": "已複製訂單號",
     "toastBackIntro": "已切回未登入狀態",
-    "toastCheckOrder": "已切換至登入查單範例，可用左下角切換其他狀態",
+    "toastCheckOrder": "已進入登入查單，請使用原帳號查看訂單狀態",
     "lowStockBadge": "即將售罄",
     "countdown72Label": "距離下單截止",
     "countdown72Long": "2 天 14 小時",
     "countdown30Label": "訂單支付剩餘",
     "orderNoLabel": "訂單號",
     "orderCopyBtn": "複製",
-    "backToIntroBtn": "返回活動介紹",
+    "backToIntroBtn": "返回活動頁",
     "statusRegionAria": "活動狀態",
     "primaryStates": {
       "intro": {
@@ -756,10 +1060,172 @@ window.V86_I18N = {
       "service-unavailable": "服務暫不可用"
     },
     "statusDefs": {
+      "not-started": {
+        "badge": "活動未開始",
+        "title": "活動尚未開啟，敬請期待",
+        "desc": "本次新用戶 $1 用 D0 一個月活動將於 2027/1/8 00:00 (UTC+8) 正式開啟。開啟後註冊的新用戶，72 小時內單筆轉入 ≥5 USDC/USDT 並另付 $1 即可開通。",
+        "actions": [
+          {
+            "label": "查看完整規則"
+          },
+          {
+            "label": "開啟提醒",
+            "feedback": "已記錄開售提醒（2027/1/8 00:00 UTC+8 開啟）"
+          }
+        ]
+      },
+      "ended": {
+        "badge": "活動已結束",
+        "title": "本期活動已結束",
+        "desc": "新用戶報名通道已於 2027/1/22 00:00 (UTC+8) 關閉。如果你先前已參與下單或完成付款，仍可登入原帳號查詢訂單進度與會員狀態。",
+        "actions": [
+          {
+            "label": "登入查單"
+          },
+          {
+            "label": "查看完整規則"
+          }
+        ]
+      },
+      "sold-out": {
+        "badge": "名額已售罄",
+        "title": "本期活動名額已售罄",
+        "desc": "本期限量名額已全數發放完畢。如果你先前已轉入資金，資金仍完整保留在你自己的 Donut 錢包中，不會扣除會員費，可隨時轉出。",
+        "actions": [
+          {
+            "label": "登入查單"
+          },
+          {
+            "label": "查看完整規則"
+          }
+        ]
+      },
+      "lookup": {
+        "badge": "訂單查詢",
+        "title": "登入原帳號查詢活動訂單",
+        "desc": "無論活動是否已截止或售罄，使用你當時參加活動的 Donut 帳號登入，即可查看入金紀錄、$1 訂單狀態與 30 天會員權益。",
+        "actions": [
+          {
+            "label": "使用 Google 登入查單"
+          },
+          {
+            "label": "返回活動頁"
+          }
+        ]
+      },
+      "no-order": {
+        "badge": "未查到訂單",
+        "title": "目前帳號暫無活動訂單",
+        "desc": "目前登入帳號下沒有查到本次 $1 活動的下單或付款紀錄。如果你曾用其他信箱或錢包參加，請切換原帳號後重新查詢。",
+        "actions": [
+          {
+            "label": "返回活動頁"
+          },
+          {
+            "label": "切換帳號查單"
+          }
+        ]
+      },
+      "login-incomplete": {
+        "badge": "登入未完成",
+        "title": "登入流程已中斷，請重新登入",
+        "desc": "剛才的授權未完成或已過期，我們暫時無法確認你的帳號資格與訂單狀態。你的錢包資金與活動進度不受影響。",
+        "actions": [
+          {
+            "label": "重新登入"
+          },
+          {
+            "label": "返回活動頁"
+          }
+        ]
+      },
+      "ineligible": {
+        "badge": "不可參加",
+        "title": "目前帳號不符合本次活動資格",
+        "desc": "活動僅限 2027/1/8 00:00 – 1/22 00:00 (UTC+8) 註冊的新用戶參加。",
+        "reasons": [
+          {
+            "id": "registered-early",
+            "label": "註冊太早",
+            "title": "你的帳號註冊時間早於活動開啟",
+            "desc": "本次活動僅限 2027/1/8 00:00 至 1/22 00:00 (UTC+8) 期間註冊的新用戶參加。無需為本次活動入金。",
+            "primaryAction": {
+              "label": "查看完整規則",
+              "action": "open-rules"
+            }
+          },
+          {
+            "id": "expired-72h",
+            "label": "超過 72 小時",
+            "title": "你的 72 小時下單視窗已過期",
+            "desc": "註冊後 72 小時內未完成有效入金並下單。如先前已轉入資金，資金仍完整保留在你自己的錢包中，不會扣除。",
+            "primaryAction": {
+              "label": "查看完整規則",
+              "action": "open-rules"
+            }
+          },
+          {
+            "id": "already-purchased",
+            "label": "已買過",
+            "title": "目前帳號已購買過本次活動",
+            "desc": "每個帳號僅限參與一次本次 $1 活動。你的原訂單與 30 天會員權益仍可隨時登入查詢。",
+            "primaryAction": {
+              "label": "登入查單",
+              "action": "goto:lookup"
+            }
+          },
+          {
+            "id": "active-pro",
+            "label": "持有 Pro",
+            "title": "目前 Pro 會員不參加本次活動",
+            "desc": "你目前的 Pro 會員權益與有效期不受任何影響，無需為本次新用戶活動入金。",
+            "primaryAction": {
+              "label": "查看完整規則",
+              "action": "open-rules"
+            }
+          },
+          {
+            "id": "active-trial",
+            "label": "正在 7 天試用",
+            "title": "目前帳號正在使用 7 天試用",
+            "desc": "7 天試用不可與新用戶 $1 活動疊加，你的原試用期與權益不受影響，無需為活動入金。",
+            "primaryAction": {
+              "label": "查看完整規則",
+              "action": "open-rules"
+            }
+          },
+          {
+            "id": "past-paid-or-trial",
+            "label": "曾付費或用過試用",
+            "title": "目前帳號已有付費或試用紀錄",
+            "desc": "曾付費訂閱 D0 或使用過 7 天試用的帳號不參加本次新用戶 $1 活動，無需為活動入金。",
+            "primaryAction": {
+              "label": "查看完整規則",
+              "action": "open-rules"
+            }
+          },
+          {
+            "id": "account-restricted",
+            "label": "帳號受限",
+            "title": "目前帳號暫時無法參加活動",
+            "desc": "目前帳號狀態受限，暫無法驗證活動資格。請先不要為活動入金，可聯繫支援團隊協助核對。",
+            "primaryAction": {
+              "label": "聯繫支援",
+              "action": "support",
+              "feedback": "請聯繫 Donut 客服支援核對帳號狀態"
+            }
+          }
+        ],
+        "actions": [
+          {
+            "label": "查看完整規則"
+          }
+        ]
+      },
       "deposit": {
-        "badge": "第 1 步 · 待入金",
+        "badge": "第 1 步 · 去入金",
         "title": "先往你的 Donut 錢包轉入至少 5U",
-        "desc": "從外部錢包或交易所單筆轉入 ≥5 USDC 或 USDT，多筆不合併。這筆錢留在你自己的錢包裡，不會扣除，可隨時轉出。",
+        "desc": "從外部錢包或交易所單筆轉入 ≥5 USDC 或 5 USDT，多筆不合併。這筆錢留在你自己的錢包裡，不會扣除，可隨時轉出。",
         "actions": [
           {
             "label": "去入金",
@@ -772,12 +1238,12 @@ window.V86_I18N = {
         ]
       },
       "wallet-preparing": {
-        "badge": "建立中",
+        "badge": "準備中",
         "title": "Donut 錢包準備中",
         "desc": "你的 Donut 錢包正在初始化，暫時無法產生收款地址。請稍後再回來查看，不會影響你的 72 小時資格計算。",
         "actions": [
           {
-            "label": "稍後再看",
+            "label": "重新整理狀態",
             "feedback": "正在重新整理錢包準備狀態…"
           }
         ]
@@ -785,7 +1251,7 @@ window.V86_I18N = {
       "deposit-not-found": {
         "badge": "未查到入帳",
         "title": "暫時還沒查到有效入金",
-        "desc": "可能還在鏈上打包，或轉帳未透過外部單筆 ≥5 USDC/USDT。請稍後重新查詢，或檢查轉帳紀錄。",
+        "desc": "可能還在鏈上打包，或轉帳未滿足外部單筆 ≥5 USDC/USDT。請稍後重新查詢，或檢查轉入地址與網路是否一致。",
         "actions": [
           {
             "label": "重新查詢",
@@ -798,48 +1264,75 @@ window.V86_I18N = {
         ]
       },
       "deposit-confirming": {
-        "badge": "鏈上確認中",
+        "badge": "確認中",
         "title": "已查到轉帳，正在等待到帳確認",
-        "desc": "我們已監測到一筆轉入交易，正在等待區塊確認，請勿重複轉帳。確認完成後即可支付 1 美元會員費。",
+        "desc": "已監測到一筆轉入交易，正在等待區塊最終確認，請勿重複轉帳。確認完成後即可支付 $1 會員費。",
         "actions": [
           {
-            "label": "重新查詢"
+            "label": "重新整理狀態"
           }
         ]
       },
       "deposit-invalid": {
-        "badge": "未滿足入金條件",
+        "badge": "這筆不算",
+        "title": "這筆入金未滿足活動條件",
+        "desc": "資金仍在你自己的錢包裡，不會扣除。",
         "reasons": [
           {
-            "id": "under",
-            "label": "金額不夠",
-            "title": "這筆入金金額不足 5U",
-            "desc": "單筆實際到帳需至少 5 USDC 或 5 USDT（注意扣除提幣網路費）。這筆資金仍在你自己的錢包裡，不會扣除；截止前再轉入一筆合格的即可。"
+            "id": "under-amount",
+            "label": "金額不足 <5U",
+            "title": "單筆實際到帳金額不足 5U",
+            "desc": "最近一筆實到 4.80 USDC，未達單筆 ≥5 USDC 或 5 USDT 門檻（網路費另計，多筆不合併）。原有資金仍在你的錢包內，截止前再單筆轉入達標金額即可。",
+            "detail": "最近一筆實到 4.80 USDC · 需單筆 ≥ 5U",
+            "primaryAction": {
+              "label": "重新入金",
+              "action": "open-join"
+            }
           },
           {
-            "id": "split",
-            "label": "多筆不合併",
-            "title": "多筆轉帳不能合併計算",
-            "desc": "活動僅認可單筆到帳 ≥5 USDC 或 5 USDT 的紀錄，拆成多筆轉入不計入。資金仍在你自己的錢包裡，截止前可再轉入一筆合格的。"
+            "id": "internal-transfer",
+            "label": "站內劃轉",
+            "title": "非外部轉入，站內劃轉不計入",
+            "desc": "Donut 帳號之間的內部劃轉不計入活動有效入金，需從外部錢包或交易所單筆轉入至少 5 USDC 或 5 USDT。原有資金仍在你的錢包裡。",
+            "detail": "來源為 Donut 站內劃轉 · 需外部轉入",
+            "primaryAction": {
+              "label": "重新入金",
+              "action": "open-join"
+            }
           },
           {
-            "id": "internal",
-            "label": "站內互轉",
-            "title": "站內互轉不計入活動",
-            "desc": "Donut 帳號之間的內部轉帳不計入有效入金，需從外部錢包或交易所轉入。資金仍在你自己的錢包裡，截止前可再轉入一筆合格的。"
+            "id": "wrong-token",
+            "label": "幣種不符",
+            "title": "轉入幣種不是 USDC 或 USDT",
+            "desc": "偵測到轉入幣種為 SOL / ETH，本次活動僅認可單筆實際到帳 ≥5 USDC 或 5 USDT。原轉入資產完整保留在你的錢包中，不會扣除。",
+            "detail": "轉入幣種非 USDC / USDT · 資產留在錢包",
+            "primaryAction": {
+              "label": "轉入 USDC / USDT",
+              "action": "open-join"
+            }
+          },
+          {
+            "id": "late-deposit",
+            "label": "超時到帳",
+            "title": "入金已到帳，但已超過下單截止時間",
+            "desc": "這筆入金在個人 72 小時視窗結束後才鏈上到帳，無法再下單。入金完整保留在你自己的錢包裡，未扣會員費。",
+            "detail": "到帳時間晚於個人 72 小時截止視窗",
+            "primaryAction": {
+              "label": "查看完整規則",
+              "action": "open-rules"
+            }
           }
         ],
         "actions": [
           {
-            "label": "重新入金",
-            "feedback": "即將開啟你的 Donut 錢包收款地址"
+            "label": "重新入金"
           }
         ]
       },
       "ready-to-pay": {
         "badge": "第 2 步 · 可下單",
         "title": "已滿足入金條件，現在可付 $1 開通",
-        "desc": "1 美元會員費需在 Infini 用加密貨幣另付，不會從你轉入的 5U 中扣除。付款確認後即開通 30 天 D0 會員。",
+        "desc": "1 美元會員費需在 Infini 用加密貨幣另付，不會從你轉入的 ≥5U 中扣除。付款確認後即開通 30 天 D0 正式會員。",
         "actions": [
           {
             "label": "立即支付 $1"
@@ -849,7 +1342,7 @@ window.V86_I18N = {
       "pending-payment": {
         "badge": "待付款",
         "title": "你有一筆待付款的 $1 活動訂單",
-        "desc": "請在 30 分鐘內完成付款；逾時後訂單自動關閉，可在 72 小時資格期內重新下單。",
+        "desc": "請在 30 分鐘內完成付款；超時後訂單將自動關閉，屆時可在 72 小時資格期內重新下單。",
         "actions": [
           {
             "label": "繼續去付款"
@@ -857,9 +1350,9 @@ window.V86_I18N = {
         ]
       },
       "confirming-payment": {
-        "badge": "確認中",
+        "badge": "確認付款中",
         "title": "正在確認你的 $1 付款",
-        "desc": "我們已收到付款回執，正在等待鏈上與支付通道最終確認，通常 1–3 分鐘完成。請勿重複付款。",
+        "desc": "已收到付款回執，正在等待鏈上與支付通道最終確認，通常 1–3 分鐘完成。請勿重複付款。",
         "actions": [
           {
             "label": "重新整理狀態"
@@ -869,7 +1362,7 @@ window.V86_I18N = {
       "payment-still-confirming": {
         "badge": "仍在確認",
         "title": "付款確認耗時比平時稍長",
-        "desc": "你的原訂單仍在確認佇列中，請勿重新下單或重複付款。可稍後重新整理查看，或保留訂單號以便需要時聯繫支援。",
+        "desc": "你的原訂單仍在確認佇列中，請勿重新下單或重複付款。請保留下方訂單號，稍後重新整理查看或聯繫支援。",
         "actions": [
           {
             "label": "重新整理狀態",
@@ -880,7 +1373,7 @@ window.V86_I18N = {
       "activating": {
         "badge": "開通中",
         "title": "付款已確認，正在為你開通 D0 會員",
-        "desc": "你的 30 天 D0 會員權限正在下發中，預計幾秒內完成。",
+        "desc": "你的 30 天 D0 正式會員權益正在下發中，預計幾秒內完成，請稍候。",
         "actions": [
           {
             "label": "重新整理狀態"
@@ -890,7 +1383,7 @@ window.V86_I18N = {
       "activated": {
         "badge": "已開通 · 30 天",
         "title": "歡迎來到 D0，30 天會員已生效",
-        "desc": "到期不自動續費，無隱性扣費。現在就可以直接向 D0 提問、設定異動提醒或訂閱隔夜簡報。",
+        "desc": "入金仍留在你的 Donut 錢包裡，可隨時轉出。會員到期不自動續費，無隱性扣費。",
         "actions": [
           {
             "label": "開始使用 D0",
@@ -899,71 +1392,50 @@ window.V86_I18N = {
         ]
       },
       "order-issue": {
-        "badge": "需人工核查",
-        "title": "訂單需處理，請勿重複付款",
-        "desc": "我們查到你的付款紀錄，但會員開通未能自動完成。請複製下方訂單號聯繫支援團隊，我們會核對並為你處理。",
+        "badge": "訂單需處理",
+        "title": "訂單需人工核查，請勿重複付款",
+        "desc": "請複製下方訂單號聯繫支援團隊處理。",
+        "reasons": [
+          {
+            "id": "underpaid",
+            "label": "金額不足",
+            "title": "訂單需處理 · 付款金額不足",
+            "desc": "該訂單實際收款金額低於 $1.00，系統無法自動開通會員。請勿重新付款，直接複製下方訂單號聯繫支援團隊處理。",
+            "detail": "實付 $0.85 / 應付 $1.00"
+          },
+          {
+            "id": "paid-after-expiry",
+            "label": "過期後付款",
+            "title": "訂單需處理 · 過期後到帳",
+            "desc": "這筆付款在訂單 30 分鐘有效期結束後才鏈上確認，系統無法自動開通。請勿重新付款，憑訂單號聯繫支援核對。",
+            "detail": "訂單 30 分鐘有效期結束後確認收款"
+          },
+          {
+            "id": "activation-failed",
+            "label": "開通失敗",
+            "title": "訂單需處理 · 權益發放異常",
+            "desc": "已收到你的 $1.00 付款，但自動開通 30 天 D0 會員時發生異常。請勿重新付款，憑訂單號聯繫支援為你補發或退款。",
+            "detail": "已收款 $1.00 · 權益待補發"
+          },
+          {
+            "id": "became-pro",
+            "label": "期間變 Pro",
+            "title": "訂單需處理 · 帳號已是 Pro",
+            "desc": "付款確認期間偵測到目前帳號已開通 Pro 會員，活動權益無法重複疊加。請勿重新付款，憑訂單號聯繫支援退款處理。",
+            "detail": "已收款 $1.00 · 與現有 Pro 衝突"
+          }
+        ],
         "actions": [
           {
             "label": "聯繫支援",
-            "feedback": "請附帶訂單號聯繫 Donut 客服支援"
-          }
-        ]
-      },
-      "not-started": {
-        "badge": "未開始",
-        "title": "活動尚未開始",
-        "desc": "本次新用戶 $1 用 D0 一個月活動將於北京時間 2027/1/8 00:00 開啟，敬請期待。",
-        "actions": [
-          {
-            "label": "查看活動規則"
-          }
-        ]
-      },
-      "ended": {
-        "badge": "已結束",
-        "title": "本期活動已結束",
-        "desc": "報名通道已於北京時間 2027/1/22 00:00 關閉。如你此前已支付，請使用原帳號查詢訂單狀態。",
-        "actions": [
-          {
-            "label": "查看完整規則"
-          }
-        ]
-      },
-      "sold-out": {
-        "badge": "已售罄",
-        "title": "本期活動名額已售罄",
-        "desc": "所有限量名額均已被領取。如果你此前已轉入資金，資金仍完整保留在你自己的 Donut 錢包中，不會扣除會員費，可隨時轉出。",
-        "actions": [
-          {
-            "label": "查看我的錢包",
-            "feedback": "正在前往 Donut 錢包"
-          }
-        ]
-      },
-      "ineligible": {
-        "badge": "不可參與",
-        "title": "目前帳號不符合新用戶活動資格",
-        "desc": "活動僅限北京時間 2027/1/8 00:00 – 1/22 00:00 註冊的新用戶，且未持有 Pro、未曾付費訂閱或使用過 7 天試用。",
-        "actions": [
-          {
-            "label": "查看活動規則"
-          }
-        ]
-      },
-      "expired": {
-        "badge": "已過 72 小時",
-        "title": "註冊後 72 小時下單視窗已過期",
-        "desc": "你的新用戶 72 小時活動資格已結束。如此前已轉入資金，資金仍完整保留在你的錢包中，不會扣除。",
-        "actions": [
-          {
-            "label": "查看完整規則"
+            "feedback": "已複製訂單號，請附帶訂單號聯繫 Donut 客服支援"
           }
         ]
       },
       "service-unavailable": {
-        "badge": "暫不可用",
+        "badge": "服務暫不可用",
         "title": "服務暫時繁忙，請稍後再試",
-        "desc": "目前無法取得你的活動資格與訂單狀態，你的帳號資格和錢包資金不受影響。",
+        "desc": "目前暫時無法拉取你的活動資格與訂單狀態，你的帳號資格和錢包資金不受任何影響。",
         "actions": [
           {
             "label": "重新載入",
@@ -975,7 +1447,7 @@ window.V86_I18N = {
     "heroChip1": "留自己錢包",
     "heroChip2": "另付開通 30 天",
     "heroChip3": "到期不自動續費",
-    "heroSublead": "不扣除、可隨時轉出 · 到期不續費 · 註冊後 72 小時內完成",
+    "heroSublead": "不扣除、可隨時轉出 · 到期不續費 · 註冊後 72 小 時內 完 成",
     "joinStepKickers": [
       "STEP 1 / 3",
       "STEP 2 / 3",
@@ -995,7 +1467,7 @@ window.V86_I18N = {
     "soundOn": "音樂開",
     "soundOff": "音樂關",
     "soundAria": "背景音樂開關",
-    "heroNote": "註冊後 72 小時內轉入並下單。",
+    "heroNote": "註冊後 72 小 時內轉入並下單。",
     "passFlipFront": "翻轉背面",
     "passFlipBack": "返回正面",
     "passSpecAccessK": "權益",
@@ -1005,7 +1477,7 @@ window.V86_I18N = {
     "passSpecFeeK": "費用",
     "passSpecFeeV": "$1 · 到期不自動續費",
     "passSpecWindowK": "窗口",
-    "passSpecWindowV": "註冊後 72 小時內",
+    "passSpecWindowV": "註冊後 72 小 時內",
     "mpNotLoggedIn": "未登入",
     "mpLoginTitle": "登入後確認參加資格",
     "mpLoginSub": "僅限活動期間註冊的新用戶。請先登入，確認符合條件後再入金。",
@@ -1022,7 +1494,7 @@ window.V86_I18N = {
     "mpRowDepositK": "外部轉入，單筆實際到帳",
     "mpRowDepositV": "≥ 5 USDC 或 5 USDT",
     "mpRowFeeK": "之後另付會員費",
-    "mpDeadline": "下單還剩 1 天 22 小時 · 1/13 10:00 截止",
+    "mpDeadline": "下單還剩 1 天 22 小時 · 1/13 10:00 截止",
     "mpGoDeposit": "去 Donut 錢包入金",
     "mpAlready": "我已入金",
     "mpNetworkFee": "轉帳可能產生網路費。",
@@ -1049,7 +1521,142 @@ window.V86_I18N = {
     "depSimulateTpl": "模擬轉入 5 {token}",
     "depArriving": "到帳確認中…",
     "soundAriaOff": "播放背景音樂",
-    "soundAriaOn": "關閉背景音樂"
+    "soundAriaOn": "關閉背景音樂",
+    "toggleSignupClosed": "報名截止仍可參加",
+    "lowStockBanner": "活動名額即將售罄，請儘快完成入金與下單；若售罄，資金仍留在你自己的錢包內。",
+    "signupClosedBanner": "新用戶報名已截止，你的 72 小時個人視窗仍在有效期內，仍可繼續完成參加。",
+    "scheduleStartLabel": "活動開啟時間",
+    "scheduleStartVal": "2027/1/8 00:00 (UTC+8)",
+    "scheduleEndLabel": "報名截止時間",
+    "scheduleEndVal": "2027/1/22 00:00 (UTC+8)",
+    "quotaStatusLabel": "目前名額狀態",
+    "quotaStatusVal": "已滿 · 入金資金保留在本人錢包",
+    "issueDetailLabel": "異常詳情",
+    "toastReminderSet": "已記錄開售提醒（台北時間 2027/1/8 00:00 開啟）",
+    "toastLookupSignedIn": "已登入，已為你定位到目前活動訂單",
+    "toastSupportCopied": "已複製訂單號，請附帶訂單號聯繫 Donut 客服支援",
+    "stateDrawerGroups": [
+      {
+        "id": "lifecycle",
+        "title": "01 · 活動週期與查單",
+        "states": [
+          "intro",
+          "not-started",
+          "ended",
+          "sold-out",
+          "lookup",
+          "no-order",
+          "login-incomplete"
+        ]
+      },
+      {
+        "id": "eligibility",
+        "title": "02 · 資格校驗",
+        "states": [
+          "ineligible"
+        ]
+      },
+      {
+        "id": "deposit",
+        "title": "03 · 入金階段",
+        "states": [
+          "deposit",
+          "wallet-preparing",
+          "deposit-not-found",
+          "deposit-confirming",
+          "deposit-invalid"
+        ]
+      },
+      {
+        "id": "payment",
+        "title": "04 · 下單與開通",
+        "states": [
+          "ready-to-pay",
+          "pending-payment",
+          "confirming-payment",
+          "payment-still-confirming",
+          "activating",
+          "activated"
+        ]
+      },
+      {
+        "id": "errors",
+        "title": "05 · 異常與服務錯誤",
+        "states": [
+          "order-issue",
+          "service-unavailable"
+        ]
+      }
+    ],
+    "stateLabels": {
+      "intro": "未登入首頁",
+      "not-started": "活動未開始",
+      "ended": "活動已結束",
+      "sold-out": "名額已售罄",
+      "lookup": "登入查單",
+      "no-order": "暫無活動訂單",
+      "login-incomplete": "登入未完成",
+      "ineligible": "不可參加（7 種）",
+      "deposit": "去入金",
+      "wallet-preparing": "錢包準備中",
+      "deposit-not-found": "還沒查到入金",
+      "deposit-confirming": "到帳確認中",
+      "deposit-invalid": "這筆不算（4 種）",
+      "ready-to-pay": "可以下單",
+      "pending-payment": "待付款（30m）",
+      "confirming-payment": "正在確認付款",
+      "payment-still-confirming": "付款還在確認",
+      "activating": "開通中",
+      "activated": "已開通 30 天",
+      "order-issue": "訂單需處理（4 種）",
+      "service-unavailable": "服務暫不可用"
+    },
+    "statePillLabels": {
+      "intro": "未登入",
+      "not-started": "活動未開始",
+      "ended": "活動已結束",
+      "sold-out": "名額已售罄",
+      "lookup": "登入查單",
+      "no-order": "暫無訂單",
+      "login-incomplete": "登入未完成",
+      "ineligible": "不可參加",
+      "deposit": "去入金",
+      "wallet-preparing": "錢包準備中",
+      "deposit-not-found": "未查到入金",
+      "deposit-confirming": "到帳確認中",
+      "deposit-invalid": "入金不算",
+      "ready-to-pay": "可以下單",
+      "pending-payment": "待付款",
+      "confirming-payment": "確認付款中",
+      "payment-still-confirming": "仍在確認",
+      "activating": "開通中",
+      "activated": "已開通",
+      "order-issue": "訂單需處理",
+      "service-unavailable": "服務暫不可用"
+    },
+    "campaignOverrides": {
+      "not-started": {
+        "topCta": "活動規則",
+        "ctaLead": "本期新用戶 $1 用 D0 一個月活動將於 2027/1/8 00:00 (UTC+8) 正式開啟，屆時註冊並單筆轉入 ≥5U 即可參加。",
+        "ctaPrimary": "1/8 00:00 開啟",
+        "ctaSecondary": "查看完整規則",
+        "ctaMicro": "2027/1/8 00:00 (UTC+8) 開啟 · 註冊後 72 小時內完成"
+      },
+      "ended": {
+        "topCta": "登入查單",
+        "ctaLead": "本期活動報名已於 2027/1/22 00:00 (UTC+8) 截止。如你先前已下單或付款，可登入原帳號查詢訂單與會員狀態。",
+        "ctaPrimary": "登入查單",
+        "ctaSecondary": "查看完整規則",
+        "ctaMicro": "2027/1/22 00:00 (UTC+8) 已截止 · 已購用戶仍可隨時查單"
+      },
+      "sold-out": {
+        "topCta": "登入查單",
+        "ctaLead": "本期限量活動名額已全數領完。若先前已轉入資金，資金仍完整保留在你自己的 Donut 錢包中，不會扣除會員費。",
+        "ctaPrimary": "登入查單",
+        "ctaSecondary": "查看完整規則",
+        "ctaMicro": "本期限量名額已售罄 · 轉入資金保留在本人錢包"
+      }
+    }
   },
   "en": {
     "htmlLang": "en",
@@ -1057,7 +1664,7 @@ window.V86_I18N = {
     "name": "English",
     "title": "Use D0 for $1 a Month · Donut Labs",
     "metaDesc": "Limited-time new user offer: deposit ≥5U in a single external transfer (stays in your wallet, withdraw anytime), pay $1 separately to activate 30 days of D0.",
-    "brandAria": "D0 Home",
+    "brandAria": "D0",
     "scrollHint": "Scroll to explore",
     "topCta": "Join Now",
     "langAria": "Switch language",
@@ -1070,7 +1677,7 @@ window.V86_I18N = {
       "FAQ",
       "Start"
     ],
-    "heroEyebrow": "New Users Only · Ends Jan 22, 00:00 UTC+8",
+    "heroEyebrow": "New Users Only · Ends Jan 22, 00:00 UTC+8",
     "heroAria": "Use D0 for $1 a month",
     "heroLines": [
       {
@@ -1090,7 +1697,7 @@ window.V86_I18N = {
     "steps": [
       {
         "title": "Connect Wallet",
-        "descHtml": "Connect your Donut wallet to verify eligibility & your <strong>72-hour</strong> window",
+        "descHtml": "Connect your Donut wallet to verify eligibility & your <strong class=\"nowrap\">72-hour</strong> window",
         "action": "Connect"
       },
       {
@@ -1138,8 +1745,8 @@ window.V86_I18N = {
     "faqSub": "Details on new-user eligibility, payment confirmation, and non-renewing expiration. Click any question to expand.",
     "faq": [
       [
-        "If I sign up on the final day, do I still get the full 72 hours?",
-        "Yes. Signing up at Jan 21, 23:30 UTC+8 gives you until Jan 24, 23:30 UTC+8 to complete your deposit and order."
+        "If I sign up on the final day, do I still get the full 72 hours?",
+        "Yes. Signing up at Jan 21, 23:30 UTC+8 gives you until Jan 24, 23:30 UTC+8 to complete your deposit and order."
       ],
       [
         "What if my membership isn't active after paying?",
@@ -1162,14 +1769,14 @@ window.V86_I18N = {
       }
     ],
     "ctaLead": "Keep your ≥5U deposit in your own wallet and pay $1 separately for 30 days of D0. Withdraw anytime, no auto-renewal.",
-    "ctaMicro": "Ends Jan 22, 00:00 UTC+8 · No auto-renewal",
+    "ctaMicro": "Ends Jan 22, 00:00 UTC+8 · No auto-renewal",
     "bottomRules": "Full Rules",
-    "statePreview": "State Preview",
-    "stateDrawerTitle": "State Preview · 7 States",
+    "statePreview": "States",
+    "stateDrawerTitle": "State Preview · 21",
     "collapse": "Hide",
     "close": "Close",
-    "toggleLowStock": "'Selling Fast' badge",
-    "toggleSub24h": "Final 24h per-second timer",
+    "toggleLowStock": "Almost Sold Out",
+    "toggleSub24h": "<24h Per-Second",
     "joinStep1Title": "Connect Wallet",
     "joinStep2Title": "Deposit Funds",
     "joinCopyAddrAria": "Copy wallet address",
@@ -1189,7 +1796,7 @@ window.V86_I18N = {
     "fullRules": [
       [
         "Eligibility",
-        "Open only to new users registered between Jan 8, 2027 00:00 and Jan 22, 2027 00:00 (UTC+8), limited to once per account. Accounts with active Pro, prior paid subscriptions, or prior 7-day trials are not eligible."
+        "Open only to new users registered between Jan 8, 2027 00:00 and Jan 22, 2027 00:00  (UTC+8), limited to once per account. Accounts with active Pro, prior paid subscriptions, or prior 7-day trials are not eligible."
       ],
       [
         "Qualifying Deposit",
@@ -1201,7 +1808,7 @@ window.V86_I18N = {
       ],
       [
         "Order Window",
-        "Complete your deposit and order within 72 hours of registration (e.g., signing up at Jan 21, 23:30 UTC+8 gives until Jan 24, 23:30 UTC+8), and no later than Jan 25, 2027 00:00 (UTC+8)."
+        "Complete your deposit and order within 72 hours of registration (e.g., signing up at Jan 21, 23:30 UTC+8 gives until Jan 24, 23:30 UTC+8), and no later than Jan 25, 2027 00:00  (UTC+8)."
       ],
       [
         "Payment & Activation",
@@ -1220,14 +1827,14 @@ window.V86_I18N = {
     "toastCopiedPrompt": "Prompt copied — paste directly into D0 once active",
     "toastCopiedOrder": "Order ID copied",
     "toastBackIntro": "Switched back to logged-out view",
-    "toastCheckOrder": "Previewing logged-in order check — switch states below",
-    "lowStockBadge": "Selling Fast",
+    "toastCheckOrder": "Sign in with your original account to check your order",
+    "lowStockBadge": "Almost Sold Out",
     "countdown72Label": "Order window ends in",
     "countdown72Long": "2d 14h",
     "countdown30Label": "Payment expires in",
     "orderNoLabel": "Order ID",
     "orderCopyBtn": "Copy",
-    "backToIntroBtn": "Back to Overview",
+    "backToIntroBtn": "Back to Campaign",
     "statusRegionAria": "Campaign Status",
     "primaryStates": {
       "intro": {
@@ -1280,51 +1887,213 @@ window.V86_I18N = {
       "service-unavailable": "Unavailable"
     },
     "statusDefs": {
+      "not-started": {
+        "badge": "Not Started",
+        "title": "Campaign opens Jan 8, 2027",
+        "desc": "The new-user $1 D0 Pass opens on 2027/1/8 00:00 UTC+8. New accounts created during the campaign have 72 hours to deposit ≥5 USDC/USDT and pay $1.",
+        "actions": [
+          {
+            "label": "View Full Rules"
+          },
+          {
+            "label": "Set Reminder",
+            "feedback": "Reminder noted for Jan 8, 2027, 00:00 UTC+8"
+          }
+        ]
+      },
+      "ended": {
+        "badge": "Campaign Ended",
+        "title": "This campaign has ended",
+        "desc": "Sign-ups closed on 2027/1/22 00:00 UTC+8. If you already joined or paid for a pass, sign in with your original account to check your order.",
+        "actions": [
+          {
+            "label": "Check Order"
+          },
+          {
+            "label": "View Full Rules"
+          }
+        ]
+      },
+      "sold-out": {
+        "badge": "Sold Out",
+        "title": "Campaign quota is full",
+        "desc": "All limited spots have been claimed. If you already transferred funds, they remain untouched in your own Donut wallet and can be withdrawn anytime.",
+        "actions": [
+          {
+            "label": "Check Order"
+          },
+          {
+            "label": "View Full Rules"
+          }
+        ]
+      },
+      "lookup": {
+        "badge": "Order Lookup",
+        "title": "Sign in to check your order",
+        "desc": "Sign in with the Donut account you used to join. You can check deposit confirmation, $1 order status, and your 30-day D0 pass anytime.",
+        "actions": [
+          {
+            "label": "Sign in with Google"
+          },
+          {
+            "label": "Back to Campaign"
+          }
+        ]
+      },
+      "no-order": {
+        "badge": "No Order",
+        "title": "No campaign order on this account",
+        "desc": "We didn't find a $1 campaign order under the current account. If you joined with another email or wallet, switch accounts and check again.",
+        "actions": [
+          {
+            "label": "Back to Campaign"
+          },
+          {
+            "label": "Switch Account"
+          }
+        ]
+      },
+      "login-incomplete": {
+        "badge": "Login Incomplete",
+        "title": "Sign-in was interrupted",
+        "desc": "Authorization was cancelled or expired before we could verify your eligibility or order. Your wallet funds and progress are unaffected.",
+        "actions": [
+          {
+            "label": "Sign In Again"
+          },
+          {
+            "label": "Back to Campaign"
+          }
+        ]
+      },
+      "ineligible": {
+        "badge": "Ineligible",
+        "title": "This account isn't eligible",
+        "desc": "Only new users registered between 2027/1/8 00:00 and 1/22 00:00 UTC+8 are eligible.",
+        "reasons": [
+          {
+            "id": "registered-early",
+            "label": "Registered Early",
+            "title": "Account registered before campaign open",
+            "desc": "This offer is only for new accounts created between 2027/1/8 00:00 and 1/22 00:00 UTC+8. No deposit is needed.",
+            "primaryAction": {
+              "label": "View Full Rules",
+              "action": "open-rules"
+            }
+          },
+          {
+            "id": "expired-72h",
+            "label": "72h Expired",
+            "title": "Your 72-hour order window has expired",
+            "desc": "Deposit and order were not completed within 72 hours of sign-up. Any funds already transferred remain in your wallet untouched.",
+            "primaryAction": {
+              "label": "View Full Rules",
+              "action": "open-rules"
+            }
+          },
+          {
+            "id": "already-purchased",
+            "label": "Already Bought",
+            "title": "This account already claimed the pass",
+            "desc": "Limited to one $1 pass per account. You can sign in anytime to check your existing order and 30-day access.",
+            "primaryAction": {
+              "label": "Check Order",
+              "action": "goto:lookup"
+            }
+          },
+          {
+            "id": "active-pro",
+            "label": "Active Pro",
+            "title": "Active Pro accounts aren't eligible",
+            "desc": "Your existing Pro membership and billing remain unaffected. No deposit is needed for this new-user offer.",
+            "primaryAction": {
+              "label": "View Full Rules",
+              "action": "open-rules"
+            }
+          },
+          {
+            "id": "active-trial",
+            "label": "7-Day Trial",
+            "title": "Account is currently on a 7-day trial",
+            "desc": "The 7-day trial cannot be stacked with the $1 new-user pass. Your current trial continues as normal.",
+            "primaryAction": {
+              "label": "View Full Rules",
+              "action": "open-rules"
+            }
+          },
+          {
+            "id": "past-paid-or-trial",
+            "label": "Past Paid / Trial",
+            "title": "Previous paid or trial history found",
+            "desc": "Accounts with prior paid subscriptions or 7-day trials aren't eligible for this new-user offer. No deposit is needed.",
+            "primaryAction": {
+              "label": "View Full Rules",
+              "action": "open-rules"
+            }
+          },
+          {
+            "id": "account-restricted",
+            "label": "Restricted",
+            "title": "This account is currently restricted",
+            "desc": "We cannot verify campaign eligibility for this account right now. Please hold off on depositing and contact Support.",
+            "primaryAction": {
+              "label": "Contact Support",
+              "action": "support",
+              "feedback": "Please contact Donut Support to review your account"
+            }
+          }
+        ],
+        "actions": [
+          {
+            "label": "View Full Rules"
+          }
+        ]
+      },
       "deposit": {
         "badge": "Step 1 · Deposit",
         "title": "Deposit at least 5U to your Donut wallet",
-        "desc": "Send a single external transfer of ≥5 USDC or USDT. Multiple transfers do not combine. Your funds stay in your wallet and can be withdrawn anytime.",
+        "desc": "Send ≥5 USDC or 5 USDT in a single external transfer (split transfers don't combine). Your funds stay in your wallet and can be withdrawn anytime.",
         "actions": [
           {
-            "label": "Deposit Now",
+            "label": "Go to Deposit",
             "feedback": "Opening your Donut wallet deposit address"
           },
           {
             "label": "I've Deposited",
-            "feedback": "Checking on-chain deposit records…"
+            "feedback": "Checking on-chain deposit status…"
           }
         ]
       },
       "wallet-preparing": {
-        "badge": "Initializing",
-        "title": "Your Donut wallet is being prepared",
-        "desc": "We're initializing your Donut wallet address. Please check back shortly — this won't affect your 72-hour eligibility window.",
+        "badge": "Preparing",
+        "title": "Setting up your Donut wallet",
+        "desc": "Your Donut wallet is initializing and can't generate a deposit address yet. Check back shortly — your 72-hour window is unaffected.",
         "actions": [
           {
-            "label": "Check Later",
+            "label": "Refresh Status",
             "feedback": "Refreshing wallet setup status…"
           }
         ]
       },
       "deposit-not-found": {
-        "badge": "No Deposit Found",
-        "title": "No qualifying deposit detected yet",
-        "desc": "Your transaction may still be confirming on-chain, or didn't meet the single external ≥5 USDC/USDT rule. Refresh shortly or review your transfer.",
+        "badge": "Not Found",
+        "title": "No qualifying deposit found yet",
+        "desc": "Your transfer may still be confirming on-chain, or didn't meet the single external ≥5 USDC/USDT rule. Refresh shortly or check network & address.",
         "actions": [
           {
-            "label": "Refresh",
+            "label": "Check Again",
             "feedback": "Re-checking on-chain deposit records…"
           },
           {
-            "label": "Deposit Now",
+            "label": "Go to Deposit",
             "feedback": "Opening your Donut wallet deposit address"
           }
         ]
       },
       "deposit-confirming": {
-        "badge": "Confirming On-Chain",
+        "badge": "Confirming",
         "title": "Transfer detected — awaiting confirmation",
-        "desc": "We found your incoming transfer and are waiting for block confirmation. Please don't send again. Once confirmed, you can pay the $1 fee.",
+        "desc": "We found your incoming transfer and are waiting for block finality. Please don't send again; once confirmed, you can pay $1.",
         "actions": [
           {
             "label": "Refresh Status"
@@ -1333,37 +2102,64 @@ window.V86_I18N = {
       },
       "deposit-invalid": {
         "badge": "Not Qualifying",
+        "title": "This transfer doesn't qualify",
+        "desc": "Your funds remain safely in your wallet.",
         "reasons": [
           {
-            "id": "under",
+            "id": "under-amount",
             "label": "Under 5U",
-            "title": "Deposit amount was under 5U",
-            "desc": "Net received amount must be at least 5 USDC or 5 USDT (after withdrawal fees). Your funds remain in your wallet; send one qualifying transfer before the deadline."
+            "title": "Net received amount is under 5U",
+            "desc": "Last transfer arrived as 4.80 USDC, below the single ≥5 USDC/USDT requirement (network fees excluded, transfers don't combine). Funds stay in your wallet.",
+            "detail": "Received 4.80 USDC · Need single ≥ 5U",
+            "primaryAction": {
+              "label": "Deposit Again",
+              "action": "open-join"
+            }
           },
           {
-            "id": "split",
-            "label": "Split Transfers",
-            "title": "Multiple transfers cannot be combined",
-            "desc": "Only a single transfer of ≥5 USDC or 5 USDT qualifies. Your funds remain in your wallet; send one qualifying transfer before the deadline."
-          },
-          {
-            "id": "internal",
+            "id": "internal-transfer",
             "label": "Internal Transfer",
             "title": "Internal Donut transfers don't qualify",
-            "desc": "Transfers between Donut accounts are excluded. Send from an external wallet or exchange; your existing funds stay safely in your wallet."
+            "desc": "Transfers between Donut accounts don't count as external deposits. Send ≥5 USDC or 5 USDT from an external wallet or exchange. Your funds stay in your wallet.",
+            "detail": "Source: Donut internal · Must be external",
+            "primaryAction": {
+              "label": "Deposit Again",
+              "action": "open-join"
+            }
+          },
+          {
+            "id": "wrong-token",
+            "label": "Wrong Token",
+            "title": "Token must be USDC or USDT",
+            "desc": "We detected a non-USDC/USDT deposit (e.g. SOL / ETH). Only a single ≥5 USDC or 5 USDT transfer qualifies. Your transferred asset remains in your wallet.",
+            "detail": "Non-USDC/USDT asset · Retained in wallet",
+            "primaryAction": {
+              "label": "Deposit USDC / USDT",
+              "action": "open-join"
+            }
+          },
+          {
+            "id": "late-deposit",
+            "label": "Arrived Late",
+            "title": "Deposit arrived after your deadline",
+            "desc": "This transfer confirmed on-chain after your 72-hour window closed, so an order can no longer be placed. Funds remain in your wallet with no fee charged.",
+            "detail": "Confirmed after personal 72h deadline",
+            "primaryAction": {
+              "label": "View Full Rules",
+              "action": "open-rules"
+            }
           }
         ],
         "actions": [
           {
-            "label": "Deposit Again",
-            "feedback": "Opening your Donut wallet deposit address"
+            "label": "Deposit Again"
           }
         ]
       },
       "ready-to-pay": {
-        "badge": "Step 2 · Ready",
+        "badge": "Step 2 · Ready to Pay",
         "title": "Deposit verified — pay $1 to activate",
-        "desc": "Pay the $1 membership fee separately in crypto via Infini (never deducted from your 5U). Your 30-day D0 membership activates upon confirmation.",
+        "desc": "Pay the $1 fee separately via Infini using crypto. Nothing is deducted from your ≥5U deposit. Access activates right after confirmation.",
         "actions": [
           {
             "label": "Pay $1 Now"
@@ -1372,18 +2168,18 @@ window.V86_I18N = {
       },
       "pending-payment": {
         "badge": "Pending Payment",
-        "title": "You have a pending $1 campaign order",
-        "desc": "Complete payment within 30 minutes. If it expires, the order closes automatically and you can place a new one within your 72-hour window.",
+        "title": "You have an unpaid $1 order",
+        "desc": "Complete payment within 30 minutes. Expired orders close automatically and you can reorder within your 72-hour window.",
         "actions": [
           {
-            "label": "Continue Payment"
+            "label": "Continue to Pay"
           }
         ]
       },
       "confirming-payment": {
         "badge": "Confirming",
         "title": "Confirming your $1 payment",
-        "desc": "Payment receipt received. Waiting for final on-chain and gateway confirmation (usually 1–3 minutes). Please do not pay again.",
+        "desc": "We received your payment receipt and are waiting for final on-chain confirmation (typically 1–3 min). Please don't pay again.",
         "actions": [
           {
             "label": "Refresh Status"
@@ -1392,8 +2188,8 @@ window.V86_I18N = {
       },
       "payment-still-confirming": {
         "badge": "Still Confirming",
-        "title": "Payment confirmation is taking longer than usual",
-        "desc": "Your original order is still in the confirmation queue. Do not reorder or pay again. Refresh later or keep your order ID handy for support.",
+        "title": "Confirmation is taking longer than usual",
+        "desc": "Your original order is still in the confirmation queue. Do not reorder or pay again. Keep your order number below if you need support.",
         "actions": [
           {
             "label": "Refresh Status",
@@ -1403,8 +2199,8 @@ window.V86_I18N = {
       },
       "activating": {
         "badge": "Activating",
-        "title": "Payment confirmed — activating your D0 membership",
-        "desc": "Provisioning your 30-day D0 access now. This usually completes within seconds.",
+        "title": "Payment confirmed — activating D0 Pass",
+        "desc": "Your 30-day D0 membership is being provisioned and will be ready in a few seconds.",
         "actions": [
           {
             "label": "Refresh Status"
@@ -1413,85 +2209,64 @@ window.V86_I18N = {
       },
       "activated": {
         "badge": "Active · 30 Days",
-        "title": "Welcome to D0 — your 30-day membership is active",
-        "desc": "No auto-renewal and no hidden fees. Start asking D0 questions, setting price alerts, or scheduling daily market briefs.",
+        "title": "Welcome to D0 — 30-day pass active",
+        "desc": "Your deposit stays in your Donut wallet and can be withdrawn anytime. No auto-renewal or hidden charges when it ends.",
         "actions": [
           {
             "label": "Start Using D0",
-            "feedback": "Opening D0 chat interface"
+            "feedback": "Opening D0 chat…"
           }
         ]
       },
       "order-issue": {
-        "badge": "Needs Support",
-        "title": "Order needs attention — do not pay again",
-        "desc": "We found your payment, but activation didn't finish automatically. Copy your order ID below and contact support so we can resolve it.",
+        "badge": "Order Issue",
+        "title": "Order needs review — do not pay again",
+        "desc": "Copy your order number below and contact Support.",
+        "reasons": [
+          {
+            "id": "underpaid",
+            "label": "Underpaid",
+            "title": "Order issue · Payment under $1.00",
+            "desc": "The received amount was below $1.00, so activation could not run automatically. Do not pay again — share the order number with Support.",
+            "detail": "Paid $0.85 / Required $1.00"
+          },
+          {
+            "id": "paid-after-expiry",
+            "label": "Paid Late",
+            "title": "Order issue · Paid after expiry",
+            "desc": "Payment confirmed on-chain after the 30-minute order window closed. Do not pay again — share the order number with Support to reconcile.",
+            "detail": "Confirmed after 30-min order expiry"
+          },
+          {
+            "id": "activation-failed",
+            "label": "Activation Failed",
+            "title": "Order issue · Provisioning error",
+            "desc": "We received your $1.00 payment, but automatic 30-day D0 activation failed. Do not pay again — contact Support with your order number.",
+            "detail": "Paid $1.00 · Pending manual grant"
+          },
+          {
+            "id": "became-pro",
+            "label": "Became Pro",
+            "title": "Order issue · Account is already Pro",
+            "desc": "Your account upgraded to Pro during payment confirmation, so the campaign pass cannot stack. Do not pay again — contact Support for a refund.",
+            "detail": "Paid $1.00 · Conflicts with Pro"
+          }
+        ],
         "actions": [
           {
             "label": "Contact Support",
-            "feedback": "Please share your Order ID with Donut Support"
-          }
-        ]
-      },
-      "not-started": {
-        "badge": "Not Started",
-        "title": "Campaign hasn't started yet",
-        "desc": "The $1 for 30 Days of D0 new-user campaign opens Jan 8, 2027 at 00:00 (UTC+8).",
-        "actions": [
-          {
-            "label": "View Rules"
-          }
-        ]
-      },
-      "ended": {
-        "badge": "Ended",
-        "title": "This campaign has ended",
-        "desc": "Sign-ups closed on Jan 22, 2027 at 00:00 (UTC+8). If you already paid, sign in with the same account to check your order.",
-        "actions": [
-          {
-            "label": "View Full Rules"
-          }
-        ]
-      },
-      "sold-out": {
-        "badge": "Sold Out",
-        "title": "Campaign supply is sold out",
-        "desc": "All limited-edition spots have been claimed. Any funds you deposited remain intact in your Donut wallet with no fee charged, ready to withdraw anytime.",
-        "actions": [
-          {
-            "label": "View My Wallet",
-            "feedback": "Opening your Donut wallet"
-          }
-        ]
-      },
-      "ineligible": {
-        "badge": "Ineligible",
-        "title": "This account isn't eligible for the new-user offer",
-        "desc": "Open only to new users registered between Jan 8 and Jan 22, 2027 (UTC+8) with no active Pro, prior subscription, or 7-day trial.",
-        "actions": [
-          {
-            "label": "View Rules"
-          }
-        ]
-      },
-      "expired": {
-        "badge": "72h Expired",
-        "title": "Your 72-hour order window has expired",
-        "desc": "Your new-user 72-hour campaign window has closed. Any deposited funds remain untouched in your Donut wallet.",
-        "actions": [
-          {
-            "label": "View Full Rules"
+            "feedback": "Order number copied. Share it with Donut Support."
           }
         ]
       },
       "service-unavailable": {
         "badge": "Unavailable",
-        "title": "Service temporarily busy — please retry",
+        "title": "Service temporarily busy",
         "desc": "We couldn't fetch your eligibility or order status right now. Your account eligibility and wallet funds are unaffected.",
         "actions": [
           {
-            "label": "Reload",
-            "feedback": "Reconnecting to service…"
+            "label": "Retry",
+            "feedback": "Reconnecting to campaign service…"
           }
         ]
       }
@@ -1499,7 +2274,7 @@ window.V86_I18N = {
     "heroChip1": "stays in your wallet",
     "heroChip2": "separately for 30 days",
     "heroChip3": "No auto-renewal",
-    "heroSublead": "Never deducted, withdraw anytime · No auto-renewal · Complete within 72 hours of signing up",
+    "heroSublead": "Never deducted, withdraw anytime · No auto-renewal · Complete within 72 hours of signing up",
     "joinStepKickers": [
       "STEP 1 / 3",
       "STEP 2 / 3",
@@ -1519,7 +2294,7 @@ window.V86_I18N = {
     "soundOn": "Sound on",
     "soundOff": "Sound off",
     "soundAria": "Toggle background music",
-    "heroNote": "Deposit and place your order within 72 hours of signing up.",
+    "heroNote": "Deposit and place your order within 72 hours of signing up.",
     "passFlipFront": "Flip card",
     "passFlipBack": "Front",
     "passSpecAccessK": "ACCESS",
@@ -1546,7 +2321,7 @@ window.V86_I18N = {
     "mpRowDepositK": "External transfer, received per transfer",
     "mpRowDepositV": "≥ 5 USDC or 5 USDT",
     "mpRowFeeK": "Membership fee, paid separately",
-    "mpDeadline": "1 day 22 hours left to order · closes 1/13 10:00",
+    "mpDeadline": "1 day 22 hours left to order · closes 1/13 10:00",
     "mpGoDeposit": "Deposit to Donut wallet",
     "mpAlready": "I've deposited",
     "mpNetworkFee": "Transfers may incur network fees.",
@@ -1573,6 +2348,141 @@ window.V86_I18N = {
     "depSimulateTpl": "Simulate 5 {token} transfer",
     "depArriving": "Confirming arrival…",
     "soundAriaOff": "Play background music",
-    "soundAriaOn": "Turn off background music"
+    "soundAriaOn": "Turn off background music",
+    "toggleSignupClosed": "Signup Closed Banner",
+    "lowStockBanner": "Campaign quota is almost full. Complete your deposit and order soon — if sold out, your deposit stays in your wallet.",
+    "signupClosedBanner": "New sign-ups have closed, but your personal 72-hour window is still active. You can still complete the offer.",
+    "scheduleStartLabel": "Campaign Opens",
+    "scheduleStartVal": "2027/1/8 00:00 UTC+8",
+    "scheduleEndLabel": "Sign-ups Closed",
+    "scheduleEndVal": "2027/1/22 00:00 UTC+8",
+    "quotaStatusLabel": "Quota Status",
+    "quotaStatusVal": "Filled · Deposits remain in your wallet",
+    "issueDetailLabel": "Issue Detail",
+    "toastReminderSet": "Reminder noted for Jan 8, 2027, 00:00 UTC+8",
+    "toastLookupSignedIn": "Signed in — located your campaign order",
+    "toastSupportCopied": "Order number copied. Share it with Donut Support.",
+    "stateDrawerGroups": [
+      {
+        "id": "lifecycle",
+        "title": "01 · Campaign & Lookup",
+        "states": [
+          "intro",
+          "not-started",
+          "ended",
+          "sold-out",
+          "lookup",
+          "no-order",
+          "login-incomplete"
+        ]
+      },
+      {
+        "id": "eligibility",
+        "title": "02 · Eligibility",
+        "states": [
+          "ineligible"
+        ]
+      },
+      {
+        "id": "deposit",
+        "title": "03 · Deposit Phase",
+        "states": [
+          "deposit",
+          "wallet-preparing",
+          "deposit-not-found",
+          "deposit-confirming",
+          "deposit-invalid"
+        ]
+      },
+      {
+        "id": "payment",
+        "title": "04 · Order & Payment",
+        "states": [
+          "ready-to-pay",
+          "pending-payment",
+          "confirming-payment",
+          "payment-still-confirming",
+          "activating",
+          "activated"
+        ]
+      },
+      {
+        "id": "errors",
+        "title": "05 · Issues & Errors",
+        "states": [
+          "order-issue",
+          "service-unavailable"
+        ]
+      }
+    ],
+    "stateLabels": {
+      "intro": "Intro (Logged Out)",
+      "not-started": "Not Started",
+      "ended": "Ended",
+      "sold-out": "Sold Out",
+      "lookup": "Check Order",
+      "no-order": "No Order Found",
+      "login-incomplete": "Login Incomplete",
+      "ineligible": "Ineligible (7)",
+      "deposit": "Deposit ≥5U",
+      "wallet-preparing": "Wallet Preparing",
+      "deposit-not-found": "Not Found",
+      "deposit-confirming": "Confirming",
+      "deposit-invalid": "Invalid (4)",
+      "ready-to-pay": "Ready to Pay $1",
+      "pending-payment": "Pending (30m)",
+      "confirming-payment": "Confirming Pay",
+      "payment-still-confirming": "Still Confirming",
+      "activating": "Activating",
+      "activated": "Activated (30d)",
+      "order-issue": "Order Issue (4)",
+      "service-unavailable": "Service Unavailable"
+    },
+    "statePillLabels": {
+      "intro": "Intro",
+      "not-started": "Not Started",
+      "ended": "Ended",
+      "sold-out": "Sold Out",
+      "lookup": "Check Order",
+      "no-order": "No Order",
+      "login-incomplete": "Login Incomplete",
+      "ineligible": "Ineligible",
+      "deposit": "Deposit",
+      "wallet-preparing": "Wallet Setup",
+      "deposit-not-found": "Not Found",
+      "deposit-confirming": "Confirming",
+      "deposit-invalid": "Invalid Deposit",
+      "ready-to-pay": "Ready to Pay",
+      "pending-payment": "Pending Pay",
+      "confirming-payment": "Confirming Pay",
+      "payment-still-confirming": "Still Confirming",
+      "activating": "Activating",
+      "activated": "Activated",
+      "order-issue": "Order Issue",
+      "service-unavailable": "Unavailable"
+    },
+    "campaignOverrides": {
+      "not-started": {
+        "topCta": "Full Rules",
+        "ctaLead": "The $1 D0 Pass for new users opens on Jan 8, 2027, 00:00 UTC+8. Sign up once live, deposit ≥5U to your own wallet, and pay $1 for 30 days.",
+        "ctaPrimary": "Opens Jan 8, 00:00",
+        "ctaSecondary": "View Full Rules",
+        "ctaMicro": "Opens Jan 8, 2027, 00:00 UTC+8 · Complete within 72h of sign-up"
+      },
+      "ended": {
+        "topCta": "Check Order",
+        "ctaLead": "New sign-ups closed on Jan 22, 2027, 00:00 UTC+8. If you already placed or paid for an order, sign in to check your status.",
+        "ctaPrimary": "Check Order",
+        "ctaSecondary": "View Full Rules",
+        "ctaMicro": "Closed Jan 22, 2027, 00:00 UTC+8 · Existing participants can still check orders"
+      },
+      "sold-out": {
+        "topCta": "Check Order",
+        "ctaLead": "All limited passes for this campaign have been claimed. Any funds you deposited remain safely in your Donut wallet with no fee charged.",
+        "ctaPrimary": "Check Order",
+        "ctaSecondary": "View Full Rules",
+        "ctaMicro": "Quota filled · Deposited funds remain in your own wallet"
+      }
+    }
   }
 };

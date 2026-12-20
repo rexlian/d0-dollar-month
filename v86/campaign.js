@@ -34,91 +34,182 @@
     return I18N[currentLocale] || I18N["zh-CN"];
   }
 
-  /* ---- Structural definitions (text comes from I18N[currentLocale]) ---- */
-  const PRIMARY_STATES = [
-    { id: "intro", substates: null },
-    {
-      id: "deposit",
-      substates: [
-        { key: "deposit", defId: "deposit" },
-        { key: "wallet-preparing", defId: "wallet-preparing" },
-        { key: "deposit-not-found", defId: "deposit-not-found" },
-        { key: "deposit-confirming", defId: "deposit-confirming" },
-        { key: "deposit-invalid", defId: "deposit-invalid" }
-      ]
-    },
-    {
-      id: "pay",
-      substates: [
-        { key: "ready-to-pay", defId: "ready-to-pay" },
-        { key: "pending-payment", defId: "pending-payment" }
-      ]
-    },
-    {
-      id: "confirming",
-      substates: [
-        { key: "confirming-payment", defId: "confirming-payment" },
-        { key: "payment-still-confirming", defId: "payment-still-confirming" },
-        { key: "activating", defId: "activating" }
-      ]
-    },
-    {
-      id: "activated",
-      substates: [{ key: "activated", defId: "activated" }]
-    },
-    {
-      id: "order-issue",
-      substates: [{ key: "order-issue", defId: "order-issue" }]
-    },
-    {
-      id: "unavailable",
-      substates: [
-        { key: "before", defId: "not-started" },
-        { key: "ended", defId: "ended" },
-        { key: "sold-out", defId: "sold-out" },
-        { key: "ineligible", defId: "ineligible" },
-        { key: "expired", defId: "expired" },
-        { key: "service-unavailable", defId: "service-unavailable" }
-      ]
-    }
+  /* ---- Complete PRD 21-State Structural Definitions ---- */
+  const STATE_GROUPS_FALLBACK = [
+    { id: "lifecycle", states: ["intro", "not-started", "ended", "sold-out", "lookup", "no-order", "login-incomplete"] },
+    { id: "eligibility", states: ["ineligible"] },
+    { id: "deposit", states: ["deposit", "wallet-preparing", "deposit-not-found", "deposit-confirming", "deposit-invalid"] },
+    { id: "payment", states: ["ready-to-pay", "pending-payment", "confirming-payment", "payment-still-confirming", "activating", "activated"] },
+    { id: "errors", states: ["order-issue", "service-unavailable"] }
   ];
 
+  const ALL_STATES = new Set(STATE_GROUPS_FALLBACK.flatMap((g) => g.states));
+
   const STATUS_META = {
-    deposit: { tone: "accent", countdown: "72h", allowLowStock: true, actions: [{ primary: true, action: "open-join" }, { primary: false }] },
-    "wallet-preparing": { tone: "neutral", actions: [{ primary: true }] },
-    "deposit-not-found": { tone: "warn", countdown: "72h", allowLowStock: true, actions: [{ primary: true }, { primary: false, action: "open-join" }] },
-    "deposit-confirming": { tone: "warm", countdown: "72h", allowLowStock: true, actions: [{ primary: true, action: "goto:ready-to-pay" }] },
-    "deposit-invalid": { tone: "warn", countdown: "72h", hasReasons: true, actions: [{ primary: true, action: "open-join" }] },
-    "ready-to-pay": { tone: "accent", countdown: "72h", allowLowStock: true, actions: [{ primary: true, action: "open-join-pay" }] },
-    "pending-payment": { tone: "warm", countdown: "30m", orderNo: "D0-20270112-8941", actions: [{ primary: true, action: "open-join-pay" }] },
-    "confirming-payment": { tone: "warm", orderNo: "D0-20270112-8941", actions: [{ primary: true, action: "goto:activating" }] },
-    "payment-still-confirming": { tone: "warn", orderNo: "D0-20270112-8941", actions: [{ primary: true }] },
-    activating: { tone: "accent", orderNo: "D0-20270112-8941", actions: [{ primary: true, action: "goto:activated" }] },
-    activated: { tone: "ok", orderNo: "D0-20270112-8941", actions: [{ primary: true }] },
-    "order-issue": { tone: "danger", orderNo: "D0-20270112-8941", actions: [{ primary: true }] },
-    "not-started": { tone: "neutral", actions: [{ primary: true, action: "open-rules" }] },
-    ended: { tone: "neutral", actions: [{ primary: true, action: "open-rules" }] },
-    "sold-out": { tone: "neutral", actions: [{ primary: true }] },
-    ineligible: { tone: "neutral", actions: [{ primary: true, action: "open-rules" }] },
-    expired: { tone: "neutral", actions: [{ primary: true, action: "open-rules" }] },
-    "service-unavailable": { tone: "warn", actions: [{ primary: true }] }
+    "not-started": {
+      tone: "neutral",
+      schedule: "start",
+      actions: [
+        { primary: true, action: "open-rules" },
+        { primary: false, action: "reminder" }
+      ]
+    },
+    ended: {
+      tone: "neutral",
+      schedule: "end",
+      actions: [
+        { primary: true, action: "goto:lookup" },
+        { primary: false, action: "open-rules" }
+      ]
+    },
+    "sold-out": {
+      tone: "warn",
+      schedule: "sold-out",
+      actions: [
+        { primary: true, action: "goto:lookup" },
+        { primary: false, action: "open-rules" }
+      ]
+    },
+    lookup: {
+      tone: "accent",
+      actions: [
+        { primary: true, action: "lookup-signin" },
+        { primary: false, action: "goto:intro" }
+      ]
+    },
+    "no-order": {
+      tone: "neutral",
+      actions: [
+        { primary: true, action: "goto:intro" },
+        { primary: false, action: "goto:lookup" }
+      ]
+    },
+    "login-incomplete": {
+      tone: "warn",
+      actions: [
+        { primary: true, action: "open-join" },
+        { primary: false, action: "goto:intro" }
+      ]
+    },
+    ineligible: {
+      tone: "neutral",
+      reasonKind: "ineligible",
+      actions: [{ primary: true, action: "open-rules" }]
+    },
+    deposit: {
+      tone: "accent",
+      countdown: "72h",
+      allowLowStock: true,
+      allowSignupClosed: true,
+      actions: [
+        { primary: true, action: "open-join" },
+        { primary: false, action: "goto:deposit-confirming" }
+      ]
+    },
+    "wallet-preparing": {
+      tone: "neutral",
+      actions: [{ primary: true }]
+    },
+    "deposit-not-found": {
+      tone: "warn",
+      countdown: "72h",
+      allowLowStock: true,
+      allowSignupClosed: true,
+      actions: [
+        { primary: true },
+        { primary: false, action: "open-join" }
+      ]
+    },
+    "deposit-confirming": {
+      tone: "warm",
+      countdown: "72h",
+      allowLowStock: true,
+      allowSignupClosed: true,
+      actions: [{ primary: true, action: "goto:ready-to-pay" }]
+    },
+    "deposit-invalid": {
+      tone: "warn",
+      countdown: "72h",
+      reasonKind: "deposit-invalid",
+      actions: [{ primary: true, action: "open-join" }]
+    },
+    "ready-to-pay": {
+      tone: "accent",
+      countdown: "72h",
+      allowLowStock: true,
+      allowSignupClosed: true,
+      actions: [{ primary: true, action: "open-join-pay" }]
+    },
+    "pending-payment": {
+      tone: "warm",
+      countdown: "30m",
+      orderNo: "D0-20270112-8941",
+      actions: [{ primary: true, action: "open-join-pay" }]
+    },
+    "confirming-payment": {
+      tone: "warm",
+      orderNo: "D0-20270112-8941",
+      actions: [{ primary: true, action: "goto:activating" }]
+    },
+    "payment-still-confirming": {
+      tone: "warn",
+      orderNo: "D0-20270112-8941",
+      actions: [{ primary: true }]
+    },
+    activating: {
+      tone: "accent",
+      orderNo: "D0-20270112-8941",
+      actions: [{ primary: true, action: "goto:activated" }]
+    },
+    activated: {
+      tone: "ok",
+      orderNo: "D0-20270112-8941",
+      actions: [{ primary: true }]
+    },
+    "order-issue": {
+      tone: "danger",
+      orderNo: "D0-20270112-8941",
+      reasonKind: "order-issue",
+      actions: [{ primary: true, action: "support-order" }]
+    },
+    "service-unavailable": {
+      tone: "warn",
+      actions: [{ primary: true }]
+    }
   };
 
-  const currentSubMap = {
-    deposit: "deposit",
-    pay: "ready-to-pay",
-    confirming: "confirming-payment",
-    activated: "activated",
-    "order-issue": "order-issue",
-    unavailable: "sold-out"
+  const reasonSelection = {
+    ineligible: "registered-early",
+    "deposit-invalid": "under-amount",
+    "order-issue": "underpaid"
   };
-  let currentInvalidReason = "under";
+
   let currentState = "intro";
   let lowStockOn = false;
   let sub24hOn = true;
+  let signupClosedOn = false;
   let cd72Sec = 17 * 3600 + 42 * 60 + 18;
   let cd30Sec = 24 * 60 + 51;
   let openFaqIdx = 0;
+
+  function resolveStateAlias(rawState, rawReason) {
+    const s = String(rawState || "").trim().toLowerCase();
+    const r = String(rawReason || "").trim().toLowerCase();
+    if (!s || s === "intro") return { state: "intro", reason: null };
+    if (s === "before") return { state: "not-started", reason: null };
+    if (s === "expired" || s === "expired-72h") return { state: "ineligible", reason: "expired-72h" };
+    if (s === "pay") return { state: "ready-to-pay", reason: null };
+    if (s === "confirming") return { state: "confirming-payment", reason: null };
+    if (s === "unavailable") return { state: "ended", reason: null };
+    if (ALL_STATES.has(s)) {
+      let normR = r || null;
+      if (s === "deposit-invalid" && normR === "under") normR = "under-amount";
+      if (s === "deposit-invalid" && normR === "internal") normR = "internal-transfer";
+      if (s === "ineligible" && normR === "expired") normR = "expired-72h";
+      return { state: s, reason: normR };
+    }
+    return { state: "intro", reason: null };
+  }
 
   /* ---- DOM References ---- */
   const chapters = Array.from(document.querySelectorAll(".chapter"));
@@ -130,11 +221,11 @@
   const heroStatusView = document.getElementById("heroStatusView");
   const statusCard = document.getElementById("statusCard");
   const howSection = document.getElementById("how");
-  // v86af: the internal state preview stays hidden unless ?preview=1 (state logic unchanged)
+  // v86ar: state preview switcher is visible by default; pass ?preview=0 to hide for production embed
   try {
-    const previewOn = new URLSearchParams(window.location.search).get("preview") === "1";
+    const previewParam = new URLSearchParams(window.location.search).get("preview");
     const sw = document.getElementById("stateSwitcher");
-    if (sw) sw.hidden = !previewOn;
+    if (sw) sw.hidden = previewParam === "0";
   } catch {}
   const stateDrawer = document.getElementById("stateDrawer");
   const statePill = document.getElementById("statePill");
@@ -327,8 +418,9 @@
     renderFullRules();
     renderStateGroups();
     if (statePillLabel) {
-      statePillLabel.textContent = t.primaryStates[currentState]?.pill || "";
+      statePillLabel.textContent = (t.statePillLabels && t.statePillLabels[currentState]) || currentState;
     }
+    syncCampaignChrome();
     if (currentState !== "intro") {
       renderStatusCard();
     }
@@ -507,7 +599,24 @@
   }
 
   document.querySelectorAll("[data-open-join]").forEach((btn) => {
-    btn.addEventListener("click", () => openJoinModal());
+    btn.addEventListener("click", () => {
+      if (currentState === "not-started") {
+        if (btn.id === "finaleCta") {
+          showToast(T().toastReminderSet);
+        } else {
+          openRulesModal();
+        }
+        return;
+      }
+      if (currentState === "ended" || currentState === "sold-out") {
+        openCheckOrder();
+        return;
+      }
+      if (currentState !== "intro") {
+        applyState("intro");
+      }
+      openJoinModal();
+    });
   });
 
   closeJoinModalBtn?.addEventListener("click", closeJoinModal);
@@ -716,14 +825,20 @@
     }
   });
 
-  /* ---- Check Order (Login Preview) ---- */
+  /* ---- Check Order (PRD Lookup Flow) ---- */
   function openCheckOrder() {
-    applyState("pay");
+    applyState("lookup");
     window.scrollTo({ top: 0, behavior: "smooth" });
     showToast(T().toastCheckOrder);
   }
   document.getElementById("heroCheckOrder")?.addEventListener("click", openCheckOrder);
-  document.getElementById("finaleCheckOrder")?.addEventListener("click", openCheckOrder);
+  document.getElementById("finaleCheckOrder")?.addEventListener("click", () => {
+    if (currentState === "not-started" || currentState === "ended" || currentState === "sold-out") {
+      openRulesModal();
+      return;
+    }
+    openCheckOrder();
+  });
 
   /* ---- Scroll Tracking -> 3D Particle Morphs + Curved Right Index ---- */
   function getVisibleChapters() {
@@ -797,7 +912,7 @@
   }, { passive: true });
   window.addEventListener("resize", updateScroll, { passive: true });
 
-  /* ---- campaign 7-State Preview Drawer ---- */
+  /* ---- Complete PRD 21-State Renderer & Preview Switcher ---- */
   function fmtSec(sec) {
     const s = Math.max(0, Math.floor(sec));
     const hh = String(Math.floor(s / 3600)).padStart(2, "0");
@@ -806,87 +921,175 @@
     return `${hh}:${mm}:${ss}`;
   }
 
+  function syncCampaignChrome() {
+    const t = T();
+    const ov = (t.campaignOverrides && t.campaignOverrides[currentState]) || null;
+    const topCta = document.getElementById("topCta");
+    const finaleCta = document.getElementById("finaleCta");
+    const finaleCtaSpan = finaleCta?.querySelector("span");
+    const finaleCheck = document.getElementById("finaleCheckOrder");
+    const ctaLead = document.querySelector(".cta-lead");
+    const ctaMicro = document.querySelector(".cta-micro");
+    const goRulesBtn = document.getElementById("goRules");
+
+    const isCampaignClosed = currentState === "not-started" || currentState === "ended" || currentState === "sold-out";
+    document.body.dataset.campaignState = currentState;
+
+    if (topCta) {
+      topCta.textContent = ov ? ov.topCta : t.topCta;
+      topCta.classList.toggle("is-muted", currentState === "not-started");
+    }
+    if (finaleCtaSpan) {
+      finaleCtaSpan.textContent = ov ? ov.ctaPrimary : t.joinNow;
+    }
+    if (finaleCta) {
+      finaleCta.classList.toggle("is-scheduled", currentState === "not-started");
+    }
+    if (finaleCheck) {
+      finaleCheck.textContent = ov ? ov.ctaSecondary : t.checkOrder;
+    }
+    if (ctaLead) {
+      ctaLead.textContent = ov ? ov.ctaLead : t.ctaLead;
+    }
+    if (ctaMicro) {
+      ctaMicro.textContent = ov ? ov.ctaMicro : t.ctaMicro;
+    }
+    if (goRulesBtn) {
+      goRulesBtn.hidden = isCampaignClosed;
+    }
+  }
+
+  function syncUrlState() {
+    try {
+      const url = new URL(window.location.href);
+      if (currentState === "intro") {
+        url.searchParams.delete("state");
+        url.searchParams.delete("reason");
+      } else {
+        url.searchParams.set("state", currentState);
+        const meta = STATUS_META[currentState];
+        if (meta && meta.reasonKind && reasonSelection[meta.reasonKind]) {
+          url.searchParams.set("reason", reasonSelection[meta.reasonKind]);
+        } else {
+          url.searchParams.delete("reason");
+        }
+      }
+      window.history.replaceState(null, "", url.toString());
+    } catch {}
+  }
+
   function renderStatusCard() {
     if (!statusCard || currentState === "intro") return;
     const t = T();
-    const stObj = PRIMARY_STATES.find((s) => s.id === currentState);
-    if (!stObj || !stObj.substates) return;
-
-    const subKey = currentSubMap[currentState] || stObj.substates[0].key;
-    const subObj = stObj.substates.find((s) => s.key === subKey) || stObj.substates[0];
-    const defId = subObj.defId;
-    const meta = STATUS_META[defId] || {};
-    const copy = t.statusDefs[defId];
+    const meta = STATUS_META[currentState] || {};
+    const copy = t.statusDefs && t.statusDefs[currentState];
     if (!copy) return;
 
     let title = copy.title;
     let desc = copy.desc;
-    let reasonTabsHtml = "";
-    if (meta.hasReasons && copy.reasons) {
-      const rObj = copy.reasons.find((r) => r.id === currentInvalidReason) || copy.reasons[0];
-      title = rObj.title;
-      desc = rObj.desc;
-      reasonTabsHtml = `
-        <div class="status-subtabs">
+    let activeReason = null;
+    let reasonChipsHtml = "";
+
+    if (meta.reasonKind && Array.isArray(copy.reasons) && copy.reasons.length) {
+      const curId = reasonSelection[meta.reasonKind];
+      activeReason = copy.reasons.find((r) => r.id === curId) || copy.reasons[0];
+      reasonSelection[meta.reasonKind] = activeReason.id;
+      title = activeReason.title || title;
+      desc = activeReason.desc || desc;
+      reasonChipsHtml = `
+        <div class="status-reasons" role="tablist" aria-label="${copy.badge}">
           ${copy.reasons.map((r) => `
-            <button type="button" class="status-subtab${r.id === rObj.id ? " is-active" : ""}" data-reason-id="${r.id}">${r.label}</button>
+            <button type="button" role="tab" aria-selected="${r.id === activeReason.id ? "true" : "false"}" class="status-reason-chip${r.id === activeReason.id ? " is-active" : ""}" data-reason-id="${r.id}">${r.label}</button>
           `).join("")}
         </div>
       `;
     }
 
-    let subTabsHtml = "";
-    if (stObj.substates.length > 1) {
-      subTabsHtml = `
-        <div class="status-subtabs">
-          ${stObj.substates.map((sb) => `
-            <button type="button" class="status-subtab${sb.key === subObj.key ? " is-active" : ""}" data-sub-key="${sb.key}">${t.substateLabels[sb.key] || sb.key}</button>
-          `).join("")}
-        </div>
-      `;
+    // Contextual banners (signup closed still eligible / low stock)
+    const banners = [];
+    if (meta.allowSignupClosed && signupClosedOn && t.signupClosedBanner) {
+      banners.push(`<div class="status-banner status-banner-accent">${t.signupClosedBanner}</div>`);
+    }
+    if (meta.allowLowStock && lowStockOn && t.lowStockBanner) {
+      banners.push(`<div class="status-banner status-banner-warm">${t.lowStockBanner}</div>`);
+    }
+    const bannersHtml = banners.join("");
+
+    // Meta rows (schedule, countdown, reason detail, orderNo)
+    const metaRows = [];
+    if (meta.schedule === "start") {
+      metaRows.push(`<div class="status-meta-row"><span>${t.scheduleStartLabel}</span><strong class="status-val-warm">${t.scheduleStartVal}</strong></div>`);
+    } else if (meta.schedule === "end") {
+      metaRows.push(`<div class="status-meta-row"><span>${t.scheduleEndLabel}</span><strong>${t.scheduleEndVal}</strong></div>`);
+    } else if (meta.schedule === "sold-out") {
+      metaRows.push(`<div class="status-meta-row"><span>${t.quotaStatusLabel}</span><strong>${t.quotaStatusVal}</strong></div>`);
     }
 
-    let cdHtml = "";
-    if (meta.countdown === "72h") {
+    const hideCountdown = currentState === "deposit-invalid" && activeReason && activeReason.id === "late-deposit";
+    if (!hideCountdown && meta.countdown === "72h") {
       const val = sub24hOn ? fmtSec(cd72Sec) : t.countdown72Long;
-      cdHtml = `<div class="status-meta-row"><span>${t.countdown72Label}</span><strong>${val}</strong></div>`;
+      metaRows.push(`<div class="status-meta-row"><span>${t.countdown72Label}</span><strong class="status-val-warm" data-cd-value="72h">${val}</strong></div>`);
     } else if (meta.countdown === "30m") {
-      cdHtml = `<div class="status-meta-row"><span>${t.countdown30Label}</span><strong>${fmtSec(cd30Sec)}</strong></div>`;
+      metaRows.push(`<div class="status-meta-row"><span>${t.countdown30Label}</span><strong class="status-val-warm" data-cd-value="30m">${fmtSec(cd30Sec)}</strong></div>`);
     }
 
-    let orderHtml = "";
+    if (activeReason && activeReason.detail) {
+      metaRows.push(`<div class="status-meta-row"><span>${t.issueDetailLabel}</span><strong>${activeReason.detail}</strong></div>`);
+    }
+
     if (meta.orderNo) {
-      orderHtml = `
+      metaRows.push(`
         <div class="status-meta-row">
           <span>${t.orderNoLabel}</span>
-          <strong class="status-order-no">${meta.orderNo}</strong>
-          <button type="button" class="status-mini-copy" data-copy-order="${meta.orderNo}">${t.orderCopyBtn}</button>
+          <div class="status-order-wrap">
+            <strong class="status-order-no">${meta.orderNo}</strong>
+            <button type="button" class="status-mini-copy" data-copy-order="${meta.orderNo}">${t.orderCopyBtn}</button>
+          </div>
         </div>
-      `;
+      `);
     }
 
-    const lowBadge = meta.allowLowStock && lowStockOn
-      ? `<span class="status-badge status-badge-warm">${t.lowStockBadge}</span>`
-      : "";
+    const metaHtml = metaRows.length ? `<div class="status-meta">${metaRows.join("")}</div>` : "";
 
-    const actionsHtml = (meta.actions || []).map((aMeta, i) => {
+    // Actions (reason-specific primary action override supported)
+    const actionsList = (meta.actions || []).map((aMeta, i) => {
       const aCopy = (copy.actions && copy.actions[i]) || { label: "" };
-      return `<button type="button" class="${aMeta.primary ? "btn-primary" : "btn-secondary"}" data-st-action="${aMeta.action || ""}" data-st-fb="${aCopy.feedback || ""}">${aCopy.label}</button>`;
-    }).join("");
+      if (i === 0 && activeReason && activeReason.primaryAction) {
+        return {
+          primary: aMeta.primary,
+          action: activeReason.primaryAction.action || aMeta.action || "",
+          label: activeReason.primaryAction.label || aCopy.label,
+          feedback: activeReason.primaryAction.feedback || aCopy.feedback || ""
+        };
+      }
+      return {
+        primary: aMeta.primary,
+        action: aMeta.action || "",
+        label: aCopy.label,
+        feedback: aCopy.feedback || ""
+      };
+    });
+
+    const actionsHtml = actionsList.map((a) => `
+      <button type="button" class="${a.primary ? "btn-primary" : "btn-secondary"}" data-st-action="${a.action}" data-st-fb="${a.feedback}">
+        <span>${a.label}</span>
+      </button>
+    `).join("");
 
     statusCard.innerHTML = `
       <div class="status-top">
-        <div class="status-badges">
-          <span class="status-badge status-badge-${meta.tone || "neutral"}">${copy.badge}</span>
-          ${lowBadge}
+        <div class="status-eyebrow status-tone-${meta.tone || "neutral"}">
+          <span class="status-eyebrow-dot" aria-hidden="true"></span>
+          <span>${copy.badge}</span>
+          ${meta.allowLowStock && lowStockOn ? `<span class="status-eyebrow-tag">· ${t.lowStockBadge}</span>` : ""}
         </div>
         <button type="button" class="status-back" id="statusBackBtn">${t.backToIntroBtn}</button>
       </div>
-      ${subTabsHtml}
-      ${reasonTabsHtml}
+      ${reasonChipsHtml}
       <h2 class="status-title">${title}</h2>
       <p class="status-desc">${desc}</p>
-      ${cdHtml || orderHtml ? `<div class="status-meta">${cdHtml}${orderHtml}</div>` : ""}
+      ${bannersHtml}
+      ${metaHtml}
       <div class="status-actions">${actionsHtml}</div>
     `;
 
@@ -895,17 +1098,13 @@
       showToast(T().toastBackIntro);
     });
 
-    statusCard.querySelectorAll("[data-sub-key]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        currentSubMap[currentState] = btn.dataset.subKey;
-        renderStatusCard();
-      });
-    });
-
     statusCard.querySelectorAll("[data-reason-id]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        currentInvalidReason = btn.dataset.reasonId;
-        renderStatusCard();
+        if (meta.reasonKind) {
+          reasonSelection[meta.reasonKind] = btn.dataset.reasonId;
+          syncUrlState();
+          renderStatusCard();
+        }
       });
     });
 
@@ -921,13 +1120,30 @@
       btn.addEventListener("click", () => {
         const act = btn.dataset.stAction;
         const fb = btn.dataset.stFb;
-        if (act === "open-join") openJoinModal(1);
-        else if (act === "open-join-pay") openJoinModal(3);
-        else if (act === "open-rules") openRulesModal();
-        else if (act === "goto:ready-to-pay") { currentSubMap.pay = "ready-to-pay"; applyState("pay"); }
-        else if (act === "goto:activating") { currentSubMap.confirming = "activating"; applyState("confirming"); }
-        else if (act === "goto:activated") applyState("activated");
-        else if (fb) showToast(fb);
+        if (act === "open-join") {
+          applyState("intro");
+          openJoinModal(1);
+        } else if (act === "open-join-pay") {
+          applyState("intro");
+          openJoinModal(2);
+        } else if (act === "open-rules") {
+          openRulesModal();
+        } else if (act === "reminder") {
+          showToast(fb || T().toastReminderSet);
+        } else if (act === "lookup-signin") {
+          applyState("ready-to-pay");
+          showToast(T().toastLookupSignedIn);
+        } else if (act === "support-order") {
+          const no = meta.orderNo || "D0-20270112-8941";
+          if (navigator.clipboard?.writeText) navigator.clipboard.writeText(no).catch(() => {});
+          showToast(fb || T().toastSupportCopied);
+        } else if (act === "support") {
+          showToast(fb || T().toastSupportCopied);
+        } else if (act && act.startsWith("goto:")) {
+          applyState(act.slice(5));
+        } else if (fb) {
+          showToast(fb);
+        }
       });
     });
   }
@@ -935,31 +1151,52 @@
   function renderStateGroups() {
     if (!stateGroups) return;
     const t = T();
-    stateGroups.innerHTML = PRIMARY_STATES.map((st) => `
-      <button type="button" class="state-chip${st.id === currentState ? " is-active" : ""}" data-state-id="${st.id}">
-        ${t.primaryStates[st.id]?.label || st.id}
-      </button>
+    const groups = t.stateDrawerGroups || STATE_GROUPS_FALLBACK;
+    const labels = t.stateLabels || {};
+    stateGroups.innerHTML = groups.map((g) => `
+      <div class="state-group">
+        <div class="state-group-title">${g.title || g.id}</div>
+        <div class="state-group-grid">
+          ${g.states.map((sid) => `
+            <button type="button" class="state-chip${sid === currentState ? " is-active" : ""}" data-state-id="${sid}">
+              ${labels[sid] || sid}
+            </button>
+          `).join("")}
+        </div>
+      </div>
     `).join("");
 
     stateGroups.querySelectorAll("[data-state-id]").forEach((btn) => {
       btn.addEventListener("click", () => {
         applyState(btn.dataset.stateId);
+        toggleStateDrawer(false);
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
   }
 
-  function applyState(stateId) {
-    currentState = stateId;
-    const isIntro = stateId === "intro";
+  function applyState(stateId, opts = {}) {
+    const resolved = resolveStateAlias(stateId, opts.reason);
+    currentState = resolved.state;
+    const meta = STATUS_META[currentState];
+    if (resolved.reason && meta && meta.reasonKind) {
+      reasonSelection[meta.reasonKind] = resolved.reason;
+    }
+
+    const isIntro = currentState === "intro";
     if (heroIntroView) heroIntroView.hidden = !isIntro;
     if (heroStatusView) heroStatusView.hidden = isIntro;
     if (howSection) howSection.hidden = !isIntro;
 
+    const t = T();
     if (statePillLabel) {
-      statePillLabel.textContent = T().primaryStates[stateId]?.pill || "";
+      statePillLabel.textContent = (t.statePillLabels && t.statePillLabels[currentState]) || currentState;
     }
+
+    syncCampaignChrome();
     renderStateGroups();
     if (!isIntro) renderStatusCard();
+    if (opts.syncUrl !== false) syncUrlState();
     updateScroll();
   }
 
@@ -970,8 +1207,17 @@
     statePill.setAttribute("aria-expanded", next ? "true" : "false");
   }
 
-  statePill?.addEventListener("click", () => toggleStateDrawer());
+  statePill?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    toggleStateDrawer();
+  });
   document.getElementById("stateDrawerClose")?.addEventListener("click", () => toggleStateDrawer(false));
+  document.addEventListener("click", (e) => {
+    const sw = document.getElementById("stateSwitcher");
+    if (stateDrawer && !stateDrawer.hidden && sw && !sw.contains(e.target)) {
+      toggleStateDrawer(false);
+    }
+  });
   document.getElementById("toggleLowStock")?.addEventListener("change", (e) => {
     lowStockOn = e.target.checked;
     renderStatusCard();
@@ -980,11 +1226,20 @@
     sub24hOn = e.target.checked;
     renderStatusCard();
   });
+  document.getElementById("toggleSignupClosed")?.addEventListener("change", (e) => {
+    signupClosedOn = e.target.checked;
+    renderStatusCard();
+  });
 
+  // Update countdown text in place every second without clobbering card DOM/focus
   setInterval(() => {
     if (cd72Sec > 0) cd72Sec--;
     if (cd30Sec > 0) cd30Sec--;
-    if (currentState !== "intro") renderStatusCard();
+    if (currentState === "intro" || !statusCard) return;
+    const el72 = statusCard.querySelector('[data-cd-value="72h"]');
+    if (el72) el72.textContent = sub24hOn ? fmtSec(cd72Sec) : T().countdown72Long;
+    const el30 = statusCard.querySelector('[data-cd-value="30m"]');
+    if (el30) el30.textContent = fmtSec(cd30Sec);
   }, 1000);
 
   /* ---- Topbar Background Music Toggle (Web Audio API) ---- */
@@ -1009,8 +1264,16 @@
     syncSoundUi();
   });
 
-  // Initialize locale & scroll state
+  // Initialize locale, URL deep-linked state & scroll state
   applyLocale(currentLocale, false);
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const urlState = params.get("state");
+    const urlReason = params.get("reason");
+    if (urlState) {
+      applyState(urlState, { reason: urlReason, syncUrl: false });
+    }
+  } catch {}
   updateScroll();
 
 
