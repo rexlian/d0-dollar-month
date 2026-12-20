@@ -80,7 +80,7 @@
       }
     }
     // CSS px -> NDC (y up): x0, yBottom, x1, yTop
-    window.__v86Excl = out.slice(0, MAX).map(([x0, y0, x1, y1]) => [(x0 / W) * 2 - 1, 1 - (y1 / H) * 2, (x1 / W) * 2 - 1, 1 - (y0 / H) * 2]);
+    window.__v86Excl = []; // v86ag: text exclusion removed (it punched dark patches behind copy)
   }
   function loop() { build(); requestAnimationFrame(loop); }
   requestAnimationFrame(loop);

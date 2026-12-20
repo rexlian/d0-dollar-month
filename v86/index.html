@@ -35,9 +35,7 @@
       </button>
       <div class="lang-switcher" id="langSwitcher">
         <button type="button" class="lang-btn" id="langToggle" aria-haspopup="listbox" aria-expanded="false" aria-label="切换语言">
-          <svg class="lang-globe" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
           <span class="lang-current" id="langCurrentLabel">简体</span>
-          <svg class="lang-chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
         <div class="lang-menu" id="langMenu" role="listbox" hidden>
           <button type="button" class="lang-opt is-active" role="option" aria-selected="true" data-lang="zh-CN">
@@ -124,7 +122,6 @@
           <div class="hero-actions reveal-item">
             <button type="button" class="btn-primary" id="heroJoinBtn" data-open-join>
               <span data-i18n="joinNow">立即参加</span>
-              <span class="btn-arrow" aria-hidden="true">→</span>
             </button>
             <button type="button" class="btn-secondary" id="heroCheckOrder" data-i18n="checkOrder">登录查单</button>
           </div>
@@ -138,34 +135,32 @@
           <div class="pass-float" id="passFloat">
             <div class="pass-card" id="passCard" role="button" tabindex="0" aria-pressed="false" aria-label="翻转查看权益详情">
               <div class="pass-card-inner">
-                <!-- Gold side-wall thickness: the back plate of the metal slab, offset down-right.
-                     Sits inside the 3D inner so it follows tilt and flip; side faces bridge it to both faces. -->
-              <span class="pass-slab" aria-hidden="true">
-                <img class="pass-slab-img pass-slab-img-front" src="assets/pass-slab-front.webp" alt="" draggable="false" />
-                <img class="pass-slab-img pass-slab-img-back" src="assets/pass-slab-back.webp" alt="" draggable="false" />
-                <span class="pass-slab-glint"></span>
-              </span>
-                <!-- FRONT FACE: Black Titanium + Champagne-Gold plate (text baked into the plate) -->
+                <!-- FRONT FACE: minimal obsidian member pass, real DOM type -->
                 <div class="pass-face pass-front">
-                  <img class="pass-plate-img pass-plate-front" src="assets/pass-front-blackgold.webp" alt="" aria-hidden="true" draggable="false" />
+                  <span class="pass-light" aria-hidden="true"></span>
                   <span class="pass-metal-sheen" aria-hidden="true"></span>
-                  <span class="pass-edge-light" aria-hidden="true"></span>
-                  <span class="pass-days-divider" aria-hidden="true"></span>
-                  <div class="pass-brand">
-                    <span class="pass-d0">D0</span>
-                    <span class="pass-member">MEMBER PASS</span>
+                  <div class="pass-top">
+                    <span class="pass-brand-lockup">
+                      <img class="pass-mark" src="./assets/d0-logomark-white.svg" width="22" height="22" alt="" draggable="false" />
+                      <span class="pass-brand-name">D0</span>
+                    </span>
+                    <span class="pass-kind">MEMBER PASS</span>
                   </div>
-                  <div class="pass-days">
-                    <span class="pass-30">30</span>
-                    <span class="pass-days-label">DAYS</span>
+                  <div class="pass-hero-figure">
+                    <span class="pass-price">$1</span>
+                    <span class="pass-slash" aria-hidden="true"></span>
+                    <span class="pass-term"><span class="pass-term-num">30</span><span class="pass-term-unit">DAYS</span></span>
+                  </div>
+                  <div class="pass-bottom">
+                    <span class="pass-bottom-l">DONUT LABS</span>
+                    <span class="pass-bottom-r" data-i18n="passFlipFront">翻转背面</span>
                   </div>
                 </div>
 
-                <!-- BACK FACE: Matching Black Titanium plate + specs overlay -->
+                <!-- BACK FACE: matching obsidian face + benefits -->
                 <div class="pass-face pass-back">
-                  <img class="pass-plate-img pass-plate-back" src="assets/pass-back-blackgold.webp" alt="" aria-hidden="true" draggable="false" />
+                  <span class="pass-light" aria-hidden="true"></span>
                   <span class="pass-metal-sheen" aria-hidden="true"></span>
-                  <span class="pass-edge-light" aria-hidden="true"></span>
                   <div class="pass-back-body">
                     <div class="pass-back-head">
                       <span class="pass-back-title">D0 MEMBER PASS</span>
@@ -190,14 +185,15 @@
                       </div>
                     </dl>
                     <div class="pass-back-foot">
-                      <span class="pass-back-serial">DONUT LABS · 001</span>
-                      <span class="pass-flip-hint pass-flip-hint-back">
-                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
-                        <span data-i18n="passFlipBack">返回正面</span>
-                      </span>
+                      <span class="pass-back-serial">DONUT LABS</span>
+                      <span class="pass-flip-hint pass-flip-hint-back" data-i18n="passFlipBack">返回正面</span>
                     </div>
                   </div>
                 </div>
+              </div>
+            </div>
+            <div class="pass-glow"></div>
+          </div>
           <!-- Join flow card: replaces the D0 MEMBER PASS card on the hero right side (no modal backdrop) -->
           <div class="hero-flow" id="joinModal" hidden>
           <div class="mp-dialog" id="joinDialog" tabindex="-1" role="region" aria-labelledby="joinStepLabel">
@@ -219,7 +215,7 @@
                 <h3 class="mp-title" id="joinStepLabel" data-i18n="mpLoginTitle">登录后确认参加资格</h3>
                 <p class="mp-sub" data-i18n="mpLoginSub">仅限活动期间注册的新用户。请先登录，确认符合条件后再入金。</p>
                 <button type="button" class="mp-btn mp-btn-white" id="mpGoogleBtn">
-                  <span class="mp-btn-idle"><svg class="mp-google" width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span data-i18n="mpGoogle">使用 Google 继续</span></span>
+                  <span class="mp-btn-idle"><span data-i18n="mpGoogle">使用 Google 继续</span></span>
                   <span class="mp-btn-busy"><span class="mp-spinner mp-spinner-dark" aria-hidden="true"></span><span data-i18n="mpSigningIn">正在登录…</span></span>
                 </button>
                 <button type="button" class="mp-link mp-link-coral mp-back" id="mpBackToPage" data-i18n="mpBackToPage">返回活动页</button>
@@ -239,7 +235,7 @@
                   <div class="mp-row"><dt data-i18n="mpRowFeeK">之后另付会员费</dt><dd>$1.00</dd></div>
                 </dl>
                 <p class="mp-deadline" data-i18n="mpDeadline">下单还剩 1 天 22 小时 · 1/13 10:00 截止</p>
-                <button type="button" class="mp-btn mp-btn-cream" id="mpGoDeposit"><span data-i18n="mpGoDeposit">去 Donut 钱包入金</span><span class="mp-arrow" aria-hidden="true">→</span></button>
+                <button type="button" class="mp-btn mp-btn-cream" id="mpGoDeposit"><span data-i18n="mpGoDeposit">去 Donut 钱包入金</span></button>
                 <button type="button" class="mp-link mp-link-coral" id="mpAlreadyDeposited" data-i18n="mpAlready">我已入金</button>
                 <p class="mp-foot"><span data-i18n="mpNetworkFee">转账可能产生网络费。</span> <button type="button" class="mp-inline-link" id="mpWhichBtn" aria-expanded="false" data-i18n="mpWhich">哪些转账算入金？</button></p>
                 <p class="mp-hint" id="mpWhichHint" hidden data-i18n="mpWhichHint">从外部钱包或交易所，向你本人的 Donut 钱包地址单笔转入至少 5 USDC 或 5 USDT，且网络一致，即算入金。多笔小额累计、站内划转不计入。</p>
@@ -262,7 +258,7 @@
                 </dl>
                 <p class="mp-deadline" data-i18n="mpDeadline">下单还剩 1 天 22 小时 · 1/13 10:00 截止</p>
                 <button type="button" class="mp-btn mp-btn-cream" id="mpPayBtn">
-                  <span class="mp-btn-idle"><span data-i18n="mpPayBtn">立即支付 $1.00</span><span class="mp-arrow" aria-hidden="true">→</span></span>
+                  <span class="mp-btn-idle"><span data-i18n="mpPayBtn">立即支付 $1.00</span></span>
                   <span class="mp-btn-busy"><span class="mp-spinner" aria-hidden="true"></span><span data-i18n="mpPaying">正在确认支付…</span></span>
                 </button>
           <button type="button" class="mp-link mp-link-coral mp-back mp-back-subtle" data-close-flow data-i18n="mpBackToPage">返回活动页</button>
@@ -285,8 +281,6 @@
       </div>
     </div>
           </div>
-          <div class="pass-glow"></div>
-        </div>
       </div>
 
       <!-- Logged-in / Campaign Status View (PRODUCT-6134 State Preview) -->
@@ -300,7 +294,6 @@
       <div class="chapter-inner editorial-split editorial-how-split">
         <div class="editorial-col">
           <div class="ed-head reveal-item">
-            <p class="ed-eyebrow"><span class="ed-idx">01</span><span class="ed-sep">/</span><span data-i18n="howEyebrow">新用户限时 · 3 分钟内完成</span></p>
             <h2 class="ed-title" data-i18n="howTitle">三步开通</h2>
           </div>
           <ol class="hairline-list step-list reveal-item" id="stepList">
@@ -310,7 +303,7 @@
                 <strong class="hl-title" data-step-title="0">连接钱包并登录</strong>
                 <p class="hl-desc" data-step-desc="0">连接 Donut 钱包，查看本人资格与 <strong>72 小时</strong> 下单截止时间</p>
               </div>
-              <button type="button" class="hl-action" data-open-join><span data-step-action="0">去连接</span> <span aria-hidden="true">→</span></button>
+              <button type="button" class="hl-action" data-open-join><span data-step-action="0">去连接</span></button>
             </li>
             <li class="hl-row step-row" data-step-idx="1">
               <span class="hl-num">02</span>
@@ -318,7 +311,7 @@
                 <strong class="hl-title" data-step-title="1">转入 ≥5U</strong>
                 <p class="hl-desc" data-step-desc="1">外部单笔 <strong>≥5 USDC/USDT</strong>，不会扣除，可随时转出</p>
               </div>
-              <button type="button" class="hl-action" data-open-rules><span data-step-action="1">入金说明</span> <span aria-hidden="true">→</span></button>
+              <button type="button" class="hl-action" data-open-rules><span data-step-action="1">入金说明</span></button>
             </li>
             <li class="hl-row step-row" data-step-idx="2">
               <span class="hl-num">03</span>
@@ -326,7 +319,7 @@
                 <strong class="hl-title" data-step-title="2">付 $1 开通</strong>
                 <p class="hl-desc" data-step-desc="2"><strong>$1</strong> 会员费另付，付款确认后开通 <strong>30 天</strong> D0 会员</p>
               </div>
-              <button type="button" class="hl-action hl-action-accent" data-open-join><span data-step-action="2">去开通</span> <span aria-hidden="true">→</span></button>
+              <button type="button" class="hl-action hl-action-accent" data-open-join><span data-step-action="2">去开通</span></button>
             </li>
           </ol>
         </div>
@@ -339,7 +332,6 @@
       <div class="chapter-inner editorial-split editorial-try-split">
         <div class="editorial-col">
           <div class="ed-head reveal-item">
-            <p class="ed-eyebrow"><span class="ed-idx">02</span><span class="ed-sep">/</span><span data-i18n="tryEyebrow">开通即用 · 一句话开始</span></p>
             <h2 class="ed-title" data-i18n="tryTitle">直接问 D0</h2>
           </div>
           <div class="hairline-list prompt-list reveal-item" id="promptList">
@@ -368,7 +360,6 @@
     <section class="chapter chapter-rules" id="rules" data-screen="3">
       <div class="chapter-inner editorial-left">
         <div class="ed-head reveal-item">
-          <p class="ed-eyebrow"><span class="ed-idx">03</span><span class="ed-sep">/</span><span data-i18n="rulesEyebrow">透明规则 · 无隐性扣费</span></p>
           <h2 class="ed-title" data-i18n="rulesTitle">核心规则</h2>
         </div>
         <div class="hairline-list rule-list reveal-item">
@@ -390,7 +381,7 @@
           </article>
         </div>
         <div class="ed-foot reveal-item">
-          <button type="button" class="text-link" id="openRules"><span data-i18n="viewFullRules">查看完整规则</span> <span aria-hidden="true">→</span></button>
+          <button type="button" class="text-link" id="openRules"><span data-i18n="viewFullRules">查看完整规则</span></button>
         </div>
       </div>
     </section>
@@ -399,7 +390,6 @@
     <section class="chapter chapter-faq" id="faq" data-screen="4">
       <div class="chapter-inner faq-split">
         <div class="faq-left reveal-item">
-          <p class="ed-eyebrow"><span class="ed-idx">04</span><span class="ed-sep">/</span><span data-i18n="faqEyebrow">常见疑问</span></p>
           <h2 class="ed-title" data-i18n="faqTitle">常见问题</h2>
           <p class="faq-sub" data-i18n="faqSub">关于新用户资格、订单确认与到期扣费的说明。点击问题展开详情。</p>
         </div>
@@ -413,7 +403,6 @@
     <section class="chapter chapter-cta" id="cta" data-screen="5">
       <div class="chapter-inner cta-inner">
         <div class="cta-left">
-          <p class="ed-eyebrow cta-eyebrow reveal-item"><span class="ed-idx">05</span><span class="ed-sep">/</span><span data-i18n="ctaEyebrow">限时开启</span></p>
           <h2 class="cta-display reveal-item" id="ctaDisplay">
             <span class="hd-line"><span class="hd-accent">$1</span> 开启</span>
             <span class="hd-line">你的 D0</span>
@@ -424,7 +413,6 @@
           <div class="cta-actions reveal-item">
             <button type="button" class="btn-primary btn-lg" id="finaleCta" data-open-join>
               <span data-i18n="joinNow">立即参加</span>
-              <span class="btn-arrow" aria-hidden="true">→</span>
             </button>
             <button type="button" class="btn-secondary btn-lg" id="finaleCheckOrder" data-i18n="checkOrder">登录查单</button>
           </div>

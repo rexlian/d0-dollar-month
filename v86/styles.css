@@ -5193,3 +5193,286 @@ h1, h2, h3,
   pointer-events: none !important;
 }
 /* No pass-vol. No extreme 3/4 override. Card pose returns to pre-v86af-8 rules. */
+
+/* ==========================================================================
+   v86ag: 5 fixes — minimal obsidian pass card, no text exclusion plates,
+   join flow moved out of the pass, unified buttons with filter hover.
+   ========================================================================== */
+
+/* ---- 1. Minimal obsidian Member Pass (no baked plates, no slabs) ---- */
+.pass-slab, .pass-plate-img, .pass-edge-light, .pass-days-divider { display: none !important; }
+.pass-card {
+  border-radius: 22px !important;
+  transform: rotate(-5deg) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  filter: drop-shadow(0 30px 44px rgba(3, 1, 8, 0.55)) drop-shadow(0 6px 14px rgba(3, 1, 8, 0.35)) !important;
+}
+.pass-card.is-hovered {
+  transform: rotate(-3.5deg) translateY(-4px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  filter: drop-shadow(0 38px 54px rgba(3, 1, 8, 0.6)) drop-shadow(0 8px 18px rgba(3, 1, 8, 0.36)) !important;
+}
+.pass-card-inner { border-radius: 22px; }
+.pass-face,
+.pass-front,
+.pass-back {
+  border-radius: 22px !important;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 12% 0%, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.02) 34%, rgba(255, 255, 255, 0) 60%),
+    radial-gradient(90% 80% at 100% 100%, rgba(176, 128, 214, 0.10) 0%, rgba(176, 128, 214, 0) 62%),
+    linear-gradient(158deg, #15111d 0%, #0d0a14 48%, #09070e 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.035),
+    inset 0 -40px 80px rgba(0, 0, 0, 0.35) !important;
+  container-type: inline-size;
+}
+/* hairline gradient border */
+.pass-face::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(140deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.08) 28%,
+    rgba(226, 196, 160, 0.16) 58%,
+    rgba(255, 255, 255, 0.05) 80%,
+    rgba(214, 170, 220, 0.22) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 4;
+}
+.pass-face::after { content: none !important; display: none !important; }
+
+/* static soft surface light */
+.pass-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    linear-gradient(112deg, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, 0.035) 50%, rgba(255, 255, 255, 0) 62%);
+}
+/* pointer specular sheen */
+.pass-face .pass-metal-sheen {
+  z-index: 3;
+  background:
+    radial-gradient(46% 70% at var(--mx) var(--my), rgba(255, 255, 255, 0.13) 0%, rgba(236, 222, 240, 0.05) 40%, transparent 72%),
+    linear-gradient(var(--foil-ang),
+      transparent 36%,
+      rgba(255, 255, 255, 0.025) 45%,
+      rgba(255, 255, 255, 0.09) 50%,
+      rgba(240, 220, 200, 0.03) 55%,
+      transparent 64%);
+  mix-blend-mode: screen;
+  opacity: calc(var(--hover-amt) * 1);
+}
+
+/* front typography: undo the old "baked into plate" visually-hidden rule */
+.pass-front .pass-top,
+.pass-front .pass-hero-figure,
+.pass-front .pass-bottom {
+  position: absolute;
+  left: 7.5%;
+  right: 7.5%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.pass-front .pass-top { top: 8.5%; }
+.pass-front .pass-bottom { bottom: 8%; align-items: baseline; }
+.pass-brand-lockup { display: inline-flex; align-items: center; gap: 9px; }
+.pass-mark { width: 22px; height: 22px; display: block; opacity: 0.96; }
+.pass-brand-name {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 5.2cqw, 26px);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  line-height: 1;
+}
+.pass-kind {
+  font-family: var(--font-body);
+  font-size: clamp(10px, 2.3cqw, 11.5px);
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  color: rgba(255, 255, 255, 0.56);
+}
+.pass-front .pass-hero-figure {
+  top: 50%;
+  transform: translateY(-46%);
+  justify-content: flex-start;
+  gap: clamp(14px, 4cqw, 22px);
+  align-items: center;
+}
+.pass-price {
+  font-family: var(--font-display);
+  font-size: clamp(64px, 22cqw, 112px);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+.pass-slash {
+  width: 1px;
+  height: clamp(44px, 13cqw, 70px);
+  background: linear-gradient(180deg, rgba(255,255,255,0), rgba(226, 200, 170, 0.55), rgba(255,255,255,0));
+  transform: rotate(14deg);
+}
+.pass-term { display: inline-flex; align-items: baseline; gap: 7px; }
+.pass-term-num {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 9cqw, 46px);
+  font-weight: 400;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.92);
+}
+.pass-term-unit {
+  font-family: var(--font-body);
+  font-size: clamp(10px, 2.4cqw, 12px);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  color: rgba(230, 206, 176, 0.86);
+}
+.pass-bottom-l, .pass-bottom-r, .pass-back .pass-back-serial, .pass-back .pass-flip-hint {
+  font-family: var(--font-body);
+  font-size: clamp(9.5px, 2.2cqw, 11px);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.42);
+}
+.pass-bottom-r, .pass-back .pass-flip-hint { letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.5); }
+
+/* back face */
+.pass-back .pass-back-body {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  padding: 8% 7.5% 7.5%;
+}
+.pass-back .pass-back-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 4%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+.pass-back .pass-back-title {
+  font-family: var(--font-body);
+  font-size: clamp(10px, 2.4cqw, 12px);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  color: rgba(255, 255, 255, 0.72);
+  text-shadow: none;
+}
+.pass-back .pass-back-badge {
+  font-family: var(--font-body);
+  font-size: clamp(10px, 2.3cqw, 11.5px);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: rgba(230, 206, 176, 0.9);
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.pass-back .pass-specs { margin: 0; display: grid; padding-top: 1.5%; }
+.pass-back .pass-spec-row {
+  display: grid;
+  grid-template-columns: minmax(64px, auto) 1fr;
+  gap: 16px;
+  align-items: baseline;
+  padding: 2.6% 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.pass-back .pass-spec-row:last-child { border-bottom: 0; }
+.pass-back .pass-spec-row dt {
+  font-family: var(--font-body);
+  font-size: clamp(11px, 2.5cqw, 12.5px);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.5);
+}
+.pass-back .pass-spec-row dd {
+  font-family: var(--font-body);
+  font-size: clamp(12px, 2.8cqw, 14px);
+  font-weight: 400;
+  line-height: 1.4;
+  color: #ffffff;
+  margin: 0;
+  text-align: right;
+}
+.pass-back .pass-back-foot {
+  position: static;
+  margin-top: auto;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 3%;
+}
+@media (max-width: 860px) {
+  .pass-card { transform: rotate(-3deg) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)); border-radius: 18px !important; }
+  .pass-face, .pass-front, .pass-back, .pass-card-inner { border-radius: 18px !important; }
+}
+
+/* ---- 4. Join flow: flow card is now a sibling of .pass-float; hide the pass cleanly ---- */
+.hero-visual.is-flow > .pass-float {
+  animation: none !important;
+  opacity: 0 !important;
+  filter: none !important;
+  visibility: hidden;
+  transition: opacity 0.36s var(--ease-out), visibility 0s linear 0.36s;
+}
+.hero-visual > .pass-float { transition: opacity 0.36s var(--ease-out), transform 0.6s var(--ease-out); }
+.hero-flow .mp-dialog {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 42%),
+    rgba(14, 10, 22, 0.92);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+@media (max-width: 860px) {
+  .hero-visual.is-flow > .pass-float { position: absolute; inset: 0; margin: auto; }
+}
+
+/* ---- 5. Unified buttons: text-only labels, hover via filter ---- */
+.btn-primary, .btn-secondary, .top-cta, .mp-btn, .lang-btn, .sound-btn,
+.hl-action, .text-link, .prompt-copy, .mp-back, .dep-back, .mp-link,
+.state-drawer-close, .modal-close, .mp-close, .status-back, .status-mini-copy, .state-pill {
+  transition: filter 180ms ease, opacity 180ms ease !important;
+}
+.btn-primary:hover, .btn-primary.btn-lg:hover, .status-actions .btn-primary:hover,
+.mp-btn:hover, .mp-btn.mp-btn-white:hover, .mp-btn.mp-btn-cream:hover, .dep-sheet .mp-btn:hover {
+  filter: brightness(0.92) !important;
+  transform: none !important;
+  background: var(--btn-primary-bg) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 8px 24px -8px rgba(250, 247, 242, 0.28), 0 4px 14px rgba(0, 0, 0, 0.32) !important;
+}
+.btn-secondary:hover, .btn-secondary.btn-lg:hover, .status-actions .btn-secondary:hover, .top-cta:hover,
+.lang-btn:hover, .sound-btn:hover, .hl-action:hover, .hl-row:hover .hl-action, .text-link:hover,
+.prompt-copy:hover, .prompt-row:hover .prompt-copy, .mp-back:hover, .dep-back:hover, .mp-link:hover,
+.state-drawer-close:hover, .modal-close:hover, .mp-close:hover, .status-back:hover, .status-mini-copy:hover, .state-pill:hover {
+  filter: brightness(1.18) !important;
+  transform: none !important;
+}
+.btn-primary:active, .btn-secondary:active, .mp-btn:active, .top-cta:active { transform: none !important; }
+.lang-btn { padding: 0 16px; }
+
+/* v86ag-2: remove the old purple under-glow bleeding through the card; flatten back flip hint */
+.pass-glow { display: none !important; }
+.pass-back .pass-flip-hint, .pass-flip-hint {
+  border: 0 !important;
+  background: none !important;
+  padding: 0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.pass-front .pass-bottom-r { color: rgba(255, 255, 255, 0.56); }
