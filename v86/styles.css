@@ -5141,23 +5141,6 @@ h1, h2, h3,
 .state-switcher[hidden] { display: none !important; }
 
 /* 4. header: short black-to-transparent fade so scrolled copy never crosses the logo/nav */
-.topbar::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: calc(100% + 56px);
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(180deg,
-    rgba(0, 0, 0, 0.96) 0%,
-    rgba(0, 0, 0, 0.92) 46%,
-    rgba(0, 0, 0, 0.62) 70%,
-    rgba(0, 0, 0, 0.22) 88%,
-    rgba(0, 0, 0, 0) 100%);
-}
-
 /* 3. card corners: 5.2% read as ~26px on a 494px card; tighten toward 3.5% */
 .pass-card { border-radius: 3.5% / 5.5%; }
 
@@ -5174,16 +5157,6 @@ h1, h2, h3,
 }
 
 /* v86af-2: header fade stronger through the nav row, still fading out shortly below it */
-.topbar::before {
-  height: calc(100% + 44px);
-  background: linear-gradient(180deg,
-    rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 0.99) 58%,
-    rgba(0, 0, 0, 0.9) 74%,
-    rgba(0, 0, 0, 0.5) 88%,
-    rgba(0, 0, 0, 0) 100%);
-}
-
 /* === v86af-9: restore non-detached card (no gold spine / no offset plate) === */
 /* Hide extruded slab assets entirely — they read as a second gold plate behind the face. */
 .pass-slab,
@@ -5516,15 +5489,34 @@ h1, h2, h3,
 .hero-left .hero-eyebrow {
   display: inline-flex;
   align-items: center;
-  margin: 0 0 20px;
-  padding: 0 0 0 12px;
-  border-left: 1px solid rgba(255, 255, 255, 0.22);
+  gap: 9px;
+  margin: 0 0 22px;
+  padding: 6px 14px 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(218, 190, 255, 0.30);
+  border-left: 1px solid rgba(218, 190, 255, 0.30);
+  background: linear-gradient(135deg, rgba(38, 22, 66, 0.72) 0%, rgba(16, 10, 28, 0.78) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 8px 24px rgba(6, 3, 14, 0.42);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   font-family: var(--font-body);
-  font-size: 12.5px;
-  font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: 0.12em;
-  color: rgba(255, 255, 255, 0.60);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.03em;
+  color: rgba(255, 255, 255, 0.94);
+  font-variant-numeric: tabular-nums;
+}
+.hero-left .hero-eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  background: #e6c7ff;
+  box-shadow: 0 0 0 3px rgba(214, 168, 255, 0.18), 0 0 10px rgba(214, 168, 255, 0.85);
 }
 .hero-left .hero-copy { margin-top: 28px; max-width: 520px; }
 .hero-left .hero-copy .hero-lead {
@@ -5808,3 +5800,603 @@ html[lang="en"] .hero-left .hero-copy { max-width: 620px; }
 .pass-back .pass-pet {
   filter: drop-shadow(0 16px 18px rgba(0, 0, 0, 0.55)) drop-shadow(0 3px 4px rgba(0, 0, 0, 0.40));
 }
+
+/* ==========================================================================
+   v86ak: Scheme 3 — architectural micro-seam plate
+   matte obsidian sandblast (62%) + vertically brushed dark-violet titanium (38%)
+   ========================================================================== */
+
+/* ---- Blade-sharp architectural form + physical slab edge ---- */
+.pass-card,
+.pass-card-inner {
+  border-radius: 10px !important;
+}
+.pass-card {
+  filter: none !important;
+  box-shadow:
+    0 2px 0 rgba(24, 18, 38, 0.95),
+    0 4px 0 rgba(10, 7, 18, 0.95),
+    0 14px 28px rgba(3, 1, 10, 0.62),
+    0 34px 68px rgba(3, 1, 10, 0.78);
+}
+.pass-card.is-hovered {
+  filter: none !important;
+  box-shadow:
+    0 2px 0 rgba(24, 18, 38, 0.95),
+    0 4px 0 rgba(10, 7, 18, 0.95),
+    0 18px 34px rgba(3, 1, 10, 0.64),
+    0 42px 80px rgba(3, 1, 10, 0.80);
+}
+.pass-face,
+.pass-front,
+.pass-back {
+  border-radius: 10px !important;
+  border: 0 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(235, 224, 255, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.72),
+    inset 1px 0 0 rgba(220, 208, 244, 0.08),
+    inset -1px 0 0 rgba(0, 0, 0, 0.40) !important;
+}
+.pass-face::before { content: none !important; display: none !important; }
+
+/* plates */
+.pass-front {
+  background: url("./assets/pass-arch-front.webp") center / 100% 100% no-repeat, #0b0910 !important;
+}
+.pass-back {
+  background:
+    radial-gradient(64% 64% at 50% 52%, rgba(4, 2, 9, 0.22) 0%, rgba(4, 2, 9, 0.10) 52%, rgba(4, 2, 9, 0) 80%),
+    url("./assets/pass-arch-back.webp") center / 100% 100% no-repeat,
+    #0c0914 !important;
+}
+.pass-light { background: none; }
+
+/* restrained pointer sheen */
+.pass-face .pass-metal-sheen {
+  background:
+    radial-gradient(44% 68% at var(--mx) var(--my), rgba(236, 228, 255, 0.10) 0%, rgba(210, 188, 250, 0.035) 44%, transparent 74%),
+    linear-gradient(var(--foil-ang),
+      transparent 38%,
+      rgba(226, 212, 255, 0.02) 46%,
+      rgba(244, 238, 255, 0.07) 50%,
+      rgba(214, 192, 255, 0.025) 54%,
+      transparent 62%);
+  mix-blend-mode: screen;
+}
+
+/* ---- Front: 62% / 38% two-column architectural layout ---- */
+.pass-front .pass-top {
+  left: 7%;
+  right: auto;
+  top: 9%;
+  z-index: 3;
+}
+.pass-front .pass-brand-lockup { gap: 8px; }
+.pass-front .pass-mark {
+  width: clamp(18px, 4.6cqw, 22px);
+  height: clamp(18px, 4.6cqw, 22px);
+  opacity: 0.88;
+  filter: none;
+}
+.pass-front .pass-brand-name {
+  color: rgba(236, 232, 246, 0.88);
+  text-shadow: none;
+  letter-spacing: 0.02em;
+}
+.pass-front .pass-hero-figure {
+  position: absolute;
+  inset: 0;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  transform: none;
+  display: grid;
+  grid-template-columns: 62% 38%;
+  align-items: stretch;
+  justify-content: stretch;
+  gap: 0;
+  z-index: 3;
+}
+.pass-front .pass-zone {
+  display: flex;
+  align-items: flex-end;
+  min-width: 0;
+}
+.pass-front .pass-zone-left {
+  justify-content: flex-start;
+  padding: 0 0 9.5% 7%;
+}
+.pass-front .pass-zone-right {
+  justify-content: flex-start;
+  padding: 0 7% 13.5% 12%;
+}
+.pass-front .pass-slash { display: none !important; }
+.pass-front .pass-price {
+  font-family: "Timeless", var(--font-display);
+  font-size: clamp(72px, 25cqw, 124px);
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+  background: linear-gradient(172deg, #ffffff 0%, #eae5f5 48%, #b9b0cf 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.2)) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.65));
+}
+.pass-front .pass-term {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.42em;
+  white-space: nowrap;
+}
+.pass-front .pass-term-num,
+.pass-front .pass-term-unit {
+  font-family: var(--font-body);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: rgba(218, 206, 238, 0.62);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.12), 0 -1px 0 rgba(0, 0, 0, 0.62);
+}
+.pass-front .pass-term-num { font-size: clamp(15px, 4.2cqw, 21px); line-height: 1; }
+.pass-front .pass-term-unit { font-size: clamp(11px, 3cqw, 15px); line-height: 1; }
+
+/* exact 62% seam reinforcement: 1px dark trench + 1px cool violet-silver highlight */
+.pass-arch-seam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 62%;
+  width: 2px;
+  margin-left: -1px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.62) 0 1px, rgba(214, 202, 240, 0.42) 1px 2px);
+}
+
+/* ---- Back ---- */
+.pass-back .pass-pet-glow {
+  background: radial-gradient(closest-side, rgba(150, 104, 214, 0.16) 0%, rgba(120, 84, 180, 0.05) 48%, rgba(0, 0, 0, 0) 72%);
+}
+.pass-back .pass-pet {
+  width: 54%;
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.58)) drop-shadow(0 3px 5px rgba(0, 0, 0, 0.42));
+}
+
+@media (max-width: 860px) {
+  .pass-card,
+  .pass-card-inner,
+  .pass-face,
+  .pass-front,
+  .pass-back {
+    border-radius: 9px !important;
+  }
+}
+
+/* ==========================================================================
+   v86ak-2: Section 01 step descriptions — single line on desktop
+   ========================================================================== */
+@media (min-width: 861px) {
+  #stepList .hl-desc {
+    max-width: none;
+  }
+}
+
+/* ==========================================================================
+   v86ak-3: back pet comes alive — float / tilt / breathe + contact shadow
+   ========================================================================== */
+.pass-back .pass-pet-wrap::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 90%;
+  width: 34%;
+  height: 6%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.6) 46%, rgba(0, 0, 0, 0) 80%);
+  filter: blur(4px);
+  pointer-events: none;
+  z-index: 1;
+}
+.pass-back .pass-pet { z-index: 2; transform-origin: 50% 88%; }
+@media (prefers-reduced-motion: no-preference) {
+  .pass-back .pass-pet {
+    animation: d0PetFloat 3.4s ease-in-out infinite;
+    will-change: transform;
+  }
+  .pass-back .pass-pet-wrap::after {
+    animation: d0PetShadow 3.4s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+  .pass-back .pass-pet-glow { animation: d0PetGlow 3.4s ease-in-out infinite; }
+}
+@keyframes d0PetFloat {
+  0%   { transform: translateY(0)     rotate(-2.5deg) scale(1, 1); }
+  25%  { transform: translateY(-8px)  rotate(0.6deg)  scale(1.03, 0.98); }
+  50%  { transform: translateY(-2px)  rotate(3deg)    scale(0.99, 1.02); }
+  72%  { transform: translateY(-10px) rotate(0.2deg)  scale(1.025, 0.985); }
+  88%  { transform: translateY(-5px)  rotate(-1.6deg) scale(0.995, 1.012); }
+  100% { transform: translateY(0)     rotate(-2.5deg) scale(1, 1); }
+}
+@keyframes d0PetShadow {
+  0%   { transform: translate(-50%, -50%) scale(1, 1);       opacity: 0.95; filter: blur(4px); }
+  25%  { transform: translate(-50%, -50%) scale(0.88, 0.84); opacity: 0.62; filter: blur(6px); }
+  50%  { transform: translate(-50%, -50%) scale(0.97, 0.95); opacity: 0.86; filter: blur(4.5px); }
+  72%  { transform: translate(-50%, -50%) scale(0.84, 0.8);  opacity: 0.55; filter: blur(6.5px); }
+  88%  { transform: translate(-50%, -50%) scale(0.93, 0.91); opacity: 0.78; filter: blur(5px); }
+  100% { transform: translate(-50%, -50%) scale(1, 1);       opacity: 0.95; filter: blur(4px); }
+}
+@keyframes d0PetGlow {
+  0%, 100% { opacity: 0.85; }
+  50%      { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pass-back .pass-pet,
+  .pass-back .pass-pet-wrap::after,
+  .pass-back .pass-pet-glow { animation: none !important; }
+}
+
+
+/* ==========================================================================
+   Chromatic Purple (彩色紫) Architectural 62/38 Titanium Pass — Studio Plate
+   ========================================================================== */
+.pass-card,
+.pass-card .pass-front,
+.pass-card .pass-back {
+  border-radius: 10px !important;
+}
+@media (max-width: 860px) {
+  .pass-card,
+  .pass-card .pass-front,
+  .pass-card .pass-back {
+    border-radius: 9px !important;
+  }
+}
+
+.pass-card .pass-front {
+  background-color: #210d42 !important;
+  background-image:
+    radial-gradient(64% 58% at var(--mx, 50%) var(--my, 38%), rgba(255, 224, 255, 0.22) 0%, rgba(186, 132, 255, 0.08) 38%, rgba(0, 0, 0, 0) 70%),
+    url("./assets/pass-chroma-front.webp") !important;
+  background-size: 100% 100%, cover !important;
+  background-position: center, center !important;
+  background-repeat: no-repeat, no-repeat !important;
+  border: 1px solid rgba(232, 198, 255, 0.34) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 255, 0.42),
+    inset 0 -1px 0 rgba(18, 6, 40, 0.78),
+    inset 1px 0 0 rgba(220, 178, 255, 0.22),
+    0 2px 0 rgba(74, 34, 132, 0.92),
+    0 4px 0 rgba(24, 10, 48, 0.96),
+    0 34px 72px rgba(8, 2, 22, 0.82),
+    0 14px 32px rgba(68, 22, 136, 0.36) !important;
+}
+
+/* Baked studio-rendered 3D chrome $1 + D0 + 30 DAYS on pass-chroma-front.webp; keep DOM accessible for screen readers */
+.pass-card .pass-front::before,
+.pass-card .pass-front::after {
+  content: none !important;
+  display: none !important;
+}
+.pass-card .pass-front > * {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.pass-card .pass-back {
+  background-color: #1c0c3a !important;
+  background-image:
+    radial-gradient(60% 56% at var(--mx, 50%) var(--my, 42%), rgba(246, 210, 255, 0.16) 0%, rgba(164, 108, 255, 0.06) 40%, rgba(0, 0, 0, 0) 70%),
+    url("./assets/pass-chroma-back.webp") !important;
+  background-size: 100% 100%, cover !important;
+  background-position: center, center !important;
+  background-repeat: no-repeat, no-repeat !important;
+  border: 1px solid rgba(232, 198, 255, 0.32) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 255, 0.36),
+    inset 0 -1px 0 rgba(18, 6, 40, 0.78),
+    0 2px 0 rgba(74, 34, 132, 0.92),
+    0 4px 0 rgba(24, 10, 48, 0.96),
+    0 34px 72px rgba(8, 2, 22, 0.82),
+    0 14px 32px rgba(68, 22, 136, 0.36) !important;
+}
+
+/* ==========================================================================
+   v86am: join-flow (#joinModal) — unified obsidian-violet frosted glass, all steps
+   ========================================================================== */
+.hero-flow { width: min(100%, 480px); }
+.hero-flow .mp-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  border-radius: 20px;
+  padding: 22px 28px 20px;
+  overflow: hidden;
+  isolation: isolate;
+  color: #ffffff;
+  background: linear-gradient(165deg, rgba(28, 18, 46, 0.90) 0%, rgba(13, 9, 22, 0.95) 55%, rgba(10, 7, 18, 0.97) 100%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  backdrop-filter: blur(28px) saturate(140%);
+  border: 1px solid rgba(214, 186, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 255, 0.16),
+    0 32px 80px rgba(4, 1, 14, 0.82),
+    0 0 0 1px rgba(130, 78, 220, 0.08);
+}
+/* atmospheric top sheen */
+.hero-flow .mp-dialog::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 45%;
+  background: radial-gradient(90% 100% at 50% 0%, rgba(168, 112, 255, 0.12) 0%, rgba(168, 112, 255, 0.05) 45%, rgba(168, 112, 255, 0) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+.hero-flow .mp-dialog > * { position: relative; z-index: 1; }
+
+/* Header */
+.hero-flow .mp-top {
+  margin-bottom: 0;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.hero-flow .mp-top-name {
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(240, 234, 250, 0.86);
+}
+.hero-flow .mp-mark { width: 16px; height: 16px; opacity: 0.88; }
+.hero-flow .mp-status {
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+.hero-flow .mp-status.is-loggedout {
+  gap: 7px;
+  padding: 6px 11px 6px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 204, 160, 0.20);
+  background: rgba(251, 191, 128, 0.06);
+  color: rgba(245, 204, 160, 0.92);
+}
+.hero-flow .mp-status-dot {
+  width: 6px;
+  height: 6px;
+  border: 0;
+  background: #f5cca0;
+  box-shadow: 0 0 0 3px rgba(245, 204, 160, 0.14);
+}
+.hero-flow .mp-status.is-days {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(218, 194, 255, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(236, 228, 250, 0.82);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Stepper */
+.hero-flow .mp-stepper { margin: 22px 0 24px; }
+.hero-flow .mp-stepper li {
+  gap: 9px;
+  font-size: 12.5px;
+  letter-spacing: 0.01em;
+  color: rgba(232, 226, 244, 0.44);
+}
+.hero-flow .mp-stepper li + li::before {
+  height: 1px;
+  margin: 0 12px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.hero-flow .mp-step-num {
+  width: 22px;
+  height: 22px;
+  font-size: 11px;
+  font-weight: 500;
+  border: 1px solid rgba(218, 194, 255, 0.20);
+  background: rgba(255, 255, 255, 0.025);
+  color: rgba(232, 226, 244, 0.55);
+  font-variant-numeric: tabular-nums;
+}
+.hero-flow .mp-stepper li.is-active { color: #ffffff; }
+.hero-flow .mp-stepper li.is-active .mp-step-num {
+  background: #f8f6fc;
+  border-color: #f8f6fc;
+  color: #0b0714;
+  font-weight: 600;
+  box-shadow: 0 0 0 3px rgba(186, 146, 255, 0.16), 0 0 14px rgba(186, 146, 255, 0.22);
+}
+.hero-flow .mp-stepper li.is-done { color: rgba(232, 226, 244, 0.74); }
+.hero-flow .mp-stepper li.is-done .mp-step-num {
+  border-color: rgba(150, 214, 184, 0.38);
+  background: rgba(126, 200, 166, 0.10);
+  color: #bfe3d0;
+  font-size: 11px;
+}
+.hero-flow .mp-stepper li.is-done.is-active { color: #ffffff; }
+.hero-flow .mp-stepper li.is-done.is-active .mp-step-num {
+  background: linear-gradient(160deg, #d8efe3 0%, #a9d6c1 100%);
+  border-color: rgba(216, 239, 227, 0.9);
+  color: #0c1a13;
+  box-shadow: 0 0 0 3px rgba(150, 214, 184, 0.14), 0 0 14px rgba(150, 214, 184, 0.18);
+}
+
+/* Typography */
+.hero-flow .mp-title {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.18;
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+.hero-flow .mp-sub {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(232, 226, 244, 0.68);
+}
+#mpPane0 .mp-title { margin-top: 26px; }
+#mpPane0 .mp-sub { margin-bottom: 28px; }
+
+/* Summary card */
+.hero-flow .mp-rows {
+  margin: 0;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(218, 194, 255, 0.11);
+  background: rgba(255, 255, 255, 0.032);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+.hero-flow .mp-row {
+  padding: 14px 0;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.065);
+}
+.hero-flow .mp-row:last-child { border-bottom: 0; }
+.hero-flow .mp-row dt { font-size: 13.5px; color: rgba(255, 255, 255, 0.56); }
+.hero-flow .mp-row dd {
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Countdown pill */
+.hero-flow .mp-deadline {
+  display: table;
+  margin: 14px auto 18px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(251, 191, 128, 0.08);
+  border: 1px solid rgba(251, 191, 128, 0.22);
+  color: #f5cca0;
+  font-size: 12.5px;
+  line-height: 1.3;
+  letter-spacing: 0.005em;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* Primary CTA */
+.hero-flow .mp-btn.mp-btn-white,
+.hero-flow .mp-btn.mp-btn-cream {
+  display: flex;
+  width: 100%;
+  height: 48px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 500;
+  background: #f8f6fc;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  color: #0b0714;
+  box-shadow: inset 0 1px 0 #ffffff, 0 10px 26px -10px rgba(236, 226, 255, 0.34), 0 4px 14px rgba(0, 0, 0, 0.34);
+}
+.hero-flow .mp-btn.mp-btn-white:hover,
+.hero-flow .mp-btn.mp-btn-cream:hover {
+  filter: brightness(1.06) !important;
+  background: #f8f6fc !important;
+  transform: none !important;
+  box-shadow: inset 0 1px 0 #ffffff, 0 12px 30px -8px rgba(236, 226, 255, 0.42), 0 4px 14px rgba(0, 0, 0, 0.34) !important;
+}
+
+/* Secondary full-width CTA */
+.hero-flow #mpAlreadyDeposited {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+  margin: 10px 0 0;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(218, 194, 255, 0.18);
+  background: rgba(255, 255, 255, 0.055);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 14.5px;
+  font-weight: 500;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.hero-flow #mpAlreadyDeposited:hover { filter: brightness(1.18) !important; }
+
+/* Foot note */
+.hero-flow .mp-foot { margin: 16px 0 0; font-size: 12.5px; line-height: 1.5; color: rgba(232, 226, 244, 0.48); }
+.hero-flow .mp-inline-link { color: rgba(226, 214, 248, 0.86); text-decoration-color: rgba(226, 214, 248, 0.36); }
+.hero-flow .mp-inline-link:hover { color: #ffffff; }
+
+/* Back to campaign — quiet ghost text */
+.hero-flow .mp-back,
+.hero-flow .mp-back-subtle,
+.hero-flow #mpBackToPage {
+  display: block;
+  width: -moz-fit-content;
+  width: fit-content;
+  height: auto;
+  margin: 12px auto 0;
+  padding: 6px 12px;
+  border: none !important;
+  background: transparent !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none !important;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.52);
+  opacity: 1;
+  text-align: center;
+}
+.hero-flow .mp-back:hover,
+.hero-flow .mp-back-subtle:hover,
+.hero-flow #mpBackToPage:hover {
+  color: rgba(255, 255, 255, 0.88);
+  background: transparent !important;
+  filter: none !important;
+}
+
+/* Step 3 emblem */
+.hero-flow .mp-success-check {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  margin: 26px auto 18px;
+  border-radius: 50%;
+  color: #cdeedc;
+  background:
+    radial-gradient(circle at 50% 32%, rgba(190, 240, 214, 0.22) 0%, rgba(126, 200, 166, 0.10) 48%, rgba(40, 30, 60, 0.18) 100%);
+  border: 1px solid rgba(176, 226, 202, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -8px 16px rgba(10, 6, 20, 0.30),
+    0 0 0 6px rgba(150, 214, 184, 0.05),
+    0 10px 30px -10px rgba(126, 200, 166, 0.28);
+}
+.hero-flow .mp-success-check svg { width: 22px; height: 22px; stroke-width: 2.2; }
+.hero-flow .mp-pane-success .mp-success-title { margin-top: 0; }
+.hero-flow .mp-pane-success .mp-success-sub { margin: 0 auto 26px; max-width: 30em; }
+.hero-flow #joinDoneBtn { margin-top: 0; }
+
+@media (max-width: 860px) {
+  .hero-flow { width: min(100%, 440px); }
+  .hero-flow .mp-dialog { padding: 18px 18px 16px; border-radius: 20px; }
+  .hero-flow .mp-title { font-size: 26px; }
+  .hero-flow .mp-stepper { margin: 18px 0 20px; }
+  .hero-flow .mp-stepper li { font-size: 12px; gap: 6px; }
+  .hero-flow .mp-stepper li + li::before { margin: 0 8px; }
+}
+.hero-flow .mp-pane-success .mp-success-sub { text-wrap: balance; }
