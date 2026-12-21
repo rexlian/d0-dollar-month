@@ -1,62 +1,9 @@
-/* fx-card.js — pass card print-finish layers + coin burst on card / primary CTA clicks */
+/* fx-card.js — pass card pearl-silk metallic finish + coin burst on card / primary CTA clicks */
 (() => {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- pass card finish ---------- */
   const card = document.getElementById("passCard");
-
-  function guillocheSVG() {
-    const W = 480, H = 304, paths = [];
-    const f = (n) => n.toFixed(1);
-    // rosette (hypotrochoid family), offset to the right like a banknote seal
-    const cx = 352, cy = 128;
-    for (let k = 0; k < 7; k++) {
-      const R = 58 + k * 9, r = 11 + k * 1.4, d = 15 + k * 1.2;
-      let s = "";
-      for (let i = 0; i <= 720; i++) {
-        const t = (i / 720) * Math.PI * 2 * 6;
-        const x = cx + (R - r) * Math.cos(t / 6) + d * Math.cos(((R - r) / r) * (t / 6));
-        const y = cy + (R - r) * Math.sin(t / 6) - d * Math.sin(((R - r) / r) * (t / 6));
-        s += (i ? "L" : "M") + f(x) + " " + f(y);
-      }
-      paths.push(`<path d="${s}" stroke-opacity="${(0.5 - k * 0.04).toFixed(2)}"/>`);
-    }
-    // interlaced wave band across the lower third
-    for (let k = 0; k < 14; k++) {
-      let s = "";
-      for (let x = -10; x <= W + 10; x += 6) {
-        const y = 226 + k * 3.2 + Math.sin(x * 0.034 + k * 0.45) * 9 + Math.sin(x * 0.011 - k * 0.3) * 5;
-        s += (x === -10 ? "M" : "L") + f(x) + " " + f(y);
-      }
-      paths.push(`<path d="${s}" stroke-opacity="0.38"/>`);
-    }
-    // second, smaller rosette behind the $1 — engraved seal
-    const cx2 = 118, cy2 = 206;
-    for (let k = 0; k < 5; k++) {
-      const R = 30 + k * 6, r = 7 + k, d = 9 + k * 0.8;
-      let s = "";
-      for (let i = 0; i <= 600; i++) {
-        const t = (i / 600) * Math.PI * 2 * 5;
-        const x = cx2 + (R - r) * Math.cos(t / 5) + d * Math.cos(((R - r) / r) * (t / 5));
-        const y = cy2 + (R - r) * Math.sin(t / 5) - d * Math.sin(((R - r) / r) * (t / 5));
-        s += (i ? "L" : "M") + f(x) + " " + f(y);
-      }
-      paths.push(`<path d="${s}" stroke-opacity="${(0.42 - k * 0.05).toFixed(2)}"/>`);
-    }
-    // fine micro-wave borders along the top and bottom edges, like banknote lathe work
-    for (const base of [16, H - 16]) {
-      for (let k = 0; k < 4; k++) {
-        let s = "";
-        for (let x = 14; x <= W - 14; x += 3) {
-          const y = base + (k - 1.5) * 1.6 + Math.sin(x * 0.16 + k * 0.9) * 1.3;
-          s += (x === 14 ? "M" : "L") + f(x) + " " + f(y);
-        }
-        paths.push(`<path d="${s}" stroke-opacity="0.34"/>`);
-      }
-    }
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><g fill="none" stroke="#ece4ff" stroke-width="0.45">${paths.join("")}</g></svg>`;
-    return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
-  }
 
   function noiseSVG() {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 1.4 -0.2"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>`;
@@ -65,14 +12,13 @@
 
   if (card && !card.dataset.fxCard) {
     card.dataset.fxCard = "1";
-    card.style.setProperty("--fxc-guilloche", guillocheSVG());
     card.style.setProperty("--fxc-noise", noiseSVG());
 
-    const span = (cls, html) => {
+    const span = (cls, text) => {
       const el = document.createElement("span");
       el.className = cls;
       el.setAttribute("aria-hidden", "true");
-      if (html) el.innerHTML = html;
+      if (text) el.textContent = text;
       return el;
     };
 
@@ -81,28 +27,40 @@
     if (front) {
       const anchor = front.querySelector(".pass-light");
       const layers = [
-        span("fxc-layer fxc-engrave"),
         span("fxc-layer fxc-pearl"),
+        span("fxc-layer fxc-silk"),
+        span("fxc-layer fxc-shade"),
         span("fxc-layer fxc-film"),
-        span("fxc-layer fxc-uv"),
         span("fxc-layer fxc-foil"),
         span("fxc-layer fxc-grain"),
       ];
-      if (!reduce) layers.push(span("fxc-sweep", '<span class="fxc-sweep-lines"></span>'));
+      if (!reduce) layers.push(span("fxc-sweep"));
       let ref = anchor;
       layers.forEach((el) => {
         if (ref) ref.after(el); else front.prepend(el);
         ref = el;
       });
-      front.appendChild(span("fxc-serial", "N° 0001&#8202;·&#8202;2026&#8202;·&#8202;30D"));
-      front.appendChild(span("fxc-micro", "D0 MEMBER PASS ".repeat(40)));
-      front.appendChild(span("fxc-frame"));
-      front.appendChild(span("fxc-holo", "<i></i>"));
+      const topBar = front.querySelector(".pass-top");
+      const lockup = front.querySelector(".pass-brand-lockup");
+      if (lockup && !lockup.querySelector(".fxc-brand")) {
+        lockup.appendChild(span("fxc-brand", "D0 MEMBER PASS"));
+      }
+      if (topBar && !topBar.querySelector(".fxc-serial")) {
+        topBar.appendChild(span("fxc-serial", "N° 0001"));
+      }
+      front.appendChild(span("fxc-layer fxc-rim"));
     }
     if (back) {
       const anchor = back.querySelector(".pass-light");
       let ref = anchor;
-      [span("fxc-layer fxc-film"), span("fxc-layer fxc-foil"), span("fxc-layer fxc-grain")].forEach((el) => {
+      [
+        span("fxc-layer fxc-brushed"),
+        span("fxc-layer fxc-pearl"),
+        span("fxc-layer fxc-film"),
+        span("fxc-layer fxc-foil"),
+        span("fxc-layer fxc-grain"),
+        span("fxc-layer fxc-rim"),
+      ].forEach((el) => {
         if (ref) ref.after(el); else back.prepend(el);
         ref = el;
       });
