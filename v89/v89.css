@@ -3076,3 +3076,39 @@ html.v89-intro-iris-out .retro-bg-camera { animation: irisZoom 2.6s cubic-bezier
 @media (max-width: 768px) {
   html { --iris-x: 30%; --iris-y: 76%; --iris-r0: 30vmin; }
 }
+
+/* v90h: new-user pill in violet → pink → champagne; readable secondary button */
+body.v89-body .v89-hero-window {
+  border: 1px solid transparent !important;
+  background:
+    linear-gradient(90deg, rgba(20, 14, 40, 0.78), rgba(28, 14, 34, 0.78) 55%, rgba(30, 22, 18, 0.78)) padding-box,
+    linear-gradient(90deg, #8f80ff 0%, #f29cc6 52%, #f3d9a4 100%) border-box !important;
+  box-shadow: 0 0 24px rgba(143, 128, 255, 0.22), 0 0 32px rgba(242, 156, 198, 0.14);
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+}
+body.v89-body .v89-hero-window {
+  background-image:
+    linear-gradient(90deg, #ddd6ff 0%, #ffd0e4 52%, #f8e5bf 100%),
+    linear-gradient(90deg, rgba(20, 14, 40, 0.78), rgba(28, 14, 34, 0.78) 55%, rgba(30, 22, 18, 0.78)),
+    linear-gradient(90deg, #8f80ff 0%, #f29cc6 52%, #f3d9a4 100%) !important;
+  background-clip: text, padding-box, border-box !important;
+  -webkit-background-clip: text, padding-box, border-box !important;
+}
+body.v89-body .v89-hero-window::before {
+  background: linear-gradient(135deg, #8f80ff, #f29cc6 55%, #f3d9a4) !important;
+  box-shadow: 0 0 0 4px rgba(242, 156, 198, 0.16), 0 0 12px rgba(242, 156, 198, 0.5) !important;
+}
+
+body.v89-body .v89-btn-secondary {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  color: #ffffff !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 6px 20px rgba(0, 0, 0, 0.25) !important;
+}
+body.v89-body .v89-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-color: rgba(255, 255, 255, 0.48) !important;
+}
