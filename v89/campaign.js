@@ -525,17 +525,27 @@
     card.removeAttribute("tabindex");
     card.removeAttribute("aria-pressed");
     card.classList.remove("is-flipped");
-    card.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+    card.querySelectorAll("[id]").forEach((el) => {
+      if (el.closest("svg")) return;
+      el.removeAttribute("id");
+    });
     card.querySelectorAll("video").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); });
     slot.replaceChildren(card);
     slot.classList.remove("is-in");
     void slot.offsetWidth;
     slot.classList.add("is-in");
+    setTimeout(() => {
+      if (typeof window.__fxCelebrate === "function" && !slot.closest("[hidden]")) {
+        window.__fxCelebrate(slot);
+      }
+    }, 320);
   }
   function setJoinStep(step) {
+    const prevStep = joinState.step;
     joinState.step = step;
     joinBusy = false;
     [mpGoogleBtn, mpPayBtn, depSimulate].forEach((b) => b && b.classList.remove("is-loading"));
+    depositSheet?.classList.remove("is-confirming");
     mpPanes.forEach((pane, i) => {
       if (!pane) return;
       pane.hidden = i !== step;
@@ -543,7 +553,14 @@
     });
     if (mpStatusOut) mpStatusOut.hidden = step !== 0;
     if (mpStatusDays) mpStatusDays.hidden = step === 0;
-    if (joinDialog) joinDialog.dataset.step = String(step);
+    if (joinDialog) {
+      joinDialog.dataset.step = String(step);
+      if (prevStep !== step) {
+        joinDialog.classList.remove("is-step-flash");
+        void joinDialog.offsetWidth;
+        joinDialog.classList.add("is-step-flash");
+      }
+    }
     if (step === 3) mountSuccessPass();
     syncJoinDynamicText();
   }
@@ -698,12 +715,14 @@
     if (joinBusy) return;
     joinBusy = true;
     depSimulate.classList.add("is-loading");
+    depositSheet?.classList.add("is-confirming");
     setTimeout(() => {
+      depositSheet?.classList.remove("is-confirming");
       joinState.deposited = true;
       joinState.notFound = false;
       closeDepositSheet();
       setJoinStep(2);
-    }, 400);
+    }, 680);
   });
 
   // Step 2: pay $1 → success
@@ -711,7 +730,7 @@
     if (joinBusy) return;
     joinBusy = true;
     mpPayBtn.classList.add("is-loading");
-    setTimeout(() => setJoinStep(3), 560);
+    setTimeout(() => setJoinStep(3), 680);
   });
 
   /* ---- Hero Member Pass: Frosted Smoked Obsidian Glass Plate + Spring 3D Hover FX + 180° Flip ---- */

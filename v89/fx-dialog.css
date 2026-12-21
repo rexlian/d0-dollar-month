@@ -390,29 +390,259 @@ html body.v89-body .dep-sheet :focus:not(:focus-visible) { outline: none !import
 html body.v89-body #depositSheet #depSimulate { margin-left: 32px !important; margin-right: 32px !important; width: calc(100% - 64px) !important; }
 @media (max-width: 768px) { html body.v89-body #depositSheet #depSimulate { margin-left: 24px !important; margin-right: 24px !important; width: calc(100% - 48px) !important; } }
 
-/* v91m: success shows the member pass landing in the dialog */
+/* v91r: cinematic modal flow VFX — spring entrances, stepper beam, button shimmer, deposit radar, pass landing bloom */
+html body.v89-body .hero-flow .mp-dialog,
+html body.v89-body .dep-sheet,
+html body.v89-body #rulesModal .modal {
+  position: relative;
+  background:
+    radial-gradient(85% 48% at 50% -6%, rgba(139, 92, 246, 0.16) 0%, rgba(115, 97, 255, 0.04) 50%, transparent 78%),
+    var(--dx-surface) !important;
+}
+
+/* travelling liquid-chrome highlight along the top hairline */
+html body.v89-body .hero-flow .mp-dialog::before,
+html body.v89-body .dep-sheet::before,
+html body.v89-body #rulesModal .modal::before {
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(196, 181, 255, 0.24) 24%,
+    rgba(255, 255, 255, 0.72) 50%,
+    rgba(246, 210, 158, 0.36) 76%,
+    transparent 100%) !important;
+  background-size: 220% 100% !important;
+  animation: mpTopBeam 5.5s ease-in-out infinite;
+}
+@keyframes mpTopBeam {
+  0%, 100% { background-position: 100% 0; }
+  50% { background-position: 0% 0; }
+}
+
+/* spring dialog & sheet entrances */
+html body.v89-body .v89-stage-overlay.is-open .mp-dialog {
+  animation: mpDialogIn 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+html body.v89-body .dep-sheet.is-open {
+  animation: depSheetIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+html body.v89-body #rulesModal.is-open .modal {
+  animation: mpDialogIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes mpDialogIn {
+  0% { opacity: 0; transform: translateY(20px) scale(0.955); filter: blur(4px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes depSheetIn {
+  0% { opacity: 0; transform: translateY(28px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* brief luminous step-change flash on the dialog border */
+html body.v89-body .hero-flow .mp-dialog.is-step-flash {
+  animation: mpStepFlash 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes mpStepFlash {
+  0% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 0 0 1px rgba(167, 139, 250, 0.42), 0 48px 120px -24px rgba(0, 0, 0, 0.85), 0 0 96px -14px rgba(139, 92, 246, 0.46); }
+  100% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.4), 0 48px 120px -24px rgba(0, 0, 0, 0.85), 0 0 80px -20px rgba(115, 97, 255, 0.18); }
+}
+
+/* animated energy beam on the active stepper track */
+html body.v89-body .mp-stepper li {
+  position: relative;
+  overflow: hidden;
+  transition: border-color 320ms var(--dx-ease), color 280ms var(--dx-ease);
+}
+html body.v89-body .mp-stepper li.is-active::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  left: -60%;
+  top: 0;
+  width: 60%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, #c4b5fd 40%, #ffffff 70%, transparent 100%);
+  animation: mpStepBeam 2.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes mpStepBeam {
+  0% { left: -60%; opacity: 0; }
+  20% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { left: 115%; opacity: 0; }
+}
+
+/* choreographed pane transition with gentle stagger */
+html body.v89-body .mp-pane.is-active {
+  animation: mpPaneIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+html body.v89-body .mp-pane.is-active .mp-title {
+  animation: mpRise 0.38s 0.03s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+html body.v89-body .mp-pane.is-active .mp-sub {
+  animation: mpRise 0.38s 0.07s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+html body.v89-body .mp-pane.is-active .mp-rows {
+  animation: mpRise 0.4s 0.11s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+html body.v89-body .mp-pane.is-active .mp-btn {
+  animation: mpRise 0.4s 0.14s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes mpPaneIn {
+  0% { opacity: 0; transform: translateX(10px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+@keyframes mpRise {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* tactile liquid specular sweep + live energized loading bar on modal primary buttons */
+html body.v89-body .mp-btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 180ms var(--dx-ease), filter 200ms var(--dx-ease), box-shadow 220ms var(--dx-ease) !important;
+}
+html body.v89-body .mp-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(108deg, transparent 0%, rgba(255, 255, 255, 0.24) 48%, rgba(246, 210, 158, 0.16) 58%, transparent 100%);
+  transform: translateX(-160%) skewX(-18deg);
+  pointer-events: none;
+  animation: mpBtnSweep 4.6s cubic-bezier(0.42, 0, 0.22, 1) 1.2s infinite;
+}
+@keyframes mpBtnSweep {
+  0% { transform: translateX(-160%) skewX(-18deg); }
+  22%, 100% { transform: translateX(280%) skewX(-18deg); }
+}
+html body.v89-body .mp-btn:active { transform: scale(0.985) !important; }
+html body.v89-body .mp-btn.is-loading {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 0 0 1px rgba(196, 181, 255, 0.55),
+    0 0 36px -4px rgba(139, 92, 246, 0.92) !important;
+}
+html body.v89-body .mp-btn.is-loading::after {
+  width: 80%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.42) 50%, transparent 100%);
+  animation: mpBtnCharge 0.85s linear infinite !important;
+}
+@keyframes mpBtnCharge {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(180%); }
+}
+
+/* deposit sheet: live on-chain confirmation radar pulse inside .dep-box */
+html body.v89-body .dep-box {
+  position: relative;
+  overflow: hidden;
+  transition: border-color 280ms var(--dx-ease), box-shadow 280ms var(--dx-ease);
+}
+html body.v89-body .dep-sheet.is-confirming .dep-box {
+  border-color: rgba(167, 139, 250, 0.65) !important;
+  box-shadow: 0 0 42px -10px rgba(139, 92, 246, 0.65), inset 0 0 24px rgba(139, 92, 246, 0.14) !important;
+}
+html body.v89-body .dep-sheet.is-confirming .dep-box::before,
+html body.v89-body .dep-sheet.is-confirming .dep-box::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 140px;
+  height: 140px;
+  margin: -70px 0 0 -70px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(196, 181, 255, 0.7);
+  pointer-events: none;
+  animation: depRadar 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+html body.v89-body .dep-sheet.is-confirming .dep-box::after {
+  border-color: rgba(246, 210, 158, 0.65);
+  animation-delay: 0.18s;
+}
+@keyframes depRadar {
+  0% { transform: scale(0.35); opacity: 0.95; }
+  100% { transform: scale(3.2); opacity: 0; }
+}
+html body.v89-body .dep-token {
+  transition: border-color 200ms var(--dx-ease), background-color 200ms var(--dx-ease), transform 160ms var(--dx-ease);
+}
+html body.v89-body .dep-token:active { transform: scale(0.97); }
+
+/* v91r: success shows the member pass landing over a blooming purple-champagne aura + shockwave ring */
 html body.v89-body .mp-success-pass {
   position: relative;
   width: min(100%, 380px);
   margin: 28px auto 24px !important;
   perspective: 1200px;
 }
+html body.v89-body .mp-success-pass::before {
+  content: "";
+  position: absolute;
+  inset: -26px -24px;
+  border-radius: 36px;
+  background:
+    radial-gradient(60% 60% at 50% 50%, rgba(139, 92, 246, 0.42) 0%, rgba(232, 111, 180, 0.18) 48%, transparent 76%);
+  filter: blur(18px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+html body.v89-body .mp-success-pass::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 240px;
+  height: 150px;
+  margin: -75px 0 0 -120px;
+  border-radius: 28px;
+  border: 1.5px solid rgba(246, 210, 158, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+html body.v89-body .mp-success-pass.is-in::before {
+  animation: mpHaloBloom 1.1s 0.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+html body.v89-body .mp-success-pass.is-in::after {
+  animation: mpRingExpand 0.95s 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes mpHaloBloom {
+  0% { opacity: 0; transform: scale(0.75); }
+  55% { opacity: 1; transform: scale(1.06); }
+  100% { opacity: 0.78; transform: scale(1); }
+}
+@keyframes mpRingExpand {
+  0% { opacity: 0.85; transform: scale(0.92); }
+  100% { opacity: 0; transform: scale(1.55); }
+}
 html body.v89-body .mp-success-pass .pass-card {
+  position: relative;
+  z-index: 1;
   width: 100% !important;
   cursor: default !important;
   transform: none !important;
-  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.75), 0 0 48px -12px rgba(115, 97, 255, 0.45) !important;
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.82), 0 0 54px -12px rgba(139, 92, 246, 0.55) !important;
 }
-html body.v89-body .mp-success-pass.is-in .pass-card { animation: mpPassLand 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-html body.v89-body .mp-success-pass.is-in .pass-card .fxc-sweep { animation: mpPassSweep 1.4s 0.5s ease-out both; }
+html body.v89-body .mp-success-pass.is-in .pass-card { animation: mpPassLand 0.92s cubic-bezier(0.2, 0.85, 0.22, 1) both; }
+html body.v89-body .mp-success-pass.is-in .pass-card .fxc-sweep { animation: fxcSweep 5.5s cubic-bezier(0.42, 0, 0.22, 1) 0.45s infinite !important; }
 @keyframes mpPassLand {
-  0% { opacity: 0; transform: translateY(36px) rotateX(28deg) scale(0.86); }
-  60% { opacity: 1; }
+  0% { opacity: 0; transform: translateY(40px) rotateX(30deg) scale(0.84); }
+  58% { opacity: 1; transform: translateY(-3px) rotateX(-3deg) scale(1.015); }
   100% { opacity: 1; transform: translateY(0) rotateX(0) scale(1); }
 }
-@keyframes mpPassSweep { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  html body.v89-body .mp-success-pass.is-in .pass-card { animation: none; }
+  html body.v89-body .hero-flow .mp-dialog::before,
+  html body.v89-body .dep-sheet::before,
+  html body.v89-body #rulesModal .modal::before,
+  html body.v89-body .mp-stepper li.is-active::after,
+  html body.v89-body .mp-btn::after,
+  html body.v89-body .mp-pane.is-active,
+  html body.v89-body .mp-pane.is-active *,
+  html body.v89-body .mp-success-pass.is-in .pass-card,
+  html body.v89-body .mp-success-pass.is-in::before,
+  html body.v89-body .mp-success-pass.is-in::after { animation: none !important; }
 }
 @media (max-width: 768px) {
   html body.v89-body .mp-success-pass { width: min(100%, 320px); margin: 20px auto 20px !important; }

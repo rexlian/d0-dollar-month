@@ -160,10 +160,55 @@ body.v89-body .layer-atmosphere {
     linear-gradient(180deg, rgba(115, 97, 255, 0.10) 0%, rgba(115, 97, 255, 0.06) 50%, rgba(246, 179, 211, 0.06) 100%) !important;
 }
 body.v89-body .layer-grain { opacity: 0.08 !important; }
+/* v91r: use crisp retro-bg-orbit.webp + exact canvas orbital sphere instead of wandering AI video */
+html body.v89-body .v89-bg-video { display: none !important; }
+html body.v89-body .v89-orbit-bg {
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  opacity: calc(1 - var(--v89-close, 0)) !important;
+}
+
+/* v91r: closing backdrop — deep royal purple (zero navy/blue cast) + luminous purple aura behind donut */
 html body.v89-body .retro-bg-layer::after {
   background:
-    radial-gradient(48% 44% at 50% 34%, rgba(130, 110, 255, 0.34) 0%, rgba(115, 97, 255, 0.10) 55%, transparent 80%),
-    linear-gradient(180deg, #0b0820 0%, #07051a 100%) !important;
+    radial-gradient(50% 44% at 50% 35%, rgba(162, 74, 255, 0.36) 0%, rgba(126, 48, 232, 0.16) 46%, rgba(84, 24, 168, 0.06) 70%, transparent 84%),
+    radial-gradient(38% 32% at 50% 34%, rgba(218, 108, 244, 0.15) 0%, transparent 72%),
+    linear-gradient(180deg, #150628 0%, #0d031b 58%, #070210 100%) !important;
 }
 /* v91l: closing screen — plain dark field behind the copy, glow only around the donut */
 html body.v89-body .layer-atmosphere { opacity: calc(1 - var(--v89-close, 0)) !important; }
+
+/* v91r: unified topbar control height (Play/Pause + Language + Primary CTA all match) */
+html body.v89-body .v89-topbar .sound-btn,
+html body.v89-body .v89-topbar .lang-btn,
+html body.v89-body .v89-topbar .v89-top-join {
+  height: 40px !important;
+  min-height: 40px !important;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  vertical-align: middle !important;
+}
+html body.v89-body .v89-topbar .sound-btn {
+  width: 40px !important;
+  padding: 0 !important;
+}
+html body.v89-body .v89-topbar .sound-btn .sound-ico-off { display: inline-flex !important; }
+html body.v89-body .v89-topbar .sound-btn .sound-ico-on { display: none !important; }
+html body.v89-body .v89-topbar .sound-btn.is-playing .sound-ico-off { display: none !important; }
+html body.v89-body .v89-topbar .sound-btn.is-playing .sound-ico-on { display: inline-flex !important; }
+@media (max-width: 768px) {
+  html body.v89-body .v89-topbar .sound-btn,
+  html body.v89-body .v89-topbar .lang-btn,
+  html body.v89-body .v89-topbar .v89-top-join {
+    height: 36px !important;
+    min-height: 36px !important;
+  }
+  html body.v89-body .v89-topbar .sound-btn { width: 36px !important; }
+}
