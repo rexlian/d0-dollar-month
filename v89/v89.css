@@ -3302,3 +3302,19 @@ body.v89-body .v89-metric-figure.v89-metric-gold {
   -webkit-background-clip: text !important;
   background-clip: text !important;
 }
+
+/* v90r: larger section titles */
+body.v89-body .v89-section-title,
+body.v89-body .v89-cta-display { font-size: 64px !important; line-height: 72px !important; letter-spacing: -0.01em !important; }
+@media (max-width: 1100px) {
+  body.v89-body .v89-section-title,
+  body.v89-body .v89-cta-display { font-size: 56px !important; line-height: 64px !important; }
+}
+@media (max-width: 768px) {
+  body.v89-body .v89-section-title,
+  body.v89-body .v89-cta-display { font-size: 40px !important; line-height: 48px !important; }
+}
+@media (max-width: 400px) {
+  body.v89-body .v89-section-title,
+  body.v89-body .v89-cta-display { font-size: 36px !important; line-height: 44px !important; }
+}
