@@ -2313,27 +2313,12 @@ body.v89-body .v89-hero-window { font-size: 14px !important; line-height: 22px !
 .v89-intro-logo, .v89-intro::before, .v89-intro::after { display: none !important; content: none !important; }
 html.v89-intro-active .v89-intro::before, html.v89-intro-active .v89-intro::after { display: none !important; }
 
-/* ---- 2. richer closing CTA backdrop (behind the crisp donut) ---- */
+/* ---- 2. closing backdrop: clean night field behind the donut, no ring or sphere ghosts ---- */
 body.v89-body .retro-bg-layer::after {
   background:
-    radial-gradient(ellipse 46% 40% at 50% 36%, rgba(115, 97, 255, 0.30) 0%, rgba(92, 66, 214, 0.16) 34%, rgba(56, 40, 140, 0.06) 62%, transparent 78%),
-    radial-gradient(ellipse 30% 22% at 50% 34%, rgba(176, 160, 255, 0.12) 0%, transparent 70%),
-    radial-gradient(ellipse 60% 30% at 18% 78%, rgba(64, 52, 170, 0.16) 0%, transparent 72%),
-    radial-gradient(ellipse 56% 28% at 84% 70%, rgba(124, 58, 237, 0.12) 0%, transparent 72%),
-    radial-gradient(ellipse 120% 26% at 50% 40%, transparent 58%, rgba(190, 180, 255, 0.07) 62%, transparent 66%),
-    radial-gradient(1.2px 1.2px at 12% 18%, rgba(255,255,255,0.55), transparent 60%),
-    radial-gradient(1px 1px at 22% 44%, rgba(226,220,255,0.45), transparent 60%),
-    radial-gradient(1.3px 1.3px at 8% 66%, rgba(255,255,255,0.40), transparent 60%),
-    radial-gradient(1px 1px at 30% 80%, rgba(243,221,180,0.35), transparent 60%),
-    radial-gradient(1px 1px at 36% 12%, rgba(255,255,255,0.35), transparent 60%),
-    radial-gradient(1.2px 1.2px at 88% 20%, rgba(255,255,255,0.50), transparent 60%),
-    radial-gradient(1px 1px at 78% 40%, rgba(226,220,255,0.42), transparent 60%),
-    radial-gradient(1.3px 1.3px at 92% 62%, rgba(255,255,255,0.38), transparent 60%),
-    radial-gradient(1px 1px at 70% 84%, rgba(243,221,180,0.32), transparent 60%),
-    radial-gradient(1px 1px at 64% 10%, rgba(255,255,255,0.34), transparent 60%),
-    radial-gradient(ellipse 100% 90% at 50% 45%, transparent 50%, rgba(3, 2, 10, 0.70) 100%),
-    linear-gradient(180deg, #03020a 0%, rgba(3, 2, 10, 0.0) 22%, rgba(3, 2, 10, 0.0) 84%, #03020a 100%),
-    #03020a !important;
+    radial-gradient(ellipse 42% 36% at 50% 34%, rgba(104, 78, 220, 0.26) 0%, rgba(58, 40, 132, 0.10) 48%, transparent 74%),
+    radial-gradient(ellipse 88% 72% at 50% 40%, transparent 34%, rgba(3, 2, 10, 0.62) 100%),
+    #04030a !important;
 }
 
 /* ---- 4. d0-ui button specs ---- */
