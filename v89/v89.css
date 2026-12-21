@@ -3372,3 +3372,53 @@ body.v89-body #heroIntroView.v89-hero-center { padding-top: 0 !important; paddin
 }
 body.v89-body #heroIntroView.v89-hero-center { padding-bottom: 56px !important; }
 @media (max-width: 768px) { body.v89-body #heroIntroView.v89-hero-center { padding-bottom: 44px !important; } }
+
+/* v90x: one spacing rhythm — 128/48/16 desktop, 80/32/12 mobile; 40px card padding, 32px before card visuals */
+body.v89-body .v89-bento-section,
+body.v89-body .v89-steps-section,
+body.v89-body .v89-faq-section { padding-top: 128px !important; padding-bottom: 0 !important; }
+body.v89-body .v89-faq-section { padding-bottom: 128px !important; }
+body.v89-body .v89-section .v89-section-title { margin: 0 0 48px !important; }
+body.v89-body .v89-bento-grid,
+body.v89-body .v89-step-stack,
+body.v89-body .v89-faq-list { margin-top: 0 !important; gap: 16px !important; }
+body.v89-body .v89-step-stack { display: flex; flex-direction: column; }
+body.v89-body .v89-bento-grid > .v89-card { padding: 40px !important; }
+body.v89-body .v89-card .v89-card-title { margin: 0 0 12px !important; }
+body.v89-body .v89-card .v89-card-desc { margin: 0 !important; }
+body.v89-body .v89-card .v89-card-visual,
+body.v89-body .v89-card .v89-pass-stage,
+body.v89-body .v89-card .v89-prompt-list,
+body.v89-body .v89-card .v89-rule-list { margin-top: 32px !important; }
+body.v89-body .v89-card .v89-card-foot { margin-top: 24px !important; }
+body.v89-body .v89-step-card { padding: 32px !important; }
+@media (max-width: 768px) {
+  body.v89-body .v89-bento-section,
+  body.v89-body .v89-steps-section,
+  body.v89-body .v89-faq-section { padding-top: 80px !important; }
+  body.v89-body .v89-faq-section { padding-bottom: 80px !important; }
+  body.v89-body .v89-section .v89-section-title { margin-bottom: 32px !important; }
+  body.v89-body .v89-bento-grid,
+  body.v89-body .v89-step-stack,
+  body.v89-body .v89-faq-list { gap: 12px !important; }
+  body.v89-body .v89-bento-grid > .v89-card { padding: 32px 24px 24px !important; }
+  body.v89-body .v89-card .v89-card-visual,
+  body.v89-body .v89-card .v89-pass-stage,
+  body.v89-body .v89-card .v89-prompt-list,
+  body.v89-body .v89-card .v89-rule-list { margin-top: 24px !important; }
+  body.v89-body .v89-step-card { padding: 24px 20px !important; }
+}
+body.v89-body .v89-bento-grid { gap: 24px !important; }
+body.v89-body .v89-faq-list .faq-a-inner { padding: 0 !important; margin: 0 !important; }
+@media (max-width: 768px) {
+  body.v89-body .v89-bento-grid { gap: 24px !important; }
+  body.v89-body .v89-bento-grid > .v89-card { padding: 32px 24px !important; }
+}
+body.v89-body .v89-faq-list .faq-a { margin: 0 !important; padding-bottom: 24px !important; }
+body.v89-body .v89-faq-list .faq-q { padding-bottom: 16px !important; }
+body.v89-body .v89-faq-list .faq-item:not(.is-open) .faq-q { padding-bottom: 20px !important; }
+@media (max-width: 768px) {
+  body.v89-body .v89-faq-list .faq-a { padding-bottom: 20px !important; }
+  body.v89-body .v89-faq-list .faq-q { padding-bottom: 12px !important; }
+  body.v89-body .v89-faq-list .faq-item:not(.is-open) .faq-q { padding-bottom: 16px !important; }
+}
