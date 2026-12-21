@@ -1,0 +1,157 @@
+/* fx-motion: opening veil, locale veil, headline / label / card motion */
+@property --fxm-m { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+
+html { --fxm-ease: cubic-bezier(0.22, 1, 0.36, 1); --fxm-ease-io: cubic-bezier(0.65, 0, 0.35, 1); }
+
+/* ---- retire the CSS aperture ---- */
+html .v89-intro.v89-iris .iris-ring { display: none !important; animation: none !important; }
+html .v89-intro.v89-iris { animation: none !important; }
+html.v89-intro-active .retro-bg-layer,
+html.v89-intro-iris-out .retro-bg-layer { clip-path: none !important; animation: none !important; will-change: auto !important; }
+html.v89-intro-active .retro-bg-camera,
+html.v89-intro-iris-out .retro-bg-camera {
+  animation: fxmBgSettle 2.8s var(--fxm-ease) both !important;
+  transform-origin: 50% 50% !important;
+}
+@keyframes fxmBgSettle { from { transform: scale(1.07); } to { transform: scale(1); } }
+
+/* ---- veils ---- */
+.fxm-veil-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9000;
+  pointer-events: none;
+  display: block;
+}
+.fxm-veil-css {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+  background: radial-gradient(60% 50% at 50% 50%, rgba(115, 97, 255, 0.08), rgba(0, 0, 0, 0) 70%), #03020a;
+}
+.fxm-veil-css.fxm-veil-lang { opacity: 0; }
+
+.fxm-hud {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 9001;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transform: translate(-50%, calc(-50% + 34px));
+  font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.24em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(226, 222, 255, 0.72);
+  opacity: 0;
+  animation: fxmHudIn 0.5s var(--fxm-ease) 0.08s forwards;
+  transition: opacity 0.42s var(--fxm-ease), filter 0.42s var(--fxm-ease), transform 0.42s var(--fxm-ease);
+}
+.fxm-hud-mark { color: rgba(246, 243, 255, 0.92); min-width: 2.6em; text-align: right; }
+.fxm-hud-num { min-width: 3.4em; }
+.fxm-hud-rule { position: relative; width: 72px; height: 1px; background: rgba(226, 222, 255, 0.14); overflow: hidden; }
+.fxm-hud-rule i {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #7361ff, #f6b3d3 60%, #f3d9a4);
+}
+.fxm-hud.is-out { opacity: 0 !important; filter: blur(4px); transform: translate(-50%, calc(-50% + 28px)); animation: none; }
+@keyframes fxmHudIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* while the GL veil owns the opening, hold the page copy until orbit.js reveals it */
+html.fxm-intro .v89-intro { background: transparent !important; }
+
+/* ---- headlines: per-glyph rise, blur → sharp, brief brand glow ---- */
+html.fxm-on .fxm-head .fxm-w { display: inline-block; white-space: nowrap; }
+html.fxm-on .fxm-head .fxm-ch {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 0.38em, 0);
+  filter: blur(10px);
+}
+html.fxm-on .fxm-head .fxm-unit {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 0.18em, 0) scale(0.965);
+}
+html.fxm-on .fxm-head.fxm-play .fxm-ch {
+  animation: fxmGlyph 0.9s var(--fxm-ease) both;
+  animation-delay: calc(var(--fxm-base, 0ms) + var(--i, 0) * var(--fxm-st, 30ms));
+}
+html.fxm-on .fxm-head.fxm-play .fxm-unit {
+  animation: fxmAccent 1.25s var(--fxm-ease) both;
+  animation-delay: calc(var(--fxm-base, 0ms) + var(--i, 0) * var(--fxm-st, 30ms));
+}
+@keyframes fxmGlyph {
+  0% { opacity: 0; transform: translate3d(0, 0.38em, 0); filter: blur(10px); text-shadow: 0 0 0 rgba(115, 97, 255, 0); }
+  45% { opacity: 1; text-shadow: 0 0 22px rgba(115, 97, 255, 0.55); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); text-shadow: 0 0 0 rgba(115, 97, 255, 0); }
+}
+/* the accent keeps its own metallic fill; only opacity / transform / brightness move, filter falls back to fx-look after */
+@keyframes fxmAccent {
+  0% { opacity: 0; transform: translate3d(0, 0.18em, 0) scale(0.965); filter: blur(8px) brightness(1.9); }
+  40% { opacity: 1; filter: blur(0) brightness(1.55) drop-shadow(0 0 18px rgba(115, 97, 255, 0.55)); }
+  70% { filter: blur(0) brightness(1.15) drop-shadow(0 0 10px rgba(246, 179, 211, 0.35)); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0) brightness(1) drop-shadow(0 0 0 rgba(243, 217, 164, 0)); }
+}
+html.fxm-on .fxm-head.fxm-play .fxm-unit { animation-fill-mode: backwards; }
+html.fxm-on .fxm-head.fxm-play .fxm-unit { opacity: 1; transform: none; }
+
+/* fallback when an animation was starved (background tab, heavy frame): land on the final state */
+html.fxm-on .fxm-head.fxm-settled .fxm-ch,
+html.fxm-on .fxm-head.fxm-settled .fxm-unit { animation: none !important; opacity: 1 !important; transform: none !important; }
+html.fxm-on .fxm-head.fxm-settled .fxm-ch { filter: none !important; text-shadow: none !important; }
+
+/* hero copy: glyphs carry the entrance, so the heading block itself only fades */
+html.fxm-on.v89-intro-reveal body.v89-body .v89-hero-display.fxm-head { animation: fxmFade 0.6s var(--fxm-ease) both !important; }
+@keyframes fxmFade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---- scramble labels ---- */
+html.fxm-on .fxm-scr-run { font-variant-numeric: tabular-nums; }
+
+/* ---- cards: masked wipe in ---- */
+html.fxm-on body.v89-body .fxm-card.fxm-pre {
+  opacity: 0 !important;
+  translate: 0 26px;
+  --fxm-m: -32%;
+  -webkit-mask-image: linear-gradient(180deg, #000 var(--fxm-m), transparent calc(var(--fxm-m) + 30%));
+  mask-image: linear-gradient(180deg, #000 var(--fxm-m), transparent calc(var(--fxm-m) + 30%));
+}
+html.fxm-on body.v89-body .fxm-card.fxm-in {
+  opacity: 1;
+  translate: 0 0;
+  --fxm-m: 100%;
+  -webkit-mask-image: linear-gradient(180deg, #000 var(--fxm-m), transparent calc(var(--fxm-m) + 30%));
+  mask-image: linear-gradient(180deg, #000 var(--fxm-m), transparent calc(var(--fxm-m) + 30%));
+  transition:
+    opacity 0.9s var(--fxm-ease) var(--fxm-d, 0ms),
+    translate 1.2s var(--fxm-ease) var(--fxm-d, 0ms),
+    --fxm-m 1.25s var(--fxm-ease-io) var(--fxm-d, 0ms) !important;
+}
+
+/* ---- cards: scroll-linked exit past the top edge ---- */
+html.fxm-on body.v89-body .fxm-card.fxm-exit {
+  opacity: calc(1 - var(--fxm-out, 0) * 0.62) !important;
+  translate: 0 calc(var(--fxm-out, 0) * -14px);
+  scale: calc(1 - var(--fxm-out, 0) * 0.015);
+}
+html.fxm-on body.v89-body .fxm-card.fxm-exit :is(.v89-card-title, .v89-step-title, .faq-q > span:first-child) {
+  filter: blur(calc(var(--fxm-out, 0) * 2.5px));
+}
+
+/* ---- reduced motion: everything static ---- */
+@media (prefers-reduced-motion: reduce) {
+  .fxm-veil-canvas, .fxm-veil-css, .fxm-hud { display: none !important; }
+  html .fxm-head .fxm-ch, html .fxm-head .fxm-unit { opacity: 1 !important; transform: none !important; filter: none !important; animation: none !important; }
+  html body.v89-body .fxm-card { opacity: 1 !important; translate: none !important; scale: none !important; -webkit-mask-image: none !important; mask-image: none !important; }
+  html.v89-intro-active .retro-bg-camera, html.v89-intro-iris-out .retro-bg-camera { animation: none !important; }
+}
