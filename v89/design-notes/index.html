@@ -1,0 +1,111 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>设计说明 · $1 用 D0 一个月</title><style>body{margin:0;background:#03020a;color:rgba(255,255,255,.86);font:16px/1.75 -apple-system,'PingFang SC','Microsoft YaHei',sans-serif}
+main{max-width:880px;margin:0 auto;padding:56px 24px 96px}
+h1{font-size:32px;line-height:1.3;color:#fff;margin:0 0 16px}h2{font-size:24px;color:#fff;margin:56px 0 16px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1)}h3{font-size:18px;color:#fff;margin:32px 0 8px}
+blockquote{margin:0 0 24px;padding:8px 16px;border-left:3px solid #7361ff;background:rgba(115,97,255,.08);color:rgba(255,255,255,.72)}blockquote p{margin:0}
+img{width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.1);margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.1)}th{color:#fff}
+code{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px;font-size:14px}strong{color:#fff}a{color:#a99cff}</style></head><body><main><h1>D0「$1 用 D0 一个月」活动页 · 设计说明</h1>
+<blockquote>
+<p>版本：v90 · 形态：可交互设计原型（演示用，不会真实登录、收款或扣费）</p>
+</blockquote>
+<h2>一、一句话概述</h2>
+<p>面向新用户的拉新活动页：<strong>单笔转入 ≥5U 留在自己钱包，再付 $1，开通 30 天 D0 正式会员</strong>。
+页面目标只有一个——让用户在 3 秒内看懂「门槛低、钱还是自己的、不会被自动扣费」，然后点「立即参加」。</p>
+<p><img alt="首屏 · 桌面" src="img/hero-desktop.png" /></p>
+<h2>二、设计目标与原则</h2>
+<table>
+<thead>
+<tr>
+<th>目标</th>
+<th>落地方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3 秒看懂活动</td>
+<td>首屏只保留 4 层信息：资格标签 → 主标题 → 一句话规则 → 三个安心点</td>
+</tr>
+<tr>
+<td>降低决策顾虑</td>
+<td>「不扣款 · 随时可转出 · 到期不自动续费」放在主标题正下方，FAQ 再兜底</td>
+</tr>
+<tr>
+<td>有记忆点</td>
+<td>开屏「光圈」动画 + 液态铬金属球的实拍质感背景</td>
+</tr>
+<tr>
+<td>品牌一致</td>
+<td>只用品牌紫 + 中性色；标题衬线体、正文无衬线；字号全部为偶数</td>
+</tr>
+</tbody>
+</table>
+<h2>三、页面结构</h2>
+<ol>
+<li><strong>开屏动画</strong>（约 1.7 秒，可点击或按 Esc 跳过）</li>
+<li><strong>首屏 Hero</strong>：新用户标签、主标题「$1 用 D0 开启一个月」、规则说明、主次按钮</li>
+<li><strong>为什么是 $1</strong>：≥5U 留在自己钱包 / $1 享 30 天 / 会员通行证卡</li>
+<li><strong>三步开启</strong>：转入 → 付 $1 → 自动激活（当前步骤高亮）</li>
+<li><strong>常见问题</strong>：手风琴展开，去掉底色与分隔色块，阅读更干净</li>
+<li><strong>收尾 CTA</strong>：再次强调规则与截止时间</li>
+</ol>
+<p><img alt="各模块 · 桌面" src="img/sections-desktop.png" /></p>
+<h2>四、视觉系统</h2>
+<h3>1. 色彩：品牌紫 + 中性色</h3>
+<ul>
+<li><strong>主色</strong>：品牌紫 <code>#7361FF</code>，用于主按钮、强调数字（$1、≥5U）、当前步骤、焦点框。</li>
+<li><strong>中性色</strong>：近黑底 <code>#03020A</code>、弹窗底 <code>#0B0A14</code>、白色文字按 100% / 72% / 56% 三档透明度区分层级。</li>
+<li><strong>唯一例外</strong>：「新用户专享」标签使用 <strong>紫 → 粉 → 金</strong> 渐变描边（<code>#8F80FF → #F29CC6 → #F3D9A4</code>），作为全页唯一的「福利信号」，让资格信息第一眼被看到。</li>
+<li>已做全页色值扫描，除上述标签外没有品牌色以外的彩色。</li>
+</ul>
+<h3>2. 字体</h3>
+<ul>
+<li><strong>标题</strong>：Timeless（衬线），营造高级、可信的会员感。</li>
+<li><strong>正文与数字</strong>：Geist（无衬线），保证小字号可读性。</li>
+<li><strong>字号</strong>：全部使用偶数（12 / 14 / 16 / 18 / 24 / 32 …），主标题桌面端放大到最大 128px。</li>
+<li>首屏文案在常见屏幕宽度（≥360px）下<strong>不折行</strong>；中英文都做了精简，英文按美式母语表达重写（如 <em>$1 for a month of D0</em>、<em>Withdraw anytime · No auto-renew</em>）。</li>
+</ul>
+<h3>3. 组件统一</h3>
+<ul>
+<li><strong>序号徽标</strong>：01 / 02 / 03 样式统一。</li>
+<li><strong>按钮</strong>：主按钮为品牌紫实底；次按钮为磨砂玻璃（白 12% 底 + 32% 描边），解决之前在视频背景上看不清的问题。</li>
+<li><strong>弹窗</strong>：参加、规则、入金、状态四类弹窗统一一套皮肤——宽 480px（规则 640px）、圆角 16、标题 24/32、按钮高 44、关闭按钮 32。</li>
+</ul>
+<p><img alt="统一后的弹窗" src="img/dialogs.png" /></p>
+<h2>五、动效</h2>
+<h3>开屏「光圈」</h3>
+<ul>
+<li>概念：从黑场中打开一个圆形光圈，透过它直接看到<strong>正在播放的背景实拍</strong>，光圈扩大到全屏后，文案依次升起。</li>
+<li>选择这个方案的原因：之前的纯 CSS「日食」效果显得廉价；改为「透过光圈看真实画面」后，开屏和背景是同一段素材，过渡自然，没有割裂感。</li>
+<li>性能：只用 <code>clip-path</code> 和 <code>transform</code> 做动画，不触发重排；去掉了动画过程中的模糊滤镜，掉帧明显减少。</li>
+<li>无障碍：系统开启「减少动态效果」时自动跳过开屏。</li>
+</ul>
+<p><img alt="开屏动画关键帧" src="img/intro-frames.png" /></p>
+<h3>背景</h3>
+<ul>
+<li>液态铬金属球环绕轨道的循环视频（8 秒无缝循环）。</li>
+<li><strong>清晰度优化</strong>：原素材仅 720p。已升级为桌面 2560×1440、手机 1920×1080 两个高清版本，按屏幕自动选择，并去掉页面上额外的放大，避免二次放大带来的糊感；AI 超分（Real-ESRGAN）逐帧重建细节的版本正在处理，完成后替换。</li>
+</ul>
+<h2>六、移动端</h2>
+<ul>
+<li>同一套组件自适应，首屏标题、标签、按钮按手机尺寸重新排布，主次按钮并排等宽。</li>
+<li>光圈中心按竖屏构图单独调整，始终对准金属球。</li>
+</ul>
+<p><img alt="首屏 · 手机" src="img/hero-mobile.png" /></p>
+<h2>七、多语言</h2>
+<p>支持简体中文、繁体中文、英文三种语言，右上角切换。三种语言均单独校对过断行和字号，不出现溢出或孤字换行。</p>
+<p><img alt="英文版首屏" src="img/hero-en.png" /></p>
+<h2>八、质量检查</h2>
+<ul>
+<li><strong>设计走查</strong>：全页颜色、字号、间距、圆角、组件样式统一性检查完成。</li>
+<li><strong>可用性</strong>：所有按钮与输入框都有可读名称和键盘焦点框；标题层级正确；弹窗支持 Esc 关闭。</li>
+<li><strong>适配</strong>：360px ~ 1440px 宽度下无横向溢出。</li>
+<li><strong>合规</strong>：原型中所有支付与登录均为模拟，按钮和弹窗上明确标注「演示」「不扣款」，页脚注明「设计原型，不会真实登录、收款或扣费」。</li>
+</ul>
+<h2>九、交付与后续</h2>
+<ul>
+<li>在线预览：https://dollar-month.apps.grok.bot</li>
+<li>原型按「视图 / 演示数据 / 文案」三层拆分，接入真实接口时只需替换数据与回调，视觉无需改动。</li>
+<li>后续建议：</li>
+<li>拿到背景视频的高分辨率原始渲染（4K）后替换，清晰度可进一步提升。</li>
+<li>上线后对「立即参加」点击率、入金完成率做漏斗埋点，验证首屏信息排布。</li>
+</ul></main></body></html>
