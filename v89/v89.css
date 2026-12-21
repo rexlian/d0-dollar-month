@@ -1310,8 +1310,6 @@ body.v89-body .v89-hero-display {
 }
 
 body.v89-body .v89-hero-display .hd-line,
-body.v89-body .v89-hero-display .hd-line:last-child,
-body.v89-body .hd-line:last-child,
 body.v89-body .v89-hero-display .hd-line:first-child,
 body.v89-body .v89-hero-display .hd-line:last-child {
   white-space: nowrap;
@@ -2273,8 +2271,6 @@ body.v89-body .v89-hero-center { max-width: calc(var(--v89-container) + 2 * var(
 
 /* ---- 5. larger hero copy (all 3 states) ---- */
 body.v89-body .v89-hero-display .hd-line,
-body.v89-body .v89-hero-display .hd-line:last-child,
-body.v89-body .hd-line:last-child,
 body.v89-body .v89-hero-display .hd-line:first-child,
 body.v89-body .v89-hero-display .hd-line:last-child {
   font-size: clamp(40px, 6.1vw, 88px) !important;
@@ -2659,8 +2655,6 @@ body.v89-body .v89-hero-window::before {
 }
 body.v89-body .v89-hero-display { margin: 0 0 32px !important; }
 body.v89-body .v89-hero-display .hd-line,
-body.v89-body .v89-hero-display .hd-line:last-child,
-body.v89-body .hd-line:last-child,
 body.v89-body .v89-hero-display .hd-line:first-child,
 body.v89-body .v89-hero-display .hd-line:last-child {
   font-family: var(--font-display) !important;
@@ -3126,8 +3120,6 @@ body.v89-body .v89-btn-secondary:hover {
 
 /* v90i: bigger hero headline */
 body.v89-body .v89-hero-display .hd-line,
-body.v89-body .v89-hero-display .hd-line:last-child,
-body.v89-body .hd-line:last-child,
 body.v89-body .v89-hero-display .hd-line:first-child,
 body.v89-body .v89-hero-display .hd-line:last-child { font-size: clamp(56px, 8.8vw, 128px) !important; line-height: 1.06 !important; }
 @media (max-width: 768px) {
@@ -3442,6 +3434,7 @@ body.v89-body .pass-card.is-hovered {
 body.v89-body .v89-hero-display,
 body.v89-body .v89-hero-display .hd-line,
 body.v89-body .v89-hero-display .hd-line:last-child,
-body.v89-body .hd-line:last-child,
+body.v89-body .v89-cta-display .hd-line,
+body.v89-body .v89-cta-display .hd-line:last-child,
 body.v89-body .v89-section-title,
 body.v89-body .v89-cta-display { font-family: var(--font-display) !important; font-weight: 700 !important; font-variation-settings: "wght" 700; }
