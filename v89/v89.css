@@ -2962,8 +2962,8 @@ html.v89-intro-boot .retro-bg-layer { animation: v89zBgIn 1.8s cubic-bezier(0.22
   100% { opacity: 1; transform: none; filter: none; }
 }
 @keyframes v89zRise {
-  from { opacity: 0; transform: translate3d(0, 16px, 0); filter: blur(8px); }
-  to { opacity: 1; transform: none; filter: none; }
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 @keyframes v89zFade { from { opacity: 0; } to { opacity: 1; } }
 html.v89-intro-reveal .topbar,
@@ -3005,7 +3005,6 @@ body.v89-body .v89-cd-num, body.v89-body .v89-metric-figure, body.v89-body .stat
 /* ==========================================================================
    v90e: opening — a thin violet aperture opens onto the live orbit footage, then irises out to full screen
    ========================================================================== */
-@property --iris-r { syntax: "<length>"; inherits: true; initial-value: 0px; }
 @property --iris-a { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
 html { --iris-x: 62%; --iris-y: 64%; --iris-r0: min(24vmin, 210px); --iris-end: 160vmax; }
 html .v89-intro.v89-iris {
@@ -3018,36 +3017,42 @@ html .v89-intro.v89-iris {
   opacity: 1;
   visibility: visible;
   transition: none !important;
-  animation: irisR 2.3s cubic-bezier(0.7, 0, 0.2, 1) both, irisA 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.25s both;
+  animation: irisA 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.25s both;
 }
 html .v89-intro.v89-iris.is-out { pointer-events: none; }
 html.v89-intro-active .retro-bg-layer,
 html.v89-intro-iris-out .retro-bg-layer {
-  -webkit-mask: radial-gradient(circle at var(--iris-x) var(--iris-y), #000 calc(var(--iris-r) - 1px), transparent calc(var(--iris-r) + 1px));
-  mask: radial-gradient(circle at var(--iris-x) var(--iris-y), #000 calc(var(--iris-r) - 1px), transparent calc(var(--iris-r) + 1px));
-  animation: irisR 2.3s cubic-bezier(0.7, 0, 0.2, 1) both, irisDim 2.3s ease both !important;
+  clip-path: circle(0px at var(--iris-x) var(--iris-y));
+  animation: irisClip 2.3s cubic-bezier(0.7, 0, 0.2, 1) both !important;
+  will-change: clip-path;
 }
-@keyframes irisR {
-  0%, 14% { --iris-r: 0px; }
-  38% { --iris-r: var(--iris-r0); }
-  58% { --iris-r: calc(var(--iris-r0) * 1.06); }
-  100% { --iris-r: var(--iris-end); }
+@keyframes irisClip {
+  0%, 14% { clip-path: circle(0px at var(--iris-x) var(--iris-y)); }
+  38% { clip-path: circle(var(--iris-r0) at var(--iris-x) var(--iris-y)); }
+  58% { clip-path: circle(calc(var(--iris-r0) * 1.06) at var(--iris-x) var(--iris-y)); }
+  100% { clip-path: circle(var(--iris-end) at var(--iris-x) var(--iris-y)); }
 }
 @keyframes irisA { from { --iris-a: 0deg; } to { --iris-a: 360deg; } }
-@keyframes irisDim { 0%, 50% { filter: brightness(0.92) saturate(1.08); } 100% { filter: none; } }
 html.v89-intro-active .retro-bg-camera,
-html.v89-intro-iris-out .retro-bg-camera { animation: irisZoom 2.6s cubic-bezier(0.22, 1, 0.36, 1) both !important; transform-origin: var(--iris-x) var(--iris-y); }
+html.v89-intro-iris-out .retro-bg-camera { animation: irisZoom 2.6s cubic-bezier(0.22, 1, 0.36, 1) both !important; transform-origin: var(--iris-x) var(--iris-y); will-change: transform; }
 @keyframes irisZoom { from { transform: scale(1.14); } to { transform: scale(1); } }
 .v89-iris .iris-ring {
   position: absolute;
   left: var(--iris-x);
   top: var(--iris-y);
-  width: calc(var(--iris-r) * 2 + 82px);
-  height: calc(var(--iris-r) * 2 + 82px);
-  transform: translate(-50%, -50%);
+  width: calc(var(--iris-r0) * 2 + 82px);
+  height: calc(var(--iris-r0) * 2 + 82px);
+  margin: calc(var(--iris-r0) * -1 - 41px) 0 0 calc(var(--iris-r0) * -1 - 41px);
   -webkit-mask: conic-gradient(from -90deg, #000 var(--iris-a), transparent var(--iris-a));
   mask: conic-gradient(from -90deg, #000 var(--iris-a), transparent var(--iris-a));
-  animation: irisRingFade 2.3s ease both;
+  will-change: transform, opacity;
+  animation: irisRingScale 2.3s cubic-bezier(0.7, 0, 0.2, 1) both, irisRingFade 2.3s ease both;
+}
+@keyframes irisRingScale {
+  0%, 14% { transform: scale(0.02); }
+  38% { transform: scale(1); }
+  58% { transform: scale(1.06); }
+  100% { transform: scale(12); }
 }
 .v89-iris .iris-ring::before {
   content: "";
@@ -3068,7 +3073,7 @@ html.v89-intro-iris-out .retro-bg-camera { animation: irisZoom 2.6s cubic-bezier
   border-radius: 50%;
   background: #ffffff;
   box-shadow: 0 0 10px 3px rgba(214, 208, 255, 0.9), 0 0 24px 6px rgba(115, 97, 255, 0.6);
-  transform-origin: 3px calc(var(--iris-r) + 4px);
+  transform-origin: 3px calc(var(--iris-r0) + 4px);
   transform: rotate(var(--iris-a));
   opacity: calc(1 - var(--iris-a) / 360deg);
 }
@@ -3111,4 +3116,29 @@ body.v89-body .v89-btn-secondary {
 body.v89-body .v89-btn-secondary:hover {
   background: rgba(255, 255, 255, 0.18) !important;
   border-color: rgba(255, 255, 255, 0.48) !important;
+}
+
+/* v90i: bigger hero headline */
+body.v89-body .v89-hero-display .hd-line,
+body.v89-body .v89-hero-display .hd-line:first-child,
+body.v89-body .v89-hero-display .hd-line:last-child { font-size: clamp(56px, 8.8vw, 128px) !important; line-height: 1.06 !important; }
+@media (max-width: 768px) {
+  body.v89-body .v89-hero-display .hd-line,
+  body.v89-body .v89-hero-display .hd-line:first-child,
+  body.v89-body .v89-hero-display .hd-line:last-child { font-size: clamp(32px, 10.2vw, 48px) !important; }
+}
+
+/* v90j: hero copy stays on one line wherever it fits */
+@media (min-width: 360px) {
+  body.v89-body .v89-hero-window,
+  body.v89-body .v89-hero-lead,
+  body.v89-body .v89-hero-sublead,
+  body.v89-body .v89-hero-display .hd-line { white-space: nowrap; }
+}
+html[lang^="en"] body.v89-body .v89-hero-display .hd-line { font-size: clamp(40px, 7.4vw, 112px) !important; }
+@media (max-width: 768px) {
+  body.v89-body .v89-hero-window { font-size: 12px !important; line-height: 18px !important; padding: 6px 12px !important; border-radius: 999px !important; }
+  body.v89-body .v89-hero-lead { font-size: 16px !important; line-height: 24px !important; }
+  body.v89-body .v89-hero-sublead { font-size: 14px !important; line-height: 22px !important; }
+  html[lang^="en"] body.v89-body .v89-hero-display .hd-line { font-size: clamp(28px, 8.6vw, 40px) !important; }
 }

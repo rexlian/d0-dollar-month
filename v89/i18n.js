@@ -1678,7 +1678,7 @@ window.V86_I18N = {
       "Start"
     ],
     "heroEyebrow": "New Users Only · Ends Jan 22, 00:00 UTC+8",
-    "heroAria": "Use D0 for $1 a month",
+    "heroAria": "$1 for a month of D0",
     "heroLines": [
       {
         "html": "<span class=\"hd-accent\">$1</span> Use D0",
@@ -2502,8 +2502,9 @@ window.V86_I18N = {
       v89CdKicker: "距活动开始",
       v89CdDay: "天", v89CdHour: "时", v89CdMin: "分", v89CdSec: "秒",
       v89CdWhen: "北京时间 2027/1/8 00:00 正式开启",
-      heroBarText: "新用户限时 · 北京时间 1/22 00:00 截止 · 注册后 72 小时内完成",
-      heroSublead: "不扣除、可随时转出 · 到期不续费 · 注册后 72 小时内完成",
+      heroBarText: "新用户专享 · 注册 72 小时内完成 · 1/22 截止",
+      heroLeadHtml: "单笔转入 <strong>≥5U</strong> 留在钱包，另付 <strong>$1</strong> 开通",
+      heroSublead: "不扣款 · 随时可转出 · 到期不自动续费",
       bentoTitle: "为什么是 $1 开启 D0",
       b1Title: "≥5U 留在自己钱包",
       b1Desc: "外部单笔转入 ≥5 USDC/USDT，不会扣除、不锁仓，随时可原路转出。",
@@ -2539,8 +2540,9 @@ window.V86_I18N = {
       v89CdKicker: "距活動開始",
       v89CdDay: "天", v89CdHour: "時", v89CdMin: "分", v89CdSec: "秒",
       v89CdWhen: "台北時間 2027/1/8 00:00 正式開啟",
-      heroBarText: "新用戶限時 · 台北時間 1/22 00:00 截止 · 註冊後 72 小時內完成",
-      heroSublead: "不扣除、可隨時轉出 · 到期不續費 · 註冊後 72 小時內完成",
+      heroBarText: "新用戶專享 · 註冊 72 小時內完成 · 1/22 截止",
+      heroLeadHtml: "單筆轉入 <strong>≥5U</strong> 留在錢包，另付 <strong>$1</strong> 開通",
+      heroSublead: "不扣款 · 隨時可轉出 · 到期不自動續費",
       bentoTitle: "為什麼是 $1 開啟 D0",
       b1Title: "≥5U 留在自己錢包",
       b1Desc: "外部單筆轉入 ≥5 USDC/USDT，不會扣除、不鎖倉，隨時可原路轉出。",
@@ -2571,12 +2573,14 @@ window.V86_I18N = {
     },
     "en": {
       heroLines: [
-        { html: '<span class="hd-accent">$1</span> for a full month of D0', indent: false }
+        { html: '<span class="hd-accent">$1</span> for a month of D0', indent: false }
       ],
       v89CdKicker: "Starts in",
       v89CdDay: "Days", v89CdHour: "Hours", v89CdMin: "Min", v89CdSec: "Sec",
       v89CdWhen: "Opens Jan 8, 2027, 00:00 UTC+8",
-      heroBarText: "New Users Only · Ends Jan 22, 00:00 UTC+8 · Complete within 72h of signup",
+      heroBarText: "New users only · 72 hrs to finish · Ends Jan 22",
+      heroLeadHtml: "Keep <strong>5U+</strong> in your wallet. Pay <strong>$1</strong> to unlock.",
+      heroSublead: "Withdraw anytime · No auto-renew",
       bentoTitle: "Your $1 month with D0",
       b1Title: "≥5U stays in your wallet",
       b1Desc: "Single external transfer of ≥5 USDC/USDT stays in your Donut wallet. Never deducted, withdraw anytime.",
