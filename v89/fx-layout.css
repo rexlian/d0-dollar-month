@@ -1,8 +1,8 @@
 /* fx-layout: editorial module layout — quiet dark surfaces, hairlines, left-aligned type, one hero figure per card */
 
 html body.v89-body {
-  --lx-surface: rgba(11, 10, 18, 0.80);
-  --lx-line: rgba(255, 255, 255, 0.08);
+  --lx-surface: rgba(16, 13, 30, 0.56);
+  --lx-line: rgba(255, 255, 255, 0.10);
   --lx-line-strong: rgba(255, 255, 255, 0.16);
   --lx-muted: rgba(244, 241, 255, 0.56);
   --lx-faint: rgba(244, 241, 255, 0.38);
@@ -29,8 +29,8 @@ html body.v89-body .v89-faq-list .faq-item.is-open {
   border-radius: 24px !important;
   border: 1px solid var(--lx-line) !important;
   background: var(--lx-surface) !important;
-  -webkit-backdrop-filter: blur(32px) saturate(1.1) !important;
-  backdrop-filter: blur(32px) saturate(1.1) !important;
+  -webkit-backdrop-filter: blur(36px) saturate(1.5) brightness(1.06) !important;
+  backdrop-filter: blur(36px) saturate(1.5) brightness(1.06) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
   text-align: left !important;
   align-items: stretch !important;
