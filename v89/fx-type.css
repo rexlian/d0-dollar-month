@@ -5,25 +5,22 @@
 html body.v89-body .v89-section-title,
 html body.v89-body .v89-section-title.v89-faq-title,
 html body.v89-body .v89-cta-display,
-html body.v89-body .v89-cta-display .hd-line,
-html body.v89-body .v89-cta-display .hd-accent { font-size: 64px !important; line-height: 102px !important; }
+html body.v89-body .v89-cta-display .hd-line { font-size: 64px !important; line-height: 102px !important; }
 @media (max-width: 1100px) {
   html body.v89-body .v89-section-title,
   html body.v89-body .v89-section-title.v89-faq-title,
   html body.v89-body .v89-cta-display,
-  html body.v89-body .v89-cta-display .hd-line,
-  html body.v89-body .v89-cta-display .hd-accent { font-size: 48px !important; line-height: 77px !important; }
+  html body.v89-body .v89-cta-display .hd-line { font-size: 48px !important; line-height: 77px !important; }
 }
 @media (max-width: 768px) {
   html body.v89-body .v89-section-title,
   html body.v89-body .v89-section-title.v89-faq-title,
   html body.v89-body .v89-cta-display,
-  html body.v89-body .v89-cta-display .hd-line,
-  html body.v89-body .v89-cta-display .hd-accent { font-size: 32px !important; line-height: 51px !important; }
+  html body.v89-body .v89-cta-display .hd-line { font-size: 32px !important; line-height: 51px !important; }
 }
 
 /* hero copy */
-html body.v89-body .v89-hero-window { font-size: 14px !important; line-height: 22px !important; margin-bottom: 24px !important; }
+html body.v89-body .v89-hero-window { font-size: 20px !important; line-height: 32px !important; font-weight: 500 !important; letter-spacing: 0.03em !important; margin-bottom: 24px !important; }
 html body.v89-body .v89-hero-lead { font-size: 24px !important; line-height: 38px !important; margin-bottom: 12px !important; }
 html body.v89-body .v89-hero-sublead { font-size: 18px !important; line-height: 29px !important; }
 html body.v89-body .v89-hero-display { margin-bottom: 24px !important; }
@@ -72,7 +69,7 @@ html body.v89-body .v89-faq-section { padding-top: 120px !important; }
 html body.v89-body .v89-faq-section { padding-bottom: 120px !important; }
 
 @media (max-width: 768px) {
-  html body.v89-body .v89-hero-window { font-size: 12px !important; line-height: 19px !important; }
+  html body.v89-body .v89-hero-window { font-size: 16px !important; line-height: 26px !important; }
   html body.v89-body .v89-hero-lead { font-size: 16px !important; line-height: 26px !important; }
   html body.v89-body .v89-hero-sublead { font-size: 14px !important; line-height: 22px !important; }
   html body.v89-body .v89-faq-list .faq-q,
@@ -96,11 +93,11 @@ html body.v89-body .v89-faq-section { padding-bottom: 120px !important; }
 }
 @media (max-width: 400px) {
   html body.v89-body .v89-hero-display .hd-line,
-  html body.v89-body .v89-hero-display .hd-line:last-child,
-  html body.v89-body .v89-hero-display .hd-accent { font-size: clamp(28px, 8.8vw, 34px) !important; }
+  html body.v89-body .v89-hero-display .hd-line:last-child { font-size: clamp(26px, 8.4vw, 33px) !important; }
+  html body.v89-body .v89-hero-display .hd-accent { font-size: 1.08em !important; }
 }
 @media (max-width: 400px) {
   html body.v89-body .v89-cta-display,
-  html body.v89-body .v89-cta-display .hd-line,
-  html body.v89-body .v89-cta-display .hd-accent { font-size: 28px !important; line-height: 45px !important; white-space: nowrap; }
+  html body.v89-body .v89-cta-display .hd-line { font-size: 27px !important; line-height: 44px !important; white-space: nowrap; }
+  html body.v89-body .v89-cta-display .hd-accent { font-size: 1.08em !important; line-height: 1 !important; white-space: nowrap; }
 }
