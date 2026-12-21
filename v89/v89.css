@@ -3199,3 +3199,14 @@ body.v89-body .v89-bg-video { inset: auto -1% -1% auto; width: calc(100% / 0.92 
 @media (max-width: 768px) {
   body.v89-body .v89-bg-video { inset: -4%; width: 108%; height: 108%; }
 }
+
+/* v90o: Donut logo (icon + wordmark), matching d0.getdonut.ai */
+body.v89-body .v89-brand { display: inline-flex; align-items: center; gap: 10px; }
+body.v89-body .v89-brand .brand-mark { width: 34px; height: 34px; }
+body.v89-body .v89-brand .brand-wordmark { display: block; width: 82px; height: 23px; }
+body.v89-body .v89-brand:hover .brand-wordmark { opacity: 0.82; }
+@media (max-width: 768px) {
+  body.v89-body .v89-brand { gap: 8px; }
+  body.v89-body .v89-brand .brand-mark { width: 28px; height: 28px; }
+  body.v89-body .v89-brand .brand-wordmark { width: 68px; height: 19px; }
+}

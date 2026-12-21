@@ -29,7 +29,7 @@
   const intro = document.getElementById("v89Intro");
   const root = document.documentElement;
   const params = new URLSearchParams(location.search);
-  const introOn = !!intro && !reduce && params.get("nointro") !== "1";
+  const introOn = !!intro && root.classList.contains("v89-intro-active");
   if (intro && !introOn) intro.remove();
 
   // aperture draws (0.3–1.2s), holds on the live footage, then irises out (1.3–2.3s); hero copy rises as it opens
@@ -41,6 +41,7 @@
   function finishIntro(skipped) {
     if (introDone) return;
     introDone = true;
+    try { localStorage.setItem("d0:introSeen", "1"); } catch (e) {}
     root.classList.remove("v89-intro-active");
     if (intro) intro.remove();
     if (skipped) root.classList.add("v89-intro-boot");
@@ -69,11 +70,14 @@
     const x = Math.max(0, Math.min(1, (vh * 0.85 - top) / (vh * 0.55)));
     return x * x * (3 - 2 * x);
   }
-  let shown = -1;
+  let shown = -1, queued = false;
   function frame() {
+    queued = false;
     const c = closingProgress();
     if (Math.abs(c - shown) > 0.002) { shown = c; document.body.style.setProperty("--v89-close", c.toFixed(3)); }
-    requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+  const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
+  schedule();
 })();

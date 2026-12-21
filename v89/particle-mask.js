@@ -85,6 +85,14 @@
       (x0 / W) * 2 - 1, 1 - (y1 / H) * 2, (x1 / W) * 2 - 1, 1 - (y0 / H) * 2
     ]);
   }
-  function loop() { build(); requestAnimationFrame(loop); }
+  // rects are only needed while the particle canvas is visible; refresh every frame while scrolling, otherwise ~4x/s
+  let lastScroll = 0, lastBuild = 0;
+  window.addEventListener("scroll", () => { lastScroll = performance.now(); }, { passive: true });
+  function loop(now) {
+    if (parseFloat(canvas.style.opacity || "0") > 0.01 && !document.documentElement.classList.contains("v89-intro-active")) {
+      if (now - lastScroll < 200 || now - lastBuild > 250) { build(); lastBuild = now; }
+    }
+    requestAnimationFrame(loop);
+  }
   requestAnimationFrame(loop);
 })();

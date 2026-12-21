@@ -332,7 +332,10 @@
   var scrollFadeVal = 1, fadeTick = 0;
 
   var start = performance.now();
+  var hiddenCheck = 0, isHidden = false;
   function frame(now) {
+    if ((hiddenCheck++ % 60) === 0) isHidden = getComputedStyle(canvas).display === "none";
+    if (isHidden) { if (!reduce) requestAnimationFrame(frame); return; }
     var t = reduce ? 4.0 : (now - start) / 1000;
     if ((fadeTick++ & 3) === 0) scrollFadeVal = scrollFade();
     var fade = scrollFadeVal;

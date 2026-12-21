@@ -740,6 +740,9 @@
 
       const tiltX = (-ptrY * (targetHover > 0.5 ? 22.0 : 5.5)).toFixed(3) + "deg";
       const tiltY = (ptrX * (targetHover > 0.5 ? 26.0 : 6.5)).toFixed(3) + "deg";
+      const key = tiltX + tiltY + ptrX.toFixed(3) + ptrY.toFixed(3) + hoverAmt.toFixed(3);
+      if (key === tick.lastKey) { if (!reduce) requestAnimationFrame(tick); return; }
+      tick.lastKey = key;
       card.style.setProperty("--tilt-x", tiltX);
       card.style.setProperty("--tilt-y", tiltY);
       card.style.setProperty("--px", (ptrX * hoverAmt * 10.0).toFixed(2) + "px");
