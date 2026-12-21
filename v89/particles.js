@@ -641,7 +641,7 @@
     "  float s04 = smoothstep(3.35, 3.9, s) * (1.0 - smoothstep(4.1, 4.65, s));",
     "  float s05 = smoothstep(4.30, 4.9, s);",
     "  float secScale = 1.16 * mix(1.0, 1.08, s02) * mix(1.0, 1.10, s03) * mix(1.0, 0.98, s04) * mix(1.0, 1.18, s05);",
-    "  pos *= mix(secScale, secScale * 0.64, uIsMobile);",
+    "  pos *= mix(secScale, secScale * 0.50, uIsMobile);", // mobile: keep the whole ring inside a narrow screen
     "  // Graceful 3D orbital rotation + responsive desktop pointer tilt",
     "  // v86ai: closing donut no longer yaws around Y (that turned it edge-on: two dark tube-end cavities = the split)",
     "  pos.xz = rot2((uTime * (0.22 * (1.0 - s04) + 0.16 * s04) + uMouse.x * 0.32 * (1.0 - uIsMobile)) * (1.0 - s05) + uMouse.x * 0.12 * s05 * (1.0 - uIsMobile)) * pos.xz;",

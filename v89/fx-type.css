@@ -88,3 +88,14 @@ html body.v89-body .v89-faq-section { padding-bottom: 120px !important; }
   html body.v89-body .v89-faq-section { padding-bottom: 72px !important; }
   html body.v89-body .v89-prompt-item { row-gap: 12px; }
 }
+
+/* v91k: mobile fit */
+@media (max-width: 860px) {
+  html body.v89-body .v89-cta-section { padding-bottom: 96px !important; }
+  html body.v89-body .v89-footer { padding-bottom: 72px !important; }
+}
+@media (max-width: 400px) {
+  html body.v89-body .v89-hero-display .hd-line,
+  html body.v89-body .v89-hero-display .hd-line:last-child,
+  html body.v89-body .v89-hero-display .hd-accent { font-size: clamp(28px, 8.8vw, 34px) !important; }
+}
