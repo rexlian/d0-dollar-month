@@ -12,9 +12,6 @@
 
   const canvas = document.getElementById("particleField");
   if (!canvas) return;
-  // v89l: particles hidden for now — flip to true to re-enable (code kept intact)
-  const PARTICLES_ENABLED = true; // v89m: donut only in the last module (gated below)
-  if (!PARTICLES_ENABLED) { canvas.style.display = "none"; return; }
   canvas.style.opacity = "0"; canvas.style.transition = "none"; canvas.style.willChange = "opacity";
 
   const state = {
@@ -264,13 +261,13 @@
     "  return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);",
     "}",
     "void main() {",
-    "  // v87 80s Airbrush Chrome x Space-Age Horizon palette: deep cobalt, electric sky, restrained magenta bridge, blazing sunset orange-amber",
-    "  vec3 cDeep    = vec3(0.022, 0.062, 0.240);",
-    "  vec3 cViolet  = vec3(0.105, 0.370, 1.000);",
-    "  vec3 cMagenta = vec3(0.740, 0.155, 0.520);",
-    "  vec3 cCoral   = vec3(1.000, 0.310, 0.125);",
-    "  vec3 cGold    = vec3(1.000, 0.560, 0.150);",
-    "  vec3 cAmber   = vec3(1.000, 0.880, 0.660);",
+    "  // Vivid, deeply chromatic 紫粉金 palette (low-blue warm gold so it stays true gold-orange even over purple layers)",
+    "  vec3 cDeep    = vec3(0.110, 0.035, 0.380);",
+    "  vec3 cViolet  = vec3(0.380, 0.160, 1.000);",
+    "  vec3 cMagenta = vec3(0.960, 0.180, 0.720);",
+    "  vec3 cCoral   = vec3(1.000, 0.340, 0.420);",
+    "  vec3 cGold    = vec3(1.000, 0.540, 0.080);",
+    "  vec3 cAmber   = vec3(1.000, 0.760, 0.180);",
     "  vec3 N = normalize(vNormal);",
     "  vec3 viewDir = normalize(vec3(0.0, 0.86, 4.65) - vWorldPos);",
     "  float ndv = abs(dot(N, viewDir));",
@@ -291,18 +288,19 @@
     "  vec3 rimCol;",
     "  vec3 edgeCol;",
     "  if (vLayer < 1.5) {",
-    "    baseCol = mix(cDeep, cViolet, smoothstep(0.06, 0.76, grazing * 0.68 + vElev * 0.45));",
-    "    rimCol  = mix(cViolet, vec3(0.380, 0.740, 1.000), smoothstep(0.28, 0.82, flowN));",
-    "    edgeCol = mix(vec3(0.540, 0.840, 1.000), vec3(0.940, 0.970, 1.000), 0.44);",
+    "    baseCol = mix(cDeep, cViolet, smoothstep(0.08, 0.78, grazing * 0.65 + vElev * 0.45));",
+    "    rimCol  = mix(cViolet, cMagenta, smoothstep(0.35, 0.85, flowN));",
+    "    edgeCol = mix(vec3(0.580, 0.340, 1.000), cMagenta, 0.45);",
     "  } else if (vLayer < 3.5) {",
-    "    baseCol = mix(cViolet * 0.72, cMagenta * 0.74, 0.30 + 0.36 * grazing);",
-    "    rimCol  = mix(cMagenta * 0.82, cCoral, smoothstep(0.22, 0.74, vSweep * 0.58 + flowN * 0.42));",
-    "    edgeCol = mix(cCoral, cGold, smoothstep(0.28, 0.80, grazing * 0.6 + vSweep * 0.4));",
+    "    baseCol = mix(cViolet * 0.75, cMagenta, 0.48 + 0.42 * grazing);",
+    "    rimCol  = mix(cMagenta, cCoral, smoothstep(0.28, 0.78, vSweep * 0.55 + flowN * 0.45));",
+    "    edgeCol = mix(cCoral, cGold, smoothstep(0.35, 0.85, grazing * 0.6 + vSweep * 0.4));",
     "  } else {",
-    "    float goldPresence = smoothstep(mix(0.14, 0.04, uIsMobile), mix(0.68, 0.48, uIsMobile), vSweep * 0.64 + flowN * 0.46 + uIsMobile * 0.16);",
-    "    baseCol = mix(cCoral * 0.76, cGold * 0.92, goldPresence);",
-    "    rimCol  = mix(cCoral, cGold, 0.52 + 0.48 * goldPresence);",
-    "    edgeCol = mix(cGold, cAmber, 0.42 + 0.58 * grazing);",
+    "    // Dedicated warm gold-orange silk sheets: keep blue minimal so gold reads as true luminous liquid gold!",
+    "    float goldPresence = smoothstep(mix(0.16, 0.05, uIsMobile), mix(0.72, 0.52, uIsMobile), vSweep * 0.62 + flowN * 0.48 + uIsMobile * 0.16);",
+    "    baseCol = mix(cMagenta * 0.55, cGold * 0.85, goldPresence);",
+    "    rimCol  = mix(cCoral, cGold, 0.55 + 0.45 * goldPresence);",
+    "    edgeCol = mix(cGold, cAmber, 0.45 + 0.55 * grazing);",
     "  }",
     "  vec3 col = (baseCol * bodyGlow + rimCol * foldRim + edgeCol * silkEdge) * threads * veil;",
     "  float layerW = (vLayer > 3.5) ? 0.34 : ((vLayer > 1.5) ? 0.28 : 0.32);",
@@ -523,20 +521,20 @@
     "  vec2 uv = gl_PointCoord * 2.0 - 1.0;",
     "  float r2 = dot(uv, uv);",
     "  if (r2 > 1.0) discard;",
-    "  // v87 80s Space-Age Horizon: deep cobalt ground, electric cobalt-sky body, fiery sunset orange & chrome-white crest bands",
+    "  // v86t p4 紫粉金: deep violet ground, electric violet body, magenta/pink and warm gold as flowing light bands",
     "  float e = clamp(vElev, 0.0, 1.0);",
-    "  vec3 col = mix(vec3(0.030, 0.085, 0.320), vec3(0.120, 0.420, 1.000), smoothstep(0.10, 0.62, e));",
-    "  col = mix(col, vec3(0.440, 0.780, 1.000), smoothstep(0.52, 0.96, e) * 0.58);",
+    "  vec3 col = mix(vec3(0.150, 0.050, 0.360), vec3(0.400, 0.190, 0.900), smoothstep(0.10, 0.62, e));",
+    "  col = mix(col, vec3(0.520, 0.300, 1.000), smoothstep(0.50, 0.95, e) * 0.55);",
     "  float band = clamp(vRim * 1.15 + smoothstep(0.62, 0.95, e) * 0.35, 0.0, 1.0);",
     "  band *= 0.55 + 0.45 * (1.0 - step(0.5, vKind));",
-    "  float fPink = 0.48 + 0.52 * smoothstep(0.30, 0.58, vFlow);",
-    "  float fGold = (0.48 + 0.52 * smoothstep(0.32, 0.62, vFlow)) * smoothstep(0.44, 0.82, vSide);",
-    "  vec3 lit = mix(vec3(0.280, 0.620, 1.000), vec3(0.920, 0.260, 0.480), fPink * 0.62);",
-    "  lit = mix(lit, vec3(1.000, 0.420, 0.140), smoothstep(0.12, 0.72, fGold));",
+    "  float fPink = 0.55 + 0.45 * smoothstep(0.30, 0.55, vFlow);",
+    "  float fGold = (0.45 + 0.55 * smoothstep(0.35, 0.65, vFlow)) * smoothstep(0.48, 0.84, vSide);",
+    "  vec3 lit = mix(vec3(0.560, 0.340, 1.000), vec3(1.000, 0.260, 0.780), fPink);",
+    "  lit = mix(lit, vec3(1.000, 0.520, 0.200), smoothstep(0.15, 0.75, fGold));",
     "  col = mix(col, lit, clamp(band * 0.95 + 0.22 * smoothstep(0.35, 0.8, e), 0.0, 0.95));",
-    "  col = mix(col, vec3(1.000, 0.640, 0.240), clamp(fGold * (0.48 + 0.52 * band), 0.0, 0.95));",
+    "  col = mix(col, vec3(1.000, 0.680, 0.220), clamp(fGold * (0.45 + 0.55 * band), 0.0, 0.95));",
     "  col *= 1.0 - vDeep * 0.30;",
-    "  if (vKind > 0.5 && vKind < 1.5) col = mix(col, vec3(0.160, 0.440, 0.950), 0.48);",
+    "  if (vKind > 0.5 && vKind < 1.5) col = mix(col, vec3(0.420, 0.240, 0.820), 0.45);",
     "  float soft = vDof;",
     "  float intensity;",
     "  if (vTier < 0.5) {",
@@ -597,7 +595,7 @@
     "varying float vRim;",
     "varying float vMorph;",
     "vec3 getChapterPos(int idx) {",
-    "  if (idx == 0) return aPos5; // v89j: hero shows the closing D0 donut",
+    "  if (idx == 0) return aPos0;",
     "  if (idx == 1) return aPos1;",
     "  if (idx == 2) return aPos2;",
     "  if (idx == 3) return aPos3;",
@@ -612,7 +610,7 @@
     "  float f = fract(s);",
     "  float fm = clamp((f - 0.14) / 0.72, 0.0, 1.0);",
     "  float tMorph = fm * fm * fm * (fm * (fm * 6.0 - 15.0) + 10.0);",
-    "  vec3 pos = aPos5; // v89m: last-module donut sculpture only",
+    "  vec3 pos = aPos5;",
     "  // Theatrical 3D helical galaxy-ribbon vortex + multi-octave curl-noise surge during morphing",
     "  float transBell = pow(max(0.0, sin(tMorph * 3.14159265)), 0.82);",
     "  float ph = aMeta.z * 6.2831853;",
@@ -634,43 +632,41 @@
     "  pos += radialDir * transBell * (0.28 + 0.32 * aMeta.z);",
     "  pos += (curl1 * 0.38 + curl2 * 0.18) * transBell;",
     "  // Hide cleanly on 00 Hero so the frosted-glass Member Pass owns the hero",
-    "  float showSculpt = 1.0;",
+    "  float showSculpt = smoothstep(0.22, 0.82, s);",
     "  // Monumental ~1.9x sculptural scale per section",
     "  float s01 = smoothstep(0.35, 0.9, s) * (1.0 - smoothstep(1.1, 1.65, s));",
     "  float s02 = smoothstep(1.35, 1.9, s) * (1.0 - smoothstep(2.1, 2.65, s));",
     "  float s03 = smoothstep(2.35, 2.9, s) * (1.0 - smoothstep(3.1, 3.65, s));",
     "  float s04 = smoothstep(3.35, 3.9, s) * (1.0 - smoothstep(4.1, 4.65, s));",
-    "  float s05 = 1.0; // v89o: donut always uses its front-facing closing orientation",
+    "  float s05 = smoothstep(4.30, 4.9, s);",
     "  float secScale = 1.16 * mix(1.0, 1.08, s02) * mix(1.0, 1.10, s03) * mix(1.0, 0.98, s04) * mix(1.0, 1.18, s05);",
-    "  float heroW9 = 1.0 - smoothstep(0.0, 0.9, s);",
-    "  secScale *= mix(1.0, 0.60, heroW9);",
-    "  pos *= mix(secScale, secScale * mix(0.64, 0.78, heroW9), uIsMobile);",
+    "  pos *= mix(secScale, secScale * 0.64, uIsMobile);",
     "  // Graceful 3D orbital rotation + responsive desktop pointer tilt",
     "  // v86ai: closing donut no longer yaws around Y (that turned it edge-on: two dark tube-end cavities = the split)",
     "  pos.xz = rot2((uTime * (0.22 * (1.0 - s04) + 0.16 * s04) + uMouse.x * 0.32 * (1.0 - uIsMobile)) * (1.0 - s05) + uMouse.x * 0.12 * s05 * (1.0 - uIsMobile)) * pos.xz;",
     "  // v86ai: tip the closing torus so its axis faces the camera -> one continuous round hole",
-    "  pos.yz = rot2((sin(uTime * 0.34) * 0.14 + 0.20 * s01 - uMouse.y * 0.22 * (1.0 - uIsMobile)) * (1.0 - s05) + (0.92 + sin(uTime * 0.30) * 0.03 - uMouse.y * 0.06 * (1.0 - uIsMobile)) * s05) * pos.yz;",
+    "  pos.yz = rot2((sin(uTime * 0.34) * 0.14 + 0.20 * s01 - uMouse.y * 0.22 * (1.0 - uIsMobile)) * (1.0 - s05) + (1.12 + sin(uTime * 0.30) * 0.05 - uMouse.y * 0.08 * (1.0 - uIsMobile)) * s05) * pos.yz;",
     "  pos.xy = rot2(sin(uTime * 0.24) * 0.10 + uTime * 0.08 * s02 + uTime * 0.09 * s05) * pos.xy;",
     "  pos.y += sin(uTime * 0.90 + ph) * 0.032;",
     "  // Monumental composition placement (commanding breathing space while keeping copy crisp)",
     "  vec3 centerOffset = vec3(0.0);",
     "  if (uIsMobile < 0.5) {",
-    "    vec3 off0 = vec3(0.00, 2.92, 0.30);",
-    "    vec3 off1 = vec3(3.25, 1.30, 0.32);",
-    "    vec3 off2 = vec3(-3.25, 1.22, 0.36);",
-    "    vec3 off3 = vec3(3.30, 1.55, 0.36);",
-    "    vec3 off4 = vec3(-3.30, 1.30, 0.24);",
-    "    vec3 off5 = vec3(0.00, 2.55, 0.45);",
+    "    vec3 off0 = vec3(1.55, 2.05, 0.10);",
+    "    vec3 off1 = vec3(1.62, 1.82, 0.32);",
+    "    vec3 off2 = vec3(1.60, 1.50, 0.36);",
+    "    vec3 off3 = vec3(1.62, 1.82, 0.36);",
+    "    vec3 off4 = vec3(-1.55, 0.45, 0.24);",
+    "    vec3 off5 = vec3(0.00, 1.92, 0.45);",
     "    vec3 oA = i0 == 0 ? off0 : (i0 == 1 ? off1 : (i0 == 2 ? off2 : (i0 == 3 ? off3 : (i0 == 4 ? off4 : off5))));",
     "    vec3 oB = i1 == 0 ? off0 : (i1 == 1 ? off1 : (i1 == 2 ? off2 : (i1 == 3 ? off3 : (i1 == 4 ? off4 : off5))));",
     "    centerOffset = mix(oA, oB, tMorph);",
     "  } else {",
-    "    vec3 m0 = vec3(0.0, 4.05, -0.20);",
-    "    vec3 m1 = vec3(1.35, 1.95, 0.10);",
-    "    vec3 m2 = vec3(-1.35, 1.90, 0.12);",
-    "    vec3 m3 = vec3(1.35, 1.95, 0.12);",
-    "    vec3 m4 = vec3(-1.35, 1.85, 0.08);",
-    "    vec3 m5 = vec3(0.0, 2.45, 0.22);",
+    "    vec3 m0 = vec3(0.0, 2.15, -0.20);",
+    "    vec3 m1 = vec3(0.0, -1.28, 0.10);",
+    "    vec3 m2 = vec3(0.0, -1.22, 0.12);",
+    "    vec3 m3 = vec3(0.0, -1.10, 0.12);",
+    "    vec3 m4 = vec3(0.0, -1.20, 0.08);",
+    "    vec3 m5 = vec3(0.0, 1.62, 0.22);",
     "    vec3 oA = i0 == 0 ? m0 : (i0 == 1 ? m1 : (i0 == 2 ? m2 : (i0 == 3 ? m3 : (i0 == 4 ? m4 : m5))));",
     "    vec3 oB = i1 == 0 ? m0 : (i1 == 1 ? m1 : (i1 == 2 ? m2 : (i1 == 3 ? m3 : (i1 == 4 ? m4 : m5))));",
     "    centerOffset = mix(oA, oB, tMorph);",
@@ -688,9 +684,6 @@
     "  // Lift it further into the empty band above the incoming copy while morphing; parked states (transBell=0) unchanged.",
     "  float trSeg = (i0 == 2 && i1 == 3) ? 1.0 : 0.0;",
     "  centerOffset.y += trSeg * uIsMobile * transBell * 1.1;",
-    "  // v89j: off-center framing in the side margins; fade sculptures out toward the bottom orbit scene.",
-    "  float bottomFade = smoothstep(2.95, 3.70, s); // v89v: wider reveal band; the canvas opacity carries the time easing",
-    "  centerOffset = uIsMobile < 0.5 ? vec3(0.00, 2.55, 0.45) : vec3(0.0, 2.05, 0.22); // v89v: desktop as v89p (front-facing ring), mobile lifted clear of the copy",
     "  vec3 worldPos = pos + centerOffset;",
     "  float camY = 0.86 + uMouse.y * 0.14 - uScroll * 0.032 + sin(uScroll * 1.15) * 0.05;",
     "  float camX = uMouse.x * 0.30;",
@@ -719,8 +712,8 @@
     "  vTier = aMeta.x;",
     "  vHue = aMeta.w;",
     "  float mobScale = mix(1.0, 0.78, uIsMobile);",
-    "  vAlpha = bottomFade * showSculpt * mobScale * mix(0.58, 1.15, frontBoost) * smoothstep(10.5, 1.6, depth) * mix(0.74, 1.0, twinkle) * (1.0 - dofC * 0.24) * (1.0 + transBell * 0.28);",
-    "  vAlpha *= mix(1.0, max(exclFade(ndc), 0.34), smoothstep(0.22, 0.82, s));",
+    "  vAlpha = showSculpt * mobScale * mix(0.58, 1.15, frontBoost) * smoothstep(10.5, 1.6, depth) * mix(0.74, 1.0, twinkle) * (1.0 - dofC * 0.24) * (1.0 + transBell * 0.28);",
+    "  vAlpha *= exclFade(ndc);",
     "}"
   ].join("\n");
 
@@ -737,12 +730,12 @@
     "  vec2 uv = gl_PointCoord * 2.0 - 1.0;",
     "  float r2 = dot(uv, uv);",
     "  if (r2 > 1.0) discard;",
-    "  // v87 80s Space-Age Chrome sculpture palette: electric cobalt -> sky silver -> blazing sunset coral-orange -> champagne amber & chrome white",
-    "  vec3 cViolet  = vec3(0.545, 0.361, 0.965);",
-    "  vec3 cMagenta = vec3(0.769, 0.710, 0.992);",
-    "  vec3 cRose    = vec3(0.957, 0.447, 0.714);",
-    "  vec3 cGold    = vec3(0.965, 0.824, 0.620);",
-    "  vec3 cChamp   = vec3(1.000, 0.969, 0.929);",
+    "  // Museum-grade 紫粉金 light-sculpture palette: deep royal violet -> vibrant orchid-magenta -> warm champagne-gold & pure-white hero rim stars",
+    "  vec3 cViolet  = vec3(0.460, 0.240, 1.000);",
+    "  vec3 cMagenta = vec3(0.950, 0.260, 0.860);",
+    "  vec3 cRose    = vec3(1.000, 0.460, 0.700);",
+    "  vec3 cGold    = vec3(1.000, 0.760, 0.400);",
+    "  vec3 cChamp   = vec3(1.000, 0.930, 0.820);",
     "  float h = clamp(vHue * 0.74 + vRim * 0.28 + vMorph * 0.22, 0.0, 1.0);",
     "  vec3 baseCol;",
     "  if (h < 0.36) baseCol = mix(cViolet, cMagenta, h / 0.36);",
@@ -1031,23 +1024,23 @@
       // 05 CLOSING CTA: Majestic Radiant 3D D0 Donut Torus Centerpiece
       {
         const part = rand();
-        const R = 0.94, r = 0.27; // v89o: tighter tube
+        const R = 0.94, r = 0.38;
         let x = 0, y = 0, z = 0;
-        if (part < 0.97) {
+        if (part < 0.90) {
           const ribIdx = Math.floor(rand() * 72);
           const v = rand() * Math.PI * 2;
-          const u = (ribIdx / 72) * Math.PI * 2 + v * 0.22 + gaussian() * 0.008;
+          const u = (ribIdx / 72) * Math.PI * 2 + v * 0.22 + gaussian() * 0.018;
           const rad = R + r * Math.cos(v);
-          x = Math.cos(u) * rad + gaussian() * 0.005;
-          z = Math.sin(u) * rad + gaussian() * 0.005;
-          y = r * Math.sin(v) + gaussian() * 0.005;
+          x = Math.cos(u) * rad + gaussian() * 0.012;
+          z = Math.sin(u) * rad + gaussian() * 0.012;
+          y = r * Math.sin(v) + gaussian() * 0.012;
           if (Math.cos(v) > 0.35) hue = 0.62 + rand() * 0.38;
         } else {
           const a = rand() * Math.PI * 2;
-          const rad = 1.24 + rand() * 0.10;
-          x = Math.cos(a) * rad; z = Math.sin(a) * rad; y = gaussian() * 0.06;
+          const rad = 1.32 + rand() * 0.40;
+          x = Math.cos(a) * rad; z = Math.sin(a) * rad; y = gaussian() * 0.24;
         }
-        const tx = 0.0; // v89o: shader tilt handles orientation
+        const tx = 0.56;
         pos5[i3] = x;
         pos5[i3 + 1] = y * Math.cos(tx) - z * Math.sin(tx);
         pos5[i3 + 2] = y * Math.sin(tx) + z * Math.cos(tx);
@@ -1103,77 +1096,32 @@
     "uniform sampler2D uWide;",
     "uniform float uScroll;",
     "uniform float uIsMobile;",
-    "uniform float uTime;",
-    "uniform vec2 uRes;",
     "varying vec2 vUv;",
-    "float h21(vec2 p) { p = fract(p * vec2(127.1, 311.7)); p += dot(p, p + 34.5); return fract(p.x * p.y); }",
-    "float starFlare(vec2 uv, vec2 pos, float aspect, float sz, float rot) {",
-    "  vec2 d = uv - pos; d.x *= aspect;",
-    "  float c = cos(rot), s = sin(rot); d = vec2(d.x * c - d.y * s, d.x * s + d.y * c);",
-    "  float core = exp(-dot(d, d) / (sz * sz * 0.016));",
-    "  float ax = exp(-abs(d.y) / (sz * 0.032)) * exp(-abs(d.x) / (sz * 0.95));",
-    "  float ay = exp(-abs(d.x) / (sz * 0.032)) * exp(-abs(d.y) / (sz * 0.95));",
-    "  float diag = exp(-abs(d.x + d.y) / (sz * 0.045)) * exp(-abs(d.x - d.y) / (sz * 0.32));",
-    "  float diag2 = exp(-abs(d.x - d.y) / (sz * 0.045)) * exp(-abs(d.x + d.y) / (sz * 0.32));",
-    "  return core * 0.85 + (ax + ay) * 0.55 + (diag + diag2) * 0.14;",
-    "}",
     "void main() {",
     "  vec3 sharp = texture2D(uSharp, vUv).rgb;",
     "  vec3 soft = texture2D(uSoft, vUv).rgb;",
     "  vec3 wide = texture2D(uWide, vUv).rgb;",
-    "  // Deep space midnight indigo-black (#03050C -> #050918)",
-    "  vec3 bg = mix(vec3(0.012, 0.020, 0.048), vec3(0.020, 0.038, 0.095), smoothstep(0.0, 0.95, vUv.y) * 0.45);",
-    "  float aspect = uRes.x / max(uRes.y, 1.0);",
-    "  // 80s Space-Age Planetary Horizon Arc (gentle curve sweeping across lower sky)",
-    "  float scrollShift = clamp(uScroll * 0.045, 0.0, 0.24);",
-    "  vec2 hCenter = vec2(mix(0.62, 0.50, uIsMobile), mix(-1.42, -1.28, uIsMobile) - scrollShift);",
-    "  vec2 hp = vUv - hCenter; hp.x *= aspect * 0.58;",
-    "  float hR = mix(1.62, 1.48, uIsMobile);",
-    "  float hDist = length(hp) - hR;",
-    "  // Atmospheric cobalt dome above the rim + thin blazing orange-red horizon line",
-    "  float atmoCobalt = exp(-max(hDist, 0.0) * 6.5) * smoothstep(-0.08, 0.02, hDist);",
-    "  float rimOrange  = exp(-abs(hDist - 0.008) * 34.0);",
-    "  float rimWhite   = exp(-abs(hDist - 0.002) * 95.0);",
-    "  float horizonMask = smoothstep(0.0, 0.55, vUv.x + 0.25) * (0.68 + 0.32 * (1.0 - smoothstep(0.0, 1.2, uScroll)));",
-    "  vec3 horizonCol = vec3(0.08, 0.30, 0.92) * atmoCobalt * 0.34",
-    "                  + vec3(1.00, 0.34, 0.12) * rimOrange * 0.38",
-    "                  + vec3(1.00, 0.88, 0.72) * rimWhite * 0.28;",
-    "  // Organic jittered deep-space micro-starfield in upper sky (zero grid periodicity)",
-    "  vec2 sUv = vUv * vec2(aspect * 42.0, 42.0);",
-    "  vec2 sGrid = floor(sUv);",
-    "  vec2 sFrac = fract(sUv);",
-    "  float sRand = fract(sin(dot(sGrid, vec2(127.1, 311.7))) * 43758.5453);",
-    "  vec2 sOff = vec2(fract(sin(dot(sGrid, vec2(269.5, 183.3))) * 43758.5453), fract(sin(dot(sGrid, vec2(419.2, 371.9))) * 43758.5453));",
-    "  vec2 sDelta = sFrac - (0.15 + 0.70 * sOff);",
-    "  float starOn = step(0.945, sRand);",
-    "  float sTwinkle = 0.55 + 0.45 * sin(uTime * (0.8 + sRand * 2.4) + sRand * 62.8);",
-    "  float microStar = starOn * exp(-dot(sDelta, sDelta) * 260.0) * sTwinkle * smoothstep(0.32, 0.88, vUv.y) * 0.55;",
-    "  // 2 iconic razor-sharp 4-point cross star flares (Moodboard 2 horizon star)",
-    "  float tw1 = 0.82 + 0.18 * sin(uTime * 1.15);",
-    "  float tw2 = 0.78 + 0.22 * sin(uTime * 0.85 + 2.1);",
-    "  float f1 = starFlare(vUv, vec2(mix(0.84, 0.82, uIsMobile), mix(0.80, 0.84, uIsMobile)), aspect, 0.055, 0.0) * tw1;",
-    "  float f2 = starFlare(vUv, vec2(mix(0.46, 0.16, uIsMobile), mix(0.86, 0.78, uIsMobile)), aspect, 0.036, 0.0) * tw2;",
-    "  vec3 starCol = vec3(0.82, 0.91, 1.00) * microStar",
-    "               + mix(vec3(0.55, 0.82, 1.0), vec3(1.0, 0.96, 0.90), 0.55) * (f1 * 0.62 + f2 * 0.36);",
-    "  // Combine crisp airbrush light ribbons & 3D particles with 2-scale optical bloom",
-    "  vec3 hdr = sharp * 1.10 + soft * 0.56 + wide * 0.64;",
+    "  vec3 bg = vec3(0.020, 0.008, 0.038);",
+    "  // Combine crisp silk caustic edges & fine 3D particles with lush 2-scale optical bloom",
+    "  vec3 hdr = sharp * 1.12 + soft * 0.58 + wide * 0.68;",
+    "  // Hue-preserving soft-knee HDR tone mapping: luminous & electric, NEVER blows out to white",
     "  float mx = max(hdr.r, max(hdr.g, hdr.b));",
-    "  float mapped = (1.0 - exp(-mx * 1.20)) * 0.94;",
+    "  float mapped = (1.0 - exp(-mx * 1.22)) * 0.95;",
     "  vec3 tone = hdr * (mapped / max(mx, 0.0001));",
     "  float luma = dot(tone, vec3(0.299, 0.587, 0.114));",
     "  tone = max(mix(vec3(luma), tone, 1.18), 0.0);",
-    "  vec3 col = bg + horizonCol * horizonMask + starCol + tone;",
-    "  // Hero readability: deep midnight dark behind desktop left text/CTA & mobile copy/CTA",
+    "  vec3 col = bg + tone;",
+    "  // Hero readability: deep velvet dark behind desktop left text/CTA & mobile copy/CTA",
     "  vec2 ndc = vUv * 2.0 - 1.0;",
     "  float hero = 1.0 - smoothstep(0.0, 0.85, uScroll);",
     "  float deskQuiet = smoothstep(0.24, -0.08, ndc.x) * smoothstep(0.72, 0.40, ndc.y) * smoothstep(-0.92, -0.62, ndc.y);",
     "  float mobQuiet = smoothstep(0.32, 0.04, ndc.y) * smoothstep(-0.56, -0.34, ndc.y);",
     "  float quiet = hero * mix(deskQuiet, mobQuiet, uIsMobile);",
-    "  // 04 FAQ: calm dark behind question rows on desktop",
+    "  // 04 FAQ: calm silk behind the question rows on desktop",
     "  float chFaq = smoothstep(3.3, 3.85, uScroll) * (1.0 - smoothstep(4.15, 4.65, uScroll));",
     "  float faqQuiet = chFaq * (1.0 - uIsMobile) * smoothstep(-0.22, -0.02, ndc.x) * smoothstep(-0.58, -0.15, ndc.y);",
     "  float totalQuiet = clamp(quiet * 0.86 + faqQuiet * 0.65, 0.0, 0.88);",
-    "  col = mix(col, bg + (col - bg) * 0.22, totalQuiet);",
+    "  col = mix(col, bg + (col - bg) * 0.20, totalQuiet);",
     "  gl_FragColor = vec4(col, 1.0);",
     "}"
   ].join("\n");
@@ -1317,22 +1265,57 @@
       const aspect = Math.max(0.4, state.width / Math.max(1, state.height));
       const isMobile = state.width < 820 ? 1.0 : 0.0;
 
-      // v87c: Drive subtle pointer micro-parallax & scroll dim/shift on the 80s retro-bg-orbit layer
       const rootEl = document.documentElement;
       const scrollNorm = Math.min(1, Math.max(0, state.currentScroll / 1.15));
       rootEl.style.setProperty("--retro-mx", (state.mouseX * 14).toFixed(2) + "px");
       rootEl.style.setProperty("--retro-my", (state.mouseY * 10).toFixed(2) + "px");
       rootEl.style.setProperty("--retro-scroll", scrollNorm.toFixed(4));
 
-      // v87c: Wavy silk (TERRAIN_FS / TERRAIN_PTS_FS) completely removed.
-      // Clear WebGL canvas to transparent so assets/retro-bg-orbit.webp + pure #020308 deep space stay razor sharp.
-      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      // Closing section only: the scene is pinned to its final CTA state and fades in near the page end
+      const sEff = 5.0;
+      const ctaEl = frame.cta || (frame.cta = document.getElementById("cta"));
+      const lastTarget = (() => {
+        if (!ctaEl) return 0;
+        const vh = window.innerHeight || 1;
+        const x = Math.max(0, Math.min(1, (vh - ctaEl.getBoundingClientRect().top) / (vh * 0.7)));
+        return x * x * (3 - 2 * x);
+      })();
+      const introHidden = rootEl.classList.contains("v89-intro-active");
+      const nowMs = performance.now();
+      const dtS = Math.min(0.1, (nowMs - (frame.lastMs || nowMs)) / 1000);
+      frame.lastMs = nowMs;
+      const goal = introHidden ? 0 : lastTarget;
+      frame.pa = (frame.pa || 0) + (goal - (frame.pa || 0)) * (1 - Math.exp(-dtS / (goal > (frame.pa || 0) ? 0.55 : 0.25)));
+      const pa = frame.pa < 0.004 ? 0 : frame.pa;
+      canvas.style.opacity = (pa * pa * (3 - 2 * pa)).toFixed(3);
+      if (pa < 0.01) { requestAnimationFrame(frame); return; }
+
+      const usePost = !!(blurProg && downProg && compProg);
+      if (usePost) ensureRT();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, usePost ? rtScene.fb : null);
       gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.clearColor(0.0, 0.0, 0.0, 0.0);
+      gl.clearColor(0.0, 0.0, 0.0, 1.0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.enable(gl.BLEND);
 
-      // Text/control exclusion rects (from particle-mask.js)
+      // PASS 1: 6 overlapping translucent volumetric silk sheets (additive optical caustics underneath particles)
+      gl.blendFunc(gl.ONE, gl.ONE);
+      gl.useProgram(terrainProg);
+      gl.uniform1f(tLoc.uTime, state.time);
+      gl.uniform1f(tLoc.uScroll, sEff);
+      gl.uniform2f(tLoc.uMouse, state.mouseX, state.mouseY);
+      gl.uniform1f(tLoc.uAspect, aspect);
+      gl.uniform1f(tLoc.uIsMobile, isMobile);
+      gl.uniform1f(tLoc.uIntro, state.intro);
+      bindAttr(terrainGeo.vbo, tLoc.aGrid, 2);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, terrainGeo.ibo);
+      gl.depthMask(false);
+      for (let L = 0; L < 6; L++) {
+        gl.uniform1f(tLoc.uLayer, L);
+        gl.drawElements(gl.TRIANGLES, terrainGeo.indexCount, gl.UNSIGNED_SHORT, 0);
+      }
+
+      // v86af-3: text/control exclusion rects (from particle-mask.js) — fade particle points only, silk untouched
       const uploadExcl = (prog) => {
         if (!uploadExcl.cache) uploadExcl.cache = new WeakMap();
         let u = uploadExcl.cache.get(prog);
@@ -1346,27 +1329,55 @@
         const mob = window.innerWidth <= 860;
         gl.uniform2f(u.s, (mob ? 12 : 16) * 2 / window.innerWidth, (mob ? 10 : 12) * 2 / window.innerHeight);
       };
+      // PASS 2: Fine 3D Volumetric Terrain Particles riding over the silk folds
+      gl.blendFunc(gl.ONE, gl.ONE);
+      gl.useProgram(terrainPtsProg);
+      gl.uniform1f(tpLoc.uTime, state.time);
+      gl.uniform1f(tpLoc.uScroll, sEff);
+      gl.uniform2f(tpLoc.uMouse, state.mouseX, state.mouseY);
+      gl.uniform1f(tpLoc.uAspect, aspect);
+      gl.uniform1f(tpLoc.uDpr, state.dpr);
+      gl.uniform1f(tpLoc.uIsMobile, isMobile);
+      gl.uniform1f(tpLoc.uIntro, state.intro);
+      bindAttr(terrainPtsGeo.bData, tpLoc.aTData, 4);
+      bindAttr(terrainPtsGeo.bSize, tpLoc.aTSize, 2);
+      gl.uniform1f(tpLoc.uGlow, 0.0);
+      uploadExcl(terrainPtsProg);
+      gl.drawArrays(gl.POINTS, 0, terrainPtsGeo.count);
 
-      // Only draw crisp 3D sculptural particles on mid/lower chapters (uScroll > 0.25); keep Hero 100% pure Image 3
-
-      // v89m: donut fades in only in the last module; skip the draw entirely while hidden
-      const lastTarget = (() => { const x = Math.max(0, Math.min(1, (state.currentScroll - 3.05) / 0.85)); return x * x * (3 - 2 * x); })();
-      const introHidden = document.documentElement.classList.contains("v89-intro-active");
-      // v89v: ease the donut in over time as well as scroll, so a fast scroll still reveals it gently
-      const nowMs = performance.now();
-      const dtS = Math.min(0.1, (nowMs - (frame.lastMs || nowMs)) / 1000);
-      frame.lastMs = nowMs;
-      const goal = introHidden ? 0 : lastTarget;
-      frame.pa = (frame.pa || 0) + (goal - (frame.pa || 0)) * (1 - Math.exp(-dtS / (goal > (frame.pa || 0) ? 0.55 : 0.25)));
-      const pa = frame.pa < 0.004 ? 0 : frame.pa;
-      canvas.style.opacity = (pa * pa * (3 - 2 * pa)).toFixed(3);
-      if (pa < 0.01) { requestAnimationFrame(frame); return; }
+      // PASS 2b: spread the terrain grains into soft light and composite
+      if (usePost) {
+        gl.disable(gl.BLEND);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, rtA.fb);
+        pass(downProg, rtA, rtScene, (pr) => gl.uniform2f(gl.getUniformLocation(pr, "uTexel"), 1.0 / rtScene.w, 1.0 / rtScene.h));
+        const blur = (dst, src, dx, dy) => pass(blurProg, dst, src, (pr) => gl.uniform2f(gl.getUniformLocation(pr, "uStep"), dx / src.w, dy / src.h));
+        blur(rtB, rtA, 1.6, 0.0);
+        blur(rtA, rtB, 0.0, 1.6);
+        blur(rtB, rtA, 3.2, 0.0);
+        blur(rtA, rtB, 0.0, 3.2);
+        pass(downProg, rtC, rtA, (pr) => gl.uniform2f(gl.getUniformLocation(pr, "uTexel"), 1.0 / rtA.w, 1.0 / rtA.h));
+        blur(rtD, rtC, 2.5, 0.0);
+        blur(rtC, rtD, 0.0, 2.5);
+        blur(rtD, rtC, 5.0, 0.0);
+        blur(rtC, rtD, 0.0, 5.0);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.useProgram(compProg);
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, rtScene.tex); gl.uniform1i(gl.getUniformLocation(compProg, "uSharp"), 0);
+        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, rtA.tex); gl.uniform1i(gl.getUniformLocation(compProg, "uSoft"), 1);
+        gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, rtC.tex); gl.uniform1i(gl.getUniformLocation(compProg, "uWide"), 2);
+        gl.uniform1f(gl.getUniformLocation(compProg, "uScroll"), sEff);
+        gl.uniform1f(gl.getUniformLocation(compProg, "uIsMobile"), isMobile);
+        drawQuad(compProg);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.enable(gl.BLEND);
+      }
 
       // PASS 3: Sculptural 01-05 3D 紫粉金 Particle Art with smooth curl-noise morphing
       gl.blendFunc(gl.ONE, gl.ONE);
       gl.useProgram(particleProg);
       gl.uniform1f(pLoc.uTime, state.time);
-      gl.uniform1f(pLoc.uScroll, state.currentScroll);
+      gl.uniform1f(pLoc.uScroll, sEff);
       gl.uniform2f(pLoc.uMouse, state.mouseX, state.mouseY);
       gl.uniform1f(pLoc.uAspect, aspect);
       gl.uniform1f(pLoc.uDpr, state.dpr);
