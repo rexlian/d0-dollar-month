@@ -1,0 +1,227 @@
+/* fx-card.css — pass card print finish (pearl film · holo foil · spot UV guilloche · grain) + coin burst */
+
+/* ---------- shared layer box (layers injected by fx-card.js) ---------- */
+body.v89-body .pass-card .fxc-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none !important;
+}
+
+/* pearlescent base: generated plate, kept very low so it reads as a film, not a print */
+body.v89-body .pass-card .fxc-pearl {
+  z-index: 1;
+  background: url("./assets/pass-pearl.webp") 38% 50% / cover no-repeat;
+  mix-blend-mode: soft-light;
+  opacity: 0.36 !important;
+}
+
+/* pearl film colour shift: lilac → pink → gold → cyan drifts with the tilt */
+body.v89-body .pass-card .fxc-film {
+  z-index: 1;
+  background: linear-gradient(var(--foil-ang, 118deg),
+      rgba(196, 181, 253, 0) 0%,
+      rgba(196, 181, 253, 0.55) 18%,
+      rgba(244, 190, 226, 0.50) 34%,
+      rgba(243, 217, 164, 0.46) 50%,
+      rgba(166, 226, 240, 0.44) 66%,
+      rgba(169, 156, 255, 0.50) 82%,
+      rgba(196, 181, 253, 0) 100%)
+    var(--mx, 50%) var(--my, 50%) / 280% 280% no-repeat;
+  mix-blend-mode: overlay;
+  opacity: calc(0.07 + var(--hover-amt, 0) * 0.10) !important;
+}
+
+/* spot UV guilloche: lines only light up under the specular highlight */
+body.v89-body .pass-card .fxc-uv {
+  z-index: 2;
+  background: var(--fxc-guilloche) center / 100% 100% no-repeat;
+  -webkit-mask-image: radial-gradient(34% 54% at var(--mx, 50%) var(--my, 50%), #000 0%, rgba(0, 0, 0, 0.35) 46%, transparent 78%);
+  mask-image: radial-gradient(34% 54% at var(--mx, 50%) var(--my, 50%), #000 0%, rgba(0, 0, 0, 0.35) 46%, transparent 78%);
+  mix-blend-mode: screen;
+  opacity: calc(0.06 + var(--hover-amt, 0) * 0.36) !important;
+}
+
+/* holographic foil: fine diffraction bands, only at the highlight angle */
+body.v89-body .pass-card .fxc-foil {
+  z-index: 2;
+  background:
+    repeating-linear-gradient(var(--foil-ang, 118deg),
+      rgba(240, 170, 210, 0.7) 0px,
+      rgba(243, 217, 164, 0.7) 2.4px,
+      rgba(170, 230, 215, 0.7) 4.8px,
+      rgba(160, 190, 250, 0.7) 7.2px,
+      rgba(196, 170, 255, 0.7) 9.6px,
+      rgba(240, 170, 210, 0.7) 12px);
+  -webkit-mask-image: radial-gradient(18% 34% at var(--mx, 50%) var(--my, 50%), #000 0%, rgba(0, 0, 0, 0.25) 55%, transparent 100%);
+  mask-image: radial-gradient(18% 34% at var(--mx, 50%) var(--my, 50%), #000 0%, rgba(0, 0, 0, 0.25) 55%, transparent 100%);
+  mix-blend-mode: color-dodge;
+  opacity: calc(var(--hover-amt, 0) * 0.10) !important;
+}
+
+/* paper tooth / grain */
+body.v89-body .pass-card .fxc-grain {
+  z-index: 2;
+  background: var(--fxc-noise) 0 0 / 160px 160px repeat;
+  mix-blend-mode: overlay;
+  opacity: 0.18 !important;
+}
+
+/* idle light sweep across the spot-UV lines (compositor-only: two counter transforms) */
+body.v89-body .pass-card .fxc-sweep {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 46%;
+  pointer-events: none !important;
+  -webkit-mask-image: linear-gradient(100deg, transparent 0%, #000 42%, #000 58%, transparent 100%);
+  mask-image: linear-gradient(100deg, transparent 0%, #000 42%, #000 58%, transparent 100%);
+  transform: translateX(-110%);
+  animation: fxcSweep 9s cubic-bezier(0.45, 0, 0.25, 1) 1.2s infinite;
+  will-change: transform;
+}
+body.v89-body .pass-card .fxc-sweep-lines {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(100% / 0.46);
+  background:
+    linear-gradient(100deg, rgba(236, 228, 255, 0) 20%, rgba(236, 228, 255, 0.07) 50%, rgba(236, 228, 255, 0) 80%),
+    var(--fxc-guilloche) center / 100% 100% no-repeat;
+  mix-blend-mode: screen;
+  opacity: 0.42 !important;
+  transform: translateX(50.6%);
+  animation: fxcSweepInv 9s cubic-bezier(0.45, 0, 0.25, 1) 1.2s infinite;
+  will-change: transform;
+}
+@keyframes fxcSweep {
+  0% { transform: translateX(-110%); }
+  22%, 100% { transform: translateX(230%); }
+}
+/* inner width = outer / 0.46, so the inverse offsets are outer % × 0.46 */
+@keyframes fxcSweepInv {
+  0% { transform: translateX(50.6%); }
+  22%, 100% { transform: translateX(-105.8%); }
+}
+body.v89-body .pass-card.fxc-offscreen .fxc-sweep,
+body.v89-body .pass-card.fxc-offscreen .fxc-sweep-lines,
+body.v89-body .pass-card.is-flipped .pass-front .fxc-sweep,
+body.v89-body .pass-card.is-flipped .pass-front .fxc-sweep-lines {
+  animation-play-state: paused;
+}
+
+/* back face: lighter finish so the pet stays clean */
+body.v89-body .pass-card .pass-back .fxc-film { opacity: calc(0.06 + var(--hover-amt, 0) * 0.10) !important; }
+body.v89-body .pass-card .pass-back .fxc-foil { opacity: calc(var(--hover-amt, 0) * 0.10) !important; }
+body.v89-body .pass-card .pass-back .fxc-grain { opacity: 0.16 !important; }
+
+/* "$1" is the focal point: pearl-metal fill whose glint travels with the tilt */
+body.v89-body .pass-card .pass-front .pass-price {
+  background: linear-gradient(var(--foil-ang, 118deg),
+      #c9c2e0 0%, #f7f4ff 18%, #d6cff0 30%, #a99cff 42%,
+      #fbf8ff 50%, #f3d9a4 56%, #e6e0fa 64%, #b6acd2 80%, #f4f1fb 100%)
+    var(--mx, 50%) var(--my, 50%) / 260% 260% no-repeat !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+body.v89-body .pass-card .pass-front .pass-term-num,
+body.v89-body .pass-card .pass-front .pass-term-unit { opacity: 0.86 !important; }
+
+/* light deboss / emboss on the printed figures */
+body.v89-body .pass-card .pass-front .pass-term,
+body.v89-body .pass-card .pass-front .pass-brand-lockup {
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.55)) drop-shadow(0 -0.5px 0 rgba(236, 228, 255, 0.16));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.v89-body .pass-card .fxc-sweep { display: none; }
+}
+
+/* ---------- coin burst ---------- */
+.fxc-burst {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  contain: layout style;
+}
+.fxc-p {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+.fxc-coin {
+  width: var(--s, 18px);
+  height: var(--s, 18px);
+  margin: calc(var(--s, 18px) / -2) 0 0 calc(var(--s, 18px) / -2);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255, 252, 242, 0.9) 0%, rgba(255, 252, 242, 0) 30%),
+    conic-gradient(from 20deg, #f3d9a4, #c99c55, #fbecc8, #b98a3e, #f0d39a, #c99c55, #f3d9a4);
+  box-shadow:
+    inset 0 0 0 1px rgba(122, 84, 32, 0.8),
+    inset 0 0 0 2px rgba(255, 240, 206, 0.55),
+    inset 0 0 0 3px rgba(150, 108, 46, 0.35),
+    0 2px 6px rgba(12, 6, 30, 0.35);
+  color: rgba(120, 82, 30, 0.9);
+  font: 700 calc(var(--s, 18px) * 0.5) / var(--s, 18px) "Geist", system-ui, sans-serif;
+  text-align: center;
+  text-shadow: 0 0.6px 0 rgba(255, 246, 222, 0.75);
+}
+.fxc-coin.is-edge {
+  background: linear-gradient(90deg, #8f6528, #f6e2b4 50%, #8f6528);
+  box-shadow: 0 2px 6px rgba(12, 6, 30, 0.3);
+  color: transparent;
+  text-shadow: none;
+}
+.fxc-spark {
+  width: var(--s, 10px);
+  height: var(--s, 10px);
+  margin: calc(var(--s, 10px) / -2) 0 0 calc(var(--s, 10px) / -2);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffaf0 0%, var(--c, #f3d9a4) 45%, rgba(0, 0, 0, 0) 72%);
+}
+
+/* ---------- print details replacing the stock sparkle glyphs ---------- */
+body.v89-body .pass-card .pass-orbit-svg g { display: none !important; }
+
+body.v89-body .pass-card .fxc-serial {
+  position: absolute;
+  z-index: 3;
+  right: 7%;
+  bottom: 8%;
+  font: 500 9px / 1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.16em;
+  color: rgba(226, 218, 250, 0.46);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6), 0 -0.5px 0 rgba(255, 255, 255, 0.10);
+  white-space: nowrap;
+  pointer-events: none !important;
+  user-select: none;
+}
+body.v89-body .pass-card .fxc-micro {
+  position: absolute;
+  z-index: 2;
+  left: 7%;
+  right: 7%;
+  bottom: 3.4%;
+  overflow: hidden;
+  font: 500 4px / 1 ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing: 0.12em;
+  color: rgba(214, 204, 246, 0.30);
+  white-space: nowrap;
+  pointer-events: none !important;
+  user-select: none;
+}
+@media (max-width: 768px) {
+  body.v89-body .pass-card .fxc-serial { font-size: 7px; letter-spacing: 0.12em; }
+}

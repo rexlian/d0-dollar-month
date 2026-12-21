@@ -1,0 +1,111 @@
+/* fx-look: luminous background (no dark veils) + film stock texture */
+
+body.v89-body .v89-bg-video { filter: brightness(1.06) contrast(1.05) saturate(1.16) !important; }
+body.v89-body .retro-bg-image { filter: brightness(1.06) contrast(1.04) saturate(1.14) !important; }
+
+body.v89-body .retro-bg-vignette,
+body.v89-body.v89-bottom-orbit .retro-bg-vignette { background: none !important; }
+body.v89-body .retro-bg-vignette::after { display: none !important; }
+
+/* glow, not shade: additive light pooled around the orbit and behind the headline */
+body.v89-body .layer-atmosphere {
+  opacity: calc(1 - var(--v89-close, 0)) !important;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(38% 34% at 50% 40%, rgba(115, 97, 255, 0.20) 0%, rgba(115, 97, 255, 0.06) 55%, transparent 80%),
+    radial-gradient(30% 36% at 74% 72%, rgba(246, 179, 211, 0.16) 0%, transparent 75%),
+    radial-gradient(26% 24% at 86% 92%, rgba(243, 217, 164, 0.14) 0%, transparent 78%),
+    radial-gradient(40% 46% at 8% 30%, rgba(115, 97, 255, 0.14) 0%, transparent 78%) !important;
+  animation: fxLookBreathe 9s ease-in-out infinite alternate;
+}
+@keyframes fxLookBreathe { from { filter: brightness(0.92); } to { filter: brightness(1.12); } }
+
+/* warm light leak from the top edge, as on exposed film stock */
+body.v89-body .layer-atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 22% at 18% 0%, rgba(243, 217, 164, 0.10) 0%, transparent 100%),
+    radial-gradient(40% 18% at 92% 0%, rgba(246, 179, 211, 0.08) 0%, transparent 100%);
+}
+
+/* animated 35mm grain; tiles are swapped by fx-look.js */
+body.v89-body .layer-grain {
+  opacity: 0.11 !important;
+  mix-blend-mode: overlay !important;
+  background-size: 256px 256px !important;
+  inset: 0 !important;
+  z-index: 60 !important;
+  pointer-events: none !important;
+}
+body.v89-body .fx-halation {
+  position: fixed;
+  inset: 0;
+  z-index: 59;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0.5;
+  background: radial-gradient(120% 90% at 50% 50%, transparent 62%, rgba(115, 97, 255, 0.10) 100%);
+}
+
+body.v89-body .v89-hero-display,
+body.v89-body .v89-hero-sublead,
+body.v89-body .v89-hero-lead,
+body.v89-body .v89-section-title { text-shadow: 0 2px 28px rgba(10, 6, 32, 0.45), 0 0 1px rgba(10, 6, 32, 0.4); }
+/* $1: the one highlighted object on the page — chrome-pearl type with a horizon band and a slow light pass */
+body.v89-body .hd-accent {
+  background-image:
+    linear-gradient(105deg, transparent 0%, transparent 40%, rgba(255, 255, 255, 0.9) 48%, rgba(255, 240, 214, 0.85) 51%, transparent 60%, transparent 100%),
+    url("./assets/pass-pearl.webp"),
+    linear-gradient(180deg, #ffffff 0%, #f3f0ff 18%, #d2c9ff 36%, #9d8ff0 46%, #4a3e8f 50%, #7d6fd6 53.5%, #b3a6f5 64%, #e8cde6 82%, #f4dcae 100%) !important;
+  background-size: 260% 100%, 180% auto, 100% 100% !important;
+  background-repeat: no-repeat, repeat, no-repeat !important;
+  background-position: 130% 0, 30% 40%, 0 0 !important;
+  background-blend-mode: normal, soft-light, normal;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+  filter:
+    drop-shadow(0 1px 0 rgba(255, 255, 255, 0.18))
+    drop-shadow(0 6px 10px rgba(20, 10, 60, 0.45))
+    drop-shadow(0 0 22px rgba(115, 97, 255, 0.5))
+    drop-shadow(0 0 48px rgba(243, 217, 164, 0.16));
+  animation: fxDollarSheen 6.5s cubic-bezier(0.45, 0, 0.2, 1) 1.8s infinite;
+}
+@keyframes fxDollarSheen {
+  0% { background-position: 130% 0, 30% 40%, 0 0; }
+  28%, 100% { background-position: -30% 0, 30% 40%, 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.v89-body .layer-atmosphere, body.v89-body .hd-accent { animation: none; }
+}
+
+/* bento index badges sit inside the card, not on its border */
+body.v89-body .v89-card > .v89-card-badge {
+  position: static !important;
+  transform: none !important;
+  align-self: center;
+  margin: 0 auto 16px !important;
+  background: rgba(115, 97, 255, 0.22) !important;
+}
+
+/* card headings and figures in Timeless Bold, solid fills */
+body.v89-body .v89-card-title,
+body.v89-body .v89-step-title,
+body.v89-body .faq-q { font-family: var(--font-display) !important; font-weight: 700 !important; }
+body.v89-body .v89-metric-figure,
+body.v89-body .v89-metric-figure.v89-metric-gold,
+body.v89-body .v89-metric-figure.v89-metric-chrome {
+  font-family: var(--font-display) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+  background: none !important;
+  color: #f4f1ff !important;
+  -webkit-text-fill-color: #f4f1ff !important;
+  text-shadow: 0 0 28px rgba(115, 97, 255, 0.35);
+}
+body.v89-body .v89-metric-sep { color: rgba(244, 241, 255, 0.45) !important; -webkit-text-fill-color: rgba(244, 241, 255, 0.45) !important; margin: 0 0.08em; }
