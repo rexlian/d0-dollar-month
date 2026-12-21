@@ -3210,3 +3210,95 @@ body.v89-body .v89-brand:hover .brand-wordmark { opacity: 0.82; }
   body.v89-body .v89-brand .brand-mark { width: 28px; height: 28px; }
   body.v89-body .v89-brand .brand-wordmark { width: 68px; height: 19px; }
 }
+
+/* v90p: one glass material for every card (bento, steps, FAQ) */
+body.v89-body .v89-card,
+body.v89-body .v89-step-card,
+body.v89-body .v89-faq-list .faq-item,
+body.v89-body .v89-faq-list .faq-item.is-open {
+  position: relative;
+  border-radius: 20px !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 36%, rgba(255, 255, 255, 0.012) 100%),
+    rgba(9, 8, 16, 0.56) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.35) !important;
+  backdrop-filter: blur(24px) saturate(1.35) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 24px 48px -28px rgba(0, 0, 0, 0.75) !important;
+  transition: border-color 240ms var(--v89-ease), background-color 240ms var(--v89-ease), box-shadow 240ms var(--v89-ease), transform 240ms var(--v89-ease);
+}
+/* light catches the top edge and fades down the sides */
+body.v89-body .v89-card::before,
+body.v89-body .v89-step-card::before,
+body.v89-body .v89-faq-list .faq-item::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 32%, rgba(255, 255, 255, 0.03) 70%, rgba(115, 97, 255, 0.16) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+  z-index: 0;
+}
+@media (hover: hover) {
+  body.v89-body .v89-card:hover,
+  body.v89-body .v89-step-card:hover,
+  body.v89-body .v89-faq-list .faq-item:hover {
+    border-color: rgba(255, 255, 255, 0.10) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 1px 2px rgba(0, 0, 0, 0.4),
+      0 32px 64px -28px rgba(0, 0, 0, 0.8) !important;
+  }
+}
+/* the active step keeps its brand tint inside the same material */
+body.v89-body .v89-step-card.is-active,
+body.v89-body .v89-step-card.v89-step-active,
+body.v89-body .v89-step-card[aria-current] {
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(115, 97, 255, 0.26) 0%, rgba(115, 97, 255, 0.08) 45%, transparent 75%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 36%),
+    rgba(14, 10, 30, 0.6) !important;
+}
+body.v89-body .v89-step-card.is-active::before,
+body.v89-body .v89-step-card.v89-step-active::before,
+body.v89-body .v89-step-card[aria-current]::before {
+  background: linear-gradient(180deg, rgba(167, 155, 255, 0.55) 0%, rgba(115, 97, 255, 0.22) 45%, rgba(115, 97, 255, 0.32) 100%);
+}
+
+/* FAQ: cards like the rest of the page */
+body.v89-body .v89-faq-list { gap: 12px; }
+body.v89-body .v89-faq-list .faq-q { padding: 20px 24px !important; }
+body.v89-body .v89-faq-list .faq-a { padding: 0 24px 20px !important; max-width: none !important; }
+body.v89-body .v89-faq-list .faq-a > * { max-width: 720px; }
+
+/* both bento figures share one finish */
+body.v89-body .v89-metric-figure.v89-metric-gold {
+  background: linear-gradient(180deg, #ffffff 0%, #e4e1f5 55%, #a99cff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+body.v89-body .v89-cta-lead { max-width: 640px; text-wrap: pretty; }
+body.v89-body .chapter p { text-wrap: pretty; }
+@media (max-width: 768px) {
+  body.v89-body .v89-card,
+  body.v89-body .v89-step-card,
+  body.v89-body .v89-faq-list .faq-item { border-radius: 16px !important; }
+  body.v89-body .v89-faq-list .faq-q { padding: 16px 20px !important; font-size: 16px !important; line-height: 24px !important; }
+  body.v89-body .v89-faq-list .faq-a { padding: 0 20px 20px !important; }
+}
+body.v89-body .v89-metric-figure.v89-metric-gold { -webkit-text-fill-color: transparent !important; }
+body.v89-body .v89-faq-list .faq-a > *:last-child { margin-bottom: 0 !important; }
+body.v89-body .v89-metric-figure.v89-metric-gold {
+  background-image: linear-gradient(180deg, #ffffff 0%, #e4e1f5 55%, #a99cff 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+}
