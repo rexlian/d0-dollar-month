@@ -3185,3 +3185,17 @@ body.v89-body .v89-faq-list * { -webkit-backdrop-filter: none !important; backdr
 body.v89-body .v89-faq-list .faq-q { padding: 16px 0 !important; font-size: 18px !important; line-height: 28px !important; }
 body.v89-body .v89-faq-list .faq-q:hover { color: #ffffff !important; }
 body.v89-body .v89-faq-list .faq-a { max-width: 720px !important; padding: 0 0 16px !important; }
+
+/* v90n: 1440p/1080p footage; the slow drift no longer upscales the video, so it stays sharp */
+body.v89-body .v89-bg-video { filter: brightness(0.86) contrast(1.05) saturate(1.04); }
+body.v89-body .retro-bg-drift { animation-name: v90nDrift !important; }
+@keyframes v90nDrift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.012); }
+  25%  { transform: translate3d(-6px, -4px, 0) scale(1.016); }
+  50%  { transform: translate3d(-3px, -8px, 0) scale(1.02); }
+  75%  { transform: translate3d(5px, -3px, 0) scale(1.016); }
+}
+body.v89-body .v89-bg-video { inset: auto -1% -1% auto; width: calc(100% / 0.92 + 2%); height: calc(100% / 0.92 + 2%); }
+@media (max-width: 768px) {
+  body.v89-body .v89-bg-video { inset: -4%; width: 108%; height: 108%; }
+}
