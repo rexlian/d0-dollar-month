@@ -3318,3 +3318,11 @@ body.v89-body .v89-cta-display { font-size: 64px !important; line-height: 72px !
   body.v89-body .v89-section-title,
   body.v89-body .v89-cta-display { font-size: 36px !important; line-height: 44px !important; }
 }
+
+/* v90s: hero copy sits at the optical center of the space under the top bar, at any viewport height */
+body.v89-body #heroIntroView.v89-hero-center {
+  justify-content: center !important;
+  padding-top: 24px !important;
+  padding-bottom: 64px !important;
+  min-height: 100%;
+}
