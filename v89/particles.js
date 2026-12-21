@@ -689,8 +689,8 @@
     "  float trSeg = (i0 == 2 && i1 == 3) ? 1.0 : 0.0;",
     "  centerOffset.y += trSeg * uIsMobile * transBell * 1.1;",
     "  // v89j: off-center framing in the side margins; fade sculptures out toward the bottom orbit scene.",
-    "  float bottomFade = smoothstep(3.30, 3.95, s); // v89n: donut only in the final closing module",
-    "  centerOffset = uIsMobile < 0.5 ? vec3(0.00, 2.36, 0.45) : vec3(0.0, 2.78, 0.22); // v89s: clear the header and the closing copy",
+    "  float bottomFade = smoothstep(2.95, 3.70, s); // v89v: wider reveal band; the canvas opacity carries the time easing",
+    "  centerOffset = uIsMobile < 0.5 ? vec3(0.00, 2.55, 0.45) : vec3(0.0, 2.78, 0.22); // v89v: desktop as v89p (front-facing ring), mobile lifted clear of the copy",
     "  vec3 worldPos = pos + centerOffset;",
     "  float camY = 0.86 + uMouse.y * 0.14 - uScroll * 0.032 + sin(uScroll * 1.15) * 0.05;",
     "  float camX = uMouse.x * 0.30;",
@@ -1350,10 +1350,16 @@
       // Only draw crisp 3D sculptural particles on mid/lower chapters (uScroll > 0.25); keep Hero 100% pure Image 3
 
       // v89m: donut fades in only in the last module; skip the draw entirely while hidden
-      const lastA = (() => { const x = Math.max(0, Math.min(1, (state.currentScroll - 3.30) / 0.65)); return x * x * (3 - 2 * x); })();
+      const lastTarget = (() => { const x = Math.max(0, Math.min(1, (state.currentScroll - 3.05) / 0.85)); return x * x * (3 - 2 * x); })();
       const introHidden = document.documentElement.classList.contains("v89-intro-active");
-      const pa = introHidden ? 0 : lastA;
-      canvas.style.opacity = pa.toFixed(3);
+      // v89v: ease the donut in over time as well as scroll, so a fast scroll still reveals it gently
+      const nowMs = performance.now();
+      const dtS = Math.min(0.1, (nowMs - (frame.lastMs || nowMs)) / 1000);
+      frame.lastMs = nowMs;
+      const goal = introHidden ? 0 : lastTarget;
+      frame.pa = (frame.pa || 0) + (goal - (frame.pa || 0)) * (1 - Math.exp(-dtS / (goal > (frame.pa || 0) ? 0.55 : 0.25)));
+      const pa = frame.pa < 0.004 ? 0 : frame.pa;
+      canvas.style.opacity = (pa * pa * (3 - 2 * pa)).toFixed(3);
       if (pa < 0.01) { requestAnimationFrame(frame); return; }
 
       // PASS 3: Sculptural 01-05 3D 紫粉金 Particle Art with smooth curl-noise morphing

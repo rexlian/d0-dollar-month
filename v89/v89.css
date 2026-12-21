@@ -2316,9 +2316,10 @@ html.v89-intro-active .v89-intro::before, html.v89-intro-active .v89-intro::afte
 /* ---- 2. closing backdrop: clean night field behind the donut, no ring or sphere ghosts ---- */
 body.v89-body .retro-bg-layer::after {
   background:
-    radial-gradient(ellipse 42% 36% at 50% 34%, rgba(104, 78, 220, 0.26) 0%, rgba(58, 40, 132, 0.10) 48%, transparent 74%),
-    radial-gradient(ellipse 88% 72% at 50% 40%, transparent 34%, rgba(3, 2, 10, 0.62) 100%),
-    #04030a !important;
+    radial-gradient(ellipse 44% 40% at 50% 34%, rgba(72, 40, 128, 0.58) 0%, rgba(44, 24, 80, 0.34) 46%, transparent 76%),
+    radial-gradient(ellipse 62% 52% at 10% 80%, rgba(54, 30, 96, 0.62) 0%, rgba(36, 20, 64, 0.28) 46%, transparent 74%),
+    radial-gradient(ellipse 52% 46% at 92% 18%, rgba(40, 22, 72, 0.46) 0%, transparent 72%),
+    linear-gradient(180deg, #0b0716 0%, #120b22 58%, #0a0614 100%) !important;
 }
 
 /* ---- 4. d0-ui button specs ---- */
@@ -2558,3 +2559,392 @@ body.v89-body .btn-primary:hover, body.v89-body .mp-btn:hover {
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 22%) !important;
 }
 body.v89-body .btn-secondary:hover, body.v89-body .status-card .status-actions .btn-secondary:hover { filter: none !important; }
+
+/* ==========================================================================
+   v89v: type scale for the lower modules (even steps; titles Timeless, words Geist) · footer without the hairline
+   ========================================================================== */
+body.v89-body .v89-section-title,
+body.v89-body .v89-section-title.v89-faq-title { font-size: 48px !important; line-height: 56px !important; letter-spacing: 0 !important; }
+body.v89-body .v89-card-title { font-size: 28px !important; line-height: 36px !important; }
+body.v89-body .v89-card-desc,
+body.v89-body .v89-card-desc-wide { font-size: 16px !important; line-height: 26px !important; color: rgba(255, 255, 255, 0.68) !important; }
+body.v89-body .v89-card-badge { font-size: 12px !important; line-height: 20px !important; }
+body.v89-body .v89-metric-tag { font-size: 14px !important; line-height: 22px !important; }
+body.v89-body .v89-prompt-text { font-size: 18px !important; line-height: 28px !important; }
+body.v89-body .v89-prompt-num,
+body.v89-body .v89-prompt-copy { font-size: 14px !important; line-height: 22px !important; }
+body.v89-body .v89-rule-k { font-size: 14px !important; line-height: 22px !important; }
+body.v89-body .v89-rule-v { font-size: 16px !important; line-height: 26px !important; }
+
+body.v89-body .v89-step-title { font-size: 20px !important; line-height: 32px !important; }
+body.v89-body .v89-step-desc { font-size: 16px !important; line-height: 26px !important; color: rgba(255, 255, 255, 0.68) !important; }
+body.v89-body .v89-step-status { font-size: 14px !important; line-height: 22px !important; }
+
+body.v89-body .faq-q,
+body.v89-body .faq-item summary,
+body.v89-body .faq-item button > span:first-child { font-size: 18px !important; line-height: 28px !important; }
+body.v89-body .faq-a,
+body.v89-body .v89-faq-list .faq-a,
+body.v89-body .v89-faq-list .faq-a p { font-size: 16px !important; line-height: 26px !important; color: rgba(255, 255, 255, 0.68) !important; }
+
+body.v89-body .v89-cta-display,
+body.v89-body .v89-cta-display .hd-line,
+body.v89-body .v89-cta-display .hd-accent { font-size: 48px !important; line-height: 56px !important; }
+body.v89-body .v89-cta-lead { font-size: 18px !important; line-height: 28px !important; }
+body.v89-body .v89-cta-micro { font-size: 14px !important; line-height: 22px !important; }
+body.v89-body .v89-cta-section { padding-bottom: 48px !important; }
+
+body.v89-body .v89-footer { border-top: 0 !important; padding: 24px 40px 24px !important; }
+body.v89-body .v89-footer-brand,
+body.v89-body .v89-footer-link { font-size: 14px !important; line-height: 22px !important; }
+
+@media (max-width: 768px) {
+  body.v89-body .v89-section-title,
+  body.v89-body .v89-section-title.v89-faq-title { font-size: 32px !important; line-height: 40px !important; }
+  body.v89-body .v89-card-title { font-size: 24px !important; line-height: 32px !important; }
+  body.v89-body .v89-card-desc,
+  body.v89-body .v89-card-desc-wide,
+  body.v89-body .v89-step-desc,
+  body.v89-body .v89-rule-v,
+  body.v89-body .faq-a,
+body.v89-body .v89-faq-list .faq-a,
+body.v89-body .v89-faq-list .faq-a p { font-size: 16px !important; line-height: 26px !important; }
+  body.v89-body .v89-prompt-text,
+  body.v89-body .faq-q,
+  body.v89-body .faq-item summary,
+  body.v89-body .faq-item button > span:first-child { font-size: 16px !important; line-height: 26px !important; }
+  body.v89-body .v89-step-title { font-size: 18px !important; line-height: 28px !important; }
+  body.v89-body .v89-cta-display,
+  body.v89-body .v89-cta-display .hd-line,
+  body.v89-body .v89-cta-display .hd-accent { font-size: 32px !important; line-height: 40px !important; }
+  body.v89-body .v89-cta-lead { font-size: 16px !important; line-height: 26px !important; }
+  body.v89-body .v89-cta-section { padding-bottom: 32px !important; }
+  body.v89-body .v89-footer { padding: 20px 16px 64px !important; }
+}
+
+/* ==========================================================================
+   v89w: brand purple + neutrals only · titles Timeless, words Geist · hero window pill above the headline · one badge style
+   ========================================================================== */
+body.v89-body { --v89-brand: #7361ff; --v89-brand-soft: #a99cff; }
+
+/* hero */
+body.v89-body .v89-hero-window {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 10px;
+  align-self: center;
+  margin: 0 auto 32px !important;
+  padding: 8px 16px !important;
+  border-radius: 999px;
+  border: 1px solid rgba(115, 97, 255, 0.42);
+  background: rgba(115, 97, 255, 0.14);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-size: 16px !important;
+  line-height: 24px !important;
+  font-weight: 500 !important;
+}
+body.v89-body .v89-hero-window::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--v89-brand);
+  box-shadow: 0 0 0 4px rgba(115, 97, 255, 0.24);
+}
+body.v89-body .v89-hero-display { margin: 0 0 32px !important; }
+body.v89-body .v89-hero-display .hd-line,
+body.v89-body .v89-hero-display .hd-line:first-child,
+body.v89-body .v89-hero-display .hd-line:last-child {
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  font-size: clamp(48px, 7.4vw, 112px) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.01em !important;
+}
+body.v89-body .hd-accent {
+  font-family: var(--font-display) !important;
+  background: linear-gradient(180deg, #c9c1ff 0%, var(--v89-brand-soft) 42%, var(--v89-brand) 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: var(--v89-brand) !important;
+  font-size: 1em !important;
+  filter: drop-shadow(0 6px 24px rgba(115, 97, 255, 0.45));
+}
+body.v89-body .v89-hero-lead { font-size: 26px !important; line-height: 40px !important; margin-bottom: 12px !important; }
+body.v89-body .v89-hero-sublead { font-size: 18px !important; line-height: 28px !important; }
+body.v89-body .v89-hero-actions { margin-top: 40px !important; }
+
+/* emphasis in copy: neutral, not gold */
+body.v89-body strong,
+body.v89-body .hl-desc strong,
+body.v89-body .rule-v strong,
+body.v89-body .faq-a strong { color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; font-weight: 500 !important; }
+
+/* titles Timeless */
+body.v89-body .v89-step-title,
+body.v89-body .modal-head h2,
+body.v89-body .modal-head h3,
+body.v89-body .status-card h2,
+body.v89-body .status-card h3,
+body.v89-body .dep-sheet h2,
+body.v89-body .dep-sheet h3 { font-family: var(--font-display) !important; font-weight: 400 !important; }
+body.v89-body .v89-step-title { font-size: 24px !important; line-height: 32px !important; }
+
+/* one badge style for 01 · 02 · 03 · Q1 */
+body.v89-body .v89-card-badge,
+body.v89-body .v89-prompt-num {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 24px !important;
+  padding: 0 8px !important;
+  box-sizing: border-box;
+  border-radius: 999px !important;
+  border: 1px solid rgba(115, 97, 255, 0.40) !important;
+  background: rgba(115, 97, 255, 0.16) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-family: var(--font-body) !important;
+  font-size: 12px !important;
+  line-height: 24px !important;
+  font-weight: 500 !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  box-shadow: none !important;
+}
+body.v89-body .v89-step-badge { position: static !important; transform: none !important; margin: 0 0 12px !important; }
+
+/* figures */
+body.v89-body .v89-metric-figure.v89-metric-gold { color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; background: none !important; }
+body.v89-body .v89-metric-figure.v89-metric-chrome {
+  background: linear-gradient(180deg, #ffffff 0%, #e4e1f5 55%, var(--v89-brand-soft) 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+}
+
+/* pass card: purple glow only */
+body.v89-body .pass-face {
+  box-shadow: inset 0 1px 0 rgba(196, 181, 253, 0.44), inset 0 -1px 0 rgba(115, 97, 255, 0.36), 0 24px 64px rgba(10, 6, 30, 0.55) !important;
+}
+body.v89-body .pass-pet-glow { background: radial-gradient(closest-side, rgba(115, 97, 255, 0.30) 0%, rgba(115, 97, 255, 0.10) 46%, transparent 100%) !important; }
+
+@media (max-width: 768px) {
+  body.v89-body .v89-hero-window { font-size: 14px !important; line-height: 22px !important; padding: 6px 12px !important; margin-bottom: 24px !important; text-align: left; border-radius: 12px; }
+  body.v89-body .v89-hero-display .hd-line,
+  body.v89-body .v89-hero-display .hd-line:first-child,
+  body.v89-body .v89-hero-display .hd-line:last-child { font-size: clamp(30px, 9vw, 44px) !important; }
+  body.v89-body .v89-hero-lead { font-size: 18px !important; line-height: 28px !important; }
+  body.v89-body .v89-hero-sublead { font-size: 16px !important; line-height: 26px !important; }
+  body.v89-body .v89-hero-actions { margin-top: 32px !important; }
+  body.v89-body .v89-step-title { font-size: 20px !important; line-height: 28px !important; }
+}
+
+/* v89w: soft transitions on every hover target */
+body.v89-body button,
+body.v89-body a,
+body.v89-body .v89-btn,
+body.v89-body .v89-top-join,
+body.v89-body .mp-btn,
+body.v89-body .btn-primary,
+body.v89-body .btn-secondary,
+body.v89-body .v89-step-link,
+body.v89-body .v89-footer-link,
+body.v89-body .v89-prompt-copy,
+body.v89-body .faq-q,
+body.v89-body .faq-icon,
+body.v89-body .modal-close {
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, box-shadow 220ms ease, filter 160ms ease, opacity 160ms ease, transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+}
+body.v89-body .v89-card,
+body.v89-body .v89-step-card,
+body.v89-body .faq-item,
+body.v89-body .v89-pass-showcase {
+  transition: background-color 220ms ease, border-color 220ms ease, box-shadow 280ms ease, transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+}
+body.v89-body .v89-btn:active,
+body.v89-body .mp-btn:active,
+body.v89-body .v89-top-join:active { transform: translateY(1px) scale(0.99); }
+@media (prefers-reduced-motion: reduce) {
+  body.v89-body * { transition-duration: 0ms !important; }
+}
+
+/* v89w: sphere a touch smaller (it is baked into the loop, so the scene scales from its lower-right) */
+body.v89-body .v89-bg-video { transform: scale(0.92); transform-origin: 100% 100%; }
+@media (max-width: 768px) {
+  body.v89-body .v89-bg-video { transform: scale(0.96); transform-origin: 74% 80%; }
+}
+
+/* ==========================================================================
+   v89y: one dialog skin for join · status · rules · deposit
+   ========================================================================== */
+body.v89-body #joinModal,
+body.v89-body #heroStatusView,
+body.v89-body #rulesModal,
+body.v89-body #depositOverlay {
+  background: rgba(4, 3, 10, 0.58) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.05) !important;
+  backdrop-filter: blur(14px) saturate(1.05) !important;
+}
+body.v89-body .hero-flow .mp-dialog,
+body.v89-body .status-card,
+body.v89-body #rulesModal .modal,
+body.v89-body .dep-overlay .dep-sheet {
+  width: min(480px, calc(100vw - 32px)) !important;
+  max-width: none !important;
+  box-sizing: border-box;
+  border-radius: 16px !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  background: radial-gradient(120% 56% at 50% 0%, rgba(115, 97, 255, 0.12) 0%, rgba(115, 97, 255, 0) 62%), #0b0a14 !important;
+  background-image: radial-gradient(120% 56% at 50% 0%, rgba(115, 97, 255, 0.12) 0%, rgba(115, 97, 255, 0) 62%) !important;
+  background-color: #0b0a14 !important;
+  box-shadow: 0 32px 96px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+body.v89-body #rulesModal .modal { width: min(640px, calc(100vw - 32px)) !important; }
+body.v89-body .hero-flow .mp-dialog::before,
+body.v89-body .status-card::before,
+body.v89-body .dep-sheet::before,
+body.v89-body .modal::before {
+  background: linear-gradient(90deg, rgba(115, 97, 255, 0) 0%, rgba(115, 97, 255, 0.75) 50%, rgba(115, 97, 255, 0) 100%) !important;
+}
+
+/* header row */
+body.v89-body .mp-top,
+body.v89-body .status-top,
+body.v89-body #rulesModal .modal-head,
+body.v89-body .dep-sheet .dep-top {
+  min-height: 56px;
+  box-sizing: border-box;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+body.v89-body .mp-top-name,
+body.v89-body .status-eyebrow,
+body.v89-body .mp-status {
+  font-family: var(--font-body) !important;
+  font-size: 12px !important;
+  line-height: 16px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.04em !important;
+  color: rgba(255, 255, 255, 0.64) !important;
+}
+body.v89-body .mp-status-dot,
+body.v89-body .status-eyebrow-dot,
+body.v89-body .status-dot,
+body.v89-body .status-card[data-tone] .status-dot {
+  background: #7361ff !important;
+  border-color: rgba(115, 97, 255, 0.5) !important;
+  box-shadow: 0 0 0 3px rgba(115, 97, 255, 0.22) !important;
+}
+body.v89-body .status-back,
+body.v89-body .mp-link,
+body.v89-body .mp-link-coral,
+body.v89-body .hero-flow .mp-link-coral { color: rgba(255, 255, 255, 0.68) !important; }
+body.v89-body .status-back:hover,
+body.v89-body .mp-link:hover,
+body.v89-body .mp-link-coral:hover { color: #ffffff !important; }
+
+/* close */
+body.v89-body .mp-close,
+body.v89-body .modal-close {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 8px !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: rgba(255, 255, 255, 0.72) !important;
+  box-shadow: none !important;
+}
+body.v89-body .mp-close:hover,
+body.v89-body .modal-close:hover { background: rgba(255, 255, 255, 0.10) !important; color: #ffffff !important; }
+
+/* title + copy */
+body.v89-body .mp-title,
+body.v89-body .status-title,
+body.v89-body #rulesTitle,
+body.v89-body .dep-title {
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  font-size: 24px !important;
+  line-height: 32px !important;
+  letter-spacing: 0 !important;
+  color: #ffffff !important;
+}
+body.v89-body .mp-sub,
+body.v89-body .status-desc {
+  font-size: 14px !important;
+  line-height: 22px !important;
+  color: rgba(255, 255, 255, 0.68) !important;
+}
+
+/* buttons */
+body.v89-body .hero-flow .mp-btn,
+body.v89-body .status-card .btn-primary,
+body.v89-body .status-card .btn-secondary,
+body.v89-body #rulesModal .btn-primary,
+body.v89-body #rulesModal .btn-secondary,
+body.v89-body .dep-sheet .mp-btn {
+  min-height: 44px !important;
+  height: 44px !important;
+  border-radius: 10px !important;
+  font-family: var(--font-body) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  box-sizing: border-box;
+}
+body.v89-body .hero-flow .mp-btn-white,
+body.v89-body .hero-flow .mp-btn-cream,
+body.v89-body .dep-sheet .mp-btn-cream,
+body.v89-body .status-card .btn-primary,
+body.v89-body #rulesModal .btn-primary {
+  background: linear-gradient(180deg, #8576ff 0%, #7361ff 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 8px 24px rgba(115, 97, 255, 0.28) !important;
+}
+body.v89-body .hero-flow .mp-btn-white:hover,
+body.v89-body .hero-flow .mp-btn-cream:hover,
+body.v89-body .dep-sheet .mp-btn-cream:hover,
+body.v89-body .status-card .btn-primary:hover,
+body.v89-body #rulesModal .btn-primary:hover { filter: brightness(1.08); box-shadow: 0 10px 30px rgba(115, 97, 255, 0.38) !important; }
+body.v89-body .status-card .btn-secondary,
+body.v89-body #rulesModal .btn-secondary {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+}
+body.v89-body .status-card .btn-secondary:hover,
+body.v89-body #rulesModal .btn-secondary:hover { background: rgba(255, 255, 255, 0.10) !important; }
+body.v89-body #depSimulate { width: calc(100% - 32px) !important; margin: 0 16px 16px !important; }
+
+/* leftover warm accents → purple / neutral */
+body.v89-body .mp-deadline { color: #c4b5fd !important; }
+body.v89-body .mp-stepper li.is-done .mp-step-num { background: #7361ff !important; color: #ffffff !important; }
+body.v89-body .mp-stepper li.is-done::after { background: rgba(115, 97, 255, 0.6) !important; }
+body.v89-body .dep-overlay .dep-sheet .dep-token.is-active,
+body.v89-body .dep-token.is-active { border-color: rgba(115, 97, 255, 0.6) !important; background: rgba(115, 97, 255, 0.12) !important; box-shadow: none !important; }
+body.v89-body .dep-token-check { color: #c4b5fd !important; }
+body.v89-body .dep-banner-mark { background: rgba(115, 97, 255, 0.2) !important; color: #ffffff !important; border-color: rgba(115, 97, 255, 0.4) !important; }
+
+/* v89z: pass card in brand purple + neutrals only */
+body.v89-body .pass-card .pass-front,
+body.v89-body .pass-card .pass-back {
+  background-image:
+    radial-gradient(52% 48% at var(--mx, 50%) var(--my, 28%), rgba(240, 234, 255, 0.13) 0%, rgba(255, 255, 255, 0) 64%),
+    radial-gradient(70% 50% at 86% 106%, rgba(169, 156, 255, 0.30) 0%, rgba(115, 97, 255, 0.12) 42%, rgba(0, 0, 0, 0) 72%),
+    radial-gradient(72% 52% at 14% 104%, rgba(115, 97, 255, 0.50) 0%, rgba(84, 60, 200, 0.18) 42%, rgba(0, 0, 0, 0) 72%),
+    linear-gradient(180deg, #06040c 0%, #0a0616 52%, #120a24 84%, #1a0f30 100%) !important;
+}
+body.v89-body .pass-card .pass-metal-sheen {
+  background: linear-gradient(118deg, rgba(255, 255, 255, 0) 24%, rgba(196, 181, 253, 0.16) 40%, rgba(255, 255, 255, 0.28) 49%, rgba(196, 181, 253, 0.12) 57%, rgba(255, 255, 255, 0) 72%) !important;
+}
+body.v89-body .pass-card .pass-front .pass-price {
+  background: linear-gradient(180deg, #ffffff 0%, #ede6ff 42%, #c4b5fd 72%, #a99cff 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+}
+body.v89-body .pass-card .pass-back .pass-pet-glow {
+  background: radial-gradient(closest-side, rgba(115, 97, 255, 0.30) 0%, rgba(115, 97, 255, 0.10) 46%, rgba(0, 0, 0, 0) 76%) !important;
+}
