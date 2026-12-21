@@ -225,3 +225,67 @@ body.v89-body .pass-card .fxc-micro {
 @media (max-width: 768px) {
   body.v89-body .pass-card .fxc-serial { font-size: 7px; letter-spacing: 0.12em; }
 }
+
+/* ---------- v91n: richer print — engraved guilloche at rest, foil frame, holo seal, chip ---------- */
+/* full guilloche engraving, always faintly visible like intaglio ink */
+body.v89-body .pass-card .fxc-engrave {
+  z-index: 1;
+  background: var(--fxc-guilloche) center / 100% 100% no-repeat;
+  mix-blend-mode: screen;
+  opacity: 0.16 !important;
+}
+body.v89-body .pass-card .fxc-uv { opacity: calc(0.10 + var(--hover-amt, 0) * 0.40) !important; }
+
+/* double hairline frame with corner ticks, foil-tinted */
+body.v89-body .pass-card .fxc-frame {
+  position: absolute;
+  z-index: 3;
+  inset: 4.2% 3.2%;
+  border-radius: 3.6% / 5.6%;
+  pointer-events: none !important;
+  border: 1px solid rgba(214, 204, 255, 0.22);
+  box-shadow: inset 0 0 0 3px rgba(8, 6, 18, 0.0), inset 0 0 0 4px rgba(214, 204, 255, 0.07);
+  background:
+    linear-gradient(rgba(243, 217, 164, 0.55), rgba(243, 217, 164, 0.55)) left top / 10px 1px no-repeat,
+    linear-gradient(rgba(243, 217, 164, 0.55), rgba(243, 217, 164, 0.55)) left top / 1px 10px no-repeat,
+    linear-gradient(rgba(243, 217, 164, 0.55), rgba(243, 217, 164, 0.55)) right top / 10px 1px no-repeat,
+    linear-gradient(rgba(243, 217, 164, 0.55), rgba(243, 217, 164, 0.55)) right top / 1px 10px no-repeat,
+    linear-gradient(rgba(243, 217, 164, 0.55), rgba(243, 217, 164, 0.55)) left bottom / 10px 1px no-repeat,
+    linear-gradient(rgba(243, 217, 164, 0.55), rgba(243, 217, 164, 0.55)) left bottom / 1px 10px no-repeat,
+    linear-gradient(rgba(243, 217, 164, 0.55), rgba(243, 217, 164, 0.55)) right bottom / 10px 1px no-repeat,
+    linear-gradient(rgba(243, 217, 164, 0.55), rgba(243, 217, 164, 0.55)) right bottom / 1px 10px no-repeat;
+}
+
+/* holographic seal: small foil rosette that shifts colour with the tilt */
+body.v89-body .pass-card .fxc-holo {
+  position: absolute;
+  z-index: 3;
+  right: 7%;
+  top: 40%;
+  width: 8.5%;
+  aspect-ratio: 1;
+  pointer-events: none !important;
+}
+body.v89-body .pass-card .fxc-holo i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    conic-gradient(from var(--foil-ang, 118deg), #f3d9a4, #f0aad2, #a99cff, #a6e2f0, #f3d9a4, #f0aad2, #a99cff, #f3d9a4);
+  -webkit-mask-image: radial-gradient(circle, transparent 0 26%, #000 27% 34%, transparent 35% 44%, #000 45% 50%, transparent 51% 60%, #000 61% 66%, transparent 67%);
+  mask-image: radial-gradient(circle, transparent 0 26%, #000 27% 34%, transparent 35% 44%, #000 45% 50%, transparent 51% 60%, #000 61% 66%, transparent 67%);
+  opacity: 0.78;
+  filter: saturate(1.1) brightness(1.05);
+}
+body.v89-body .pass-card .fxc-holo::after {
+  content: "D0";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 700 9px / 1 var(--font-display, "Timeless VF", serif);
+  letter-spacing: 0.04em;
+  color: rgba(255, 250, 240, 0.9);
+}
+
+/* success dialog clone gets the same finish variables */

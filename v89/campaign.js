@@ -514,6 +514,24 @@
     syncDepositSheetText();
   }
 
+  // Success: the member pass itself lands in the dialog, cloned from the hero card
+  function mountSuccessPass() {
+    const slot = document.getElementById("mpSuccessPass");
+    const src = document.getElementById("passCard");
+    if (!slot || !src) return;
+    const card = src.cloneNode(true);
+    card.removeAttribute("id");
+    card.removeAttribute("role");
+    card.removeAttribute("tabindex");
+    card.removeAttribute("aria-pressed");
+    card.classList.remove("is-flipped");
+    card.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+    card.querySelectorAll("video").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); });
+    slot.replaceChildren(card);
+    slot.classList.remove("is-in");
+    void slot.offsetWidth;
+    slot.classList.add("is-in");
+  }
   function setJoinStep(step) {
     joinState.step = step;
     joinBusy = false;
@@ -526,6 +544,7 @@
     if (mpStatusOut) mpStatusOut.hidden = step !== 0;
     if (mpStatusDays) mpStatusDays.hidden = step === 0;
     if (joinDialog) joinDialog.dataset.step = String(step);
+    if (step === 3) mountSuccessPass();
     syncJoinDynamicText();
   }
   const updateJoinStepLabel = syncJoinDynamicText;

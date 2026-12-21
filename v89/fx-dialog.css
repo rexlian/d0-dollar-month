@@ -389,3 +389,31 @@ html body.v89-body .mp-dialog :focus:not(:focus-visible),
 html body.v89-body .dep-sheet :focus:not(:focus-visible) { outline: none !important; }
 html body.v89-body #depositSheet #depSimulate { margin-left: 32px !important; margin-right: 32px !important; width: calc(100% - 64px) !important; }
 @media (max-width: 768px) { html body.v89-body #depositSheet #depSimulate { margin-left: 24px !important; margin-right: 24px !important; width: calc(100% - 48px) !important; } }
+
+/* v91m: success shows the member pass landing in the dialog */
+html body.v89-body .mp-success-pass {
+  position: relative;
+  width: min(100%, 380px);
+  margin: 28px auto 24px !important;
+  perspective: 1200px;
+}
+html body.v89-body .mp-success-pass .pass-card {
+  width: 100% !important;
+  cursor: default !important;
+  transform: none !important;
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.75), 0 0 48px -12px rgba(115, 97, 255, 0.45) !important;
+}
+html body.v89-body .mp-success-pass.is-in .pass-card { animation: mpPassLand 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+html body.v89-body .mp-success-pass.is-in .pass-card .fxc-sweep { animation: mpPassSweep 1.4s 0.5s ease-out both; }
+@keyframes mpPassLand {
+  0% { opacity: 0; transform: translateY(36px) rotateX(28deg) scale(0.86); }
+  60% { opacity: 1; }
+  100% { opacity: 1; transform: translateY(0) rotateX(0) scale(1); }
+}
+@keyframes mpPassSweep { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  html body.v89-body .mp-success-pass.is-in .pass-card { animation: none; }
+}
+@media (max-width: 768px) {
+  html body.v89-body .mp-success-pass { width: min(100%, 320px); margin: 20px auto 20px !important; }
+}

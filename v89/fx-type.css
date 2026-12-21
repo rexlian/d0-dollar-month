@@ -99,3 +99,8 @@ html body.v89-body .v89-faq-section { padding-bottom: 120px !important; }
   html body.v89-body .v89-hero-display .hd-line:last-child,
   html body.v89-body .v89-hero-display .hd-accent { font-size: clamp(28px, 8.8vw, 34px) !important; }
 }
+@media (max-width: 400px) {
+  html body.v89-body .v89-cta-display,
+  html body.v89-body .v89-cta-display .hd-line,
+  html body.v89-body .v89-cta-display .hd-accent { font-size: 28px !important; line-height: 45px !important; white-space: nowrap; }
+}

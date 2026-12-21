@@ -641,7 +641,7 @@
     "  float s04 = smoothstep(3.35, 3.9, s) * (1.0 - smoothstep(4.1, 4.65, s));",
     "  float s05 = smoothstep(4.30, 4.9, s);",
     "  float secScale = 1.16 * mix(1.0, 1.08, s02) * mix(1.0, 1.10, s03) * mix(1.0, 0.98, s04) * mix(1.0, 1.18, s05);",
-    "  pos *= mix(secScale, secScale * 0.50, uIsMobile);", // mobile: keep the whole ring inside a narrow screen
+    "  pos *= mix(secScale, secScale * 0.40, uIsMobile);", // mobile: keep the whole ring inside a narrow screen
     "  // Graceful 3D orbital rotation + responsive desktop pointer tilt",
     "  // v86ai: closing donut no longer yaws around Y (that turned it edge-on: two dark tube-end cavities = the split)",
     "  pos.xz = rot2((uTime * (0.22 * (1.0 - s04) + 0.16 * s04) + uMouse.x * 0.32 * (1.0 - uIsMobile)) * (1.0 - s05) + uMouse.x * 0.12 * s05 * (1.0 - uIsMobile)) * pos.xz;",
@@ -667,7 +667,7 @@
     "    vec3 m2 = vec3(0.0, -1.22, 0.12);",
     "    vec3 m3 = vec3(0.0, -1.10, 0.12);",
     "    vec3 m4 = vec3(0.0, -1.20, 0.08);",
-    "    vec3 m5 = vec3(0.0, 1.62, 0.22);",
+    "    vec3 m5 = vec3(0.0, 3.05, 0.22);",
     "    vec3 oA = i0 == 0 ? m0 : (i0 == 1 ? m1 : (i0 == 2 ? m2 : (i0 == 3 ? m3 : (i0 == 4 ? m4 : m5))));",
     "    vec3 oB = i1 == 0 ? m0 : (i1 == 1 ? m1 : (i1 == 2 ? m2 : (i1 == 3 ? m3 : (i1 == 4 ? m4 : m5))));",
     "    centerOffset = mix(oA, oB, tMorph);",
@@ -1321,7 +1321,8 @@
         if (!uploadExcl.cache) uploadExcl.cache = new WeakMap();
         let u = uploadExcl.cache.get(prog);
         if (!u) { u = { r: gl.getUniformLocation(prog, "uExcl[0]"), n: gl.getUniformLocation(prog, "uExclN"), s: gl.getUniformLocation(prog, "uExclSoft") }; uploadExcl.cache.set(prog, u); }
-        const list = window.__v86Excl || [];
+        // closing screen: the copy sits on a plain field, so no exclusion band cuts through the donut
+        const list = sEff >= 4.99 ? [] : (window.__v86Excl || []);
         const arr = uploadExcl.arr || (uploadExcl.arr = new Float32Array(64 * 4));
         const n = Math.min(64, list.length);
         for (let q = 0; q < n; q++) arr.set(list[q], q * 4);

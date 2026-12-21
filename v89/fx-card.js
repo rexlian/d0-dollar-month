@@ -30,6 +30,30 @@
       }
       paths.push(`<path d="${s}" stroke-opacity="0.38"/>`);
     }
+    // second, smaller rosette behind the $1 — engraved seal
+    const cx2 = 118, cy2 = 206;
+    for (let k = 0; k < 5; k++) {
+      const R = 30 + k * 6, r = 7 + k, d = 9 + k * 0.8;
+      let s = "";
+      for (let i = 0; i <= 600; i++) {
+        const t = (i / 600) * Math.PI * 2 * 5;
+        const x = cx2 + (R - r) * Math.cos(t / 5) + d * Math.cos(((R - r) / r) * (t / 5));
+        const y = cy2 + (R - r) * Math.sin(t / 5) - d * Math.sin(((R - r) / r) * (t / 5));
+        s += (i ? "L" : "M") + f(x) + " " + f(y);
+      }
+      paths.push(`<path d="${s}" stroke-opacity="${(0.42 - k * 0.05).toFixed(2)}"/>`);
+    }
+    // fine micro-wave borders along the top and bottom edges, like banknote lathe work
+    for (const base of [16, H - 16]) {
+      for (let k = 0; k < 4; k++) {
+        let s = "";
+        for (let x = 14; x <= W - 14; x += 3) {
+          const y = base + (k - 1.5) * 1.6 + Math.sin(x * 0.16 + k * 0.9) * 1.3;
+          s += (x === 14 ? "M" : "L") + f(x) + " " + f(y);
+        }
+        paths.push(`<path d="${s}" stroke-opacity="0.34"/>`);
+      }
+    }
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><g fill="none" stroke="#ece4ff" stroke-width="0.45">${paths.join("")}</g></svg>`;
     return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
   }
@@ -57,6 +81,7 @@
     if (front) {
       const anchor = front.querySelector(".pass-light");
       const layers = [
+        span("fxc-layer fxc-engrave"),
         span("fxc-layer fxc-pearl"),
         span("fxc-layer fxc-film"),
         span("fxc-layer fxc-uv"),
@@ -71,6 +96,8 @@
       });
       front.appendChild(span("fxc-serial", "N° 0001&#8202;·&#8202;2026&#8202;·&#8202;30D"));
       front.appendChild(span("fxc-micro", "D0 MEMBER PASS ".repeat(40)));
+      front.appendChild(span("fxc-frame"));
+      front.appendChild(span("fxc-holo", "<i></i>"));
     }
     if (back) {
       const anchor = back.querySelector(".pass-light");
