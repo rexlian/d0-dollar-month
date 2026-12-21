@@ -1,0 +1,90 @@
+/* v91j: one type scale (12/14/16/18/24/32/48/64) and line-height = round(size * 1.6).
+   Display numerals ($1, metric figures, pass price, step numerals) keep their tight leading. */
+
+/* section + closing titles: 64 desktop, 48 tablet, 32 mobile */
+html body.v89-body .v89-section-title,
+html body.v89-body .v89-section-title.v89-faq-title,
+html body.v89-body .v89-cta-display,
+html body.v89-body .v89-cta-display .hd-line,
+html body.v89-body .v89-cta-display .hd-accent { font-size: 64px !important; line-height: 102px !important; }
+@media (max-width: 1100px) {
+  html body.v89-body .v89-section-title,
+  html body.v89-body .v89-section-title.v89-faq-title,
+  html body.v89-body .v89-cta-display,
+  html body.v89-body .v89-cta-display .hd-line,
+  html body.v89-body .v89-cta-display .hd-accent { font-size: 48px !important; line-height: 77px !important; }
+}
+@media (max-width: 768px) {
+  html body.v89-body .v89-section-title,
+  html body.v89-body .v89-section-title.v89-faq-title,
+  html body.v89-body .v89-cta-display,
+  html body.v89-body .v89-cta-display .hd-line,
+  html body.v89-body .v89-cta-display .hd-accent { font-size: 32px !important; line-height: 51px !important; }
+}
+
+/* hero copy */
+html body.v89-body .v89-hero-window { font-size: 14px !important; line-height: 22px !important; margin-bottom: 24px !important; }
+html body.v89-body .v89-hero-lead { font-size: 24px !important; line-height: 38px !important; margin-bottom: 12px !important; }
+html body.v89-body .v89-hero-sublead { font-size: 18px !important; line-height: 29px !important; }
+html body.v89-body .v89-hero-display { margin-bottom: 24px !important; }
+
+/* cards and steps: titles 24, body 16 */
+html body.v89-body .v89-card .v89-card-title,
+html body.v89-body .v89-card-title,
+html body.v89-body .v89-step-title { font-size: 24px !important; line-height: 38px !important; }
+html body.v89-body .v89-card .v89-card-title,
+html body.v89-body .v89-card-title { margin-bottom: 12px !important; }
+html body.v89-body .v89-step-title { margin-bottom: 12px !important; }
+html body.v89-body .v89-card .v89-card-desc,
+html body.v89-body .v89-card-desc,
+html body.v89-body .v89-card-desc-wide,
+html body.v89-body .v89-step-desc { font-size: 16px !important; line-height: 26px !important; }
+
+/* prompts, FAQ, closing copy, footer */
+html body.v89-body .v89-prompt-item .v89-prompt-text,
+html body.v89-body .v89-prompt-text { font-size: 16px !important; line-height: 26px !important; }
+html body.v89-body .v89-prompt-item .v89-prompt-num,
+html body.v89-body .v89-prompt-num { font-size: 12px !important; line-height: 26px !important; }
+html body.v89-body .v89-prompt-item .v89-prompt-copy,
+html body.v89-body .v89-prompt-copy { font-size: 14px !important; line-height: 22px !important; }
+html body.v89-body .v89-faq-list .faq-q,
+html body.v89-body .faq-item button > span:first-child { font-size: 18px !important; line-height: 29px !important; }
+html body.v89-body .v89-faq-list .faq-a,
+html body.v89-body .v89-faq-list .faq-a p { font-size: 16px !important; line-height: 26px !important; }
+html body.v89-body .v89-rule-v { font-size: 16px !important; line-height: 26px !important; }
+html body.v89-body .v89-rule-k,
+html body.v89-body .v89-metric-tag,
+html body.v89-body .v89-step-status,
+html body.v89-body .v89-cta-micro,
+html body.v89-body .v89-footer-brand,
+html body.v89-body .v89-footer-link,
+html body.v89-body .v89-btn { font-size: 14px !important; line-height: 22px !important; }
+html body.v89-body .v89-cta-lead { font-size: 18px !important; line-height: 29px !important; }
+html body.v89-body .v89-cd-kicker { font-size: 16px !important; line-height: 26px !important; }
+
+/* spacing on a 12px grid */
+html body.v89-body .v89-bento-section .v89-section-title,
+html body.v89-body .v89-steps-section .v89-section-title,
+html body.v89-body .v89-faq-section .v89-section-title { margin-bottom: 48px !important; padding-bottom: 24px; }
+html body.v89-body .v89-bento-section,
+html body.v89-body .v89-steps-section,
+html body.v89-body .v89-faq-section { padding-top: 120px !important; }
+html body.v89-body .v89-faq-section { padding-bottom: 120px !important; }
+
+@media (max-width: 768px) {
+  html body.v89-body .v89-hero-window { font-size: 12px !important; line-height: 19px !important; }
+  html body.v89-body .v89-hero-lead { font-size: 16px !important; line-height: 26px !important; }
+  html body.v89-body .v89-hero-sublead { font-size: 14px !important; line-height: 22px !important; }
+  html body.v89-body .v89-faq-list .faq-q,
+  html body.v89-body .faq-item button > span:first-child { font-size: 16px !important; line-height: 26px !important; }
+  html body.v89-body .v89-cta-lead { font-size: 16px !important; line-height: 26px !important; }
+  html body.v89-body .v89-cd-kicker { font-size: 14px !important; line-height: 22px !important; }
+  html body.v89-body .v89-bento-section .v89-section-title,
+  html body.v89-body .v89-steps-section .v89-section-title,
+  html body.v89-body .v89-faq-section .v89-section-title { margin-bottom: 36px !important; padding-bottom: 24px; }
+  html body.v89-body .v89-bento-section,
+  html body.v89-body .v89-steps-section,
+  html body.v89-body .v89-faq-section { padding-top: 72px !important; }
+  html body.v89-body .v89-faq-section { padding-bottom: 72px !important; }
+  html body.v89-body .v89-prompt-item { row-gap: 12px; }
+}
