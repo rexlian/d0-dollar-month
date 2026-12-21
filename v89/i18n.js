@@ -2630,7 +2630,9 @@ window.V86_I18N = {
       b3Title: "D0 30 天会员通行证",
       b3Desc: "实时异动提醒 · 隔夜简报 · 全天候问答",
       b4Title: "一句话问 D0",
-      b4Desc: "点击即可复制常用指令。",
+      b4Desc: "点击任意一条，跳转到 D0 直接提问。",
+      copyLabel: "去提问 ↗",
+      toastOpenD0: "演示原型：将在新标签页打开 D0 提问",
       b5Title: "规则透明",
       b5Desc: "没有隐藏费用。",
       rules: [
@@ -2663,7 +2665,9 @@ window.V86_I18N = {
       b3Title: "D0 30 天會員通行證",
       b3Desc: "即時異動提醒 · 隔夜簡報 · 全天候問答",
       b4Title: "一句話問 D0",
-      b4Desc: "點擊即可複製常用指令。",
+      b4Desc: "點擊任意一條，跳轉到 D0 直接提問。",
+      copyLabel: "去提問 ↗",
+      toastOpenD0: "演示原型：將在新分頁開啟 D0 提問",
       b5Title: "規則透明",
       b5Desc: "沒有隱藏費用。",
       rules: [
@@ -2695,7 +2699,9 @@ window.V86_I18N = {
       b3Title: "D0 30-Day Member Pass",
       b3Desc: "Live alerts · Overnight briefs · 24/7 Q&A",
       b4Title: "Just ask D0",
-      b4Desc: "Tap a prompt to copy it.",
+      b4Desc: "Tap any prompt to ask it in D0.",
+      copyLabel: "Ask ↗",
+      toastOpenD0: "Demo: this would open D0 in a new tab",
       b5Title: "Clear rules",
       b5Desc: "No hidden fees.",
       rules: [

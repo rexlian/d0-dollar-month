@@ -785,7 +785,7 @@
         navigator.clipboard.writeText(text).catch(() => {});
       }
       row.classList.add("is-copied");
-      showToast(T().toastCopiedPrompt);
+      showToast(T().toastOpenD0 || T().toastCopiedPrompt);
       setTimeout(() => row.classList.remove("is-copied"), 1200);
     });
   });
