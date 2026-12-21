@@ -1310,6 +1310,8 @@ body.v89-body .v89-hero-display {
 }
 
 body.v89-body .v89-hero-display .hd-line,
+body.v89-body .v89-hero-display .hd-line:last-child,
+body.v89-body .hd-line:last-child,
 body.v89-body .v89-hero-display .hd-line:first-child,
 body.v89-body .v89-hero-display .hd-line:last-child {
   white-space: nowrap;
@@ -2271,6 +2273,8 @@ body.v89-body .v89-hero-center { max-width: calc(var(--v89-container) + 2 * var(
 
 /* ---- 5. larger hero copy (all 3 states) ---- */
 body.v89-body .v89-hero-display .hd-line,
+body.v89-body .v89-hero-display .hd-line:last-child,
+body.v89-body .hd-line:last-child,
 body.v89-body .v89-hero-display .hd-line:first-child,
 body.v89-body .v89-hero-display .hd-line:last-child {
   font-size: clamp(40px, 6.1vw, 88px) !important;
@@ -2655,6 +2659,8 @@ body.v89-body .v89-hero-window::before {
 }
 body.v89-body .v89-hero-display { margin: 0 0 32px !important; }
 body.v89-body .v89-hero-display .hd-line,
+body.v89-body .v89-hero-display .hd-line:last-child,
+body.v89-body .hd-line:last-child,
 body.v89-body .v89-hero-display .hd-line:first-child,
 body.v89-body .v89-hero-display .hd-line:last-child {
   font-family: var(--font-display) !important;
@@ -3120,6 +3126,8 @@ body.v89-body .v89-btn-secondary:hover {
 
 /* v90i: bigger hero headline */
 body.v89-body .v89-hero-display .hd-line,
+body.v89-body .v89-hero-display .hd-line:last-child,
+body.v89-body .hd-line:last-child,
 body.v89-body .v89-hero-display .hd-line:first-child,
 body.v89-body .v89-hero-display .hd-line:last-child { font-size: clamp(56px, 8.8vw, 128px) !important; line-height: 1.06 !important; }
 @media (max-width: 768px) {
@@ -3422,3 +3430,18 @@ body.v89-body .v89-faq-list .faq-item:not(.is-open) .faq-q { padding-bottom: 20p
   body.v89-body .v89-faq-list .faq-q { padding-bottom: 12px !important; }
   body.v89-body .v89-faq-list .faq-item:not(.is-open) .faq-q { padding-bottom: 16px !important; }
 }
+
+/* v90z: the pass card no longer swings on hover — gentle tilt only, no rotate/scale jump, no transform transition fighting the JS easing */
+body.v89-body .pass-card,
+body.v89-body .pass-card.is-hovered {
+  transform: rotate(-4deg) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) !important;
+  transition: none !important;
+}
+
+/* v91a: large display type in Timeless Bold */
+body.v89-body .v89-hero-display,
+body.v89-body .v89-hero-display .hd-line,
+body.v89-body .v89-hero-display .hd-line:last-child,
+body.v89-body .hd-line:last-child,
+body.v89-body .v89-section-title,
+body.v89-body .v89-cta-display { font-family: var(--font-display) !important; font-weight: 700 !important; font-variation-settings: "wght" 700; }

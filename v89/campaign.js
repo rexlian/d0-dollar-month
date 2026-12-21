@@ -738,8 +738,8 @@
       ptrY += (targetPtrY - ptrY) * 0.16;
       hoverAmt += (targetHover - hoverAmt) * 0.14;
 
-      const tiltX = (-ptrY * (targetHover > 0.5 ? 22.0 : 5.5)).toFixed(3) + "deg";
-      const tiltY = (ptrX * (targetHover > 0.5 ? 26.0 : 6.5)).toFixed(3) + "deg";
+      const tiltX = (-ptrY * (targetHover > 0.5 ? 3.0 : 2.0)).toFixed(3) + "deg";
+      const tiltY = (ptrX * (targetHover > 0.5 ? 4.0 : 2.5)).toFixed(3) + "deg";
       const key = tiltX + tiltY + ptrX.toFixed(3) + ptrY.toFixed(3) + hoverAmt.toFixed(3);
       if (key === tick.lastKey) { if (!reduce) requestAnimationFrame(tick); return; }
       tick.lastKey = key;
