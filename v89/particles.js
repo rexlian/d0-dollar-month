@@ -12,6 +12,7 @@
 
   const canvas = document.getElementById("particleField");
   if (!canvas) return;
+  const SHOW_SILK = false;
   canvas.style.opacity = "0"; canvas.style.transition = "none"; canvas.style.willChange = "opacity";
 
   const state = {
@@ -1290,11 +1291,11 @@
       canvas.style.opacity = (pa * pa * (3 - 2 * pa)).toFixed(3);
       if (pa < 0.01) { requestAnimationFrame(frame); return; }
 
-      const usePost = !!(blurProg && downProg && compProg);
+      const usePost = SHOW_SILK && !!(blurProg && downProg && compProg);
       if (usePost) ensureRT();
       gl.bindFramebuffer(gl.FRAMEBUFFER, usePost ? rtScene.fb : null);
       gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.clearColor(0.0, 0.0, 0.0, 1.0);
+      gl.clearColor(0.0, 0.0, 0.0, usePost ? 1.0 : 0.0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.enable(gl.BLEND);
 
@@ -1310,7 +1311,7 @@
       bindAttr(terrainGeo.vbo, tLoc.aGrid, 2);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, terrainGeo.ibo);
       gl.depthMask(false);
-      for (let L = 0; L < 6; L++) {
+      for (let L = 0; SHOW_SILK && L < 6; L++) {
         gl.uniform1f(tLoc.uLayer, L);
         gl.drawElements(gl.TRIANGLES, terrainGeo.indexCount, gl.UNSIGNED_SHORT, 0);
       }
@@ -1343,7 +1344,7 @@
       bindAttr(terrainPtsGeo.bSize, tpLoc.aTSize, 2);
       gl.uniform1f(tpLoc.uGlow, 0.0);
       uploadExcl(terrainPtsProg);
-      gl.drawArrays(gl.POINTS, 0, terrainPtsGeo.count);
+      if (SHOW_SILK) gl.drawArrays(gl.POINTS, 0, terrainPtsGeo.count);
 
       // PASS 2b: spread the terrain grains into soft light and composite
       if (usePost) {
