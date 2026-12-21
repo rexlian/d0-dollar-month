@@ -1631,3 +1631,152 @@ body.v89-body .v89-section .faq-a {
   text-shadow: 0 1px 2px rgba(3, 2, 10, 0.9), 0 0 14px rgba(3, 2, 10, 0.85);
 }
 
+
+/* ==========================================================================
+   v89j revisions
+   ========================================================================== */
+
+/* 2. Larger top-bar logomark */
+.v89-brand .brand-mark { width: 40px; height: 40px; }
+
+/* 3. Top-right CTA -> 立即参加 (solid D0 light button) */
+.v89-top-join {
+  background: #ffffff !important;
+  color: #06060b !important;
+  border-color: rgba(255, 255, 255, 0.92) !important;
+  font-weight: 500;
+  padding: 0 18px;
+}
+.v89-top-join:hover {
+  background: #f3ece0 !important;
+  border-color: #f3ece0 !important;
+}
+
+/* 4. Keep the atmospheric background after scrolling; sticky header glass */
+body.v89-body:not(.is-hero) .retro-bg-layer { opacity: 0.62; }
+body.v89-body .v89-topbar {
+  background: linear-gradient(180deg, rgba(5, 5, 9, 0.78) 0%, rgba(5, 5, 9, 0.46) 100%) !important;
+  backdrop-filter: blur(14px) saturate(1.1) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.1) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+body.v89-body.is-hero .v89-topbar {
+  background: linear-gradient(180deg, rgba(5, 5, 9, 0.62) 0%, rgba(5, 5, 9, 0) 100%) !important;
+  border-bottom-color: transparent !important;
+}
+/* hero scrim lighter so the particle donut reads through */
+.v89-hero-scrim {
+  background: radial-gradient(
+    ellipse 50% 40% at 50% 50%,
+    rgba(4, 4, 10, 0.50) 0%,
+    rgba(4, 4, 10, 0.30) 50%,
+    rgba(4, 4, 10, 0.06) 80%,
+    transparent 100%
+  );
+}
+/* subtle dark translucent glass on lower cards: grounded, particles still visible */
+body.v89-body .v89-card,
+body.v89-body .v89-pass-showcase,
+body.v89-body .v89-step-card {
+  background: rgba(8, 8, 14, 0.42) !important;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+body.v89-body .v89-card:hover,
+body.v89-body .v89-step-card:hover {
+  background: rgba(10, 10, 18, 0.52) !important;
+}
+
+/* 6. 三步开启你的 D0 — D0 brand colors: obsidian glass, violet accent, neutral ink */
+body.v89-body .v89-step-card.is-active {
+  background: linear-gradient(180deg, rgba(124, 58, 237, 0.16) 0%, rgba(10, 8, 20, 0.50) 100%) !important;
+  border-color: rgba(139, 92, 246, 0.70);
+  box-shadow: 0 0 0 1px rgba(124, 58, 237, 0.18), 0 0 40px rgba(124, 58, 237, 0.20);
+}
+body.v89-body .v89-step-card.is-active .v89-step-title { color: #ffffff; }
+.v89-step-status.is-highlight { color: #c4b5fd; }
+.v89-step-link.is-highlight {
+  color: #ffffff;
+  background: #7c3aed;
+  border-color: rgba(196, 181, 253, 0.55);
+}
+.v89-step-link.is-highlight:hover {
+  background: #8b5cf6;
+  border-color: #a78bfa;
+  color: #ffffff;
+}
+
+/* 7. Bottom background: metallic sphere on a star-track */
+.v89-orbit-bg {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* 8. Opening splash */
+html.v89-intro-lock, html.v89-intro-lock body { overflow: hidden; }
+.v89-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: #050509;
+  cursor: pointer;
+  transition: opacity 0.55s ease, visibility 0.55s ease;
+}
+.v89-intro.is-out { opacity: 0; visibility: hidden; }
+.v89-intro-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.v89-intro-logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 72px;
+  height: 72px;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  animation: v89IntroLogo 1.0s 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+@keyframes v89IntroLogo {
+  from { opacity: 0; filter: blur(6px); }
+  to { opacity: 1; filter: blur(0); }
+}
+
+@media (max-width: 768px) {
+  .v89-brand .brand-mark { width: 34px; height: 34px; }
+  .v89-top-join { padding: 0 14px; }
+  .v89-intro-logo { width: 56px; height: 56px; }
+}
+
+/* ==========================================================================
+   v89k: sphere rides the real orbit arc of retro-bg-orbit.webp (canvas locked inside .retro-bg-drift)
+   ========================================================================== */
+body.v89-body .v89-orbit-bg {
+  position: absolute;
+  inset: -3.5%;
+  width: 107%;
+  height: 107%;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+}
+/* keep the real background image clearly visible at the bottom */
+body.v89-body.v89-bottom-orbit .retro-bg-layer { opacity: 1; transition: opacity 0.6s ease; }
+body.v89-body.v89-bottom-orbit .retro-bg-camera { opacity: 0.92 !important; }
+body.v89-body.v89-bottom-orbit .retro-bg-vignette {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 50%, rgba(4, 4, 10, 0.10) 0%, rgba(4, 4, 10, 0.22) 70%, rgba(4, 4, 10, 0.55) 100%),
+    linear-gradient(180deg, rgba(4, 4, 10, 0.30) 0%, transparent 25%, transparent 85%, rgba(5, 5, 9, 0.45) 100%) !important;
+}
+/* intro: transparent overlay, real background visible, page content hidden until reveal */
+html.v89-intro-active .v89-intro { background: transparent; }
+html.v89-intro-active .topbar,
+html.v89-intro-active .v89-main,
+html.v89-intro-active .v89-footer,
+html.v89-intro-active .layer-particles,
+html.v89-intro-active .v89-state-dock,
+html.v89-intro-active .state-switcher { opacity: 0 !important; }
+html.v89-intro-active .retro-bg-layer { opacity: 1 !important; }
+.v89-intro { transition: opacity 0.6s ease, visibility 0.6s ease; }

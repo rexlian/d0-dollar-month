@@ -8,10 +8,15 @@
 <link rel="preload" as="font" type="font/ttf" href="./assets/TimelessTextVF.ttf" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="./assets/Geist-Variable.woff2" crossorigin />
 <link rel="icon" href="./assets/d0-logomark-white.svg" type="image/svg+xml" />
-<link rel="stylesheet" href="./styles.css?v=89i" />
-<link rel="stylesheet" href="./v89.css?v=89i" />
+<link rel="stylesheet" href="./styles.css?v=89k" />
+<link rel="stylesheet" href="./v89.css?v=89k" />
 </head>
 <body class="is-hero v89-body">
+
+  <!-- v89j: opening splash — metallic sphere sweeping a luminous star-track, D0 logo at centre -->
+  <div class="v89-intro" id="v89Intro" aria-hidden="true">
+    <img class="v89-intro-logo" src="./assets/d0-logomark-white.svg" width="72" height="72" alt="" />
+  </div>
 
   <!-- Brand-Violet Liquid-Chrome Planetary Rings & Animated Starfield Backdrop -->
   <div class="retro-bg-layer" aria-hidden="true">
@@ -19,6 +24,7 @@
       <div class="retro-bg-drift">
         <div class="retro-bg-image"></div>
         <canvas class="retro-bg-fx" id="retroFx"></canvas>
+        <canvas class="v89-orbit-bg" id="orbitBg" aria-hidden="true"></canvas>
       </div>
     </div>
     <div class="retro-bg-vignette"></div>
@@ -30,7 +36,7 @@
   <!-- 1. Ultra-Minimal Top Bar -->
   <header class="topbar v89-topbar">
     <a class="brand v89-brand" id="brandLink" href="#hero" aria-label="D0">
-      <img class="brand-mark" src="./assets/d0-logomark-white.svg" width="28" height="28" alt="" />
+      <img class="brand-mark" src="./assets/d0-logomark-white.svg" width="40" height="40" alt="" />
     </a>
     <div class="top-actions v89-top-actions">
       <button type="button" class="sound-btn" id="soundToggle" aria-pressed="false" aria-label="背景音乐开关" title="背景音乐开关">
@@ -56,8 +62,8 @@
           </button>
         </div>
       </div>
-      <button type="button" class="v89-top-rules" data-open-rules>
-        <span data-i18n="topRulesBtn">完整规则</span>
+      <button type="button" class="v89-top-rules v89-top-join" data-open-join>
+        <span data-i18n="joinNow">立即参加</span>
       </button>
     </div>
   </header>
@@ -574,12 +580,13 @@
 
   <div class="toast" id="copyToast" role="status" aria-live="polite" hidden>已复制到剪贴板</div>
 
-  <script src="./retro-fx.js?v=89i"></script>
-  <script src="./particles.js?v=89i"></script>
-  <script src="./audio.js?v=89i"></script>
-  <script src="./i18n.js?v=89i"></script>
-  <script src="./campaign.js?v=89i"></script>
-<script src="./v89b.js?v=89i"></script>
-<script src="./particle-mask.js?v=89i"></script>
+  <script src="./retro-fx.js?v=89k"></script>
+  <script src="./particles.js?v=89k"></script>
+  <script src="./audio.js?v=89k"></script>
+  <script src="./i18n.js?v=89k"></script>
+  <script src="./campaign.js?v=89k"></script>
+<script src="./v89b.js?v=89k"></script>
+<script src="./orbit.js?v=89k"></script>
+<script src="./particle-mask.js?v=89k"></script>
 </body>
 </html>

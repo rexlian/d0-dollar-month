@@ -593,7 +593,7 @@
     "varying float vRim;",
     "varying float vMorph;",
     "vec3 getChapterPos(int idx) {",
-    "  if (idx == 0) return aPos0;",
+    "  if (idx == 0) return aPos5; // v89j: hero shows the closing D0 donut",
     "  if (idx == 1) return aPos1;",
     "  if (idx == 2) return aPos2;",
     "  if (idx == 3) return aPos3;",
@@ -630,15 +630,17 @@
     "  pos += radialDir * transBell * (0.28 + 0.32 * aMeta.z);",
     "  pos += (curl1 * 0.38 + curl2 * 0.18) * transBell;",
     "  // Hide cleanly on 00 Hero so the frosted-glass Member Pass owns the hero",
-    "  float showSculpt = smoothstep(0.22, 0.82, s);",
+    "  float showSculpt = 1.0; // v89j: donut visible on hero too",
     "  // Monumental ~1.9x sculptural scale per section",
     "  float s01 = smoothstep(0.35, 0.9, s) * (1.0 - smoothstep(1.1, 1.65, s));",
     "  float s02 = smoothstep(1.35, 1.9, s) * (1.0 - smoothstep(2.1, 2.65, s));",
     "  float s03 = smoothstep(2.35, 2.9, s) * (1.0 - smoothstep(3.1, 3.65, s));",
     "  float s04 = smoothstep(3.35, 3.9, s) * (1.0 - smoothstep(4.1, 4.65, s));",
-    "  float s05 = smoothstep(4.30, 4.9, s);",
+    "  float s05 = max(smoothstep(4.30, 4.9, s), 1.0 - smoothstep(0.12, 0.95, s)); // v89j hero donut faces camera",
     "  float secScale = 1.16 * mix(1.0, 1.08, s02) * mix(1.0, 1.10, s03) * mix(1.0, 0.98, s04) * mix(1.0, 1.18, s05);",
-    "  pos *= mix(secScale, secScale * 0.64, uIsMobile);",
+    "  float heroW9 = 1.0 - smoothstep(0.0, 0.9, s);",
+    "  secScale *= mix(1.0, 0.60, heroW9);",
+    "  pos *= mix(secScale, secScale * mix(0.64, 0.78, heroW9), uIsMobile);",
     "  // Graceful 3D orbital rotation + responsive desktop pointer tilt",
     "  // v86ai: closing donut no longer yaws around Y (that turned it edge-on: two dark tube-end cavities = the split)",
     "  pos.xz = rot2((uTime * (0.22 * (1.0 - s04) + 0.16 * s04) + uMouse.x * 0.32 * (1.0 - uIsMobile)) * (1.0 - s05) + uMouse.x * 0.12 * s05 * (1.0 - uIsMobile)) * pos.xz;",
@@ -649,21 +651,21 @@
     "  // Monumental composition placement (commanding breathing space while keeping copy crisp)",
     "  vec3 centerOffset = vec3(0.0);",
     "  if (uIsMobile < 0.5) {",
-    "    vec3 off0 = vec3(1.55, 2.05, 0.10);",
-    "    vec3 off1 = vec3(1.62, 1.82, 0.32);",
-    "    vec3 off2 = vec3(1.60, 1.50, 0.36);",
-    "    vec3 off3 = vec3(1.62, 1.82, 0.36);",
-    "    vec3 off4 = vec3(-1.55, 0.45, 0.24);",
+    "    vec3 off0 = vec3(0.00, 2.92, 0.30);",
+    "    vec3 off1 = vec3(3.25, 1.30, 0.32);",
+    "    vec3 off2 = vec3(-3.25, 1.22, 0.36);",
+    "    vec3 off3 = vec3(3.30, 1.55, 0.36);",
+    "    vec3 off4 = vec3(-3.30, 1.30, 0.24);",
     "    vec3 off5 = vec3(0.00, 1.92, 0.45);",
     "    vec3 oA = i0 == 0 ? off0 : (i0 == 1 ? off1 : (i0 == 2 ? off2 : (i0 == 3 ? off3 : (i0 == 4 ? off4 : off5))));",
     "    vec3 oB = i1 == 0 ? off0 : (i1 == 1 ? off1 : (i1 == 2 ? off2 : (i1 == 3 ? off3 : (i1 == 4 ? off4 : off5))));",
     "    centerOffset = mix(oA, oB, tMorph);",
     "  } else {",
-    "    vec3 m0 = vec3(0.0, 2.15, -0.20);",
-    "    vec3 m1 = vec3(0.0, -1.28, 0.10);",
-    "    vec3 m2 = vec3(0.0, -1.22, 0.12);",
-    "    vec3 m3 = vec3(0.0, -1.10, 0.12);",
-    "    vec3 m4 = vec3(0.0, -1.62, 0.08);",
+    "    vec3 m0 = vec3(0.0, 4.05, -0.20);",
+    "    vec3 m1 = vec3(1.35, 1.95, 0.10);",
+    "    vec3 m2 = vec3(-1.35, 1.90, 0.12);",
+    "    vec3 m3 = vec3(1.35, 1.95, 0.12);",
+    "    vec3 m4 = vec3(-1.35, 1.85, 0.08);",
     "    vec3 m5 = vec3(0.0, 1.62, 0.22);",
     "    vec3 oA = i0 == 0 ? m0 : (i0 == 1 ? m1 : (i0 == 2 ? m2 : (i0 == 3 ? m3 : (i0 == 4 ? m4 : m5))));",
     "    vec3 oB = i1 == 0 ? m0 : (i1 == 1 ? m1 : (i1 == 2 ? m2 : (i1 == 3 ? m3 : (i1 == 4 ? m4 : m5))));",
@@ -682,8 +684,8 @@
     "  // Lift it further into the empty band above the incoming copy while morphing; parked states (transBell=0) unchanged.",
     "  float trSeg = (i0 == 2 && i1 == 3) ? 1.0 : 0.0;",
     "  centerOffset.y += trSeg * uIsMobile * transBell * 1.1;",
-    "  // v89f: centered layout -> sculpture stays whole and centered behind the see-through cards.",
-    "  centerOffset.x = 0.0;",
+    "  // v89j: off-center framing in the side margins; fade sculptures out toward the bottom orbit scene.",
+    "  float bottomFade = 1.0 - smoothstep(2.35, 3.0, s);",
     "  vec3 worldPos = pos + centerOffset;",
     "  float camY = 0.86 + uMouse.y * 0.14 - uScroll * 0.032 + sin(uScroll * 1.15) * 0.05;",
     "  float camX = uMouse.x * 0.30;",
@@ -712,7 +714,7 @@
     "  vTier = aMeta.x;",
     "  vHue = aMeta.w;",
     "  float mobScale = mix(1.0, 0.78, uIsMobile);",
-    "  vAlpha = showSculpt * mobScale * mix(0.58, 1.15, frontBoost) * smoothstep(10.5, 1.6, depth) * mix(0.74, 1.0, twinkle) * (1.0 - dofC * 0.24) * (1.0 + transBell * 0.28);",
+    "  vAlpha = bottomFade * showSculpt * mobScale * mix(0.58, 1.15, frontBoost) * smoothstep(10.5, 1.6, depth) * mix(0.74, 1.0, twinkle) * (1.0 - dofC * 0.24) * (1.0 + transBell * 0.28);",
     "  vAlpha *= mix(1.0, max(exclFade(ndc), 0.34), smoothstep(0.22, 0.82, s));",
     "}"
   ].join("\n");
@@ -1341,10 +1343,6 @@
       };
 
       // Only draw crisp 3D sculptural particles on mid/lower chapters (uScroll > 0.25); keep Hero 100% pure Image 3
-      if (state.currentScroll <= 0.25) {
-        requestAnimationFrame(frame);
-        return;
-      }
 
       // PASS 3: Sculptural 01-05 3D 紫粉金 Particle Art with smooth curl-noise morphing
       gl.blendFunc(gl.ONE, gl.ONE);
