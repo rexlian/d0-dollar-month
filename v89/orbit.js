@@ -27,28 +27,31 @@
   }
 
   const intro = document.getElementById("v89Intro");
+  const root = document.documentElement;
   const params = new URLSearchParams(location.search);
-  const introOn = !!intro && params.get("nointro") !== "1";
+  const introOn = !!intro && !reduce && params.get("nointro") !== "1";
   if (intro && !introOn) intro.remove();
 
+  // boot: black → background focuses in (1.8s); reveal: hero copy rises in sequence (~1.5s)
   let introDone = !introOn;
+  function reveal(ms) {
+    root.classList.add("v89-intro-reveal");
+    setTimeout(() => root.classList.remove("v89-intro-reveal", "v89-intro-boot"), ms);
+  }
   function finishIntro() {
     if (introDone) return;
     introDone = true;
-    intro.classList.add("is-out");
-    const root = document.documentElement;
     root.classList.remove("v89-intro-active");
-    root.classList.add("v89-intro-reveal");
-    setTimeout(() => { intro.remove(); root.classList.remove("v89-intro-reveal"); }, 560);
+    if (intro) intro.remove();
+    reveal(1600);
   }
   if (introOn) {
-    document.documentElement.classList.add("v89-intro-active");
+    root.classList.add("v89-intro-active", "v89-intro-boot");
     intro.addEventListener("click", finishIntro);
     window.addEventListener("keydown", (e) => { if (e.key === "Escape") finishIntro(); });
-    setTimeout(finishIntro, 1050); // ~1.6s total including the 0.55s cross-fade
-  } else {
-    document.documentElement.classList.add("v89-intro-reveal");
-    setTimeout(() => document.documentElement.classList.remove("v89-intro-reveal"), 560);
+    setTimeout(finishIntro, 900);
+  } else if (!reduce) {
+    reveal(1600);
   }
 
   function closingProgress() {

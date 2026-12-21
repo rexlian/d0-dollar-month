@@ -2948,3 +2948,40 @@ body.v89-body .pass-card .pass-front .pass-price {
 body.v89-body .pass-card .pass-back .pass-pet-glow {
   background: radial-gradient(closest-side, rgba(115, 97, 255, 0.30) 0%, rgba(115, 97, 255, 0.10) 46%, rgba(0, 0, 0, 0) 76%) !important;
 }
+
+/* ==========================================================================
+   v89z: opening — black → orbit focuses in, then hero copy rises in sequence
+   ========================================================================== */
+.v89-intro::before, .v89-intro::after { content: none !important; display: none !important; }
+.v89-intro { background: transparent !important; cursor: default; }
+html.v89-intro-boot, html.v89-intro-boot body { background-color: #03020a !important; }
+html.v89-intro-boot .retro-bg-layer { animation: v89zBgIn 1.8s cubic-bezier(0.22, 1, 0.36, 1) both !important; }
+@keyframes v89zBgIn {
+  0% { opacity: 0; transform: scale(1.08); filter: blur(14px) brightness(0.5); }
+  35% { opacity: 0.7; }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+@keyframes v89zRise {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes v89zFade { from { opacity: 0; } to { opacity: 1; } }
+html.v89-intro-reveal .topbar,
+html.v89-intro-reveal .v89-main,
+html.v89-intro-reveal .v89-footer,
+html.v89-intro-reveal .v89-state-dock { animation: none !important; }
+html.v89-intro-reveal .v89-hero-center > * { animation: v89zRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both !important; }
+html.v89-intro-reveal .v89-hero-window { animation-delay: 0ms !important; }
+html.v89-intro-reveal .v89-hero-display { animation-delay: 90ms !important; }
+html.v89-intro-reveal .v89-countdown,
+html.v89-intro-reveal .v89-hero-active,
+html.v89-intro-reveal .v89-hero-ended { animation-delay: 200ms !important; }
+html.v89-intro-reveal .v89-hero-actions { animation-delay: 300ms !important; }
+html.v89-intro-reveal .v89-scroll-cue { animation-delay: 560ms !important; }
+html.v89-intro-reveal .topbar { animation: v89zFade 0.8s 0.36s ease both !important; }
+html.v89-intro-reveal .v89-state-dock { animation: v89zFade 0.8s 0.6s ease both !important; }
+@media (prefers-reduced-motion: reduce) {
+  html.v89-intro-boot .retro-bg-layer,
+  html.v89-intro-reveal .v89-hero-center > *,
+  html.v89-intro-reveal .topbar { animation: none !important; }
+}
