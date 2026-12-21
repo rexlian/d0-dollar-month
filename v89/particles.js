@@ -690,7 +690,7 @@
     "  centerOffset.y += trSeg * uIsMobile * transBell * 1.1;",
     "  // v89j: off-center framing in the side margins; fade sculptures out toward the bottom orbit scene.",
     "  float bottomFade = smoothstep(2.95, 3.70, s); // v89v: wider reveal band; the canvas opacity carries the time easing",
-    "  centerOffset = uIsMobile < 0.5 ? vec3(0.00, 2.55, 0.45) : vec3(0.0, 2.78, 0.22); // v89v: desktop as v89p (front-facing ring), mobile lifted clear of the copy",
+    "  centerOffset = uIsMobile < 0.5 ? vec3(0.00, 2.55, 0.45) : vec3(0.0, 2.05, 0.22); // v89v: desktop as v89p (front-facing ring), mobile lifted clear of the copy",
     "  vec3 worldPos = pos + centerOffset;",
     "  float camY = 0.86 + uMouse.y * 0.14 - uScroll * 0.032 + sin(uScroll * 1.15) * 0.05;",
     "  float camX = uMouse.x * 0.30;",

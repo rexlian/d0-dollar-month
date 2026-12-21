@@ -2614,3 +2614,112 @@ window.V86_I18N = {
     if (dict[loc]) Object.assign(dict[loc], ext[loc]);
   });
 })();
+
+/* v90u: shorter copy across the page */
+(function () {
+  var dict = window.V86_I18N;
+  if (!dict) return;
+  var ext = {
+    "zh-CN": {
+      heroBarText: "新用户专享 · 1/22 截止",
+      heroSublead: "不扣款 · 随时转出 · 不自动续费",
+      b1Title: "≥5U 留在自己钱包",
+      b1Desc: "钱一直在你的钱包里，随时可转出。",
+      b2Title: "$1 用满 30 天",
+      b2Desc: "付款即开通，到期不自动续费。",
+      b3Title: "D0 30 天会员通行证",
+      b3Desc: "实时异动提醒 · 隔夜简报 · 全天候问答",
+      b4Title: "一句话问 D0",
+      b4Desc: "点击即可复制常用指令。",
+      b5Title: "规则透明",
+      b5Desc: "没有隐藏费用。",
+      rules: [
+        { k: "资格", v: "活动期新用户（不含 Pro、付费及 7 天试用用户）" },
+        { k: "入金", vHtml: "外部单笔 <strong>≥5 USDC/USDT</strong>，随时可转出" },
+        { k: "付款", vHtml: "在 Infini 用加密货币支付 <strong>$1</strong>" },
+        { k: "名额", v: "限量，售罄不扣费" }
+      ],
+      s1Title: "转入 ≥5U",
+      s1Desc: "从交易所或其他钱包单笔转入 5 USDC/USDT 到你的 Donut 钱包。",
+      s2Title: "支付 $1",
+      s2Desc: "到账后在活动页支付 $1，立即开通 30 天会员。",
+      s3Title: "开始使用",
+      s3Desc: "自动生效，到期不续费，5U 仍在你的钱包里。",
+      faq: [
+        ["最后一天注册，还有完整 72 小时吗？", "有。1 月 21 日 23:30 注册，可在 1 月 24 日 23:30 前完成（北京时间）。"],
+        ["付款后没开通怎么办？", "回到活动页查看订单。显示「需处理」时凭订单号联系客服，不要重复付款。"],
+        ["到期会自动扣费吗？", "不会。只收一次，每个账号限购一次，购买后不再享 7 天试用。"]
+      ],
+      ctaLead: "转入 ≥5U 留在钱包，另付 $1 开通 30 天。随时转出，不自动续费。",
+      ctaMicro: "1/22 00:00 报名截止（北京时间）"
+    },
+    "zh-TW": {
+      heroBarText: "新用戶專享 · 1/22 截止",
+      heroSublead: "不扣款 · 隨時轉出 · 不自動續費",
+      b1Title: "≥5U 留在自己錢包",
+      b1Desc: "錢一直在你的錢包裡，隨時可轉出。",
+      b2Title: "$1 用滿 30 天",
+      b2Desc: "付款即開通，到期不自動續費。",
+      b3Title: "D0 30 天會員通行證",
+      b3Desc: "即時異動提醒 · 隔夜簡報 · 全天候問答",
+      b4Title: "一句話問 D0",
+      b4Desc: "點擊即可複製常用指令。",
+      b5Title: "規則透明",
+      b5Desc: "沒有隱藏費用。",
+      rules: [
+        { k: "資格", v: "活動期新用戶（不含 Pro、付費及 7 天試用用戶）" },
+        { k: "入金", vHtml: "外部單筆 <strong>≥5 USDC/USDT</strong>，隨時可轉出" },
+        { k: "付款", vHtml: "在 Infini 用加密貨幣支付 <strong>$1</strong>" },
+        { k: "名額", v: "限量，售罄不扣費" }
+      ],
+      s1Title: "轉入 ≥5U",
+      s1Desc: "從交易所或其他錢包單筆轉入 5 USDC/USDT 到你的 Donut 錢包。",
+      s2Title: "支付 $1",
+      s2Desc: "到帳後在活動頁支付 $1，立即開通 30 天會員。",
+      s3Title: "開始使用",
+      s3Desc: "自動生效，到期不續費，5U 仍在你的錢包裡。",
+      faq: [
+        ["最後一天註冊，還有完整 72 小時嗎？", "有。1 月 21 日 23:30 註冊，可在 1 月 24 日 23:30 前完成（北京時間）。"],
+        ["付款後沒開通怎麼辦？", "回到活動頁查看訂單。顯示「需處理」時憑訂單號聯繫客服，不要重複付款。"],
+        ["到期會自動扣費嗎？", "不會。只收一次，每個帳號限購一次，購買後不再享 7 天試用。"]
+      ],
+      ctaLead: "轉入 ≥5U 留在錢包，另付 $1 開通 30 天。隨時轉出，不自動續費。",
+      ctaMicro: "1/22 00:00 報名截止（北京時間）"
+    },
+    "en": {
+      heroBarText: "New users only · Ends Jan 22",
+      b1Title: "Your 5U stays yours",
+      b1Desc: "It never leaves your wallet. Withdraw anytime.",
+      b2Title: "$1 for 30 days",
+      b2Desc: "Unlocks instantly. No auto-renew.",
+      b3Title: "D0 30-Day Member Pass",
+      b3Desc: "Live alerts · Overnight briefs · 24/7 Q&A",
+      b4Title: "Just ask D0",
+      b4Desc: "Tap a prompt to copy it.",
+      b5Title: "Clear rules",
+      b5Desc: "No hidden fees.",
+      rules: [
+        { k: "Who", v: "New users only (not Pro, paid, or 7-day trial users)" },
+        { k: "Deposit", vHtml: "One external transfer of <strong>5+ USDC/USDT</strong>. Withdraw anytime." },
+        { k: "Payment", vHtml: "Pay <strong>$1</strong> in crypto via Infini" },
+        { k: "Spots", v: "Limited. Sold out means no charge." }
+      ],
+      s1Title: "Deposit 5U+",
+      s1Desc: "Send 5+ USDC or USDT from an exchange or wallet to your Donut wallet.",
+      s2Title: "Pay $1",
+      s2Desc: "Once it lands, pay $1 here to unlock 30 days.",
+      s3Title: "You're in",
+      s3Desc: "Activates automatically. No auto-renew. Your 5U stays put.",
+      faq: [
+        ["Signing up on the last day — do I still get 72 hours?", "Yes. Sign up by Jan 21, 23:30 and you have until Jan 24, 23:30 (UTC+8)."],
+        ["Paid but not activated?", "Check your order on this page. If it says action needed, contact support with your order ID. Don't pay again."],
+        ["Will I be charged when it ends?", "No. One charge, one per account. Buying it replaces the 7-day trial."]
+      ],
+      ctaLead: "Keep 5U+ in your wallet and pay $1 for 30 days. Withdraw anytime. No auto-renew.",
+      ctaMicro: "Sign-ups close Jan 22, 00:00 (UTC+8)"
+    }
+  };
+  Object.keys(ext).forEach(function (loc) {
+    if (dict[loc]) Object.assign(dict[loc], ext[loc]);
+  });
+})();

@@ -3326,3 +3326,49 @@ body.v89-body #heroIntroView.v89-hero-center {
   padding-bottom: 64px !important;
   min-height: 100%;
 }
+
+/* v90t: closing backdrop back to deep obsidian so the donut's pink-gold particles pop; one soft glow behind it */
+body.v89-body .retro-bg-layer::after {
+  background:
+    radial-gradient(ellipse 36% 40% at 50% 40%, rgba(88, 56, 160, 0.30) 0%, rgba(60, 36, 110, 0.12) 50%, transparent 78%),
+    linear-gradient(180deg, #04030b 0%, #06040e 60%, #03020a 100%) !important;
+}
+
+/* v90u: strip extras — scroll cue, step status labels, metric tags, $1 sparkle, FAQ dimming, background drift */
+body.v89-body .v89-scroll-cue,
+body.v89-body .v89-step-status,
+body.v89-body .v89-metric-tag { display: none !important; }
+body.v89-body .hd-accent::before,
+body.v89-body .hd-accent::after { content: none !important; display: none !important; }
+body.v89-body .faq-list:hover .faq-item:not(:hover):not(:focus-within),
+body.v89-body .v89-faq-list:hover .faq-item { opacity: 1 !important; }
+body.v89-body .retro-bg-drift { animation: none !important; transform: none !important; }
+
+/* hero window: plain text in the violet-pink-champagne blend, no capsule */
+body.v89-body .v89-hero-window {
+  background: linear-gradient(90deg, #b9adff 0%, #f6b3d3 52%, #f3d9a4 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  font-size: 16px !important;
+  line-height: 24px !important;
+  letter-spacing: 0.02em;
+}
+body.v89-body .v89-hero-window::before,
+body.v89-body .v89-hero-window::after { content: none !important; display: none !important; }
+
+/* hero copy at the exact center of the screen */
+body.v89-body #heroIntroView.v89-hero-center { padding-top: 0 !important; padding-bottom: 72px !important; }
+@media (max-width: 768px) {
+  body.v89-body .v89-hero-window { font-size: 14px !important; line-height: 20px !important; }
+  body.v89-body #heroIntroView.v89-hero-center { padding-bottom: 60px !important; }
+  body.v89-body .v89-footer-link { white-space: nowrap; }
+}
+body.v89-body #heroIntroView.v89-hero-center { padding-bottom: 56px !important; }
+@media (max-width: 768px) { body.v89-body #heroIntroView.v89-hero-center { padding-bottom: 44px !important; } }
