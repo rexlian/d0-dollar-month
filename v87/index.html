@@ -8,13 +8,18 @@
 <link rel="preload" as="font" type="font/ttf" href="./assets/TimelessTextVF.ttf" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="./assets/Geist-Variable.woff2" crossorigin />
 <link rel="icon" href="./assets/d0-logomark-white.svg" type="image/svg+xml" />
-<link rel="stylesheet" href="./styles.css?v=87c" />
+<link rel="stylesheet" href="./styles.css?v=87e" />
 </head>
 <body class="is-hero">
 
   <!-- v87c: 1980s Airbrush Liquid-Chrome Planetary Rings & Horizon Backdrop -->
   <div class="retro-bg-layer" aria-hidden="true">
-    <div class="retro-bg-image"></div>
+    <div class="retro-bg-camera">
+      <div class="retro-bg-drift">
+        <div class="retro-bg-image"></div>
+        <canvas class="retro-bg-fx" id="retroFx"></canvas>
+      </div>
+    </div>
     <div class="retro-bg-vignette"></div>
   </div>
   <!-- Real-time WebGL 3D Space-Age Sculptures (Mid/Lower Chapters only, transparent on Hero) -->
@@ -140,28 +145,28 @@
                   <svg class="pass-orbit-svg" viewBox="0 0 480 304" fill="none" preserveAspectRatio="none" aria-hidden="true">
                     <defs>
                       <linearGradient id="passOrbitGrad" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#6EB0FF" stop-opacity="0.06"/>
-                        <stop offset="36%" stop-color="#9BD0FF" stop-opacity="0.46"/>
+                        <stop offset="0%" stop-color="#C4B5FD" stop-opacity="0.06"/>
+                        <stop offset="36%" stop-color="#DDD6FE" stop-opacity="0.46"/>
                         <stop offset="52%" stop-color="#FFFFFF" stop-opacity="0.72"/>
-                        <stop offset="72%" stop-color="#FF883E" stop-opacity="0.44"/>
-                        <stop offset="100%" stop-color="#FF4B1F" stop-opacity="0.05"/>
+                        <stop offset="72%" stop-color="#F6D29E" stop-opacity="0.44"/>
+                        <stop offset="100%" stop-color="#F472B6" stop-opacity="0.05"/>
                       </linearGradient>
                       <linearGradient id="passHorizonLine" x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0%" stop-color="#1E5EFF" stop-opacity="0"/>
-                        <stop offset="22%" stop-color="#4E92FF" stop-opacity="0.88"/>
+                        <stop offset="0%" stop-color="#7C3AED" stop-opacity="0"/>
+                        <stop offset="22%" stop-color="#8B5CF6" stop-opacity="0.88"/>
                         <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.96"/>
-                        <stop offset="74%" stop-color="#FF6B2B" stop-opacity="0.86"/>
-                        <stop offset="100%" stop-color="#FF4518" stop-opacity="0"/>
+                        <stop offset="74%" stop-color="#F472B6" stop-opacity="0.86"/>
+                        <stop offset="100%" stop-color="#F6D29E" stop-opacity="0"/>
                       </linearGradient>
                     </defs>
                     <!-- Subtle single horizon arc hair-accent (ellipses removed so bg chrome rings lead) -->
                     <!-- Crisp 80s Horizon Chromatic Line -->
                     <line x1="28" y1="184" x2="452" y2="184" stroke="url(#passHorizonLine)" stroke-width="1"/>
                     <!-- Subtle VHS vertical spectrum micro-bars at top-right -->
-                    <rect x="408" y="34" width="2" height="16" rx="1" fill="#4E92FF" fill-opacity="0.85"/>
-                    <rect x="414" y="34" width="2" height="16" rx="1" fill="#B8DCFF" fill-opacity="0.9"/>
-                    <rect x="420" y="34" width="2" height="16" rx="1" fill="#FF6B2B" fill-opacity="0.88"/>
-                    <rect x="426" y="34" width="2" height="16" rx="1" fill="#FFB85C" fill-opacity="0.85"/>
+                    <rect x="408" y="34" width="2" height="16" rx="1" fill="#8B5CF6" fill-opacity="0.85"/>
+                    <rect x="414" y="34" width="2" height="16" rx="1" fill="#E9E4FF" fill-opacity="0.9"/>
+                    <rect x="420" y="34" width="2" height="16" rx="1" fill="#F472B6" fill-opacity="0.88"/>
+                    <rect x="426" y="34" width="2" height="16" rx="1" fill="#F6D29E" fill-opacity="0.85"/>
                     <!-- Razor-sharp 4-point cross star flare on orbit -->
                     <g transform="translate(384 68)">
                       <path d="M0 -15 C0.8 -3.5 3.5 -0.8 15 0 C3.5 0.8 0.8 3.5 0 15 C-0.8 3.5 -3.5 0.8 -15 0 C-3.5 -0.8 -0.8 -3.5 0 -15 Z" fill="#FFFFFF" fill-opacity="0.95"/>
@@ -169,7 +174,7 @@
                     </g>
                     <!-- Tiny secondary glint on horizon -->
                     <g transform="translate(154 184)">
-                      <path d="M0 -7 C0.4 -1.6 1.6 -0.4 7 0 C1.6 0.4 0.4 1.6 0 7 C-0.4 1.6 -1.6 0.4 -7 0 C-1.6 -0.4 -0.4 -1.6 0 -7 Z" fill="#FFE6C2" fill-opacity="0.85"/>
+                      <path d="M0 -7 C0.4 -1.6 1.6 -0.4 7 0 C1.6 0.4 0.4 1.6 0 7 C-0.4 1.6 -1.6 0.4 -7 0 C-1.6 -0.4 -0.4 -1.6 0 -7 Z" fill="#FFF1DC" fill-opacity="0.85"/>
                     </g>
                   </svg>
                   <div class="pass-top">
@@ -196,7 +201,7 @@
                   <svg class="pass-orbit-svg pass-orbit-svg-back" viewBox="0 0 480 304" fill="none" preserveAspectRatio="none" aria-hidden="true">
 
                     <g transform="translate(412 58)">
-                      <path d="M0 -10 C0.6 -2.2 2.2 -0.6 10 0 C2.2 0.6 0.6 2.2 0 10 C-0.6 2.2 -2.2 0.6 -10 0 C-2.2 -0.6 -0.6 -2.2 0 -10 Z" fill="#E8F3FF" fill-opacity="0.78"/>
+                      <path d="M0 -10 C0.6 -2.2 2.2 -0.6 10 0 C2.2 0.6 0.6 2.2 0 10 C-0.6 2.2 -2.2 0.6 -10 0 C-2.2 -0.6 -0.6 -2.2 0 -10 Z" fill="#EDE8FF" fill-opacity="0.78"/>
                     </g>
                   </svg>
                   <div class="pass-pet-wrap" aria-hidden="true">
@@ -559,10 +564,11 @@
 
   <div class="toast" id="copyToast" role="status" aria-live="polite" hidden>已复制到剪贴板</div>
 
-  <script src="./particles.js?v=87c"></script>
-  <script src="./audio.js?v=87c"></script>
-  <script src="./i18n.js?v=87c"></script>
-  <script src="./campaign.js?v=87c"></script>
-<script src="./particle-mask.js?v=87c"></script>
+  <script src="./retro-fx.js?v=87e"></script>
+  <script src="./particles.js?v=87e"></script>
+  <script src="./audio.js?v=87e"></script>
+  <script src="./i18n.js?v=87e"></script>
+  <script src="./campaign.js?v=87e"></script>
+<script src="./particle-mask.js?v=87e"></script>
 </body>
 </html>

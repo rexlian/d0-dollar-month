@@ -8198,8 +8198,8 @@ html[lang="en"] .hero-eyebrow {
 
 /* ==========================================================================
    v87: 1980s Airbrush Chrome × Space-Age Horizon Retro-Futuristic Theme
-   Deep Space Midnight (#03050C) × Electric Cobalt (#1E5EFF/#4E92FF) ×
-   Blazing Sunset Horizon (#FF5226/#FF9B3D) × Liquid Chrome Silver (#F4F7FF)
+   Deep Space Midnight (#03050C) × Electric Cobalt (#8b5cf6/#9d78f8) ×
+   Blazing Sunset Horizon (#f49bb4/#f5b1ab) × Liquid Chrome Silver (#c4b5fd)
    Strict d0-ui compliance: even type ladder, 400/500 weights, integer px LH
    ========================================================================== */
 
@@ -8210,14 +8210,14 @@ html[lang="en"] .hero-eyebrow {
   --surface-strong: rgba(8, 16, 36, 0.94);
   --text: #ffffff;
   --text-primary: #ffffff;
-  --text-secondary: rgba(226, 238, 255, 0.78);
-  --text-muted: rgba(182, 206, 240, 0.62);
-  --accent: #4e92ff;
-  --accent-warm: #ff7a36;
-  --accent-gold: #ffbe6b;
-  --accent-chrome: #eaf3ff;
-  --border-subtle: rgba(148, 194, 255, 0.16);
-  --border-chrome: rgba(178, 214, 255, 0.30);
+  --text-secondary: rgb(196, 181, 253, 0.78);
+  --text-muted: rgb(190, 171, 252, 0.62);
+  --accent: #9d78f8;
+  --accent-warm: #f5a6b0;
+  --accent-gold: #f5b7a9;
+  --accent-chrome: #c4b5fd;
+  --border-subtle: rgb(182, 160, 251, 0.16);
+  --border-chrome: rgb(193, 176, 253, 0.30);
 }
 
 html,
@@ -8229,9 +8229,9 @@ body {
 /* Subtle Space-Age Horizon atmospheric wash (replaces old purple-pink atmosphere) */
 .layer-atmosphere {
   background:
-    radial-gradient(62% 48% at 78% 18%, rgba(30, 94, 255, 0.16) 0%, rgba(16, 46, 148, 0.06) 44%, rgba(3, 5, 12, 0) 74%),
-    radial-gradient(56% 42% at 82% 84%, rgba(255, 82, 38, 0.14) 0%, rgba(255, 138, 54, 0.05) 42%, rgba(3, 5, 12, 0) 72%),
-    radial-gradient(48% 54% at 14% 72%, rgba(20, 68, 224, 0.10) 0%, rgba(3, 5, 12, 0) 68%) !important;
+    radial-gradient(62% 48% at 78% 18%, rgb(139, 92, 246, 0.16) 0%, rgb(139, 92, 246, 0.06) 44%, rgba(3, 5, 12, 0) 74%),
+    radial-gradient(56% 42% at 82% 84%, rgb(244, 155, 180, 0.14) 0%, rgb(245, 172, 173, 0.05) 42%, rgba(3, 5, 12, 0) 72%),
+    radial-gradient(48% 54% at 14% 72%, rgb(139, 92, 246, 0.10) 0%, rgba(3, 5, 12, 0) 68%) !important;
 }
 
 /* Fine 80s analog film grain */
@@ -8248,35 +8248,35 @@ body {
 .sound-btn,
 .lang-btn {
   background: rgba(8, 15, 34, 0.72) !important;
-  border: 1px solid rgba(154, 198, 255, 0.24) !important;
-  color: rgba(240, 247, 255, 0.92) !important;
-  box-shadow: inset 0 1px 0 rgba(220, 238, 255, 0.16) !important;
+  border: 1px solid rgb(185, 163, 252, 0.24) !important;
+  color: rgb(196, 181, 253, 0.92) !important;
+  box-shadow: inset 0 1px 0 rgb(196, 181, 253, 0.16) !important;
   border-radius: 8px !important;
 }
 .sound-btn:hover,
 .lang-btn:hover {
-  border-color: rgba(188, 222, 255, 0.48) !important;
+  border-color: rgb(196, 181, 253, 0.48) !important;
   background: rgba(14, 26, 56, 0.84) !important;
 }
 .sound-eq i {
-  background: linear-gradient(180deg, #8ec5ff 0%, #ffffff 52%, #ff944d 100%) !important;
+  background: linear-gradient(180deg, #b69ffb 0%, #ffffff 52%, #f5aaae 100%) !important;
 }
 
 .lang-menu {
   background: linear-gradient(180deg, rgba(7, 14, 32, 0.96) 0%, rgba(5, 9, 22, 0.98) 100%) !important;
-  border: 1px solid rgba(158, 200, 255, 0.24) !important;
+  border: 1px solid rgb(186, 165, 252, 0.24) !important;
   border-radius: 10px !important;
-  box-shadow: 0 16px 40px rgba(2, 4, 12, 0.86), inset 0 1px 0 rgba(210, 232, 255, 0.20) !important;
+  box-shadow: 0 16px 40px rgba(2, 4, 12, 0.86), inset 0 1px 0 rgb(196, 181, 253, 0.20) !important;
 }
 .lang-opt:hover {
-  background: rgba(78, 146, 255, 0.14) !important;
+  background: rgb(157, 120, 248, 0.14) !important;
 }
 .lang-opt.is-active {
-  background: rgba(78, 146, 255, 0.18) !important;
+  background: rgb(157, 120, 248, 0.18) !important;
   color: #ffffff !important;
 }
 .lang-opt.is-active .lang-opt-code {
-  color: #ffbe6b !important;
+  color: #f5b7a9 !important;
 }
 
 /* ---- Primary Buttons: Liquid Chrome Silver-White with Sky-to-Horizon Metallic Reflection ---- */
@@ -8286,15 +8286,15 @@ body {
 .btn-primary.btn-sm,
 .mp-btn-cream,
 .status-btn-primary {
-  background: linear-gradient(180deg, #ffffff 0%, #eef5ff 45%, #d6e6ff 53%, #fff0dc 100%) !important;
+  background: linear-gradient(180deg, #ffffff 0%, #c4b5fd 45%, #c4b5fd 53%, #f5b8a9 100%) !important;
   color: #050918 !important;
   border: 1px solid rgba(255, 255, 255, 0.85) !important;
   border-radius: 8px !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 1),
-    inset 0 -1px 0 rgba(255, 152, 84, 0.36),
-    0 8px 24px rgba(30, 94, 255, 0.24),
-    0 2px 10px rgba(255, 102, 38, 0.16) !important;
+    inset 0 -1px 0 rgb(245, 170, 174, 0.36),
+    0 8px 24px rgb(139, 92, 246, 0.24),
+    0 2px 10px rgb(244, 162, 177, 0.16) !important;
   font-weight: 500 !important;
   transition: transform 0.18s ease, box-shadow 0.22s ease, filter 0.18s ease !important;
 }
@@ -8307,9 +8307,9 @@ body {
   filter: brightness(1.04) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 1),
-    inset 0 -1px 0 rgba(255, 134, 64, 0.50),
-    0 10px 30px rgba(78, 146, 255, 0.36),
-    0 4px 16px rgba(255, 102, 38, 0.24) !important;
+    inset 0 -1px 0 rgb(245, 168, 175, 0.50),
+    0 10px 30px rgb(157, 120, 248, 0.36),
+    0 4px 16px rgb(244, 162, 177, 0.24) !important;
   transform: translateY(-1px);
 }
 
@@ -8320,10 +8320,10 @@ body {
 .status-btn-secondary {
   background: linear-gradient(180deg, rgba(13, 24, 52, 0.76) 0%, rgba(7, 13, 30, 0.84) 100%) !important;
   color: #ffffff !important;
-  border: 1px solid rgba(154, 198, 255, 0.28) !important;
+  border: 1px solid rgb(185, 163, 252, 0.28) !important;
   border-radius: 8px !important;
   box-shadow:
-    inset 0 1px 0 rgba(214, 236, 255, 0.18),
+    inset 0 1px 0 rgb(196, 181, 253, 0.18),
     0 6px 20px rgba(2, 5, 16, 0.45) !important;
   font-weight: 500 !important;
   transition: border-color 0.2s ease, background 0.2s ease, transform 0.18s ease !important;
@@ -8332,14 +8332,14 @@ body {
 .btn-secondary.btn-sm:hover,
 .mp-btn-ghost:hover,
 .status-btn-secondary:hover {
-  border-color: rgba(196, 224, 255, 0.54) !important;
+  border-color: rgb(196, 181, 253, 0.54) !important;
   background: linear-gradient(180deg, rgba(20, 36, 76, 0.86) 0%, rgba(10, 19, 42, 0.92) 100%) !important;
   transform: translateY(-1px);
 }
 
 /* ---- 00 HERO: 80s Airbrush Chrome $1 Display + 4-Point Star Flare ---- */
 .hero-eyebrow {
-  color: #ffbe78 !important;
+  color: #f5b4aa !important;
   letter-spacing: 0.06em !important;
 }
 .hero-eyebrow::before,
@@ -8356,13 +8356,13 @@ body {
   background: linear-gradient(
     180deg,
     #ffffff 0%,
-    #e2f0ff 22%,
-    #6eb0ff 42%,
-    #1c56d8 49.5%,
+    #c4b5fd 22%,
+    #ab8efa 42%,
+    #8b5cf6 49.5%,
     #0a1536 51.5%,
-    #ff5b24 55%,
-    #ffa448 76%,
-    #fff3da 95%,
+    #f49fb2 55%,
+    #f5b2ab 76%,
+    #f5c0a5 95%,
     #ffffff 100%
   ) !important;
   -webkit-background-clip: text !important;
@@ -8370,8 +8370,8 @@ body {
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
   filter:
-    drop-shadow(0 10px 28px rgba(30, 94, 255, 0.34))
-    drop-shadow(0 2px 12px rgba(255, 96, 36, 0.28)) !important;
+    drop-shadow(0 10px 28px rgb(139, 92, 246, 0.34))
+    drop-shadow(0 2px 12px rgb(244, 161, 178, 0.28)) !important;
 }
 
 /* Razor-sharp 4-point cross star flare glinting at the upper-right shoulder of $1 */
@@ -8385,13 +8385,13 @@ body {
   height: 0.34em;
   pointer-events: none;
   background:
-    radial-gradient(circle at 50% 50%, #ffffff 0%, rgba(214, 238, 255, 0.9) 18%, rgba(78, 146, 255, 0) 56%),
-    linear-gradient(90deg, transparent 0%, rgba(196, 228, 255, 0.85) 44%, #ffffff 50%, rgba(196, 228, 255, 0.85) 56%, transparent 100%),
-    linear-gradient(0deg, transparent 0%, rgba(255, 224, 186, 0.85) 44%, #ffffff 50%, rgba(255, 224, 186, 0.85) 56%, transparent 100%);
+    radial-gradient(circle at 50% 50%, #ffffff 0%, rgb(196, 181, 253, 0.9) 18%, rgb(157, 120, 248, 0) 56%),
+    linear-gradient(90deg, transparent 0%, rgb(196, 181, 253, 0.85) 44%, #ffffff 50%, rgb(196, 181, 253, 0.85) 56%, transparent 100%),
+    linear-gradient(0deg, transparent 0%, rgb(245, 182, 169, 0.85) 44%, #ffffff 50%, rgb(245, 182, 169, 0.85) 56%, transparent 100%);
   background-size: 100% 100%, 100% 6%, 6% 100%;
   background-position: center;
   background-repeat: no-repeat;
-  filter: drop-shadow(0 0 8px rgba(154, 210, 255, 0.95));
+  filter: drop-shadow(0 0 8px rgb(188, 168, 252, 0.95));
   animation: v87StarTwinkle 4.2s ease-in-out infinite;
 }
 
@@ -8401,14 +8401,14 @@ body {
 }
 
 .hero-lead {
-  color: rgba(240, 246, 255, 0.92) !important;
+  color: rgb(196, 181, 253, 0.92) !important;
 }
 .hero-lead strong {
-  color: #ffd399 !important;
+  color: #f5b7a9 !important;
   font-weight: 500 !important;
 }
 .hero-sublead {
-  color: rgba(186, 210, 244, 0.72) !important;
+  color: rgb(192, 175, 253, 0.72) !important;
 }
 
 /* ---- 3D MEMBER PASS: 1980s Space-Age Chrome Collector's Slab ---- */
@@ -8434,25 +8434,25 @@ body {
   background-color: #040816 !important;
   background-image:
     /* Pointer specular glint */
-    radial-gradient(52% 48% at var(--mx, 50%) var(--my, 28%), rgba(220, 240, 255, 0.14) 0%, rgba(255, 255, 255, 0) 64%),
+    radial-gradient(52% 48% at var(--mx, 50%) var(--my, 28%), rgb(196, 181, 253, 0.14) 0%, rgba(255, 255, 255, 0) 64%),
     /* Lower-right blazing sunset orange-amber horizon reflection */
-    radial-gradient(76% 58% at 86% 106%, rgba(255, 92, 36, 0.64) 0%, rgba(255, 152, 62, 0.30) 36%, rgba(0, 0, 0, 0) 70%),
+    radial-gradient(76% 58% at 86% 106%, rgb(244, 159, 178, 0.64) 0%, rgb(245, 176, 172, 0.30) 36%, rgba(0, 0, 0, 0) 70%),
     /* Lower-center crisp horizon white-gold & restrained crimson bridge */
-    radial-gradient(84% 52% at 50% 104%, rgba(255, 206, 154, 0.24) 0%, rgba(196, 48, 128, 0.26) 34%, rgba(0, 0, 0, 0) 72%),
+    radial-gradient(84% 52% at 50% 104%, rgb(245, 179, 170, 0.24) 0%, rgba(196, 48, 128, 0.26) 34%, rgba(0, 0, 0, 0) 72%),
     /* Lower-left & upper electric cobalt atmosphere */
-    radial-gradient(82% 66% at 14% 102%, rgba(30, 94, 255, 0.66) 0%, rgba(18, 56, 178, 0.30) 42%, rgba(0, 0, 0, 0) 74%),
-    radial-gradient(72% 52% at 72% 10%, rgba(56, 134, 255, 0.22) 0%, rgba(12, 32, 92, 0.08) 48%, rgba(0, 0, 0, 0) 74%),
+    radial-gradient(82% 66% at 14% 102%, rgb(139, 92, 246, 0.66) 0%, rgb(139, 92, 246, 0.30) 42%, rgba(0, 0, 0, 0) 74%),
+    radial-gradient(72% 52% at 72% 10%, rgb(150, 109, 247, 0.22) 0%, rgba(12, 32, 92, 0.08) 48%, rgba(0, 0, 0, 0) 74%),
     /* Anodized midnight-cobalt metallic body */
     linear-gradient(180deg, #040816 0%, #060e24 46%, #0a183b 74%, #12224c 100%) !important;
-  border: 1px solid rgba(182, 218, 255, 0.34) !important;
+  border: 1px solid rgb(195, 179, 253, 0.34) !important;
   box-shadow:
-    inset 0 1px 0 rgba(236, 247, 255, 0.44),
-    inset 0 -1px 0 rgba(255, 146, 78, 0.42),
-    inset 1px 0 0 rgba(130, 188, 255, 0.18),
-    inset -1px 0 0 rgba(255, 136, 72, 0.16),
+    inset 0 1px 0 rgb(196, 181, 253, 0.44),
+    inset 0 -1px 0 rgb(245, 169, 174, 0.42),
+    inset 1px 0 0 rgb(178, 152, 251, 0.18),
+    inset -1px 0 0 rgb(245, 167, 175, 0.16),
     0 30px 72px rgba(2, 5, 16, 0.88),
-    0 12px 36px rgba(30, 94, 255, 0.28),
-    0 6px 24px rgba(255, 86, 36, 0.18) !important;
+    0 12px 36px rgb(139, 92, 246, 0.28),
+    0 6px 24px rgb(244, 157, 179, 0.18) !important;
   overflow: hidden;
 }
 
@@ -8462,9 +8462,9 @@ body {
   background: linear-gradient(
     118deg,
     rgba(255, 255, 255, 0) 24%,
-    rgba(92, 168, 255, 0.16) 40%,
+    rgb(166, 134, 249, 0.16) 40%,
     rgba(255, 255, 255, 0.28) 49%,
-    rgba(255, 138, 68, 0.18) 57%,
+    rgb(245, 168, 175, 0.18) 57%,
     rgba(255, 255, 255, 0) 72%
   ) !important;
   mix-blend-mode: screen !important;
@@ -8488,10 +8488,10 @@ body {
   background: linear-gradient(
     180deg,
     #ffffff 0%,
-    #e2f0ff 38%,
-    #9ec8ff 51%,
+    #c4b5fd 38%,
+    #baa5fc 51%,
     #ffffff 56%,
-    #ffdfb8 100%
+    #f5b6a9 100%
   ) !important;
   -webkit-background-clip: text !important;
   background-clip: text !important;
@@ -8504,15 +8504,15 @@ body {
   text-shadow: 0 4px 16px rgba(4, 10, 28, 0.48) !important;
 }
 .pass-card .pass-front .pass-term-unit {
-  color: rgba(214, 234, 255, 0.84) !important;
+  color: rgb(196, 181, 253, 0.84) !important;
 }
 
 /* Back face orbital halo behind D0 pet (cobalt + amber, zero purple) */
 .pass-card .pass-back .pass-pet-glow {
   background: radial-gradient(
     closest-side,
-    rgba(78, 146, 255, 0.28) 0%,
-    rgba(255, 112, 48, 0.12) 46%,
+    rgb(157, 120, 248, 0.28) 0%,
+    rgb(244, 163, 177, 0.12) 46%,
     rgba(0, 0, 0, 0) 76%
   ) !important;
 }
@@ -8520,8 +8520,8 @@ body {
 /* Under-card Space-Age floor glow */
 .pass-glow {
   background:
-    radial-gradient(56% 52% at 32% 54%, rgba(30, 94, 255, 0.36) 0%, rgba(30, 94, 255, 0) 70%),
-    radial-gradient(54% 50% at 72% 56%, rgba(255, 92, 36, 0.28) 0%, rgba(255, 92, 36, 0) 70%) !important;
+    radial-gradient(56% 52% at 32% 54%, rgb(139, 92, 246, 0.36) 0%, rgb(139, 92, 246, 0) 70%),
+    radial-gradient(54% 50% at 72% 56%, rgb(244, 159, 178, 0.28) 0%, rgb(244, 159, 178, 0) 70%) !important;
   opacity: 0.72 !important;
 }
 
@@ -8533,17 +8533,17 @@ body {
 .modal {
   background-color: #050916 !important;
   background-image:
-    radial-gradient(64% 44% at 50% 0%, rgba(168, 214, 255, 0.10) 0%, rgba(30, 94, 255, 0.04) 44%, rgba(0, 0, 0, 0) 76%),
-    radial-gradient(66% 42% at 88% 104%, rgba(255, 92, 36, 0.22) 0%, rgba(255, 152, 62, 0.08) 42%, rgba(0, 0, 0, 0) 72%),
-    radial-gradient(68% 44% at 14% 104%, rgba(30, 94, 255, 0.24) 0%, rgba(18, 56, 178, 0.08) 44%, rgba(0, 0, 0, 0) 74%),
+    radial-gradient(64% 44% at 50% 0%, rgb(191, 174, 252, 0.10) 0%, rgb(139, 92, 246, 0.04) 44%, rgba(0, 0, 0, 0) 76%),
+    radial-gradient(66% 42% at 88% 104%, rgb(244, 159, 178, 0.22) 0%, rgb(245, 176, 172, 0.08) 42%, rgba(0, 0, 0, 0) 72%),
+    radial-gradient(68% 44% at 14% 104%, rgb(139, 92, 246, 0.24) 0%, rgb(139, 92, 246, 0.08) 44%, rgba(0, 0, 0, 0) 74%),
     linear-gradient(180deg, #060b1c 0%, #081024 58%, #0b1633 100%) !important;
-  border: 1px solid rgba(162, 204, 255, 0.24) !important;
+  border: 1px solid rgb(188, 168, 252, 0.24) !important;
   border-radius: 12px !important;
   box-shadow:
-    inset 0 1px 0 rgba(220, 240, 255, 0.24),
-    inset 0 -1px 0 rgba(255, 138, 72, 0.22),
+    inset 0 1px 0 rgb(196, 181, 253, 0.24),
+    inset 0 -1px 0 rgb(245, 167, 175, 0.22),
     0 28px 72px rgba(2, 5, 16, 0.86),
-    0 8px 28px rgba(30, 94, 255, 0.16) !important;
+    0 8px 28px rgb(139, 92, 246, 0.16) !important;
   position: relative;
   overflow: hidden;
 }
@@ -8561,11 +8561,11 @@ body {
   height: 2px !important;
   background: linear-gradient(
     90deg,
-    rgba(30, 94, 255, 0.15) 0%,
-    #3b82ff 24%,
+    rgb(139, 92, 246, 0.15) 0%,
+    #966df7 24%,
     #ffffff 50%,
-    #ff7a36 76%,
-    rgba(255, 82, 38, 0.15) 100%
+    #f5a6b0 76%,
+    rgb(244, 155, 180, 0.15) 100%
   ) !important;
   opacity: 0.92 !important;
   pointer-events: none !important;
@@ -8578,37 +8578,37 @@ body {
 .mp-head,
 .dep-top,
 .modal-head {
-  border-bottom: 1px solid rgba(148, 194, 255, 0.14) !important;
+  border-bottom: 1px solid rgb(182, 160, 251, 0.14) !important;
 }
 .mp-head-meta,
 .mp-eyebrow,
 .status-eyebrow {
-  color: #9ac8ff !important;
+  color: #b9a4fc !important;
 }
 
 /* Stepper: Engraved Chrome Track + Cobalt Active Ring + Horizon Amber Done */
 .mp-stepper li::after {
-  background: rgba(148, 194, 255, 0.18) !important;
+  background: rgb(182, 160, 251, 0.18) !important;
 }
 .mp-stepper li.is-done::after {
-  background: linear-gradient(90deg, #4e92ff, #ff9a44) !important;
+  background: linear-gradient(90deg, #9d78f8, #f5afac) !important;
 }
 .mp-step-num {
   background: rgba(8, 16, 36, 0.92) !important;
-  border: 1px solid rgba(148, 194, 255, 0.28) !important;
-  color: rgba(196, 220, 255, 0.78) !important;
+  border: 1px solid rgb(182, 160, 251, 0.28) !important;
+  color: rgb(196, 181, 253, 0.78) !important;
 }
 .mp-stepper li.is-active .mp-step-num {
-  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #98caff 54%, #2d6df6 100%) !important;
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #b9a4fc 54%, #8c5ef6 100%) !important;
   border-color: #ffffff !important;
   color: #050918 !important;
-  box-shadow: 0 0 14px rgba(78, 146, 255, 0.65) !important;
+  box-shadow: 0 0 14px rgb(157, 120, 248, 0.65) !important;
 }
 .mp-stepper li.is-done .mp-step-num {
-  background: linear-gradient(180deg, #ffd28e 0%, #ff8b38 100%) !important;
-  border-color: rgba(255, 220, 168, 0.85) !important;
+  background: linear-gradient(180deg, #f5baa8 0%, #f5acad 100%) !important;
+  border-color: rgb(245, 186, 168, 0.85) !important;
   color: #050918 !important;
-  box-shadow: 0 0 12px rgba(255, 138, 54, 0.42) !important;
+  box-shadow: 0 0 12px rgb(245, 172, 173, 0.42) !important;
 }
 .mp-stepper li.is-active,
 .mp-stepper li.is-done {
@@ -8618,33 +8618,33 @@ body {
 /* Hairline Ledger Rows inside Flow Cards & Status Cards */
 .mp-summary,
 .status-meta {
-  border-top: 1px solid rgba(148, 194, 255, 0.14) !important;
-  border-bottom: 1px solid rgba(148, 194, 255, 0.14) !important;
+  border-top: 1px solid rgb(182, 160, 251, 0.14) !important;
+  border-bottom: 1px solid rgb(182, 160, 251, 0.14) !important;
   background: transparent !important;
 }
 .mp-row + .mp-row,
 .status-meta-row + .status-meta-row {
-  border-top: 1px solid rgba(148, 194, 255, 0.10) !important;
+  border-top: 1px solid rgb(182, 160, 251, 0.10) !important;
 }
 .mp-row span,
 .status-meta-k {
-  color: rgba(196, 218, 248, 0.72) !important;
+  color: rgb(196, 181, 253, 0.72) !important;
 }
 .mp-row strong,
 .status-meta-v {
   color: #ffffff !important;
 }
 .mp-deadline {
-  color: #ffc278 !important;
+  color: #f5b6a9 !important;
 }
 .mp-foot,
 .mp-sub,
 .status-body {
-  color: rgba(206, 224, 250, 0.78) !important;
+  color: rgb(196, 181, 253, 0.78) !important;
 }
 .mp-link,
 .status-back {
-  color: rgba(168, 206, 255, 0.82) !important;
+  color: rgb(189, 170, 252, 0.82) !important;
 }
 .mp-link:hover,
 .status-back:hover {
@@ -8653,64 +8653,64 @@ body {
 
 /* Step 3 Success Chrome Seal */
 .mp-success-check {
-  background: radial-gradient(circle at 35% 30%, rgba(154, 208, 255, 0.24) 0%, rgba(30, 94, 255, 0.12) 60%, rgba(8, 16, 36, 0.9) 100%) !important;
-  border: 1px solid rgba(178, 218, 255, 0.56) !important;
+  background: radial-gradient(circle at 35% 30%, rgb(187, 167, 252, 0.24) 0%, rgb(139, 92, 246, 0.12) 60%, rgba(8, 16, 36, 0.9) 100%) !important;
+  border: 1px solid rgb(194, 178, 253, 0.56) !important;
   color: #ffffff !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 0 28px rgba(78, 146, 255, 0.34),
-    0 0 14px rgba(255, 138, 64, 0.22) !important;
+    0 0 28px rgb(157, 120, 248, 0.34),
+    0 0 14px rgb(245, 169, 174, 0.22) !important;
 }
 
 /* Status Card Metallic Ring Indicators, Callouts & Chips */
 .status-dot {
-  border: 1.5px solid rgba(182, 218, 255, 0.72) !important;
-  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #4e92ff 68%, #103294 100%) !important;
-  box-shadow: 0 0 10px rgba(78, 146, 255, 0.55) !important;
+  border: 1.5px solid rgb(195, 179, 253, 0.72) !important;
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #9d78f8 68%, #8b5cf6 100%) !important;
+  box-shadow: 0 0 10px rgb(157, 120, 248, 0.55) !important;
 }
 .status-card[data-tone="warn"] .status-dot,
 .status-card[data-tone="gold"] .status-dot {
-  border-color: rgba(255, 216, 158, 0.82) !important;
-  background: radial-gradient(circle at 35% 35%, #fff6e6 0%, #ff9838 66%, #94320a 100%) !important;
-  box-shadow: 0 0 10px rgba(255, 138, 54, 0.55) !important;
+  border-color: rgb(245, 186, 168, 0.82) !important;
+  background: radial-gradient(circle at 35% 35%, #f5bda6 0%, #f5b1ab 66%, #94320a 100%) !important;
+  box-shadow: 0 0 10px rgb(245, 172, 173, 0.55) !important;
 }
 .status-card[data-tone="danger"] .status-dot,
 .status-card[data-tone="error"] .status-dot {
-  border-color: rgba(255, 186, 164, 0.82) !important;
-  background: radial-gradient(circle at 35% 35%, #fff0ec 0%, #ff5226 66%, #8c1808 100%) !important;
-  box-shadow: 0 0 10px rgba(255, 82, 38, 0.58) !important;
+  border-color: rgb(244, 158, 179, 0.82) !important;
+  background: radial-gradient(circle at 35% 35%, #f49cb4 0%, #f49bb4 66%, #8c1808 100%) !important;
+  box-shadow: 0 0 10px rgb(244, 155, 180, 0.58) !important;
 }
 .status-card[data-tone="muted"] .status-dot {
-  border-color: rgba(178, 204, 238, 0.55) !important;
-  background: radial-gradient(circle at 35% 35%, #e6f0ff 0%, #647c9e 70%, #1c2840 100%) !important;
+  border-color: rgb(188, 169, 252, 0.55) !important;
+  background: radial-gradient(circle at 35% 35%, #c4b5fd 0%, #9064f7 70%, #1c2840 100%) !important;
   box-shadow: none !important;
 }
 
 .status-callout {
   background: rgba(14, 28, 62, 0.52) !important;
-  border: 1px solid rgba(148, 194, 255, 0.18) !important;
-  border-left: 2px solid #4e92ff !important;
+  border: 1px solid rgb(182, 160, 251, 0.18) !important;
+  border-left: 2px solid #9d78f8 !important;
   border-radius: 8px !important;
-  color: rgba(226, 238, 255, 0.88) !important;
+  color: rgb(196, 181, 253, 0.88) !important;
 }
 .status-card[data-tone="warn"] .status-callout,
 .status-card[data-tone="danger"] .status-callout {
-  border-left-color: #ff7836 !important;
+  border-left-color: #f4a5b0 !important;
 }
 
 .status-chip {
   background: rgba(10, 20, 46, 0.68) !important;
-  border: 1px solid rgba(148, 194, 255, 0.22) !important;
-  color: rgba(206, 226, 255, 0.82) !important;
+  border: 1px solid rgb(182, 160, 251, 0.22) !important;
+  color: rgb(196, 181, 253, 0.82) !important;
   border-radius: 8px !important;
 }
 .status-chip:hover {
-  border-color: rgba(188, 220, 255, 0.48) !important;
+  border-color: rgb(196, 181, 253, 0.48) !important;
   color: #ffffff !important;
 }
 .status-chip.is-active {
-  background: linear-gradient(180deg, rgba(56, 124, 255, 0.28) 0%, rgba(255, 112, 48, 0.18) 100%) !important;
-  border-color: rgba(188, 222, 255, 0.68) !important;
+  background: linear-gradient(180deg, rgb(147, 105, 247, 0.28) 0%, rgb(244, 163, 177, 0.18) 100%) !important;
+  border-color: rgb(196, 181, 253, 0.68) !important;
   color: #ffffff !important;
 }
 
@@ -8719,22 +8719,22 @@ body {
 .dep-net-btn,
 .dep-box {
   background: rgba(10, 20, 46, 0.64) !important;
-  border: 1px solid rgba(148, 194, 255, 0.20) !important;
+  border: 1px solid rgb(182, 160, 251, 0.20) !important;
   border-radius: 8px !important;
 }
 .dep-seg button.is-active {
-  background: linear-gradient(180deg, #ffffff 0%, #dcebff 52%, #ffeeda 100%) !important;
+  background: linear-gradient(180deg, #ffffff 0%, #c4b5fd 52%, #f5b5aa 100%) !important;
   color: #050918 !important;
 }
 .dep-net-menu {
   background: #070e22 !important;
-  border: 1px solid rgba(158, 200, 255, 0.26) !important;
+  border: 1px solid rgb(186, 165, 252, 0.26) !important;
   border-radius: 8px !important;
 }
 .dep-box-ico {
-  background: rgba(78, 146, 255, 0.14) !important;
-  border: 1px solid rgba(148, 194, 255, 0.28) !important;
-  color: #9ac8ff !important;
+  background: rgb(157, 120, 248, 0.14) !important;
+  border: 1px solid rgb(182, 160, 251, 0.28) !important;
+  color: #b9a4fc !important;
 }
 
 /* ---- MID & LOWER CHAPTERS (01 HOW, 02 TRY, 03 RULES, 04 FAQ, 05 CTA) ---- */
@@ -8760,11 +8760,11 @@ body {
   height: 1px;
   background: linear-gradient(
     90deg,
-    rgba(78, 146, 255, 0) 0%,
-    rgba(78, 146, 255, 0.34) 26%,
+    rgb(157, 120, 248, 0) 0%,
+    rgb(157, 120, 248, 0.34) 26%,
     rgba(255, 255, 255, 0.56) 50%,
-    rgba(255, 112, 48, 0.34) 74%,
-    rgba(255, 112, 48, 0) 100%
+    rgb(244, 163, 177, 0.34) 74%,
+    rgb(244, 163, 177, 0) 100%
   );
   pointer-events: none;
 }
@@ -8781,7 +8781,7 @@ body {
   font-size: 16px;
   line-height: 1;
   vertical-align: middle;
-  background: linear-gradient(180deg, #98ccff 0%, #ffffff 48%, #ff9848 100%);
+  background: linear-gradient(180deg, #baa5fc 0%, #ffffff 48%, #f5adad 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -8792,28 +8792,28 @@ body {
 /* Hairline Editorial Lists (Steps, Prompts, Rules, FAQ) */
 .hairline-list,
 .faq-list {
-  border-top: 1px solid rgba(148, 194, 255, 0.18) !important;
+  border-top: 1px solid rgb(182, 160, 251, 0.18) !important;
 }
 .hl-row,
 .faq-item {
-  border-bottom: 1px solid rgba(148, 194, 255, 0.14) !important;
+  border-bottom: 1px solid rgb(182, 160, 251, 0.14) !important;
   transition: border-color 0.2s ease, background 0.2s ease !important;
 }
 .hl-row:hover,
 .step-row.is-active,
 .faq-item:hover {
-  border-bottom-color: rgba(178, 214, 255, 0.34) !important;
-  background: linear-gradient(90deg, rgba(30, 94, 255, 0.08) 0%, rgba(255, 112, 48, 0.04) 68%, rgba(0, 0, 0, 0) 100%) !important;
+  border-bottom-color: rgb(193, 176, 253, 0.34) !important;
+  background: linear-gradient(90deg, rgb(139, 92, 246, 0.08) 0%, rgb(244, 163, 177, 0.04) 68%, rgba(0, 0, 0, 0) 100%) !important;
 }
 
 .hl-num,
 .rule-k {
-  color: #8ec5ff !important;
+  color: #b69ffb !important;
 }
 .step-row.is-active .hl-num,
 .hl-row:hover .hl-num,
 .hl-row:hover .rule-k {
-  color: #ffbe6b !important;
+  color: #f5b7a9 !important;
 }
 
 .hl-title,
@@ -8824,37 +8824,37 @@ body {
 .hl-desc,
 .rule-v,
 .faq-a {
-  color: rgba(206, 224, 250, 0.78) !important;
+  color: rgb(196, 181, 253, 0.78) !important;
 }
 .hl-desc strong,
 .rule-v strong,
 .faq-a strong {
-  color: #ffd399 !important;
+  color: #f5b7a9 !important;
   font-weight: 500 !important;
 }
 
 /* Row inline action buttons */
 .hl-action {
   background: rgba(10, 20, 46, 0.68) !important;
-  border: 1px solid rgba(154, 198, 255, 0.26) !important;
-  color: #e8f2ff !important;
+  border: 1px solid rgb(185, 163, 252, 0.26) !important;
+  color: #c4b5fd !important;
   border-radius: 8px !important;
 }
 .hl-action:hover {
-  border-color: rgba(196, 226, 255, 0.56) !important;
+  border-color: rgb(196, 181, 253, 0.56) !important;
   background: rgba(20, 40, 86, 0.84) !important;
   color: #ffffff !important;
 }
 .hl-action-accent {
-  background: linear-gradient(180deg, rgba(44, 108, 255, 0.24) 0%, rgba(255, 106, 42, 0.16) 100%) !important;
-  border-color: rgba(182, 218, 255, 0.44) !important;
+  background: linear-gradient(180deg, rgb(141, 95, 246, 0.24) 0%, rgb(244, 163, 177, 0.16) 100%) !important;
+  border-color: rgb(195, 179, 253, 0.44) !important;
   color: #ffffff !important;
 }
 
 /* FAQ toggle chevron */
 .faq-q::after,
 .faq-ico {
-  color: #8ec5ff !important;
+  color: #b69ffb !important;
 }
 
 /* Chapter 05 Final CTA */
@@ -8862,54 +8862,54 @@ body {
   position: relative;
 }
 .chapter-cta .cta-sub {
-  color: rgba(206, 224, 250, 0.80) !important;
+  color: rgb(196, 181, 253, 0.80) !important;
 }
 
 /* ---- Right Concave Curved Navigation Rail ---- */
 .c-item {
-  color: rgba(184, 210, 244, 0.58) !important;
+  color: rgb(192, 174, 252, 0.58) !important;
 }
 .c-item:hover,
 .c-item.is-active {
   color: #ffffff !important;
 }
 .c-item.is-active .c-num {
-  color: #ffbe6b !important;
+  color: #f5b7a9 !important;
 }
 .c-dot {
-  background: rgba(154, 198, 255, 0.36) !important;
+  background: rgb(185, 163, 252, 0.36) !important;
 }
 .c-item.is-active .c-dot {
   background: #ffffff !important;
-  box-shadow: 0 0 10px rgba(78, 146, 255, 0.95), 0 0 18px rgba(255, 112, 48, 0.55) !important;
+  box-shadow: 0 0 10px rgb(157, 120, 248, 0.95), 0 0 18px rgb(244, 163, 177, 0.55) !important;
 }
 
 /* ---- Footer & Toast ---- */
 .bottom-bar {
-  border-top: 1px solid rgba(148, 194, 255, 0.12) !important;
-  color: rgba(184, 210, 244, 0.68) !important;
+  border-top: 1px solid rgb(182, 160, 251, 0.12) !important;
+  color: rgb(192, 174, 252, 0.68) !important;
 }
 .bottom-link:hover {
   color: #ffffff !important;
 }
 .toast {
   background: linear-gradient(180deg, rgba(10, 20, 46, 0.95) 0%, rgba(5, 10, 24, 0.98) 100%) !important;
-  border: 1px solid rgba(178, 216, 255, 0.36) !important;
+  border: 1px solid rgb(194, 177, 253, 0.36) !important;
   color: #ffffff !important;
   border-radius: 8px !important;
-  box-shadow: 0 12px 32px rgba(2, 5, 16, 0.78), 0 0 18px rgba(78, 146, 255, 0.24) !important;
+  box-shadow: 0 12px 32px rgba(2, 5, 16, 0.78), 0 0 18px rgb(157, 120, 248, 0.24) !important;
 }
 
 /* ---- State Preview Switcher (only shown with ?preview=1) ---- */
 .state-pill,
 .state-drawer {
   background: linear-gradient(180deg, rgba(8, 16, 36, 0.94) 0%, rgba(5, 10, 24, 0.98) 100%) !important;
-  border: 1px solid rgba(154, 198, 255, 0.26) !important;
+  border: 1px solid rgb(185, 163, 252, 0.26) !important;
   border-radius: 10px !important;
 }
 .state-opt.is-active {
-  background: rgba(78, 146, 255, 0.22) !important;
-  border-color: rgba(178, 216, 255, 0.44) !important;
+  background: rgb(157, 120, 248, 0.22) !important;
+  border-color: rgb(194, 177, 253, 0.44) !important;
   color: #ffffff !important;
 }
 
@@ -8929,21 +8929,21 @@ body {
 }
 
 .state-pill-dot {
-  background: #4e92ff !important;
-  box-shadow: 0 0 8px rgba(78, 146, 255, 0.85) !important;
+  background: #9d78f8 !important;
+  box-shadow: 0 0 8px rgb(157, 120, 248, 0.85) !important;
 }
 
 /* Include .mp-btn-white in Liquid Chrome Primary Button system */
 .hero-flow .mp-btn-white {
-  background: linear-gradient(180deg, #ffffff 0%, #eef5ff 45%, #d6e6ff 53%, #fff0dc 100%) !important;
+  background: linear-gradient(180deg, #ffffff 0%, #c4b5fd 45%, #c4b5fd 53%, #f5b8a9 100%) !important;
   color: #050918 !important;
   border: 1px solid rgba(255, 255, 255, 0.85) !important;
   border-radius: 8px !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 1),
-    inset 0 -1px 0 rgba(255, 152, 84, 0.36),
-    0 8px 24px rgba(30, 94, 255, 0.24),
-    0 2px 10px rgba(255, 102, 38, 0.16) !important;
+    inset 0 -1px 0 rgb(245, 170, 174, 0.36),
+    0 8px 24px rgb(139, 92, 246, 0.24),
+    0 2px 10px rgb(244, 162, 177, 0.16) !important;
 }
 
 .hero-flow #mpAlreadyDeposited,
@@ -8986,8 +8986,8 @@ body {
   inset: -3.5%;
   background-color: #020308;
   background-image: image-set(
-    url("./assets/retro-bg-orbit.webp?v=87c") type("image/webp"),
-    url("./assets/retro-bg-orbit.jpg?v=87c") type("image/jpeg")
+    url("./assets/retro-bg-orbit.webp?v=87e") type("image/webp"),
+    url("./assets/retro-bg-orbit.jpg?v=87e") type("image/jpeg")
   );
   background-size: cover;
   background-position: 86% 52%;
@@ -9046,19 +9046,19 @@ body {
   background-color: #040712 !important;
   background-image:
     /* Pointer specular glint */
-    radial-gradient(52% 48% at var(--mx, 50%) var(--my, 28%), rgba(226, 242, 255, 0.13) 0%, rgba(255, 255, 255, 0) 64%),
+    radial-gradient(52% 48% at var(--mx, 50%) var(--my, 28%), rgb(196, 181, 253, 0.13) 0%, rgba(255, 255, 255, 0) 64%),
     /* Restrained lower-right warm amber-horizon echo */
-    radial-gradient(66% 48% at 88% 106%, rgba(255, 118, 48, 0.36) 0%, rgba(255, 168, 86, 0.14) 38%, rgba(0, 0, 0, 0) 70%),
+    radial-gradient(66% 48% at 88% 106%, rgb(245, 166, 176, 0.36) 0%, rgb(245, 177, 171, 0.14) 38%, rgba(0, 0, 0, 0) 70%),
     /* Restrained lower-left deep cobalt echo */
-    radial-gradient(72% 52% at 14% 104%, rgba(30, 94, 255, 0.38) 0%, rgba(16, 48, 152, 0.16) 42%, rgba(0, 0, 0, 0) 72%),
+    radial-gradient(72% 52% at 14% 104%, rgb(139, 92, 246, 0.38) 0%, rgb(139, 92, 246, 0.16) 42%, rgba(0, 0, 0, 0) 72%),
     /* Deep anodized midnight obsidian-cobalt metallic slab */
     linear-gradient(180deg, #04060e 0%, #060a18 52%, #0a1226 84%, #101930 100%) !important;
-  border: 1px solid rgba(204, 226, 255, 0.34) !important;
+  border: 1px solid rgb(196, 181, 253, 0.34) !important;
   box-shadow:
-    inset 0 1px 0 rgba(242, 248, 255, 0.44),
-    inset 0 -1px 0 rgba(255, 168, 96, 0.36),
-    inset 1px 0 0 rgba(160, 206, 255, 0.18),
-    inset -1px 0 0 rgba(255, 154, 86, 0.16),
+    inset 0 1px 0 rgb(196, 181, 253, 0.44),
+    inset 0 -1px 0 rgb(245, 174, 172, 0.36),
+    inset 1px 0 0 rgb(188, 168, 252, 0.18),
+    inset -1px 0 0 rgb(245, 171, 174, 0.16),
     0 38px 96px rgba(0, 0, 0, 0.94),
     0 16px 42px rgba(2, 3, 8, 0.90),
     0 0 0 1px rgba(2, 3, 8, 0.72) !important;
@@ -9078,16 +9078,16 @@ body {
 .modal {
   background-color: rgba(4, 6, 14, 0.92) !important;
   background-image:
-    radial-gradient(60% 38% at 50% 0%, rgba(186, 222, 255, 0.08) 0%, rgba(30, 94, 255, 0.03) 44%, rgba(0, 0, 0, 0) 76%),
-    radial-gradient(58% 36% at 88% 104%, rgba(255, 108, 44, 0.16) 0%, rgba(0, 0, 0, 0) 68%),
-    radial-gradient(62% 38% at 14% 104%, rgba(30, 94, 255, 0.18) 0%, rgba(0, 0, 0, 0) 70%),
+    radial-gradient(60% 38% at 50% 0%, rgb(196, 181, 253, 0.08) 0%, rgb(139, 92, 246, 0.03) 44%, rgba(0, 0, 0, 0) 76%),
+    radial-gradient(58% 36% at 88% 104%, rgb(244, 163, 177, 0.16) 0%, rgba(0, 0, 0, 0) 68%),
+    radial-gradient(62% 38% at 14% 104%, rgb(139, 92, 246, 0.18) 0%, rgba(0, 0, 0, 0) 70%),
     linear-gradient(180deg, rgba(5, 8, 18, 0.94) 0%, rgba(7, 11, 24, 0.92) 62%, rgba(9, 15, 32, 0.94) 100%) !important;
   backdrop-filter: blur(22px) saturate(1.15) !important;
   -webkit-backdrop-filter: blur(22px) saturate(1.15) !important;
-  border: 1px solid rgba(184, 214, 255, 0.26) !important;
+  border: 1px solid rgb(194, 178, 253, 0.26) !important;
   box-shadow:
-    inset 0 1px 0 rgba(232, 244, 255, 0.26),
-    inset 0 -1px 0 rgba(255, 156, 88, 0.22),
+    inset 0 1px 0 rgb(196, 181, 253, 0.26),
+    inset 0 -1px 0 rgb(245, 171, 174, 0.22),
     0 36px 96px rgba(0, 0, 0, 0.94),
     0 12px 36px rgba(2, 3, 8, 0.88) !important;
 }
@@ -9104,4 +9104,232 @@ body {
       /* Keep upper copy/card crisp on pure #020308, let chrome rings glow beautifully in lower-middle & bottom */
       linear-gradient(180deg, rgba(2, 3, 8, 0.90) 0%, rgba(2, 3, 8, 0.62) 38%, rgba(2, 3, 8, 0.16) 66%, rgba(2, 3, 8, 0.52) 100%);
   }
+}
+
+
+/* ==========================================================================
+   v87d: D0 brand — electric violet × orchid pink × champagne gold × liquid silver chrome
+   ========================================================================== */
+:root { --bg: #03020a; --bg-deep: #03020a; }
+html, body { background-color: #03020a !important; }
+.retro-bg-layer { background-color: #03020a; }
+.retro-bg-image { background-color: #03020a; }
+
+/* $1 chrome: cool silver-violet sky → thin deep violet-black horizon → warm pink-gold / champagne ground */
+.hero-display .hd-accent,
+.cta-display .hd-accent {
+  background: linear-gradient(180deg,
+    #f6f3ff 0%, #c4b5fd 24%, #8b5cf6 43%, #5b2fc4 49.5%,
+    #0c0618 51.5%, #e86fb4 55.5%, #f472b6 62%, #f6d29e 82%, #fff7ed 100%) !important;
+  filter: drop-shadow(0 10px 28px rgba(139, 92, 246, 0.36)) drop-shadow(0 2px 12px rgba(244, 114, 182, 0.26)) !important;
+}
+.hero-display .hd-accent::after,
+.cta-display .hd-accent::after {
+  background:
+    radial-gradient(circle at 50% 50%, #ffffff 0%, rgba(236, 228, 255, 0.9) 18%, rgba(196, 181, 253, 0) 56%),
+    linear-gradient(90deg, transparent 0%, rgba(224, 212, 255, 0.85) 44%, #ffffff 50%, rgba(224, 212, 255, 0.85) 56%, transparent 100%),
+    linear-gradient(0deg, transparent 0%, rgba(246, 210, 158, 0.85) 44%, #ffffff 50%, rgba(246, 210, 158, 0.85) 56%, transparent 100%) !important;
+  background-size: 100% 100%, 100% 6%, 6% 100% !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  filter: drop-shadow(0 0 8px rgba(216, 196, 255, 0.95)) !important;
+}
+
+.hero-eyebrow { color: #f6d29e !important; }
+.hero-lead strong { color: #f6d29e !important; }
+.hl-desc strong, .rule-v strong, .faq-a strong { color: #f6d29e !important; }
+
+/* Liquid chrome buttons: silver-white with faint violet top and champagne bottom reflection */
+.top-cta, .btn-primary, .btn-primary.btn-lg, .btn-primary.btn-sm,
+.mp-btn-cream, .hero-flow .mp-btn-white, .status-btn-primary {
+  background: linear-gradient(180deg, #ffffff 0%, #f3efff 45%, #e4dbff 53%, #fff1de 100%) !important;
+  color: #0a0614 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(246, 210, 158, 0.55),
+    0 8px 24px rgba(139, 92, 246, 0.26),
+    0 2px 10px rgba(244, 114, 182, 0.14) !important;
+}
+.dep-seg button.is-active {
+  background: linear-gradient(180deg, #ffffff 0%, #ece5ff 52%, #fff1de 100%) !important;
+  color: #0a0614 !important;
+}
+
+/* Smoked violet glass secondary controls */
+.sound-btn, .lang-btn {
+  background: rgba(14, 9, 28, 0.72) !important;
+  border-color: rgba(196, 181, 253, 0.26) !important;
+  box-shadow: inset 0 1px 0 rgba(236, 228, 255, 0.16) !important;
+}
+.sound-btn:hover, .lang-btn:hover { background: rgba(26, 16, 50, 0.84) !important; }
+.sound-eq i { background: linear-gradient(180deg, #c4b5fd 0%, #ffffff 52%, #f6d29e 100%) !important; }
+.lang-menu { background: linear-gradient(180deg, rgba(14, 9, 28, 0.96) 0%, rgba(8, 5, 18, 0.98) 100%) !important; }
+.btn-secondary, .btn-secondary.btn-sm, .mp-btn-ghost, .status-btn-secondary {
+  background: linear-gradient(180deg, rgba(26, 16, 50, 0.76) 0%, rgba(12, 8, 26, 0.86) 100%) !important;
+}
+.btn-secondary:hover, .btn-secondary.btn-sm:hover, .mp-btn-ghost:hover, .status-btn-secondary:hover {
+  background: linear-gradient(180deg, rgba(40, 24, 76, 0.86) 0%, rgba(18, 11, 38, 0.92) 100%) !important;
+}
+.hl-action { background: rgba(20, 12, 40, 0.68) !important; }
+.hl-action:hover { background: rgba(40, 24, 76, 0.84) !important; }
+
+/* 3D pass: deep black-violet obsidian anodized body, violet → orchid → champagne bottom glow */
+.pass-card .pass-front,
+.pass-card .pass-back {
+  background-color: #07050f !important;
+  background-image:
+    radial-gradient(52% 48% at var(--mx, 50%) var(--my, 28%), rgba(240, 234, 255, 0.13) 0%, rgba(255, 255, 255, 0) 64%),
+    radial-gradient(66% 48% at 88% 106%, rgba(246, 210, 158, 0.40) 0%, rgba(244, 168, 170, 0.16) 40%, rgba(0, 0, 0, 0) 70%),
+    radial-gradient(80% 52% at 50% 106%, rgba(244, 114, 182, 0.34) 0%, rgba(0, 0, 0, 0) 70%),
+    radial-gradient(72% 52% at 14% 104%, rgba(139, 92, 246, 0.52) 0%, rgba(92, 52, 200, 0.20) 42%, rgba(0, 0, 0, 0) 72%),
+    linear-gradient(180deg, #06040c 0%, #0a0616 52%, #120a24 84%, #1a0f30 100%) !important;
+  border-color: rgba(222, 210, 255, 0.34) !important;
+}
+.pass-card .pass-metal-sheen {
+  background: linear-gradient(118deg,
+    rgba(255, 255, 255, 0) 24%, rgba(196, 181, 253, 0.16) 40%, rgba(255, 255, 255, 0.28) 49%,
+    rgba(246, 190, 196, 0.18) 57%, rgba(255, 255, 255, 0) 72%) !important;
+}
+.pass-card .pass-front .pass-price {
+  background: linear-gradient(180deg, #ffffff 0%, #ede6ff 38%, #c4b5fd 51%, #ffffff 56%, #f6d29e 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+}
+
+/* Flow / status / deposit / modal: high-coverage deep midnight violet glass */
+.hero-flow .mp-dialog,
+.status-card,
+.dep-sheet,
+.modal {
+  background-color: rgba(7, 5, 16, 0.92) !important;
+  background-image:
+    radial-gradient(60% 38% at 50% 0%, rgba(216, 200, 255, 0.08) 0%, rgba(139, 92, 246, 0.03) 44%, rgba(0, 0, 0, 0) 76%),
+    radial-gradient(58% 36% at 88% 104%, rgba(246, 210, 158, 0.14) 0%, rgba(0, 0, 0, 0) 68%),
+    radial-gradient(62% 38% at 14% 104%, rgba(139, 92, 246, 0.20) 0%, rgba(0, 0, 0, 0) 70%),
+    linear-gradient(180deg, rgba(8, 5, 18, 0.94) 0%, rgba(12, 8, 26, 0.92) 62%, rgba(18, 10, 36, 0.94) 100%) !important;
+}
+/* Horizon chrome hairline: electric violet → white → champagne */
+.hero-flow .mp-dialog::before,
+.status-card::before,
+.dep-sheet::before,
+.modal::before {
+  background: linear-gradient(90deg,
+    rgba(139, 92, 246, 0.15) 0%, #8b5cf6 24%, #ffffff 50%, #f6d29e 76%, rgba(246, 210, 158, 0.15) 100%) !important;
+}
+
+.mp-head-meta, .mp-eyebrow, .status-eyebrow { color: #c4b5fd !important; }
+.mp-deadline { color: #f6d29e !important; }
+.mp-stepper li.is-active .mp-step-num {
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #c4b5fd 54%, #7c3aed 100%) !important;
+}
+.mp-stepper li.is-done .mp-step-num {
+  background: linear-gradient(180deg, #fff1dc 0%, #f6d29e 60%, #ecb9a8 100%) !important;
+}
+.mp-stepper li.is-done::after { background: linear-gradient(90deg, #8b5cf6, #f6d29e) !important; }
+
+.status-dot {
+  border-color: rgba(216, 200, 255, 0.72) !important;
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #8b5cf6 68%, #3b1a86 100%) !important;
+}
+.status-card[data-tone="warn"] .status-dot,
+.status-card[data-tone="gold"] .status-dot {
+  border-color: rgba(246, 226, 190, 0.82) !important;
+  background: radial-gradient(circle at 35% 35%, #fff7ed 0%, #f6d29e 66%, #9a6a34 100%) !important;
+}
+.status-card[data-tone="danger"] .status-dot,
+.status-card[data-tone="error"] .status-dot {
+  border-color: rgba(250, 200, 220, 0.82) !important;
+  background: radial-gradient(circle at 35% 35%, #fff0f6 0%, #f472b6 66%, #8a2458 100%) !important;
+}
+.status-callout { background: rgba(24, 14, 46, 0.52) !important; border-left-color: #8b5cf6 !important; }
+.status-chip { background: rgba(18, 11, 36, 0.68) !important; }
+.dep-seg, .dep-net-btn, .dep-box { background: rgba(18, 11, 36, 0.64) !important; }
+.dep-net-menu { background: #0c0818 !important; }
+.dep-box-ico { background: rgba(139, 92, 246, 0.16) !important; color: #c4b5fd !important; }
+
+.hl-num, .rule-k { color: #c4b5fd !important; }
+.step-row.is-active .hl-num, .hl-row:hover .hl-num, .hl-row:hover .rule-k { color: #f6d29e !important; }
+.ed-title::after {
+  background: linear-gradient(180deg, #c4b5fd 0%, #ffffff 48%, #f6d29e 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+}
+.c-item.is-active .c-num { color: #f6d29e !important; }
+.state-pill, .state-drawer { background: linear-gradient(180deg, rgba(16, 10, 32, 0.94) 0%, rgba(8, 5, 18, 0.98) 100%) !important; }
+.state-pill-dot { background: #8b5cf6 !important; box-shadow: 0 0 8px rgba(139, 92, 246, 0.85) !important; }
+.toast { background: linear-gradient(180deg, rgba(20, 12, 40, 0.95) 0%, rgba(8, 5, 18, 0.98) 100%) !important; }
+
+
+/* v87d fix: background shorthand above reset background-clip; restore text clipping on $1 */
+.hero-display .hd-accent,
+.cta-display .hd-accent,
+.pass-card .pass-front .pass-price {
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+
+/* ==========================================================================
+   v87e: living 1980s space-film backdrop — slow orbital camera breath (parallax +
+   drift wrapper), real-time screen-blended light layer (chrome specular sweep,
+   four-point star diffraction, micro-stars, live 35mm grain). No wavy silk.
+   ========================================================================== */
+.retro-bg-camera {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(
+    calc(var(--retro-mx, 0px) * -0.55),
+    calc(var(--retro-my, 0px) * -0.45 - var(--retro-scroll, 0) * 44px),
+    0
+  );
+  opacity: calc(1 - var(--retro-scroll, 0) * 0.86);
+  will-change: transform, opacity;
+}
+.retro-bg-drift {
+  position: absolute;
+  inset: 0;
+  transform-origin: 74% 56%;
+  will-change: transform;
+  animation: v87eOrbitBreath 42s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+@keyframes v87eOrbitBreath {
+  0%   { transform: translate3d(0, 0, 0) scale(1.040) rotate(0deg); }
+  25%  { transform: translate3d(-7px, -4px, 0) scale(1.062) rotate(0.22deg); }
+  50%  { transform: translate3d(-3px, -9px, 0) scale(1.078) rotate(0.34deg); }
+  75%  { transform: translate3d(6px, -3px, 0) scale(1.058) rotate(0.10deg); }
+  100% { transform: translate3d(0, 0, 0) scale(1.040) rotate(0deg); }
+}
+.retro-bg-image {
+  transform: none !important;
+  opacity: 1 !important;
+}
+.retro-bg-fx {
+  position: absolute;
+  inset: -3.5%;
+  width: 107%;
+  height: 107%;
+  display: block;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+@media (max-width: 860px) {
+  .retro-bg-camera {
+    transform: translate3d(0, calc(var(--retro-scroll, 0) * -28px), 0);
+  }
+  .retro-bg-drift {
+    transform-origin: 72% 78%;
+    animation-name: v87eOrbitBreathMobile;
+  }
+  @keyframes v87eOrbitBreathMobile {
+    0%   { transform: translate3d(0, 0, 0) scale(1.020) rotate(0deg); }
+    25%  { transform: translate3d(-4px, -5px, 0) scale(1.040) rotate(0.18deg); }
+    50%  { transform: translate3d(-2px, -8px, 0) scale(1.055) rotate(0.28deg); }
+    75%  { transform: translate3d(4px, -3px, 0) scale(1.036) rotate(0.08deg); }
+    100% { transform: translate3d(0, 0, 0) scale(1.020) rotate(0deg); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .retro-bg-drift { animation: none !important; }
 }
