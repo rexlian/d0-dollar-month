@@ -2318,7 +2318,7 @@ window.V86_I18N = {
     "mpDepSub": "Your deposit stays in your Donut wallet and is never charged automatically.",
     "mpNotFoundTitle": "No deposit found yet",
     "mpNotFoundSub": "Make sure you sent to your own Donut wallet address on the same network, with at least 5 USDC or USDT received in a single transfer. This page updates automatically once it arrives.",
-    "mpRowDepositK": "External transfer, received per transfer",
+    "mpRowDepositK": "Per external transfer",
     "mpRowDepositV": "≥ 5 USDC or 5 USDT",
     "mpRowFeeK": "Membership fee, paid separately",
     "mpDeadline": "1 day 22 hours left to order · closes 1/13 10:00",
