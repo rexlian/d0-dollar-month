@@ -1,0 +1,1633 @@
+/* ==========================================================================
+   D0 "$1 用 D0 一个月" — v89 Centered High-Focus Editorial Layout
+   Inspired by Pump Party's architectural focal rhythm + D0 brand-violet
+   liquid-chrome retro-futuristic atmosphere.
+   Strict d0-ui tokens:
+     - Even font-size scale: 12 / 14 / 16 / 18 / 20 / 24 / 28 / 32 / 40 / 48 / 56 / 80
+     - 4x spacing grid
+     - Weights: 400 / 500 ONLY
+     - Integer px body/caption line-heights: Math.round(fontSize * 1.6)
+       (12->19px, 14->22px, 16->26px, 18->29px)
+     - ZERO lavender text: pure #ffffff & neutral silver-gray hierarchy,
+       champagne gold #f3ddb4 for key numbers/amounts.
+   ========================================================================== */
+
+:root {
+  --bg: #050509;
+  --bg-deep: #040408;
+  --surface: #06060b;
+  --surface-elev: #0a0a12;
+  --ink: #ffffff;
+  --ink-soft: rgba(255, 255, 255, 0.86);
+  --ink-muted: rgba(255, 255, 255, 0.62);
+  --ink-dim: rgba(255, 255, 255, 0.44);
+  --accent-gold: #f3ddb4;
+  --accent-violet: #7c3aed;
+  --accent-violet-bright: #8b5cf6;
+  --border-subtle: rgba(255, 255, 255, 0.10);
+  --border-mid: rgba(255, 255, 255, 0.20);
+  --border-strong: rgba(255, 255, 255, 0.32);
+}
+
+html, body.v89-body {
+  background: var(--bg) !important;
+  color: var(--ink) !important;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 26px;
+  overflow-x: clip;
+}
+
+/* Hide legacy mid-page WebGL particles & curved index for crisp Pump Party focus */
+body.v89-body .curved-index {
+  display: none !important;
+}
+
+body.v89-body .layer-atmosphere {
+  background: radial-gradient(circle at 50% 45%, transparent 45%, rgba(4, 4, 8, 0.72) 100%) !important;
+  opacity: 0.7;
+}
+
+/* Keep retro animated liquid-chrome rings strictly on the Hero; smooth obsidian below */
+body.v89-body .retro-bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 1;
+  transition: opacity 0.6s ease;
+}
+
+body.v89-body:not(.is-hero) .retro-bg-layer {
+  opacity: 0.12;
+}
+
+body.v89-body .retro-bg-vignette {
+  background:
+    radial-gradient(ellipse 76% 62% at 50% 46%, rgba(4, 4, 10, 0.38) 0%, rgba(4, 4, 10, 0.56) 64%, rgba(4, 4, 10, 0.88) 100%),
+    linear-gradient(180deg, rgba(4, 4, 10, 0.42) 0%, transparent 22%, transparent 74%, rgba(5, 5, 9, 0.94) 100%) !important;
+}
+
+/* ==========================================================================
+   1. Ultra-Minimal Top Bar
+   ========================================================================== */
+
+.v89-topbar {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  height: 72px;
+  padding: 0 36px !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(180deg, rgba(5, 5, 9, 0.84) 0%, rgba(5, 5, 9, 0) 100%) !important;
+  backdrop-filter: none !important;
+  border-bottom: none !important;
+}
+
+.v89-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  opacity: 0.96;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.v89-brand:hover {
+  opacity: 1;
+  transform: scale(1.04);
+}
+
+.v89-brand .brand-mark {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+.v89-top-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+body.v89-body .sound-btn,
+body.v89-body .lang-btn {
+  height: 36px;
+  min-width: 36px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  background: rgba(6, 6, 11, 0.56) !important;
+  color: rgba(255, 255, 255, 0.86) !important;
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  backdrop-filter: blur(10px);
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+body.v89-body .sound-btn {
+  padding: 0;
+  width: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.v89-body .sound-btn:hover,
+body.v89-body .lang-btn:hover,
+.v89-top-rules:hover {
+  border-color: rgba(255, 255, 255, 0.36) !important;
+  color: #ffffff !important;
+  background: rgba(12, 12, 20, 0.82) !important;
+}
+
+.v89-top-rules {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  background: rgba(6, 6, 11, 0.56);
+  color: rgba(255, 255, 255, 0.90);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(10px);
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+/* ==========================================================================
+   2. HERO: Full-Screen Centered Focal Point + Bottom Status Bar
+   ========================================================================== */
+
+.v89-main {
+  position: relative;
+  z-index: 5;
+}
+
+.v89-hero {
+  position: relative !important;
+  min-height: 100svh !important;
+  height: auto !important;
+  padding: 72px 0 0 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  align-items: stretch !important;
+  overflow: hidden;
+}
+
+/* Clean radial dark contrast protection directly behind centered typography */
+.v89-hero-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    ellipse 58% 48% at 50% 47%,
+    rgba(4, 4, 10, 0.78) 0%,
+    rgba(4, 4, 10, 0.52) 48%,
+    rgba(4, 4, 10, 0.14) 78%,
+    transparent 100%
+  );
+}
+
+.v89-hero-center {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Monumental Two-Line High-Contrast Display Headline */
+.v89-hero-display {
+  margin: 0 0 24px !important;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  color: #ffffff !important;
+  letter-spacing: -0.02em;
+}
+
+.v89-hero-display .hd-line {
+  display: block;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-indent: 0 !important;
+}
+
+.v89-hero-display .hd-line:first-child {
+  font-family: var(--font-body);
+  font-size: 80px !important;
+  line-height: 88px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.03em;
+  color: #ffffff !important;
+  text-shadow: 0 10px 40px rgba(0, 0, 0, 0.65);
+}
+
+.v89-hero-display .hd-line:last-child {
+  font-family: var(--font-display);
+  font-size: 56px !important;
+  line-height: 68px !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.015em;
+  color: rgba(255, 255, 255, 0.96) !important;
+  text-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+}
+
+/* Liquid-Chrome Metallic $1 Focal Anchor (pure silver-chrome + warm champagne glint, ZERO lavender) */
+.v89-hero-display .hd-accent,
+.v89-cta-display .hd-accent {
+  display: inline-block;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f5f5f7 32%,
+    #b8bcc8 54%,
+    #ffffff 74%,
+    #f3ddb4 100%
+  ) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 6px 24px rgba(255, 255, 255, 0.22));
+  margin-right: 4px;
+}
+
+/* Single-Line Core Subtitle: Pure Neutral White + Champagne Gold Amounts */
+.v89-hero-lead {
+  margin: 0 0 8px !important;
+  max-width: 680px;
+  font-size: 18px !important;
+  line-height: 29px !important;
+  font-weight: 400 !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+  text-align: center;
+}
+
+.v89-hero-lead strong {
+  color: #f3ddb4 !important;
+  font-weight: 500 !important;
+}
+
+.v89-hero-sublead {
+  margin: 0 0 36px !important;
+  max-width: 640px;
+  font-size: 14px !important;
+  line-height: 22px !important;
+  font-weight: 400 !important;
+  color: rgba(255, 255, 255, 0.56) !important;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+/* Centered Side-by-Side Dual Buttons */
+.v89-hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 0 0 36px !important;
+}
+
+.v89-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  min-width: 168px;
+  padding: 0 32px;
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: transform 0.2s var(--ease-out), background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+}
+
+.v89-btn-lg {
+  height: 52px;
+  min-width: 184px;
+  padding: 0 36px;
+}
+
+.v89-btn-primary {
+  background: linear-gradient(180deg, #ffffff 0%, #f3ece0 100%) !important;
+  color: #06060b !important;
+  border: 1px solid rgba(255, 255, 255, 0.92) !important;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45), 0 0 28px rgba(243, 221, 180, 0.18) !important;
+}
+
+.v89-btn-primary:hover {
+  transform: translateY(-1px);
+  background: #ffffff !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52), 0 0 36px rgba(243, 221, 180, 0.28) !important;
+}
+
+.v89-btn-secondary {
+  background: rgba(6, 6, 11, 0.72) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  backdrop-filter: blur(12px);
+}
+
+.v89-btn-secondary:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.56) !important;
+  background: rgba(14, 14, 24, 0.86) !important;
+}
+
+/* Restrained Downward Scroll Cue */
+.v89-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: rgba(255, 255, 255, 0.64);
+  transition: color 0.2s ease, transform 0.2s ease;
+  animation: v89ChevronFloat 2.6s ease-in-out infinite;
+}
+
+.v89-scroll-cue:hover {
+  color: #ffffff;
+}
+
+@keyframes v89ChevronFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+/* Full-Width Bottom Announcement Bar (Pump Party signature band) */
+.v89-hero-bar {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  background: linear-gradient(90deg, #4b21b6 0%, #6d3ef6 50%, #4b21b6 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 -12px 48px rgba(109, 62, 246, 0.26);
+}
+
+.v89-hero-bar-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  min-height: 60px;
+  padding: 12px 36px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.v89-hero-bar-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 500;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+.v89-hero-bar-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.v89-bar-btn {
+  height: 36px;
+  padding: 0 20px;
+  border-radius: 4px;
+  background: #06060b !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.v89-bar-btn:hover {
+  background: #10101a !important;
+  border-color: rgba(255, 255, 255, 0.52) !important;
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   3. CENTERED BENTO GRID CHAPTER (max-width: 1000px)
+   ========================================================================== */
+
+.v89-section {
+  position: relative !important;
+  min-height: auto !important;
+  height: auto !important;
+  padding: 112px 24px 0 !important;
+  display: block !important;
+  background: var(--bg);
+}
+
+.v89-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.v89-section-title {
+  margin: 0 0 56px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 48px;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+}
+
+.v89-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.v89-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 44px 36px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.v89-card:hover {
+  border-color: rgba(255, 255, 255, 0.20);
+  background: #08080f;
+}
+
+.v89-card-wide {
+  grid-column: 1 / -1;
+  padding: 48px 40px 56px;
+}
+
+/* Top-Center Numbered Circle Badge (Pump Party signature dot) */
+.v89-card-badge {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: #141122;
+  border: 1px solid rgba(139, 92, 246, 0.65);
+  color: #f3ddb4;
+  font-size: 12px;
+  line-height: 19px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 16px rgba(124, 58, 237, 0.28);
+}
+
+.v89-card-badge-accent {
+  background: #7c3aed;
+  border-color: rgba(255, 255, 255, 0.36);
+  color: #ffffff;
+}
+
+.v89-card-title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 400;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.v89-card-desc {
+  margin: 0 0 28px;
+  max-width: 380px;
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.v89-card-desc-wide {
+  max-width: 560px;
+  margin-bottom: 36px;
+}
+
+/* Row 1 Focal Typographic Graphics */
+.v89-card-visual {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.v89-metric-figure {
+  font-family: var(--font-body);
+  font-size: 48px;
+  line-height: 56px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.v89-metric-gold {
+  color: #f3ddb4;
+}
+
+.v89-metric-chrome {
+  background: linear-gradient(180deg, #ffffff 0%, #d4d7e0 55%, #f3ddb4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.v89-metric-sep {
+  opacity: 0.4;
+  margin: 0 4px;
+}
+
+.v89-metric-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 12px;
+  line-height: 19px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+/* Row 2 Full-Width 3D Pass Showcase Stage */
+.v89-pass-showcase {
+  background:
+    radial-gradient(ellipse 64% 58% at 50% 62%, rgba(124, 58, 237, 0.14) 0%, rgba(124, 58, 237, 0.03) 48%, transparent 74%),
+    var(--surface);
+  overflow: visible;
+}
+
+.v89-pass-stage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0 12px;
+}
+
+.v89-pass-stage .pass-float {
+  position: relative !important;
+  margin: 0 auto !important;
+  transform: none;
+}
+
+/* Row 3 Cards: Prompts & Rules */
+.v89-card-list {
+  align-items: stretch;
+  text-align: center;
+  padding: 44px 32px 32px;
+}
+
+.v89-card-list .v89-card-desc {
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 24px;
+}
+
+.v89-prompt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+  margin-top: auto;
+}
+
+.v89-prompt-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.02);
+  color: rgba(255, 255, 255, 0.88);
+  text-align: left;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.v89-prompt-item:hover {
+  border-color: rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.v89-prompt-num {
+  flex: 0 0 auto;
+  font-size: 12px;
+  line-height: 19px;
+  font-weight: 500;
+  color: #f3ddb4;
+  letter-spacing: 0.04em;
+}
+
+.v89-prompt-text {
+  flex: 1 1 auto;
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.v89-prompt-copy {
+  flex: 0 0 auto;
+  font-size: 12px;
+  line-height: 19px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.48);
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.v89-prompt-item:hover .v89-prompt-copy {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.30);
+}
+
+.v89-rule-list {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.v89-rule-row {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  align-items: baseline;
+}
+
+.v89-rule-k {
+  font-size: 12px;
+  line-height: 19px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.v89-rule-v {
+  margin: 0;
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.v89-rule-v strong {
+  color: #f3ddb4;
+  font-weight: 500;
+}
+
+.v89-card-foot {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.v89-inline-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.86);
+  padding: 4px 12px;
+  border-radius: 4px;
+  transition: color 0.2s ease;
+}
+
+.v89-inline-cta:hover {
+  color: #f3ddb4;
+}
+
+/* ==========================================================================
+   4. CENTERED VERTICAL 3-STEP STACK (max-width: 680px)
+   ========================================================================== */
+
+.v89-steps-section {
+  padding-top: 120px !important;
+}
+
+.v89-steps-container {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.v89-step-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.v89-step-card {
+  padding: 28px 32px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.v89-step-card:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.v89-step-card.is-active {
+  background: linear-gradient(180deg, rgba(124, 58, 237, 0.08) 0%, rgba(6, 6, 11, 0.98) 100%);
+  border-color: rgba(243, 221, 180, 0.72);
+  box-shadow: 0 0 36px rgba(124, 58, 237, 0.16);
+}
+
+.v89-step-title {
+  margin: 0 0 8px;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 29px;
+  font-weight: 500;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.v89-step-card.is-active .v89-step-title {
+  color: #f3ddb4;
+}
+
+.v89-step-desc {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.64);
+}
+
+.v89-step-card.is-active .v89-step-desc {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.v89-step-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.v89-step-status {
+  font-size: 12px;
+  line-height: 19px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.44);
+}
+
+.v89-step-status.is-highlight {
+  color: #f3ddb4;
+}
+
+.v89-step-link {
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
+  padding: 4px 12px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.v89-step-link.is-highlight {
+  color: #06060b;
+  background: #f3ddb4;
+  border-color: #f3ddb4;
+}
+
+.v89-step-link:hover {
+  border-color: rgba(255, 255, 255, 0.42);
+  color: #ffffff;
+}
+
+.v89-step-link.is-highlight:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #06060b;
+}
+
+/* ==========================================================================
+   5. CLOSING CTA + MINIMAL FAQ + MINIMAL FOOTER
+   ========================================================================== */
+
+.v89-cta-section {
+  padding-top: 128px !important;
+  padding-bottom: 40px !important;
+}
+
+.v89-cta-container {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.v89-cta-display {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-size: 48px;
+  line-height: 58px;
+  font-weight: 400;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.v89-cta-lead {
+  margin: 0 0 32px;
+  max-width: 560px;
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.68) !important;
+}
+
+.v89-cta-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.v89-cta-micro {
+  margin: 0;
+  font-size: 12px;
+  line-height: 19px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.44) !important;
+  letter-spacing: 0.03em;
+}
+
+/* Minimal FAQ Accordion */
+.v89-faq-section {
+  padding-top: 96px !important;
+  padding-bottom: 96px !important;
+}
+
+.v89-faq-container {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.v89-faq-title {
+  font-size: 32px;
+  line-height: 40px;
+  margin-bottom: 36px;
+}
+
+body.v89-body .v89-faq-list .faq-item {
+  border-color: rgba(255, 255, 255, 0.10) !important;
+}
+
+body.v89-body .v89-faq-list .faq-q {
+  color: #ffffff !important;
+  font-size: 16px !important;
+  line-height: 26px !important;
+  font-weight: 500 !important;
+}
+
+body.v89-body .v89-faq-list .faq-a,
+body.v89-body .v89-faq-list .faq-a p {
+  color: rgba(255, 255, 255, 0.68) !important;
+  font-size: 14px !important;
+  line-height: 22px !important;
+  font-weight: 400 !important;
+}
+
+/* Minimal Footer */
+.v89-footer {
+  position: relative;
+  z-index: 5;
+  background: var(--bg);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 32px 36px 80px;
+}
+
+.v89-footer-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.v89-footer-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.v89-footer-brand {
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.v89-footer-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.v89-footer-link {
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.62);
+  transition: color 0.2s ease;
+}
+
+.v89-footer-link:hover {
+  color: #ffffff;
+}
+
+.v89-footer-sep {
+  color: rgba(255, 255, 255, 0.24);
+}
+
+/* Persistent Bottom-Left State Preview Dock */
+.v89-state-dock {
+  position: fixed;
+  left: 24px;
+  bottom: 20px;
+  z-index: 50;
+  transition: bottom 0.25s ease;
+}
+
+body.v89-body.is-hero .v89-state-dock {
+  bottom: 76px;
+}
+
+body.v89-body .state-pill {
+  background: rgba(8, 8, 14, 0.90) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(14px);
+}
+
+/* ==========================================================================
+   6. CENTERED 480px MODAL-STAGE OVERLAYS (Flow Card + All 20 Status Cards)
+   ========================================================================== */
+
+body.v89-body .v89-stage-overlay[hidden] {
+  display: none !important;
+}
+
+body.v89-body .v89-stage-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 80 !important;
+  width: 100vw !important;
+  height: 100svh !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 20px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(4, 4, 10, 0.78) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  overflow-y: auto;
+  animation: v89FadeIn 0.22s ease both;
+}
+
+@keyframes v89FadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+body.v89-body .v89-stage-card {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 480px !important;
+  margin: auto !important;
+  background: rgba(9, 9, 16, 0.96) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.05) inset !important;
+  color: #ffffff !important;
+}
+
+/* Strip any lavender tint inside mp-dialog & status-card typography */
+body.v89-body .mp-title,
+body.v89-body .status-title,
+body.v89-body .mp-row dd,
+body.v89-body .status-kv dd {
+  color: #ffffff !important;
+  font-weight: 500 !important;
+}
+
+body.v89-body .mp-sub,
+body.v89-body .status-sub,
+body.v89-body .mp-row dt,
+body.v89-body .status-kv dt,
+body.v89-body .mp-foot,
+body.v89-body .mp-hint {
+  color: rgba(255, 255, 255, 0.68) !important;
+  font-weight: 400 !important;
+}
+
+body.v89-body .mp-deadline {
+  color: #f3ddb4 !important;
+  font-weight: 500 !important;
+}
+
+body.v89-body .mp-close {
+  display: inline-flex !important;
+}
+
+/* Ensure deposit overlay sits above stage overlay */
+body.v89-body .dep-overlay,
+body.v89-body .modal-backdrop {
+  z-index: 100 !important;
+}
+
+/* ==========================================================================
+   7. RESPONSIVE (Mobile <= 768px & Compact 390px)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .v89-topbar {
+    height: 60px;
+    padding: 0 16px !important;
+  }
+
+  .v89-brand .brand-mark {
+    width: 24px;
+    height: 24px;
+  }
+
+  .v89-top-actions {
+    gap: 8px;
+  }
+
+  .v89-top-rules {
+    padding: 0 12px;
+    font-size: 12px;
+    line-height: 19px;
+    height: 32px;
+  }
+
+  body.v89-body .sound-btn,
+  body.v89-body .lang-btn {
+    height: 32px;
+    font-size: 12px;
+    line-height: 19px;
+  }
+
+  body.v89-body .sound-btn {
+    width: 32px;
+    min-width: 32px;
+  }
+
+  .v89-hero {
+    padding-top: 60px !important;
+    min-height: 100svh !important;
+  }
+
+  .v89-hero-center {
+    padding: 28px 20px 24px;
+  }
+
+  .v89-hero-display {
+    gap: 4px;
+    margin-bottom: 20px !important;
+  }
+
+  .v89-hero-display .hd-line:first-child {
+    font-size: 48px !important;
+    line-height: 54px !important;
+  }
+
+  .v89-hero-display .hd-line:last-child {
+    font-size: 32px !important;
+    line-height: 40px !important;
+  }
+
+  .v89-hero-lead {
+    font-size: 16px !important;
+    line-height: 26px !important;
+  }
+
+  .v89-hero-sublead {
+    font-size: 12px !important;
+    line-height: 19px !important;
+    margin-bottom: 28px !important;
+  }
+
+  .v89-hero-actions {
+    width: 100%;
+    max-width: 340px;
+    gap: 12px;
+    margin-bottom: 24px !important;
+  }
+
+  .v89-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 44px;
+    padding: 0 16px;
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .v89-hero-bar-inner {
+    grid-template-columns: 1fr;
+    padding: 12px 16px;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .v89-hero-bar-spacer {
+    display: none;
+  }
+
+  .v89-hero-bar-text {
+    font-size: 12px;
+    line-height: 19px;
+  }
+
+  .v89-hero-bar-actions {
+    justify-content: center;
+  }
+
+  .v89-bar-btn {
+    height: 32px;
+    padding: 0 16px;
+    font-size: 12px;
+    line-height: 19px;
+  }
+
+  .v89-section {
+    padding: 72px 16px 0 !important;
+  }
+
+  .v89-section-title {
+    font-size: 28px;
+    line-height: 36px;
+    margin-bottom: 36px;
+  }
+
+  .v89-bento-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .v89-card,
+  .v89-card-wide,
+  .v89-card-list {
+    padding: 36px 20px 28px;
+  }
+
+  .v89-card-title {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .v89-metric-figure {
+    font-size: 40px;
+    line-height: 48px;
+  }
+
+  .v89-pass-stage {
+    overflow: hidden;
+  }
+
+  .v89-pass-stage .pass-card {
+    width: 312px !important;
+    height: 198px !important;
+  }
+
+  .v89-step-card {
+    padding: 20px;
+  }
+
+  .v89-step-title {
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .v89-cta-section {
+    padding-top: 84px !important;
+  }
+
+  .v89-cta-display {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  .v89-cta-actions {
+    width: 100%;
+    max-width: 340px;
+    gap: 12px;
+  }
+
+  .v89-faq-section {
+    padding-top: 72px !important;
+    padding-bottom: 72px !important;
+  }
+
+  .v89-footer {
+    padding: 24px 16px 84px;
+  }
+
+  .v89-state-dock {
+    left: 12px;
+    bottom: 12px;
+  }
+
+  body.v89-body.is-hero .v89-state-dock {
+    bottom: 108px;
+  }
+}
+
+/* ==========================================================================
+   v89b: single-line hero headline + three hero lifecycle states
+   ========================================================================== */
+
+/* Single-line headline (desktop 1440 / mobile 390 both one line, real font sizes) */
+body.v89-body .v89-hero-display {
+  width: 100%;
+  max-width: 100%;
+  gap: 0;
+  margin: 0 0 28px !important;
+}
+
+body.v89-body .v89-hero-display .hd-line,
+body.v89-body .v89-hero-display .hd-line:first-child,
+body.v89-body .v89-hero-display .hd-line:last-child {
+  white-space: nowrap;
+  font-family: var(--font-body);
+  font-size: 72px !important;
+  line-height: 84px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.02em;
+  color: #ffffff !important;
+  text-shadow: 0 10px 40px rgba(0, 0, 0, 0.65);
+}
+
+html[lang="en"] body.v89-body .v89-hero-display .hd-line {
+  font-size: 64px !important;
+  line-height: 76px !important;
+  letter-spacing: -0.025em;
+}
+
+body.v89-body .v89-hero-center {
+  max-width: 1200px;
+}
+
+/* Phase eyebrow (未开始 only) */
+.v89-hero-phase {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  background: rgba(6, 6, 11, 0.48);
+  font-size: 12px;
+  line-height: 19px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.86);
+}
+.v89-hero-phase::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #f3ddb4;
+}
+.v89-hero-phase[hidden] { display: none !important; }
+
+/* Countdown (未开始) */
+.v89-countdown {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 4px 0 40px;
+}
+.v89-countdown[hidden] { display: none !important; }
+
+.v89-cd-kicker {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.72);
+}
+html[lang="en"] .v89-cd-kicker { text-transform: uppercase; }
+
+.v89-cd-grid {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 16px;
+}
+
+.v89-cd-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 128px;
+  padding: 20px 16px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(180deg, rgba(14, 12, 24, 0.78) 0%, rgba(6, 6, 11, 0.72) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.v89-cd-num {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: 80px;
+  line-height: 88px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f4f6 48%, #d9dbe2 70%, #f3ddb4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.v89-cd-label {
+  font-size: 12px;
+  line-height: 19px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.v89-cd-sep {
+  font-family: var(--font-display);
+  font-size: 60px;
+  line-height: 88px;
+  padding-top: 20px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.32);
+}
+
+.v89-cd-when {
+  margin: 20px 0 0;
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.64);
+}
+
+/* Ended */
+.v89-hero-ended {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 0 36px;
+}
+.v89-hero-ended[hidden],
+.v89-hero-active[hidden] { display: none !important; }
+
+.v89-ended-title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 400;
+  color: #ffffff;
+}
+
+.v89-ended-desc {
+  margin: 0;
+  max-width: 560px;
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.v89-hero-actions .v89-btn[hidden] { display: none !important; }
+
+/* Restrained window note (replaces the full-width bottom band) */
+.v89-hero-window {
+  margin: -12px 0 28px;
+  font-size: 12px;
+  line-height: 19px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.48);
+}
+.v89-hero-window[hidden] { display: none !important; }
+
+.v89-hero {
+  justify-content: center !important;
+}
+
+/* State dock back to the corner (bottom band removed) */
+body.v89-body.is-hero .v89-state-dock { bottom: 20px; }
+
+@media (max-width: 1100px) {
+  body.v89-body .v89-hero-display .hd-line,
+  body.v89-body .v89-hero-display .hd-line:first-child,
+  body.v89-body .v89-hero-display .hd-line:last-child {
+    font-size: 56px !important;
+    line-height: 68px !important;
+  }
+  html[lang="en"] body.v89-body .v89-hero-display .hd-line {
+    font-size: 48px !important;
+    line-height: 60px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  body.v89-body .v89-hero-display {
+    margin: 0 0 20px !important;
+  }
+  body.v89-body .v89-hero-display .hd-line,
+  body.v89-body .v89-hero-display .hd-line:first-child,
+  body.v89-body .v89-hero-display .hd-line:last-child {
+    font-size: 32px !important;
+    line-height: 40px !important;
+  }
+  html[lang="en"] body.v89-body .v89-hero-display .hd-line {
+    font-size: 28px !important;
+    line-height: 36px !important;
+  }
+  .v89-hero-phase { margin-bottom: 16px; }
+  .v89-countdown { margin: 0 0 28px; }
+  .v89-cd-kicker { margin-bottom: 12px; font-size: 12px; line-height: 19px; }
+  .v89-cd-grid { gap: 4px; width: 100%; }
+  .v89-cd-unit {
+    min-width: 0;
+    flex: 1 1 0;
+    padding: 12px 4px 8px;
+    gap: 4px;
+  }
+  .v89-cd-num { font-size: 48px; line-height: 56px; }
+  .v89-cd-sep { font-size: 32px; line-height: 56px; padding-top: 12px; }
+  .v89-cd-when { margin-top: 16px; font-size: 12px; line-height: 19px; }
+  .v89-ended-title { font-size: 24px; line-height: 32px; }
+  .v89-ended-desc { font-size: 14px; line-height: 22px; }
+  .v89-hero-ended { margin-bottom: 28px; }
+  .v89-hero-window { margin: -8px 0 20px; }
+  body.v89-body.is-hero .v89-state-dock { bottom: 12px; }
+}
+
+@media (max-width: 359px) {
+  body.v89-body .v89-hero-display .hd-line,
+  body.v89-body .v89-hero-display .hd-line:first-child,
+  body.v89-body .v89-hero-display .hd-line:last-child {
+    font-size: 28px !important;
+    line-height: 36px !important;
+  }
+  html[lang="en"] body.v89-body .v89-hero-display .hd-line {
+    font-size: 24px !important;
+    line-height: 32px !important;
+  }
+}
+
+
+/* v89b: restore particle sculptures on lower chapters (v87 behaviour) */
+body.v89-body .v89-section,
+body.v89-body .v89-footer {
+  background: transparent;
+}
+
+/* ==========================================================================
+   v89c: unify hero state rhythm (headline anchored, shared gaps, countdown < headline)
+   + let particle sculptures show through lower cards
+   ========================================================================== */
+body.v89-body .v89-hero-phase { display: none !important; }
+
+body.v89-body .v89-hero-center {
+  justify-content: flex-start !important;
+  padding-top: 232px !important;
+}
+
+body.v89-body .v89-hero-display { margin: 0 0 24px !important; }
+
+body.v89-body .v89-hero-sublead { margin-bottom: 32px !important; }
+.v89-hero-ended { margin: 0 0 32px; }
+.v89-ended-title { font-size: 24px; line-height: 32px; margin-bottom: 12px; }
+
+.v89-countdown { margin: 0 0 32px; }
+.v89-cd-kicker { margin-bottom: 16px; }
+.v89-cd-grid { gap: 12px; }
+.v89-cd-unit {
+  min-width: 104px;
+  padding: 16px 12px 12px;
+  gap: 4px;
+}
+.v89-cd-num { font-size: 48px; line-height: 56px; }
+.v89-cd-sep { font-size: 32px; line-height: 56px; padding-top: 16px; }
+.v89-cd-when { margin-top: 16px; }
+
+body.v89-body .v89-hero-actions { margin: 0 0 16px !important; }
+.v89-hero-window { margin: 0 0 24px; letter-spacing: 0; }
+
+@media (max-width: 768px) {
+  body.v89-body .v89-hero-center { padding-top: 176px !important; }
+  body.v89-body .v89-hero-display { margin: 0 0 16px !important; }
+  body.v89-body .v89-hero-sublead { margin-bottom: 24px !important; }
+  .v89-hero-ended { margin: 0 0 24px; }
+  .v89-ended-title { font-size: 20px; line-height: 32px; margin-bottom: 8px; }
+  .v89-countdown { margin: 0 0 24px; }
+  .v89-cd-kicker { margin-bottom: 12px; }
+  .v89-cd-grid { gap: 8px; }
+  .v89-cd-unit { padding: 12px 4px 8px; }
+  .v89-cd-num { font-size: 32px; line-height: 40px; }
+  .v89-cd-sep { font-size: 20px; line-height: 40px; padding-top: 12px; }
+  .v89-cd-when { margin-top: 12px; }
+  body.v89-body .v89-hero-actions { margin: 0 0 16px !important; }
+  body.v89-body .v89-hero-actions .v89-btn { height: 48px; }
+  .v89-hero-window { margin: 0 0 16px; font-size: 12px; }
+}
+
+/* Lower chapters: keep layout, drop opaque card fills so particles read through */
+body.v89-body .v89-card,
+body.v89-body .v89-card:hover,
+body.v89-body .v89-step-card,
+body.v89-body .v89-step-card:hover,
+body.v89-body .v89-pass-showcase {
+  background: transparent !important;
+}
+body.v89-body .v89-step-card.is-active {
+  background: linear-gradient(180deg, rgba(124, 58, 237, 0.10) 0%, rgba(124, 58, 237, 0.02) 100%) !important;
+}
+
+@media (max-width: 768px) {
+  .v89-countdown { width: 100%; }
+  .v89-cd-grid { width: 100%; max-width: 350px; }
+  .v89-cd-unit { min-width: 0 !important; flex: 1 1 0; }
+  .v89-cd-sep { flex: 0 0 auto; }
+}
+
+/* Keep lower copy legible where particles pass behind it */
+body.v89-body .v89-section .v89-card-title,
+body.v89-body .v89-section .v89-card-desc,
+body.v89-body .v89-section .v89-section-title,
+body.v89-body .v89-section .v89-step-title,
+body.v89-body .v89-section .v89-step-desc,
+body.v89-body .v89-section .faq-q,
+body.v89-body .v89-section .faq-a {
+  text-shadow: 0 1px 2px rgba(3, 2, 10, 0.9), 0 0 14px rgba(3, 2, 10, 0.85);
+}
+
