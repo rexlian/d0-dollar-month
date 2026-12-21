@@ -34,7 +34,7 @@
     const padX = mobile ? 28 : 36, padY = mobile ? 22 : 26;
     const out = [];
     document.querySelectorAll(SEL).forEach((el) => {
-      if (el.closest("[hidden]") || el.closest(".pass-card")) return;
+      if (el.closest("[hidden]") || el.closest(".pass-card") || el.closest(".v89-faq-list")) return;
       const cs = getComputedStyle(el);
       if (cs.visibility === "hidden" || cs.display === "none") return;
       const r = el.getBoundingClientRect();

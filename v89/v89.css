@@ -3168,3 +3168,20 @@ body.v89-body .v89-demo-tag::after {
 html[lang^="zh-TW"] body.v89-body .v89-demo-tag::after { content: "演示原型：不會真實登入、收款或扣費，請勿向任何地址轉帳。"; }
 html[lang^="en"] body.v89-body .v89-demo-tag::after { content: "Demo prototype: no real sign-in, deposit, or charge. Do not send funds to any address."; }
 body.v89-body .status-card.v89-demo-tag::after { margin: 16px 0 0; }
+
+/* v90l: FAQ as an open list — no row fills, no rules, spacing only */
+body.v89-body .v89-faq-list { border-top: 0 !important; display: flex; flex-direction: column; gap: 8px; }
+body.v89-body .v89-faq-list .faq-item,
+body.v89-body .v89-faq-list .faq-item.is-open,
+body.v89-body .v89-faq-list .faq-item:hover {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body.v89-body .v89-faq-list,
+body.v89-body .v89-faq-list * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+body.v89-body .v89-faq-list .faq-q { padding: 16px 0 !important; font-size: 18px !important; line-height: 28px !important; }
+body.v89-body .v89-faq-list .faq-q:hover { color: #ffffff !important; }
+body.v89-body .v89-faq-list .faq-a { max-width: 720px !important; padding: 0 0 16px !important; }

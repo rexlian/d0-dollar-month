@@ -43,7 +43,7 @@ window.V86_I18N = {
     "steps": [
       {
         "title": "连接钱包并登录",
-        "descHtml": "连接 Donut 钱包，查看本人资格与 <strong>72 小 时</strong> <span class=\"nowrap\">下单截止时间</span>",
+        "descHtml": "连接 Donut 钱包，查看本人资格与 <strong>72 小时</strong> <span class=\"nowrap\">下单截止时间</span>",
         "action": "去连接"
       },
       {
@@ -91,7 +91,7 @@ window.V86_I18N = {
     "faqSub": "关于新用户资格、订单确认与到期扣费的说明。点击问题展开详情。",
     "faq": [
       [
-        "最后一天注册，还有完整 72 小 时吗？",
+        "最后一天注册，还有完整 72 小时吗？",
         "有。北京时间 1 月 21 日 23:30 注册，<span class=\"nowrap\">下单截止时间</span>是 1 月 24 日 23:30。"
       ],
       [
@@ -154,7 +154,7 @@ window.V86_I18N = {
       ],
       [
         "下单截止",
-        "注册后 72 小 时内 完 成入金和下单（最后一天北京时间 1 月 21 日 23:30 注册也有完整 72 小 时，截止 1 月 24 日 23:30），最晚北京时间 2027/1/25 00:00。"
+        "注册后 72 小时内完成入金和下单（最后一天北京时间 1 月 21 日 23:30 注册也有完整 72 小时，截止 1 月 24 日 23:30），最晚北京时间 2027/1/25 00:00。"
       ],
       [
         "付款与开通",
@@ -620,7 +620,7 @@ window.V86_I18N = {
     "heroChip1": "留自己钱包",
     "heroChip2": "另付开通 30 天",
     "heroChip3": "到期不自动续费",
-    "heroSublead": "不扣除、可随时转出 · 到期不续费 · 注册后 72 小 时内 完 成",
+    "heroSublead": "不扣除、可随时转出 · 到期不续费 · 注册后 72 小时内完成",
     "joinStepKickers": [
       "STEP 1 / 3",
       "STEP 2 / 3",
@@ -640,7 +640,7 @@ window.V86_I18N = {
     "soundOn": "音乐开",
     "soundOff": "音乐关",
     "soundAria": "背景音乐开关",
-    "heroNote": "注册后 72 小 时内转入并下单。",
+    "heroNote": "注册后 72 小时内转入并下单。",
     "passFlipFront": "翻转背面",
     "passFlipBack": "返回正面",
     "passSpecAccessK": "权益",
@@ -650,7 +650,7 @@ window.V86_I18N = {
     "passSpecFeeK": "费用",
     "passSpecFeeV": "$1 · 到期不自动续费",
     "passSpecWindowK": "窗口",
-    "passSpecWindowV": "注册后 72 小 时内",
+    "passSpecWindowV": "注册后 72 小时内",
     "mpNotLoggedIn": "未登录",
     "mpLoginTitle": "登录后确认参加资格",
     "mpLoginSub": "仅限活动期间注册的新用户。请先登录，确认符合条件后再入金。",
@@ -870,7 +870,7 @@ window.V86_I18N = {
     "steps": [
       {
         "title": "連接錢包並登入",
-        "descHtml": "連接 Donut 錢包，查看本人資格與 <strong>72 小 時</strong> <span class=\"nowrap\">下單截止時間</span>",
+        "descHtml": "連接 Donut 錢包，查看本人資格與 <strong>72 小時</strong> <span class=\"nowrap\">下單截止時間</span>",
         "action": "去連接"
       },
       {
@@ -918,7 +918,7 @@ window.V86_I18N = {
     "faqSub": "關於新用戶資格、訂單確認與到期扣費的說明。點擊問題展開詳情。",
     "faq": [
       [
-        "最後一天註冊，還有完整 72 小 時嗎？",
+        "最後一天註冊，還有完整 72 小時嗎？",
         "有。北京時間 1 月 21 日 23:30 註冊，<span class=\"nowrap\">下單截止時間</span>是 1 月 24 日 23:30。"
       ],
       [
@@ -981,7 +981,7 @@ window.V86_I18N = {
       ],
       [
         "下單截止",
-        "註冊後 72 小 時內 完 成入金和下單（最後一天北京時間 1 月 21 日 23:30 註冊也有完整 72 小 時，截止 1 月 24 日 23:30），最晚北京時間 2027/1/25 00:00。"
+        "註冊後 72 小時內完成入金和下單（最後一天北京時間 1 月 21 日 23:30 註冊也有完整 72 小時，截止 1 月 24 日 23:30），最晚北京時間 2027/1/25 00:00。"
       ],
       [
         "付款與開通",
@@ -1447,7 +1447,7 @@ window.V86_I18N = {
     "heroChip1": "留自己錢包",
     "heroChip2": "另付開通 30 天",
     "heroChip3": "到期不自動續費",
-    "heroSublead": "不扣除、可隨時轉出 · 到期不續費 · 註冊後 72 小 時內 完 成",
+    "heroSublead": "不扣除、可隨時轉出 · 到期不續費 · 註冊後 72 小時內完成",
     "joinStepKickers": [
       "STEP 1 / 3",
       "STEP 2 / 3",
@@ -1467,7 +1467,7 @@ window.V86_I18N = {
     "soundOn": "音樂開",
     "soundOff": "音樂關",
     "soundAria": "背景音樂開關",
-    "heroNote": "註冊後 72 小 時內轉入並下單。",
+    "heroNote": "註冊後 72 小時內轉入並下單。",
     "passFlipFront": "翻轉背面",
     "passFlipBack": "返回正面",
     "passSpecAccessK": "權益",
@@ -1477,7 +1477,7 @@ window.V86_I18N = {
     "passSpecFeeK": "費用",
     "passSpecFeeV": "$1 · 到期不自動續費",
     "passSpecWindowK": "窗口",
-    "passSpecWindowV": "註冊後 72 小 時內",
+    "passSpecWindowV": "註冊後 72 小時內",
     "mpNotLoggedIn": "未登入",
     "mpLoginTitle": "登入後確認參加資格",
     "mpLoginSub": "僅限活動期間註冊的新用戶。請先登入，確認符合條件後再入金。",
