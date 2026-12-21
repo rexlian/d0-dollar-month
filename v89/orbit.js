@@ -32,34 +32,31 @@
   const introOn = !!intro && !reduce && params.get("nointro") !== "1";
   if (intro && !introOn) intro.remove();
 
-  // eclipse: arc draws (0.2–1.2s) → sphere rises (0.6–1.5s) → diamond flash (~1.5s) → push through (1.75s) → hero copy rises
+  // aperture draws (0.3–1.2s), holds on the live footage, then irises out (1.3–2.3s); hero copy rises as it opens
   let introDone = !introOn;
-  let pushed = false;
   function reveal(ms) {
     root.classList.add("v89-intro-reveal");
-    setTimeout(() => root.classList.remove("v89-intro-reveal", "v89-intro-boot"), ms);
+    setTimeout(() => root.classList.remove("v89-intro-reveal"), ms);
   }
-  function push() {
-    if (pushed || !intro) return;
-    pushed = true;
-    intro.classList.add("is-out");
-    root.classList.add("v89-intro-boot");
-    setTimeout(() => intro.remove(), 900);
-  }
-  function finishIntro() {
+  function finishIntro(skipped) {
     if (introDone) return;
     introDone = true;
-    push();
     root.classList.remove("v89-intro-active");
+    if (intro) intro.remove();
+    if (skipped) root.classList.add("v89-intro-boot");
     reveal(2000);
+    if (skipped) setTimeout(() => root.classList.remove("v89-intro-boot"), 2000);
   }
-  function skip() { push(); finishIntro(); }
   if (introOn) {
     root.classList.add("v89-intro-active");
-    intro.addEventListener("click", skip);
-    window.addEventListener("keydown", (e) => { if (e.key === "Escape") skip(); });
-    setTimeout(push, 1750);
-    setTimeout(finishIntro, 2050);
+    if (video) {
+      const cue = () => { try { video.currentTime = 1.0; } catch (e) {} };
+      if (video.readyState >= 1) cue(); else video.addEventListener("loadedmetadata", cue, { once: true });
+    }
+    intro.addEventListener("click", () => finishIntro(true));
+    window.addEventListener("keydown", (e) => { if (e.key === "Escape") finishIntro(true); });
+    setTimeout(() => finishIntro(false), 1750);
+    setTimeout(() => root.classList.remove("v89-intro-iris-out"), 2400);
   } else if (!reduce) {
     reveal(1600);
   }
