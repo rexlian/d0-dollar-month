@@ -32,24 +32,34 @@
   const introOn = !!intro && !reduce && params.get("nointro") !== "1";
   if (intro && !introOn) intro.remove();
 
-  // boot: black → background focuses in (1.8s); reveal: hero copy rises in sequence (~1.5s)
+  // eclipse: arc draws (0.2–1.2s) → sphere rises (0.6–1.5s) → diamond flash (~1.5s) → push through (1.75s) → hero copy rises
   let introDone = !introOn;
+  let pushed = false;
   function reveal(ms) {
     root.classList.add("v89-intro-reveal");
     setTimeout(() => root.classList.remove("v89-intro-reveal", "v89-intro-boot"), ms);
   }
+  function push() {
+    if (pushed || !intro) return;
+    pushed = true;
+    intro.classList.add("is-out");
+    root.classList.add("v89-intro-boot");
+    setTimeout(() => intro.remove(), 900);
+  }
   function finishIntro() {
     if (introDone) return;
     introDone = true;
+    push();
     root.classList.remove("v89-intro-active");
-    if (intro) intro.remove();
-    reveal(1600);
+    reveal(2000);
   }
+  function skip() { push(); finishIntro(); }
   if (introOn) {
-    root.classList.add("v89-intro-active", "v89-intro-boot");
-    intro.addEventListener("click", finishIntro);
-    window.addEventListener("keydown", (e) => { if (e.key === "Escape") finishIntro(); });
-    setTimeout(finishIntro, 900);
+    root.classList.add("v89-intro-active");
+    intro.addEventListener("click", skip);
+    window.addEventListener("keydown", (e) => { if (e.key === "Escape") skip(); });
+    setTimeout(push, 1750);
+    setTimeout(finishIntro, 2050);
   } else if (!reduce) {
     reveal(1600);
   }
