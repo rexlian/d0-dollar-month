@@ -1780,3 +1780,459 @@ html.v89-intro-active .v89-state-dock,
 html.v89-intro-active .state-switcher { opacity: 0 !important; }
 html.v89-intro-active .retro-bg-layer { opacity: 1 !important; }
 .v89-intro { transition: opacity 0.6s ease, visibility 0.6s ease; }
+
+
+/* ==========================================================================
+   v89l: bright, globally unified orbital background · particles hidden · cinematic intro · d0-ui dialog layout
+   ========================================================================== */
+/* particles hidden (re-enable via PARTICLES_ENABLED in particles.js) */
+/* v89m: particles canvas shown again; particles.js fades the donut in only in the last module */
+body.v89-body .layer-particles { display: block !important; }
+
+/* background: same brightness & clarity on every section, no scroll dimming */
+body.v89-body .retro-bg-layer,
+body.v89-body:not(.is-hero) .retro-bg-layer,
+body.v89-body.v89-bottom-orbit .retro-bg-layer { opacity: 1 !important; transition: none; }
+body.v89-body .retro-bg-camera,
+body.v89-body.v89-bottom-orbit .retro-bg-camera { opacity: 1 !important; transform: translate3d(calc(var(--retro-mx, 0px) * -0.55), calc(var(--retro-my, 0px) * -0.45), 0) !important; }
+body.v89-body .retro-bg-image { opacity: 1 !important; filter: contrast(1.05) saturate(1.1) brightness(1.08) !important; }
+body.v89-body .retro-bg-vignette,
+body.v89-body.v89-bottom-orbit .retro-bg-vignette {
+  background:
+    radial-gradient(ellipse 90% 80% at 50% 50%, rgba(4, 4, 10, 0) 0%, rgba(4, 4, 10, 0.06) 72%, rgba(4, 4, 10, 0.24) 100%),
+    linear-gradient(180deg, rgba(4, 4, 10, 0.16) 0%, transparent 18%, transparent 86%, rgba(5, 5, 9, 0.22) 100%) !important;
+}
+body.v89-body .layer-atmosphere {
+  background: radial-gradient(circle at 50% 45%, transparent 60%, rgba(4, 4, 8, 0.30) 100%) !important;
+  opacity: 0.5;
+}
+/* frosted obsidian glass so the luminous background shines through */
+body.v89-body .v89-card,
+body.v89-body .v89-pass-showcase,
+body.v89-body .v89-step-card,
+body.v89-body .faq-item,
+body.v89-body .v89-bento-grid > * {
+  background: rgba(8, 8, 14, 0.40) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(1.1);
+  backdrop-filter: blur(10px) saturate(1.1);
+}
+
+/* intro: cinematic, same continuous orbital background */
+.v89-intro { background: transparent !important; }
+html.v89-intro-active .v89-intro { background: transparent !important; }
+html.v89-intro-active .retro-bg-layer { opacity: 1 !important; }
+.v89-intro-logo {
+  opacity: 0;
+  animation: v89lLogoIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+  will-change: transform, opacity, filter;
+}
+@keyframes v89lLogoIn {
+  from { opacity: 0; filter: blur(10px) brightness(1.6); transform: translate(-50%, -50%) scale(0.94); }
+  to { opacity: 1; filter: blur(0) brightness(1); transform: translate(-50%, -50%) scale(1); }
+}
+.v89-intro::before { /* faint concentric halo pulse behind the mark */
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 220px; height: 220px;
+  margin: -110px 0 0 -110px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(196, 181, 253, 0.22) 0%, rgba(139, 92, 246, 0.08) 38%, rgba(139, 92, 246, 0) 70%);
+  opacity: 0;
+  animation: v89lHalo 1.6s 0.05s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  pointer-events: none;
+}
+@keyframes v89lHalo {
+  0% { opacity: 0; transform: scale(0.6); }
+  30% { opacity: 1; }
+  100% { opacity: 0.35; transform: scale(1.25); }
+}
+.v89-intro::after { /* specular light sweep across the mark */
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 72px; height: 72px;
+  margin: -36px 0 0 -36px;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.85) 50%, transparent 65%);
+  background-size: 260% 100%;
+  -webkit-mask: url("./assets/d0-logomark-white.svg") center / contain no-repeat;
+  mask: url("./assets/d0-logomark-white.svg") center / contain no-repeat;
+  opacity: 0;
+  animation: v89lSweep 0.9s 0.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  pointer-events: none;
+}
+@keyframes v89lSweep {
+  0% { opacity: 0; background-position: 120% 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; background-position: -40% 0; }
+}
+.v89-intro.is-out .v89-intro-logo { animation: v89lLogoOut 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards !important; }
+.v89-intro.is-out::before, .v89-intro.is-out::after { opacity: 0; transition: opacity 0.4s ease; }
+@keyframes v89lLogoOut {
+  from { opacity: 1; transform: translate(-50%, -50%) scale(1); filter: blur(0); }
+  to { opacity: 0; transform: translate(-50%, calc(-50% - 10px)) scale(1.04); filter: blur(4px); }
+}
+.v89-intro { transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.6s !important; }
+/* content reveal: cross-dissolve + gentle upward micro-drift on the same background */
+html.v89-intro-active .topbar,
+html.v89-intro-active .v89-main,
+html.v89-intro-active .v89-footer,
+html.v89-intro-active .v89-state-dock,
+html.v89-intro-active .state-switcher { transition: none !important; }
+html.v89-intro-reveal .topbar,
+html.v89-intro-reveal .v89-main,
+html.v89-intro-reveal .v89-footer { animation: v89lReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes v89lReveal {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 768px) {
+  .v89-intro::after { width: 56px; height: 56px; margin: -28px 0 0 -28px; }
+}
+
+/* d0-ui dialog LAYOUT only (widths 480 / 680 / 880, 16px outer inset, 24px seams, 32px close) — v89 surfaces kept */
+body.v89-body .mp-dialog.v89-stage-card,
+body.v89-body .status-card.v89-stage-card,
+body.v89-body .dep-overlay .dep-sheet {
+  width: min(480px, calc(100vw - 32px)) !important;
+  max-width: 480px !important;
+  box-sizing: border-box;
+}
+body.v89-body .mp-dialog.v89-stage-card { padding: 0 !important; display: flex; flex-direction: column; }
+body.v89-body .mp-dialog .mp-top {
+  padding: 16px 16px 8px !important;
+  margin: 0 !important;
+  gap: 8px !important;
+  align-items: center !important;
+}
+body.v89-body .mp-dialog .mp-stage,
+body.v89-body .mp-dialog .mp-pane { box-sizing: border-box; }
+body.v89-body .mp-dialog .mp-stage { padding: 16px !important; }
+body.v89-body .mp-dialog .mp-foot { margin: 8px 0 0 !important; padding: 0 0 0 !important; font-size: 12px; line-height: 19px; }
+body.v89-body .mp-dialog .mp-title { line-height: 29px; }
+body.v89-body .mp-dialog .mp-sub { line-height: 22px; }
+body.v89-body .status-card.v89-stage-card { padding: 16px !important; }
+body.v89-body .mp-close {
+  width: 32px !important;
+  height: 32px !important;
+  flex: 0 0 32px;
+  border-radius: 10px;
+}
+body.v89-body .dep-overlay .dep-sheet { padding: 0 !important; }
+body.v89-body .dep-sheet .dep-top { padding: 16px 16px 8px !important; margin: 0 !important; gap: 8px; }
+body.v89-body .dep-sheet > :not(.dep-top) { margin-left: 16px !important; margin-right: 16px !important; }
+body.v89-body .dep-sheet > :last-child { margin-bottom: 16px !important; }
+body.v89-body .modal {
+  width: min(680px, calc(100vw - 32px)) !important;
+  max-height: min(84vh, calc(100dvh - 32px)) !important;
+}
+body.v89-body .modal-head { padding: 16px 16px 8px !important; gap: 8px !important; align-items: flex-start !important; }
+body.v89-body .modal-head h2 { font-size: 18px !important; line-height: 29px !important; font-weight: 500 !important; }
+body.v89-body .modal-close { width: 32px !important; height: 32px !important; flex: 0 0 32px; border-radius: 10px; }
+body.v89-body .modal-body { padding: 16px !important; gap: 16px !important; }
+body.v89-body .modal-body .m-rule h3 { line-height: 22px; }
+body.v89-body .modal-body .m-rule p { line-height: 22px !important; }
+body.v89-body .modal-foot { padding: 8px 16px 16px !important; gap: 8px !important; }
+body.v89-body .modal-footnote { line-height: 19px; }
+
+
+/* ==========================================================================
+   v89m: slightly darker unified bg · left ambient violet nebula + micro-stars · silky intro · last-module donut
+   ========================================================================== */
+/* slightly darker, still globally uniform (no scroll dimming) */
+body.v89-body .retro-bg-image { filter: contrast(1.04) saturate(1.06) brightness(0.86) !important; }
+body.v89-body .retro-bg-vignette::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: rgba(4, 3, 10, 0.16);
+}
+/* left balance: ambient deep-violet / indigo nebula + delicate micro-stars */
+body.v89-body .retro-bg-vignette::before {
+  content: "";
+  position: absolute;
+  inset: -6%;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(1.2px 1.2px at 8% 22%, rgba(255, 255, 255, 0.55), transparent 60%),
+    radial-gradient(1px 1px at 18% 38%, rgba(226, 220, 255, 0.45), transparent 60%),
+    radial-gradient(1.4px 1.4px at 5% 58%, rgba(255, 255, 255, 0.40), transparent 60%),
+    radial-gradient(1px 1px at 26% 70%, rgba(243, 221, 180, 0.35), transparent 60%),
+    radial-gradient(1.2px 1.2px at 14% 82%, rgba(226, 220, 255, 0.45), transparent 60%),
+    radial-gradient(1px 1px at 32% 18%, rgba(255, 255, 255, 0.35), transparent 60%),
+    radial-gradient(1px 1px at 22% 52%, rgba(255, 255, 255, 0.30), transparent 60%),
+    radial-gradient(46% 52% at 4% 46%, rgba(116, 66, 224, 0.20) 0%, rgba(68, 42, 148, 0.10) 42%, rgba(40, 26, 96, 0.03) 70%, transparent 100%),
+    radial-gradient(34% 30% at 16% 78%, rgba(72, 56, 180, 0.12) 0%, transparent 72%),
+    radial-gradient(30% 26% at 10% 14%, rgba(88, 60, 190, 0.09) 0%, transparent 72%);
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  animation: v89mNebulaDrift 26s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+}
+@keyframes v89mNebulaDrift {
+  from { transform: translate3d(0, 0, 0); opacity: 0.92; }
+  to { transform: translate3d(10px, -8px, 0); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { body.v89-body .retro-bg-vignette::before { animation: none; } }
+/* silky GPU-composited background breathing */
+body.v89-body .retro-bg-drift, body.v89-body .retro-bg-camera { will-change: transform; backface-visibility: hidden; }
+
+/* silky intro: transform + opacity only, smooth curves */
+.v89-intro-logo { animation: v89mLogoIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards !important; }
+@keyframes v89mLogoIn {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.94); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+.v89-intro.is-out .v89-intro-logo { animation: v89mLogoOut 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards !important; }
+@keyframes v89mLogoOut {
+  from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  to { opacity: 0; transform: translate(-50%, calc(-50% - 8px)) scale(1.03); }
+}
+.v89-intro::before { animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); will-change: transform, opacity; }
+.v89-intro::after { animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+.v89-intro { transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s !important; will-change: opacity; }
+html.v89-intro-reveal .topbar,
+html.v89-intro-reveal .v89-main,
+html.v89-intro-reveal .v89-footer { animation: v89mReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; will-change: transform, opacity; }
+@keyframes v89mReveal {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* last-module donut sits behind the closing copy */
+body.v89-body .layer-particles { z-index: 1 !important; pointer-events: none; }
+
+
+/* ==========================================================================
+   v89n: final closing module — orbital background + sphere fade to pure obsidian, donut on top, horizontal copy row below
+   ========================================================================== */
+/* v89n: --v89-close is set on body by orbit.js and inherited */
+body.v89-body .retro-bg-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  background: #03020a;
+  opacity: var(--v89-close, 0);
+}
+body.v89-body .retro-bg-vignette::before { opacity: calc(1 - var(--v89-close, 0)); }
+body.v89-body { --v89-close: 0; }
+
+/* closing CTA layout: generous top space for the centered donut, copy row at the bottom */
+body.v89-body .v89-cta-section {
+  min-height: 100svh !important;
+  display: flex !important;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: 0 !important;
+  padding-bottom: 72px !important;
+  box-sizing: border-box;
+}
+body.v89-body .v89-cta-container {
+  max-width: 1120px !important;
+  width: 100%;
+  margin: 0 auto;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "title actions" "lead actions" "micro actions";
+  column-gap: 48px;
+  row-gap: 8px;
+  align-items: center;
+  text-align: left !important;
+  padding: 0 40px;
+  box-sizing: border-box;
+}
+body.v89-body .v89-cta-display { grid-area: title; margin: 0 !important; text-align: left !important; font-size: 40px; line-height: 48px; }
+body.v89-body .v89-cta-lead { grid-area: lead; margin: 0 !important; text-align: left !important; max-width: 620px; }
+body.v89-body .v89-cta-actions { grid-area: actions; margin: 0 !important; justify-content: flex-end !important; gap: 12px; }
+body.v89-body .v89-cta-micro { grid-area: micro; margin: 4px 0 0 !important; text-align: left !important; }
+@media (max-width: 860px) {
+  body.v89-body .v89-cta-section { padding-bottom: 56px !important; }
+  body.v89-body .v89-cta-container {
+    grid-template-columns: 1fr;
+    grid-template-areas: "title" "lead" "actions" "micro";
+    row-gap: 12px;
+    text-align: center !important;
+    padding: 0 20px;
+  }
+  body.v89-body .v89-cta-display, body.v89-body .v89-cta-lead, body.v89-body .v89-cta-micro { text-align: center !important; }
+  body.v89-body .v89-cta-actions { justify-content: center !important; }
+}
+
+body.v89-body .v89-cta-section { min-height: calc(100svh - 0px) !important; }
+
+
+/* ==========================================================================
+   v89o: clean orbital background (no drawn sphere) + subtle sheen sweep · crisp 1.2s intro
+   ========================================================================== */
+body.v89-body .v89-orbit-bg { display: none !important; }
+body.v89-body .retro-bg-drift { animation-duration: 56s !important; }
+body.v89-body .retro-bg-layer .v89-sheen,
+body.v89-body .retro-bg-vignette .v89-sheen { display: none; }
+body.v89-body .retro-bg-camera::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(115deg, transparent 38%, rgba(226, 220, 255, 0.05) 47%, rgba(255, 255, 255, 0.09) 50%, rgba(226, 220, 255, 0.05) 53%, transparent 62%);
+  mix-blend-mode: screen;
+  opacity: calc(1 - var(--v89-close, 0));
+  will-change: transform;
+  transform: translate3d(-60%, 0, 0);
+  animation: v89oSheen 18s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+@keyframes v89oSheen {
+  0% { transform: translate3d(-60%, 0, 0); }
+  60% { transform: translate3d(60%, 0, 0); }
+  100% { transform: translate3d(60%, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) { body.v89-body .retro-bg-camera::after { animation: none; opacity: 0; } }
+
+/* intro: dark backdrop, logo opacity + scale, one hairline sweep, cross-fade by ~1.2s */
+html.v89-intro-active .v89-intro, .v89-intro { background: #03020a !important; }
+html.v89-intro-active .retro-bg-layer { opacity: 0 !important; }
+.v89-intro { transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.4s !important; }
+.v89-intro-logo { animation: v89oLogoIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards !important; }
+@keyframes v89oLogoIn {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.96); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+.v89-intro::before { display: none; }
+.v89-intro::after { animation: v89oSweep 0.6s 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+@keyframes v89oSweep {
+  0% { opacity: 0; background-position: 120% 0; }
+  25% { opacity: 0.9; }
+  80% { opacity: 0.9; }
+  100% { opacity: 0; background-position: -40% 0; }
+}
+.v89-intro.is-out .v89-intro-logo { animation: v89oLogoOut 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards !important; }
+@keyframes v89oLogoOut {
+  from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  to { opacity: 0; transform: translate(-50%, -50%) scale(1.02); }
+}
+html.v89-intro-reveal .topbar,
+html.v89-intro-reveal .v89-main,
+html.v89-intro-reveal .v89-footer { animation: v89oReveal 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes v89oReveal {
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* ==========================================================================
+   v89p: looping liquid-chrome sphere orbital video background · live-video intro · zero-background top bar · craft polish
+   ========================================================================== */
+body.v89-body .v89-bg-video {
+  position: absolute;
+  inset: -3.5%;
+  width: calc(100% + 7%);
+  height: calc(100% + 7%);
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  pointer-events: none;
+  z-index: 0;
+  filter: brightness(0.84) contrast(1.03) saturate(1.04);
+  background: #03020a url("./assets/retro-bg-orbit.webp") center / cover no-repeat;
+}
+@media (max-width: 768px) {
+  body.v89-body .v89-bg-video { object-position: 74% 80%; }
+}
+/* the still image becomes the fallback beneath the video */
+body.v89-body .retro-bg-image { filter: brightness(0.84) !important; }
+/* uniform, subtle contrast veil across every section */
+body.v89-body .retro-bg-vignette::after { background: rgba(4, 3, 10, 0.14); }
+body.v89-body .retro-bg-camera::after { opacity: 0; animation: none; }
+
+/* intro: opens directly on the live orbital video, no black curtain */
+html.v89-intro-active .v89-intro, .v89-intro { background: transparent !important; }
+html.v89-intro-active .retro-bg-layer { opacity: 1 !important; }
+.v89-intro { transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s !important; }
+.v89-intro-logo {
+  animation: v89pLogoIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 6px 24px rgba(3, 2, 10, 0.55));
+}
+@keyframes v89pLogoIn {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.97); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+.v89-intro::after { animation: v89oSweep 0.7s 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.v89-intro.is-out .v89-intro-logo { animation: v89pLogoOut 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards !important; }
+@keyframes v89pLogoOut {
+  from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  to { opacity: 0; transform: translate(-50%, -50%) scale(1.015); }
+}
+html.v89-intro-reveal .topbar,
+html.v89-intro-reveal .v89-main,
+html.v89-intro-reveal .v89-footer { animation: v89pReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes v89pReveal {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* top bar: zero background in initial AND scrolled states */
+body.v89-body .topbar,
+body.v89-body .v89-topbar,
+body.v89-body .site-header,
+body.v89-body header.topbar,
+body.v89-body.is-hero .v89-topbar,
+body.v89-body:not(.is-hero) .v89-topbar,
+body.v89-body .topbar.scrolled,
+body.v89-body .v89-topbar.scrolled,
+body.v89-body.is-scrolled .v89-topbar {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+body.v89-body .topbar::before,
+body.v89-body .topbar::after,
+body.v89-body .v89-topbar::before,
+body.v89-body .v89-topbar::after {
+  background: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  opacity: 0 !important;
+}
+
+/* craft polish: refined hairline glass edges, restrained hover, tactile press, themed browser surfaces */
+body.v89-body .v89-card,
+body.v89-body .v89-pass-showcase,
+body.v89-body .v89-step-card,
+body.v89-body .faq-item,
+body.v89-body .v89-bento-grid > * {
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 32px -20px rgba(3, 2, 10, 0.7);
+  transition: border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body.v89-body .v89-card:hover,
+body.v89-body .v89-step-card:hover,
+body.v89-body .faq-item:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+body.v89-body .v89-step-card.is-active {
+  box-shadow: inset 0 1px 0 rgba(196, 181, 253, 0.18), 0 0 0 1px rgba(124, 58, 237, 0.18), 0 18px 44px -24px rgba(124, 58, 237, 0.45) !important;
+}
+body.v89-body .v89-btn,
+body.v89-body .v89-top-join,
+body.v89-body .v89-step-link { transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
+body.v89-body .v89-btn:active,
+body.v89-body .v89-top-join:active,
+body.v89-body .v89-step-link:active { transform: scale(0.98); }
+body.v89-body :focus-visible { outline: 2px solid rgba(167, 139, 250, 0.85); outline-offset: 3px; }
+body.v89-body ::selection { background: rgba(124, 58, 237, 0.42); color: #ffffff; }
+@media (prefers-reduced-motion: reduce) {
+  body.v89-body .v89-bg-video { display: none; }
+}
+
+/* v89p: the fx canvas re-draws the still orbit rings; hide it so only the live video shows */
+body.v89-body .retro-bg-fx { display: none !important; }

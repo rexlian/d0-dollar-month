@@ -12,6 +12,10 @@
 
   const canvas = document.getElementById("particleField");
   if (!canvas) return;
+  // v89l: particles hidden for now — flip to true to re-enable (code kept intact)
+  const PARTICLES_ENABLED = true; // v89m: donut only in the last module (gated below)
+  if (!PARTICLES_ENABLED) { canvas.style.display = "none"; return; }
+  canvas.style.opacity = "0"; canvas.style.transition = "none"; canvas.style.willChange = "opacity";
 
   const state = {
     targetScroll: 0,
@@ -608,7 +612,7 @@
     "  float f = fract(s);",
     "  float fm = clamp((f - 0.14) / 0.72, 0.0, 1.0);",
     "  float tMorph = fm * fm * fm * (fm * (fm * 6.0 - 15.0) + 10.0);",
-    "  vec3 pos = mix(getChapterPos(i0), getChapterPos(i1), tMorph);",
+    "  vec3 pos = aPos5; // v89m: last-module donut sculpture only",
     "  // Theatrical 3D helical galaxy-ribbon vortex + multi-octave curl-noise surge during morphing",
     "  float transBell = pow(max(0.0, sin(tMorph * 3.14159265)), 0.82);",
     "  float ph = aMeta.z * 6.2831853;",
@@ -630,13 +634,13 @@
     "  pos += radialDir * transBell * (0.28 + 0.32 * aMeta.z);",
     "  pos += (curl1 * 0.38 + curl2 * 0.18) * transBell;",
     "  // Hide cleanly on 00 Hero so the frosted-glass Member Pass owns the hero",
-    "  float showSculpt = 1.0; // v89j: donut visible on hero too",
+    "  float showSculpt = 1.0;",
     "  // Monumental ~1.9x sculptural scale per section",
     "  float s01 = smoothstep(0.35, 0.9, s) * (1.0 - smoothstep(1.1, 1.65, s));",
     "  float s02 = smoothstep(1.35, 1.9, s) * (1.0 - smoothstep(2.1, 2.65, s));",
     "  float s03 = smoothstep(2.35, 2.9, s) * (1.0 - smoothstep(3.1, 3.65, s));",
     "  float s04 = smoothstep(3.35, 3.9, s) * (1.0 - smoothstep(4.1, 4.65, s));",
-    "  float s05 = max(smoothstep(4.30, 4.9, s), 1.0 - smoothstep(0.12, 0.95, s)); // v89j hero donut faces camera",
+    "  float s05 = 1.0; // v89o: donut always uses its front-facing closing orientation",
     "  float secScale = 1.16 * mix(1.0, 1.08, s02) * mix(1.0, 1.10, s03) * mix(1.0, 0.98, s04) * mix(1.0, 1.18, s05);",
     "  float heroW9 = 1.0 - smoothstep(0.0, 0.9, s);",
     "  secScale *= mix(1.0, 0.60, heroW9);",
@@ -645,7 +649,7 @@
     "  // v86ai: closing donut no longer yaws around Y (that turned it edge-on: two dark tube-end cavities = the split)",
     "  pos.xz = rot2((uTime * (0.22 * (1.0 - s04) + 0.16 * s04) + uMouse.x * 0.32 * (1.0 - uIsMobile)) * (1.0 - s05) + uMouse.x * 0.12 * s05 * (1.0 - uIsMobile)) * pos.xz;",
     "  // v86ai: tip the closing torus so its axis faces the camera -> one continuous round hole",
-    "  pos.yz = rot2((sin(uTime * 0.34) * 0.14 + 0.20 * s01 - uMouse.y * 0.22 * (1.0 - uIsMobile)) * (1.0 - s05) + (1.12 + sin(uTime * 0.30) * 0.05 - uMouse.y * 0.08 * (1.0 - uIsMobile)) * s05) * pos.yz;",
+    "  pos.yz = rot2((sin(uTime * 0.34) * 0.14 + 0.20 * s01 - uMouse.y * 0.22 * (1.0 - uIsMobile)) * (1.0 - s05) + (0.92 + sin(uTime * 0.30) * 0.03 - uMouse.y * 0.06 * (1.0 - uIsMobile)) * s05) * pos.yz;",
     "  pos.xy = rot2(sin(uTime * 0.24) * 0.10 + uTime * 0.08 * s02 + uTime * 0.09 * s05) * pos.xy;",
     "  pos.y += sin(uTime * 0.90 + ph) * 0.032;",
     "  // Monumental composition placement (commanding breathing space while keeping copy crisp)",
@@ -656,7 +660,7 @@
     "    vec3 off2 = vec3(-3.25, 1.22, 0.36);",
     "    vec3 off3 = vec3(3.30, 1.55, 0.36);",
     "    vec3 off4 = vec3(-3.30, 1.30, 0.24);",
-    "    vec3 off5 = vec3(0.00, 1.92, 0.45);",
+    "    vec3 off5 = vec3(0.00, 2.55, 0.45);",
     "    vec3 oA = i0 == 0 ? off0 : (i0 == 1 ? off1 : (i0 == 2 ? off2 : (i0 == 3 ? off3 : (i0 == 4 ? off4 : off5))));",
     "    vec3 oB = i1 == 0 ? off0 : (i1 == 1 ? off1 : (i1 == 2 ? off2 : (i1 == 3 ? off3 : (i1 == 4 ? off4 : off5))));",
     "    centerOffset = mix(oA, oB, tMorph);",
@@ -666,7 +670,7 @@
     "    vec3 m2 = vec3(-1.35, 1.90, 0.12);",
     "    vec3 m3 = vec3(1.35, 1.95, 0.12);",
     "    vec3 m4 = vec3(-1.35, 1.85, 0.08);",
-    "    vec3 m5 = vec3(0.0, 1.62, 0.22);",
+    "    vec3 m5 = vec3(0.0, 2.45, 0.22);",
     "    vec3 oA = i0 == 0 ? m0 : (i0 == 1 ? m1 : (i0 == 2 ? m2 : (i0 == 3 ? m3 : (i0 == 4 ? m4 : m5))));",
     "    vec3 oB = i1 == 0 ? m0 : (i1 == 1 ? m1 : (i1 == 2 ? m2 : (i1 == 3 ? m3 : (i1 == 4 ? m4 : m5))));",
     "    centerOffset = mix(oA, oB, tMorph);",
@@ -685,8 +689,9 @@
     "  float trSeg = (i0 == 2 && i1 == 3) ? 1.0 : 0.0;",
     "  centerOffset.y += trSeg * uIsMobile * transBell * 1.1;",
     "  // v89j: off-center framing in the side margins; fade sculptures out toward the bottom orbit scene.",
-    "  float bottomFade = 1.0 - smoothstep(2.35, 3.0, s);",
-    "  vec3 worldPos = pos + centerOffset;",
+    "  float bottomFade = smoothstep(3.30, 3.95, s); // v89n: donut only in the final closing module",
+    "  centerOffset = uIsMobile < 0.5 ? vec3(0.00, 2.55, 0.45) : vec3(0.0, 2.45, 0.22); // v89n: centered donut in final module",
+"  vec3 worldPos = pos + centerOffset;",
     "  float camY = 0.86 + uMouse.y * 0.14 - uScroll * 0.032 + sin(uScroll * 1.15) * 0.05;",
     "  float camX = uMouse.x * 0.30;",
     "  float camZ = 4.55;",
@@ -1026,23 +1031,23 @@
       // 05 CLOSING CTA: Majestic Radiant 3D D0 Donut Torus Centerpiece
       {
         const part = rand();
-        const R = 0.94, r = 0.38;
+        const R = 0.94, r = 0.27; // v89o: tighter tube
         let x = 0, y = 0, z = 0;
-        if (part < 0.90) {
+        if (part < 0.97) {
           const ribIdx = Math.floor(rand() * 72);
           const v = rand() * Math.PI * 2;
-          const u = (ribIdx / 72) * Math.PI * 2 + v * 0.22 + gaussian() * 0.018;
+          const u = (ribIdx / 72) * Math.PI * 2 + v * 0.22 + gaussian() * 0.008;
           const rad = R + r * Math.cos(v);
-          x = Math.cos(u) * rad + gaussian() * 0.012;
-          z = Math.sin(u) * rad + gaussian() * 0.012;
-          y = r * Math.sin(v) + gaussian() * 0.012;
+          x = Math.cos(u) * rad + gaussian() * 0.005;
+          z = Math.sin(u) * rad + gaussian() * 0.005;
+          y = r * Math.sin(v) + gaussian() * 0.005;
           if (Math.cos(v) > 0.35) hue = 0.62 + rand() * 0.38;
         } else {
           const a = rand() * Math.PI * 2;
-          const rad = 1.32 + rand() * 0.40;
-          x = Math.cos(a) * rad; z = Math.sin(a) * rad; y = gaussian() * 0.24;
+          const rad = 1.24 + rand() * 0.10;
+          x = Math.cos(a) * rad; z = Math.sin(a) * rad; y = gaussian() * 0.06;
         }
-        const tx = 0.56;
+        const tx = 0.0; // v89o: shader tilt handles orientation
         pos5[i3] = x;
         pos5[i3 + 1] = y * Math.cos(tx) - z * Math.sin(tx);
         pos5[i3 + 2] = y * Math.sin(tx) + z * Math.cos(tx);
@@ -1343,6 +1348,13 @@
       };
 
       // Only draw crisp 3D sculptural particles on mid/lower chapters (uScroll > 0.25); keep Hero 100% pure Image 3
+
+      // v89m: donut fades in only in the last module; skip the draw entirely while hidden
+      const lastA = (() => { const x = Math.max(0, Math.min(1, (state.currentScroll - 3.30) / 0.65)); return x * x * (3 - 2 * x); })();
+      const introHidden = document.documentElement.classList.contains("v89-intro-active");
+      const pa = introHidden ? 0 : lastA;
+      canvas.style.opacity = pa.toFixed(3);
+      if (pa < 0.01) { requestAnimationFrame(frame); return; }
 
       // PASS 3: Sculptural 01-05 3D 紫粉金 Particle Art with smooth curl-noise morphing
       gl.blendFunc(gl.ONE, gl.ONE);
