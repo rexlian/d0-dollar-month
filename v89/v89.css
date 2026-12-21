@@ -2236,3 +2236,340 @@ body.v89-body ::selection { background: rgba(124, 58, 237, 0.42); color: #ffffff
 
 /* v89p: the fx canvas re-draws the still orbit rings; hide it so only the live video shows */
 body.v89-body .retro-bg-fx { display: none !important; }
+
+/* ==========================================================================
+   v89q: smaller/slower sphere · richer closing backdrop · logo-free intro · d0-ui buttons + site-wide hover transitions
+         · larger hero copy · polished rules modal · unified container width · status action buttons fill width
+   ========================================================================== */
+:root {
+  --v89-container: 1120px;
+  --v89-gutter: clamp(20px, 4vw, 48px);
+  --v89-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --v89-brand: #7361ff;
+}
+
+/* ---- 8. unified visual container ---- */
+body.v89-body .v89-topbar {
+  padding-left: max(var(--v89-gutter), calc((100% - var(--v89-container)) / 2)) !important;
+  padding-right: max(var(--v89-gutter), calc((100% - var(--v89-container)) / 2)) !important;
+}
+body.v89-body .v89-section { padding-left: var(--v89-gutter) !important; padding-right: var(--v89-gutter) !important; }
+body.v89-body .v89-container,
+body.v89-body .v89-steps-container,
+body.v89-body .v89-faq-container,
+body.v89-body .v89-cta-container,
+body.v89-body .v89-footer-inner {
+  width: 100% !important;
+  max-width: var(--v89-container) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box;
+}
+body.v89-body .v89-cta-container { padding-left: 0 !important; padding-right: 0 !important; }
+body.v89-body .v89-footer { padding-left: var(--v89-gutter) !important; padding-right: var(--v89-gutter) !important; }
+body.v89-body .v89-hero-center { max-width: calc(var(--v89-container) + 2 * var(--v89-gutter)) !important; padding-left: var(--v89-gutter) !important; padding-right: var(--v89-gutter) !important; box-sizing: border-box; }
+
+/* ---- 5. larger hero copy (all 3 states) ---- */
+body.v89-body .v89-hero-display .hd-line,
+body.v89-body .v89-hero-display .hd-line:first-child,
+body.v89-body .v89-hero-display .hd-line:last-child {
+  font-size: clamp(40px, 6.1vw, 88px) !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.025em;
+}
+body.v89-body .v89-hero-lead { font-size: 22px !important; line-height: 35px !important; max-width: 820px; }
+body.v89-body .v89-hero-sublead { font-size: 16px !important; line-height: 26px !important; }
+body.v89-body .v89-cd-kicker { font-size: 16px !important; line-height: 26px !important; }
+body.v89-body .v89-cd-num { font-size: 64px !important; line-height: 72px !important; }
+body.v89-body .v89-cd-sep { font-size: 40px !important; line-height: 72px !important; }
+body.v89-body .v89-cd-label { font-size: 14px !important; line-height: 22px !important; }
+body.v89-body .v89-cd-unit { min-width: 124px; }
+body.v89-body .v89-cd-when { font-size: 16px !important; line-height: 26px !important; }
+body.v89-body .v89-ended-title { font-size: 28px !important; line-height: 36px !important; }
+body.v89-body .v89-ended-desc { font-size: 18px !important; line-height: 29px !important; max-width: 680px; }
+body.v89-body .v89-hero-window { font-size: 14px !important; line-height: 22px !important; }
+@media (max-width: 1100px) {
+  body.v89-body .v89-hero-display .hd-line,
+  body.v89-body .v89-hero-display .hd-line:first-child,
+  body.v89-body .v89-hero-display .hd-line:last-child { font-size: clamp(40px, 7.2vw, 76px) !important; }
+}
+@media (max-width: 768px) {
+  body.v89-body .v89-hero-display .hd-line,
+  body.v89-body .v89-hero-display .hd-line:first-child,
+  body.v89-body .v89-hero-display .hd-line:last-child { font-size: clamp(30px, 9.2vw, 40px) !important; line-height: 1.2 !important; }
+  body.v89-body .v89-hero-lead { font-size: 17px !important; line-height: 27px !important; }
+  body.v89-body .v89-hero-sublead { font-size: 14px !important; line-height: 22px !important; }
+  body.v89-body .v89-cd-kicker, body.v89-body .v89-cd-when { font-size: 14px !important; line-height: 22px !important; }
+  body.v89-body .v89-cd-num { font-size: 36px !important; line-height: 44px !important; }
+  body.v89-body .v89-cd-sep { font-size: 22px !important; line-height: 44px !important; }
+  body.v89-body .v89-cd-label { font-size: 12px !important; line-height: 19px !important; }
+  body.v89-body .v89-cd-unit { min-width: 0; }
+  body.v89-body .v89-ended-title { font-size: 22px !important; line-height: 30px !important; }
+  body.v89-body .v89-ended-desc { font-size: 15px !important; line-height: 24px !important; }
+  body.v89-body .v89-hero-window { font-size: 12px !important; line-height: 19px !important; }
+}
+
+/* ---- 3. intro: pure live-video reveal, no logo ---- */
+.v89-intro-logo, .v89-intro::before, .v89-intro::after { display: none !important; content: none !important; }
+html.v89-intro-active .v89-intro::before, html.v89-intro-active .v89-intro::after { display: none !important; }
+
+/* ---- 2. richer closing CTA backdrop (behind the crisp donut) ---- */
+body.v89-body .retro-bg-layer::after {
+  background:
+    radial-gradient(ellipse 46% 40% at 50% 36%, rgba(115, 97, 255, 0.30) 0%, rgba(92, 66, 214, 0.16) 34%, rgba(56, 40, 140, 0.06) 62%, transparent 78%),
+    radial-gradient(ellipse 30% 22% at 50% 34%, rgba(176, 160, 255, 0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 30% at 18% 78%, rgba(64, 52, 170, 0.16) 0%, transparent 72%),
+    radial-gradient(ellipse 56% 28% at 84% 70%, rgba(124, 58, 237, 0.12) 0%, transparent 72%),
+    radial-gradient(ellipse 120% 26% at 50% 40%, transparent 58%, rgba(190, 180, 255, 0.07) 62%, transparent 66%),
+    radial-gradient(1.2px 1.2px at 12% 18%, rgba(255,255,255,0.55), transparent 60%),
+    radial-gradient(1px 1px at 22% 44%, rgba(226,220,255,0.45), transparent 60%),
+    radial-gradient(1.3px 1.3px at 8% 66%, rgba(255,255,255,0.40), transparent 60%),
+    radial-gradient(1px 1px at 30% 80%, rgba(243,221,180,0.35), transparent 60%),
+    radial-gradient(1px 1px at 36% 12%, rgba(255,255,255,0.35), transparent 60%),
+    radial-gradient(1.2px 1.2px at 88% 20%, rgba(255,255,255,0.50), transparent 60%),
+    radial-gradient(1px 1px at 78% 40%, rgba(226,220,255,0.42), transparent 60%),
+    radial-gradient(1.3px 1.3px at 92% 62%, rgba(255,255,255,0.38), transparent 60%),
+    radial-gradient(1px 1px at 70% 84%, rgba(243,221,180,0.32), transparent 60%),
+    radial-gradient(1px 1px at 64% 10%, rgba(255,255,255,0.34), transparent 60%),
+    radial-gradient(ellipse 100% 90% at 50% 45%, transparent 50%, rgba(3, 2, 10, 0.70) 100%),
+    linear-gradient(180deg, #03020a 0%, rgba(3, 2, 10, 0.0) 22%, rgba(3, 2, 10, 0.0) 84%, #03020a 100%),
+    #03020a !important;
+}
+
+/* ---- 4. d0-ui button specs ---- */
+body.v89-body .v89-btn,
+body.v89-body .v89-top-join,
+body.v89-body .mp-btn,
+body.v89-body .btn-primary,
+body.v89-body .btn-secondary,
+body.v89-body .v89-step-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 40px !important;
+  min-width: 0 !important;
+  padding: 0 16px !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  font-family: var(--font-body);
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 22px !important;
+  letter-spacing: 0 !important;
+  white-space: nowrap;
+  box-shadow: none !important;
+  backdrop-filter: none;
+  transition: background 200ms var(--v89-ease), background-color 200ms var(--v89-ease), color 200ms var(--v89-ease), filter 200ms var(--v89-ease), box-shadow 200ms var(--v89-ease), transform 160ms var(--v89-ease) !important;
+}
+/* primary (d0-ui primary, D0 brand violet) */
+body.v89-body .v89-btn-primary,
+body.v89-body .v89-top-join,
+body.v89-body .mp-btn-cream,
+body.v89-body .mp-btn-white,
+body.v89-body .btn-primary,
+body.v89-body .v89-step-link.is-highlight {
+  background: linear-gradient(180deg, color-mix(in srgb, #fff 14%, #7361ff), #7361ff) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 22%) !important;
+}
+body.v89-body .v89-btn-primary:hover,
+body.v89-body .v89-top-join:hover,
+body.v89-body .mp-btn-cream:hover,
+body.v89-body .mp-btn-white:hover,
+body.v89-body .btn-primary:hover,
+body.v89-body .v89-step-link.is-highlight:hover {
+  transform: none !important;
+  filter: brightness(1.05);
+  background: linear-gradient(180deg, color-mix(in srgb, #fff 14%, #7361ff), #7361ff) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+}
+body.v89-body .v89-btn-primary:active,
+body.v89-body .v89-top-join:active,
+body.v89-body .mp-btn:active,
+body.v89-body .btn-primary:active,
+body.v89-body .v89-step-link.is-highlight:active {
+  background: linear-gradient(180deg, #7361ff, color-mix(in srgb, #fff 14%, #7361ff)) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 22%), inset 0 1px 2px rgb(0 0 0 / 16%) !important;
+  filter: none;
+}
+/* xl for hero + closing CTAs */
+body.v89-body .v89-hero-actions .v89-btn,
+body.v89-body .v89-cta-actions .v89-btn {
+  height: 48px !important;
+  padding: 0 20px !important;
+  min-width: 136px !important;
+}
+/* secondary (dark surface) */
+body.v89-body .v89-btn-secondary,
+body.v89-body .btn-secondary,
+body.v89-body .v89-step-link:not(.is-highlight) {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ececec !important;
+  box-shadow: none !important;
+}
+body.v89-body .v89-btn-secondary:hover,
+body.v89-body .btn-secondary:hover,
+body.v89-body .v89-step-link:not(.is-highlight):hover {
+  transform: none !important;
+  background: rgba(255, 255, 255, 0.13) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+}
+body.v89-body .v89-btn-secondary:active,
+body.v89-body .btn-secondary:active,
+body.v89-body .v89-step-link:not(.is-highlight):active { background: rgba(255, 255, 255, 0.16) !important; }
+body.v89-body .v89-step-link { height: 32px !important; padding: 0 12px !important; }
+body.v89-body .v89-top-join { height: 40px !important; }
+/* press (d0-ui 0.97) */
+body.v89-body .v89-btn:active,
+body.v89-body .v89-top-join:active,
+body.v89-body .mp-btn:active,
+body.v89-body .btn-primary:active,
+body.v89-body .btn-secondary:active,
+body.v89-body .v89-step-link:active { transform: scale(0.97) !important; }
+body.v89-body .v89-btn:disabled, body.v89-body .mp-btn:disabled, body.v89-body .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+/* text-style inline link button */
+body.v89-body .v89-inline-cta { border-radius: 8px; transition: color 200ms var(--v89-ease), background-color 200ms var(--v89-ease) !important; }
+body.v89-body .v89-inline-cta:hover { color: #ffffff !important; background: rgba(255, 255, 255, 0.06); }
+/* icon / close buttons (d0-ui close: 32px, radius 8, wash hover) */
+body.v89-body .mp-close,
+body.v89-body .modal-close,
+body.v89-body .state-drawer-close {
+  border-radius: 8px !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  transition: background-color 200ms var(--v89-ease), color 200ms var(--v89-ease), transform 160ms var(--v89-ease) !important;
+}
+body.v89-body .mp-close:hover,
+body.v89-body .modal-close:hover,
+body.v89-body .state-drawer-close:hover { background: rgba(255, 255, 255, 0.08) !important; color: #ffffff !important; }
+body.v89-body .mp-close:active, body.v89-body .modal-close:active { transform: scale(0.96); }
+/* language switcher + sound */
+body.v89-body .lang-btn, body.v89-body .sound-btn {
+  height: 40px !important;
+  border-radius: 8px !important;
+  transition: background-color 200ms var(--v89-ease), color 200ms var(--v89-ease), border-color 200ms var(--v89-ease) !important;
+}
+body.v89-body .lang-btn:hover, body.v89-body .sound-btn:hover { background: rgba(255, 255, 255, 0.08) !important; color: #ffffff !important; }
+body.v89-body .lang-opt { transition: background-color 200ms var(--v89-ease), color 200ms var(--v89-ease) !important; }
+body.v89-body .lang-opt:hover { background: rgba(255, 255, 255, 0.08) !important; color: #ffffff !important; }
+/* site-wide hover transitions */
+body.v89-body a,
+body.v89-body button,
+body.v89-body [role="button"],
+body.v89-body .v89-brand,
+body.v89-body .v89-brand .brand-mark,
+body.v89-body .v89-footer-link,
+body.v89-body .v89-scroll-cue,
+body.v89-body .faq-item,
+body.v89-body .faq-q,
+body.v89-body .faq-icon,
+body.v89-body .v89-card,
+body.v89-body .v89-step-card,
+body.v89-body .v89-prompt-item,
+body.v89-body .mp-link,
+body.v89-body .mp-inline-link,
+body.v89-body .dep-token,
+body.v89-body .dep-net-btn,
+body.v89-body .state-pill {
+  transition-property: color, background-color, background, border-color, opacity, box-shadow, filter, transform;
+  transition-duration: 200ms;
+  transition-timing-function: var(--v89-ease);
+}
+body.v89-body .v89-brand:hover .brand-mark { opacity: 0.82; }
+body.v89-body .v89-footer-link:hover { color: #ffffff !important; }
+body.v89-body .v89-scroll-cue:hover { color: #ffffff; transform: translateY(2px); }
+body.v89-body .faq-item .faq-icon, body.v89-body .faq-item svg { transition: transform 220ms var(--v89-ease), color 200ms var(--v89-ease); }
+body.v89-body :focus-visible { outline: 2px solid rgba(167, 139, 250, 0.85); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  body.v89-body a, body.v89-body button { transition-duration: 0.01ms !important; }
+}
+
+/* ---- 6. full rules modal polish (680px d0-ui layout kept) ---- */
+body.v89-body #rulesModal .modal {
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(115, 97, 255, 0.10) 0%, transparent 60%),
+    linear-gradient(180deg, rgba(20, 18, 32, 0.96) 0%, rgba(10, 9, 18, 0.97) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  border-radius: 14px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 32px 80px -24px rgba(0, 0, 0, 0.8) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.2);
+  backdrop-filter: blur(24px) saturate(1.2);
+  overflow: hidden;
+}
+body.v89-body #rulesModal .modal-head { padding: 16px 16px 16px 24px !important; border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important; align-items: center !important; }
+body.v89-body #rulesModal .modal-head h2 { font-family: var(--font-body) !important; font-size: 18px !important; line-height: 29px !important; font-weight: 500 !important; letter-spacing: -0.01em; }
+body.v89-body #rulesModal .modal-body {
+  padding: 4px 24px 16px !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+body.v89-body #rulesModal .modal-body::-webkit-scrollbar { width: 6px; }
+body.v89-body #rulesModal .modal-body::-webkit-scrollbar-track { background: transparent; }
+body.v89-body #rulesModal .modal-body::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 999px; }
+body.v89-body #rulesModal .modal-body::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.30); }
+body.v89-body #rulesModal .rule-block { grid-template-columns: 28px 1fr !important; gap: 12px !important; padding: 16px 0 !important; border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important; }
+body.v89-body #rulesModal .rule-block:last-child { border-bottom: 0 !important; }
+body.v89-body #rulesModal .rule-idx {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 22px; border-radius: 6px;
+  background: rgba(115, 97, 255, 0.14);
+  color: #c4b5fd !important; font-size: 12px !important; line-height: 19px !important; font-weight: 500;
+}
+body.v89-body #rulesModal .rule-block h4 { margin: 0 0 4px !important; font-size: 16px !important; line-height: 26px !important; font-weight: 500 !important; color: #ffffff !important; }
+body.v89-body #rulesModal .rule-block p { font-size: 14px !important; line-height: 22px !important; color: rgba(255, 255, 255, 0.74) !important; }
+body.v89-body #rulesModal .modal-foot { padding: 12px 16px 16px 24px !important; border-top: 1px solid rgba(255, 255, 255, 0.08) !important; background: rgba(255, 255, 255, 0.02) !important; }
+body.v89-body #rulesModal .modal-footnote { font-size: 12px !important; line-height: 19px !important; color: rgba(255, 255, 255, 0.56) !important; }
+body.v89-body #rulesModal .modal-foot-btns { gap: 8px; }
+@media (max-width: 560px) {
+  body.v89-body #rulesModal .modal-head { padding-left: 16px !important; }
+  body.v89-body #rulesModal .modal-body { padding-left: 16px !important; padding-right: 16px !important; }
+  body.v89-body #rulesModal .modal-foot { padding-left: 16px !important; }
+}
+
+/* ---- 9. status modal action buttons evenly fill the full content width ---- */
+body.v89-body .status-card .status-actions,
+body.v89-body .status-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  gap: 12px !important;
+}
+body.v89-body .status-actions > button,
+body.v89-body .status-actions > a,
+body.v89-body .status-card .status-actions .btn-primary,
+body.v89-body .status-card .status-actions .btn-secondary {
+  flex: 1 1 0 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  justify-content: center !important;
+}
+/* v89q: drop legacy top-bar inner margins so logo / right actions sit on the unified container edges */
+body.v89-body .v89-topbar > .brand,
+body.v89-body .v89-topbar > .top-actions { margin-left: 0 !important; margin-right: 0 !important; }
+/* v89q: modal primary buttons (join / status / deposit) -> d0-ui primary, overriding pearl rules in styles.css */
+body.v89-body .hero-flow .mp-btn.mp-btn-white,
+body.v89-body .hero-flow .mp-btn.mp-btn-cream,
+body.v89-body .status-card .status-actions .btn-primary,
+body.v89-body .dep-overlay .dep-sheet .mp-btn {
+  border: 0 !important;
+  background: linear-gradient(180deg, color-mix(in srgb, #fff 14%, #7361ff), #7361ff) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 22%) !important;
+}
+body.v89-body .hero-flow .mp-btn.mp-btn-white:hover,
+body.v89-body .hero-flow .mp-btn.mp-btn-cream:hover,
+body.v89-body .status-card .status-actions .btn-primary:hover,
+body.v89-body .dep-overlay .dep-sheet .mp-btn:hover,
+body.v89-body .btn-primary:hover, body.v89-body .mp-btn:hover {
+  border-color: transparent !important;
+  background: linear-gradient(180deg, color-mix(in srgb, #fff 14%, #7361ff), #7361ff) !important;
+  color: #ffffff !important;
+  filter: brightness(1.05) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 22%) !important;
+}
+body.v89-body .btn-secondary:hover, body.v89-body .status-card .status-actions .btn-secondary:hover { filter: none !important; }

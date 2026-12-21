@@ -5,9 +5,17 @@
 
   const video = document.getElementById("v89BgVideo");
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function slowVideo() { if (video && video.playbackRate !== 0.6) video.playbackRate = 0.6; }
+  if (video) {
+    slowVideo();
+    video.addEventListener("loadedmetadata", slowVideo);
+    video.addEventListener("playing", slowVideo);
+    video.addEventListener("ratechange", slowVideo);
+  }
   function playVideo() {
     if (!video || reduce) return;
     video.muted = true;
+    slowVideo();
     const p = video.play();
     if (p && p.catch) p.catch(() => {});
   }
