@@ -2985,3 +2985,19 @@ html.v89-intro-reveal .v89-state-dock { animation: v89zFade 0.8s 0.6s ease both 
   html.v89-intro-reveal .v89-hero-center > *,
   html.v89-intro-reveal .topbar { animation: none !important; }
 }
+
+/* v90b: web interface guideline pass */
+html { color-scheme: dark; -webkit-tap-highlight-color: transparent; }
+body.v89-body button, body.v89-body a { touch-action: manipulation; }
+body.v89-body h1, body.v89-body h2, body.v89-body h3,
+body.v89-body .mp-title, body.v89-body .status-title { text-wrap: balance; }
+body.v89-body p, body.v89-body .v89-step-desc, body.v89-body .faq-a p { text-wrap: pretty; }
+body.v89-body #rulesModal .modal-body,
+body.v89-body .hero-flow .mp-dialog,
+body.v89-body .dep-overlay .dep-sheet,
+body.v89-body .status-card { overscroll-behavior: contain; }
+body.v89-body .v89-cd-num, body.v89-body .v89-metric-figure, body.v89-body .status-card dd { font-variant-numeric: tabular-nums; }
+@media (max-width: 768px) {
+  body.v89-body .v89-inline-cta { min-height: 40px; }
+  body.v89-body .v89-footer-link { min-height: 40px; padding: 0 8px; display: inline-flex; align-items: center; }
+}

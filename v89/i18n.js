@@ -169,7 +169,7 @@ window.V86_I18N = {
         "请用同一账号回到活动页查看原订单。显示「订单需处理」时，凭订单号联系支持，不要重新付款。"
       ]
     ],
-    "toastCopiedAddr": "已复制钱包地址：0x1234...5678",
+    "toastCopiedAddr": "已复制钱包地址：0x1234…5678",
     "toastCopiedPrompt": "已复制问题，开通 D0 后可直接粘贴提问",
     "toastCopiedOrder": "已复制订单号",
     "toastBackIntro": "已切回未登录状态",
@@ -996,7 +996,7 @@ window.V86_I18N = {
         "請用同一帳號回到活動頁查看原訂單。顯示「訂單需處理」時，憑訂單號聯繫支援，不要重新付款。"
       ]
     ],
-    "toastCopiedAddr": "已複製錢包地址：0x1234...5678",
+    "toastCopiedAddr": "已複製錢包地址：0x1234…5678",
     "toastCopiedPrompt": "已複製問題，開通 D0 後可直接貼上提問",
     "toastCopiedOrder": "已複製訂單號",
     "toastBackIntro": "已切回未登入狀態",
@@ -1823,7 +1823,7 @@ window.V86_I18N = {
         "Return to this campaign page with the same account to inspect your original order. If it shows 'Order Needs Attention', contact support with your order ID and do not pay again."
       ]
     ],
-    "toastCopiedAddr": "Wallet address copied: 0x1234...5678",
+    "toastCopiedAddr": "Wallet address copied: 0x1234…5678",
     "toastCopiedPrompt": "Prompt copied — paste directly into D0 once active",
     "toastCopiedOrder": "Order ID copied",
     "toastBackIntro": "Switched back to logged-out view",
