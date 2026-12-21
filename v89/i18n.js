@@ -117,7 +117,7 @@ window.V86_I18N = {
     "ctaLead": "转入 ≥5U 留自己钱包，另付 $1 开通 30 天会员。不会扣除，可随时转出，到期不续费。",
     "ctaMicro": "北京时间 1/22 00:00 报名截止 · 到期不自动续费",
     "bottomRules": "完整规则",
-    "statePreview": "状态预览",
+    "statePreview": "演示原型",
     "stateDrawerTitle": "状态预览 · 21 态",
     "collapse": "收起",
     "close": "关闭",
@@ -508,7 +508,7 @@ window.V86_I18N = {
         "desc": "1 美元会员费需在 Infini 用加密货币另付，不会从你转入的 ≥5U 中扣除。付款确认后即开通 30 天 D0 正式会员。",
         "actions": [
           {
-            "label": "立即支付 $1"
+            "label": "模拟支付 $1"
           }
         ]
       },
@@ -654,7 +654,7 @@ window.V86_I18N = {
     "mpNotLoggedIn": "未登录",
     "mpLoginTitle": "登录后确认参加资格",
     "mpLoginSub": "仅限活动期间注册的新用户。请先登录，确认符合条件后再入金。",
-    "mpGoogle": "使用 Google 继续",
+    "mpGoogle": "演示登录（不连接 Google）",
     "mpSigningIn": "正在登录…",
     "mpBackToPage": "返回活动页",
     "mpStep1": "钱包入金",
@@ -679,8 +679,8 @@ window.V86_I18N = {
     "mpPayRow2K": "30 天正式会员",
     "mpPayRow3K": "到期自动续费",
     "mpPayRow3V": "关闭 · 不续费",
-    "mpPayBtn": "立即支付 $1.00",
-    "mpPaying": "正在确认支付…",
+    "mpPayBtn": "模拟支付 $1.00（不扣款）",
+    "mpPaying": "演示确认中…",
     "mpSuccessTitle": "已开通 D0 30 天正式会员",
     "mpSuccessSub": "入金仍留在你的 Donut 钱包里，可随时转出。会员到期不自动续费。",
     "depTitle": "D0 · 钱包入金",
@@ -944,7 +944,7 @@ window.V86_I18N = {
     "ctaLead": "轉入 ≥5U 留自己錢包，另付 $1 開通 30 天會員。不會扣除，可隨時轉出，到期不續費。",
     "ctaMicro": "北京時間 1/22 00:00 報名截止 · 到期不自動續費",
     "bottomRules": "完整規則",
-    "statePreview": "狀態預覽",
+    "statePreview": "演示原型",
     "stateDrawerTitle": "狀態預覽 · 21 態",
     "collapse": "收起",
     "close": "關閉",
@@ -1335,7 +1335,7 @@ window.V86_I18N = {
         "desc": "1 美元會員費需在 Infini 用加密貨幣另付，不會從你轉入的 ≥5U 中扣除。付款確認後即開通 30 天 D0 正式會員。",
         "actions": [
           {
-            "label": "立即支付 $1"
+            "label": "模拟支付 $1"
           }
         ]
       },
@@ -1481,7 +1481,7 @@ window.V86_I18N = {
     "mpNotLoggedIn": "未登入",
     "mpLoginTitle": "登入後確認參加資格",
     "mpLoginSub": "僅限活動期間註冊的新用戶。請先登入，確認符合條件後再入金。",
-    "mpGoogle": "使用 Google 繼續",
+    "mpGoogle": "演示登入（不連接 Google）",
     "mpSigningIn": "正在登入…",
     "mpBackToPage": "返回活動頁",
     "mpStep1": "錢包入金",
@@ -1506,8 +1506,8 @@ window.V86_I18N = {
     "mpPayRow2K": "30 天正式會員",
     "mpPayRow3K": "到期自動續費",
     "mpPayRow3V": "關閉 · 不續費",
-    "mpPayBtn": "立即支付 $1.00",
-    "mpPaying": "正在確認支付…",
+    "mpPayBtn": "模擬支付 $1.00（不扣款）",
+    "mpPaying": "演示確認中…",
     "mpSuccessTitle": "已開通 D0 30 天正式會員",
     "mpSuccessSub": "入金仍留在你的 Donut 錢包裡，可隨時轉出。會員到期不自動續費。",
     "depTitle": "D0 · 錢包入金",
@@ -1771,7 +1771,7 @@ window.V86_I18N = {
     "ctaLead": "Keep your ≥5U deposit in your own wallet and pay $1 separately for 30 days of D0. Withdraw anytime, no auto-renewal.",
     "ctaMicro": "Ends Jan 22, 00:00 UTC+8 · No auto-renewal",
     "bottomRules": "Full Rules",
-    "statePreview": "States",
+    "statePreview": "Demo prototype",
     "stateDrawerTitle": "State Preview · 21",
     "collapse": "Hide",
     "close": "Close",
@@ -2162,7 +2162,7 @@ window.V86_I18N = {
         "desc": "Pay the $1 fee separately via Infini using crypto. Nothing is deducted from your ≥5U deposit. Access activates right after confirmation.",
         "actions": [
           {
-            "label": "Pay $1 Now"
+            "label": "Simulate $1 Payment"
           }
         ]
       },
@@ -2308,7 +2308,7 @@ window.V86_I18N = {
     "mpNotLoggedIn": "Not signed in",
     "mpLoginTitle": "Sign in to check eligibility",
     "mpLoginSub": "Only new users who sign up during the campaign. Sign in first, then deposit once you're eligible.",
-    "mpGoogle": "Continue with Google",
+    "mpGoogle": "Demo sign-in (no Google account)",
     "mpSigningIn": "Signing in…",
     "mpBackToPage": "Back to campaign",
     "mpStep1": "Deposit",
@@ -2333,8 +2333,8 @@ window.V86_I18N = {
     "mpPayRow2K": "30-day full membership",
     "mpPayRow3K": "Auto-renewal",
     "mpPayRow3V": "Off · won't renew",
-    "mpPayBtn": "Pay $1.00 now",
-    "mpPaying": "Confirming payment…",
+    "mpPayBtn": "Simulate $1.00 payment (no charge)",
+    "mpPaying": "Simulating…",
     "mpSuccessTitle": "D0 30-day membership activated",
     "mpSuccessSub": "Your deposit stays in your Donut wallet and can be withdrawn anytime. No auto-renewal.",
     "depTitle": "D0 · Wallet deposit",

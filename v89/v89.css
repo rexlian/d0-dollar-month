@@ -3142,3 +3142,29 @@ html[lang^="en"] body.v89-body .v89-hero-display .hd-line { font-size: clamp(40p
   body.v89-body .v89-hero-sublead { font-size: 14px !important; line-height: 22px !important; }
   html[lang^="en"] body.v89-body .v89-hero-display .hd-line { font-size: clamp(28px, 8.6vw, 40px) !important; }
 }
+
+/* v90k: every simulated flow says so */
+body.v89-body .v89-demo-tag::after {
+  content: "演示原型：不会真实登录、收款或扣费，请勿向任何地址转账。";
+  display: block;
+  margin: 0 16px 16px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(115, 97, 255, 0.10);
+  border: 1px solid rgba(115, 97, 255, 0.28);
+  color: rgba(255, 255, 255, 0.72);
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+  text-align: left;
+  position: static;
+  inset: auto;
+  width: auto;
+  height: auto;
+  opacity: 1;
+  pointer-events: none;
+}
+html[lang^="zh-TW"] body.v89-body .v89-demo-tag::after { content: "演示原型：不會真實登入、收款或扣費，請勿向任何地址轉帳。"; }
+html[lang^="en"] body.v89-body .v89-demo-tag::after { content: "Demo prototype: no real sign-in, deposit, or charge. Do not send funds to any address."; }
+body.v89-body .status-card.v89-demo-tag::after { margin: 16px 0 0; }
