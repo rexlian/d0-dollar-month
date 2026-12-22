@@ -123,6 +123,9 @@
     // the track around the ball: contact shadow, then the ball mirrored in the polished metal
     vec3 X = vec3(p, (-1. - U.y * p.y) / U.z); vec3 C = -U; float d = length(X - C);
     float on = m.g * inside * (uBack > .5 ? 1. - m.r : 1.);
+    // only the band it rolls on: another strip crossing underneath is far below and gets neither
+    float half_ = uW / uR / max(.35, abs(dot(B.xy, vec2(uTan.y, uTan.x))));
+    on *= 1. - smoothstep(half_ * 1.05, half_ * 1.45, abs(dot(X - C, B)));
     float occ = .98 * exp(-d * d * .42) + .34 * exp(-d * .7);
     al = clamp(occ, 0., .95) * on;
     vec3 rd = reflect(vec3(0., 0., -1.), U); float bq = dot(X, rd), cq = dot(X, X) - 1., disc = bq * bq - cq;
