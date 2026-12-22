@@ -1,101 +1,11 @@
-/* fx-card.js — Smoked Obsidian Titanium & Liquid-Chrome Member Pass + Coin/Celebration Burst */
+/* fx-card.js: member pass (black metal plate with the Donut mark cast into it) and the coin burst */
 (() => {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const card = document.getElementById("passCard");
 
-  function noiseSVG() {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.2 -0.15"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>`;
-    return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
-  }
-
-  function makeOrbitSVG() {
-    const ns = "http://www.w3.org/2000/svg";
-    const wrap = document.createElement("div");
-    wrap.className = "fxc-layer fxc-orbit-art";
-    wrap.setAttribute("aria-hidden", "true");
-    wrap.innerHTML = `
-      <svg viewBox="0 0 480 304" fill="none" preserveAspectRatio="xMidYMid slice" xmlns="${ns}">
-        <defs>
-          <linearGradient id="fxcRingMain" x1="120" y1="220" x2="465" y2="30" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0"/>
-            <stop offset="22%" stop-color="#b9adff" stop-opacity="0.58"/>
-            <stop offset="48%" stop-color="#ffffff" stop-opacity="0.92"/>
-            <stop offset="70%" stop-color="#e86fb4" stop-opacity="0.62"/>
-            <stop offset="88%" stop-color="#f6d29e" stop-opacity="0.72"/>
-            <stop offset="100%" stop-color="#f6d29e" stop-opacity="0"/>
-          </linearGradient>
-          <linearGradient id="fxcRingFine" x1="90" y1="240" x2="450" y2="18" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#7361ff" stop-opacity="0"/>
-            <stop offset="30%" stop-color="#dcd4ff" stop-opacity="0.34"/>
-            <stop offset="62%" stop-color="#ffffff" stop-opacity="0.55"/>
-            <stop offset="85%" stop-color="#f6d29e" stop-opacity="0.35"/>
-            <stop offset="100%" stop-color="#f6d29e" stop-opacity="0"/>
-          </linearGradient>
-          <linearGradient id="fxcHorizon" x1="34" y1="186" x2="446" y2="186" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-            <stop offset="16%" stop-color="#b9adff" stop-opacity="0.22"/>
-            <stop offset="50%" stop-color="#ffffff" stop-opacity="0.32"/>
-            <stop offset="84%" stop-color="#f6d29e" stop-opacity="0.26"/>
-            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-          </linearGradient>
-          <radialGradient id="fxcOrbGrad" cx="35%" cy="30%" r="70%">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="28%" stop-color="#dfd6ff"/>
-            <stop offset="56%" stop-color="#3c2670"/>
-            <stop offset="82%" stop-color="#e86fb4"/>
-            <stop offset="100%" stop-color="#f6d29e"/>
-          </radialGradient>
-          <radialGradient id="fxcOrbGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
-            <stop offset="35%" stop-color="#c4b5fd" stop-opacity="0.34"/>
-            <stop offset="100%" stop-color="#7361ff" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <!-- Precision sweeping chrome orbital rings (echoing hero planetary rings) -->
-        <g transform="rotate(-21 316 128)">
-          <ellipse cx="312" cy="132" rx="188" ry="56" stroke="url(#fxcRingFine)" stroke-width="0.7"/>
-          <ellipse cx="316" cy="128" rx="154" ry="44" stroke="url(#fxcRingMain)" stroke-width="1.35"/>
-          <ellipse cx="316" cy="128" rx="150" ry="41" stroke="url(#fxcRingFine)" stroke-width="0.55" stroke-opacity="0.7"/>
-        </g>
-        <!-- Miniature liquid-chrome orb + 4-point star glint seated strictly on the orbital ring -->
-        <g transform="translate(288 92)">
-          <circle cx="0" cy="0" r="18" fill="url(#fxcOrbGlow)"/>
-          <circle cx="0" cy="0" r="5.6" fill="url(#fxcOrbGrad)" stroke="rgba(255,255,255,0.75)" stroke-width="0.5"/>
-          <path d="M0 -13 C0.45 -2.2 2.2 -0.45 13 0 C2.2 0.45 0.45 2.2 0 13 C-0.45 2.2 -2.2 0.45 -13 0 C-2.2 -0.45 -0.45 -2.2 0 -13 Z" fill="#ffffff" fill-opacity="0.88"/>
-        </g>
-        <!-- Engraved architectural divider separating emblem field from bottom value ledger -->
-        <line x1="34" y1="186" x2="446" y2="186" stroke="url(#fxcHorizon)" stroke-width="0.85"/>
-      </svg>
-    `;
-    return wrap;
-  }
-
-  function makeBackOrbitSVG() {
-    const ns = "http://www.w3.org/2000/svg";
-    const wrap = document.createElement("div");
-    wrap.className = "fxc-layer fxc-back-art";
-    wrap.setAttribute("aria-hidden", "true");
-    wrap.innerHTML = `
-      <svg viewBox="0 0 480 304" fill="none" preserveAspectRatio="xMidYMid slice" xmlns="${ns}">
-        <defs>
-          <linearGradient id="fxcBackRing" x1="120" y1="40" x2="360" y2="264" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#b9adff" stop-opacity="0.42"/>
-            <stop offset="50%" stop-color="#ffffff" stop-opacity="0.16"/>
-            <stop offset="100%" stop-color="#f6d29e" stop-opacity="0.34"/>
-          </linearGradient>
-        </defs>
-        <circle cx="240" cy="152" r="92" stroke="url(#fxcBackRing)" stroke-width="0.8"/>
-        <circle cx="240" cy="152" r="118" stroke="url(#fxcBackRing)" stroke-width="0.45" stroke-dasharray="3 6" stroke-opacity="0.55"/>
-      </svg>
-    `;
-    return wrap;
-  }
-
   if (card && !card.dataset.fxCard) {
     card.dataset.fxCard = "1";
-    card.style.setProperty("--fxc-noise", noiseSVG());
-
     const span = (cls, text) => {
       const el = document.createElement("span");
       el.className = cls;
@@ -103,61 +13,14 @@
       if (text) el.textContent = text;
       return el;
     };
+    const front = card.querySelector(".pass-front"), back = card.querySelector(".pass-back");
 
-    const front = card.querySelector(".pass-front");
-    const back = card.querySelector(".pass-back");
-    if (front) {
-      const anchor = front.querySelector(".pass-light");
-      const layers = [
-        span("fxc-layer fxc-brushed"),
-        span("fxc-layer fxc-aurora"),
-        makeOrbitSVG(),
-        span("fxc-layer fxc-tilt-sheen"),
-        span("fxc-layer fxc-grain"),
-      ];
-      if (!reduce) layers.push(span("fxc-sweep"));
-      let ref = anchor;
-      layers.forEach((el) => {
-        if (ref) ref.after(el); else front.prepend(el);
-        ref = el;
-      });
-
-      const topBar = front.querySelector(".pass-top");
-      const lockup = front.querySelector(".pass-brand-lockup");
-      if (lockup && !lockup.querySelector(".fxc-brand")) {
-        const brand = document.createElement("span");
-        brand.className = "fxc-brand";
-        brand.setAttribute("aria-hidden", "true");
-        brand.innerHTML = `<strong class="fxc-brand-name">DONUT</strong><span class="fxc-brand-sub">D0 PASS</span>`;
-        lockup.appendChild(brand);
-      }
-      if (topBar && !topBar.querySelector(".fxc-badge")) {
-        const badge = span("fxc-badge");
-        badge.innerHTML = `<span class="fxc-badge-tier">D0</span><span class="fxc-badge-dot"></span><span class="fxc-badge-num">N° 0001</span>`;
-        topBar.appendChild(badge);
-      }
-
-      const term = front.querySelector(".pass-term");
-      if (term && !term.querySelector(".fxc-term-sub")) {
-        term.appendChild(span("fxc-term-sub", "30-DAY D0"));
-      }
-      front.appendChild(span("fxc-layer fxc-rim"));
-    }
-
-    if (back) {
-      const anchor = back.querySelector(".pass-light");
-      let ref = anchor;
-      [
-        span("fxc-layer fxc-brushed"),
-        span("fxc-layer fxc-aurora-back"),
-        makeBackOrbitSVG(),
-        span("fxc-layer fxc-grain"),
-        span("fxc-layer fxc-rim"),
-      ].forEach((el) => {
-        if (ref) ref.after(el); else back.prepend(el);
-        ref = el;
-      });
-    }
+    // the same plate rendered under two studio lights; fading between them moves the light across the metal
+    front.prepend(span("fxc-layer fxc-lit"), span("fxc-layer fxc-glide"));
+    front.append(span("fxc-layer fxc-rim"));
+    back.append(span("fxc-layer fxc-rim"));
+    front.querySelector(".pass-brand-lockup").append(span("fxc-brand", "D0 Pass"));
+    front.querySelector(".pass-zone-left").append(span("fxc-label", "ONE TIME"));
 
     if ("IntersectionObserver" in window) {
       new IntersectionObserver((entries) => {

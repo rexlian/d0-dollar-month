@@ -1,4 +1,4 @@
-/* Closing screen backdrop: a slow spiral of light turning behind the Donut, with rays, orbit rings, stars and the odd
+/* Closing screen backdrop: a dim indigo haze turning slowly behind the Donut, two orbit lines, stars and a rare
    shooting star. It fades in with the Donut (window.__v89DonutProgress) and draws nothing before that.
    Without WebGL2 the plain gradient in fx-look.css stays. Test hook: __closingSky.seek(seconds | null). */
 (() => {
@@ -54,37 +54,24 @@ void main() {
   vec2 q = rot(wind - uT * 0.045) * p;
   q = q * 2.5 + vec2(3.7, 1.3);
   vec2 warp = vec2(fbm(q + uT * 0.035), fbm(q + vec2(5.2, 1.3) - uT * 0.028));
-  float n = fbm(q + warp * 1.9), m = fbm(q * 1.7 - warp * 1.3 + 4.0);
-  float cloud = smoothstep(0.34, 0.86, n), wisp = pow(1.0 - abs(2.0 * m - 1.0), 5.0);
+  float cloud = smoothstep(0.30, 0.90, fbm(q + warp * 1.2));
   float reach = exp(-R * 0.62) * 1.5 + exp(-R * R * 0.16) * 0.25;
 
-  vec3 blue = vec3(0.16, 0.20, 0.98), violet = vec3(0.42, 0.13, 0.98), pink = vec3(0.98, 0.20, 0.66), amber = vec3(1.0, 0.55, 0.22);
-  vec3 hue = mix(blue, violet, smoothstep(0.30, 0.52, warp.x));
-  hue = mix(hue, pink, smoothstep(0.46, 0.68, warp.y) * 0.92);
-  hue = mix(hue, amber, smoothstep(0.54, 0.74, n) * smoothstep(2.3, 0.9, R) * smoothstep(0.45, 0.8, R) * 0.8);
-  vec3 col = mix(vec3(0.020, 0.008, 0.046), vec3(0.008, 0.004, 0.020), smoothstep(0.9, 0.0, uv.y));
-  col += hue * cloud * reach * 0.78;
-  col += mix(hue, vec3(1.0, 0.82, 0.95), 0.35) * wisp * cloud * reach * 0.62;
-
-  // light coming through the hole and out past the rim
-  float a = atan(p.y, p.x);
-  float ray = noise(vec2(a * 5.0 / 3.14159 * 2.0 + 20.0, uT * 0.16)) * noise(vec2(a * 17.0 / 3.14159 + 60.0, -uT * 0.11));
-  ray *= smoothstep(3.14159, 2.7, abs(a));
-  col += mix(violet, pink, 0.4 + 0.4 * sin(a * 2.0 + uT * 0.1)) * pow(ray, 1.6) * exp(-max(R - 0.7, 0.0) * 0.85) * smoothstep(0.55, 1.1, R) * 1.9;
-  col += vec3(0.58, 0.26, 1.0) * exp(-pow((R - 0.98) * 2.1, 2.0)) * 0.30;
-  col *= mix(1.0, smoothstep(0.0, 0.62, R), 0.55);
-  col += vec3(0.62, 0.22, 1.0) * exp(-R * R * 9.0) * (0.30 + 0.06 * sin(uT * 0.9));
+  // one quiet indigo; the colour on this screen belongs to the Donut
+  vec3 hue = mix(vec3(0.10, 0.12, 0.62), vec3(0.24, 0.12, 0.74), smoothstep(0.34, 0.66, warp.x));
+  vec3 col = mix(vec3(0.016, 0.009, 0.040), vec3(0.008, 0.004, 0.020), smoothstep(0.9, 0.0, uv.y));
+  col += hue * cloud * reach * 0.30;
+  col += hue * exp(-pow((R - 0.95) * 1.5, 2.0)) * 0.20;
 
   float open = mix(0.82, 1.0, uIn);
-  col += orbit(p, 0.36, vec2(1.72, 0.60) * uR * open, 0.050, 0.10, vec3(0.74, 0.66, 1.0));
-  col += orbit(p, -0.22, vec2(2.35, 0.82) * uR * open, -0.034, 0.55, vec3(1.0, 0.60, 0.82));
-  col += orbit(p, 0.10, vec2(3.25, 1.16) * uR * open, 0.024, 0.80, vec3(0.62, 0.58, 1.0)) * 0.8;
+  col += orbit(p, 0.30, vec2(1.86, 0.66) * uR * open, 0.040, 0.10, vec3(0.66, 0.64, 1.0)) * 0.55;
+  col += orbit(p, -0.10, vec2(2.90, 1.02) * uR * open, -0.024, 0.55, vec3(0.60, 0.58, 1.0)) * 0.42;
 
   vec2 sky = rot(uT * 0.006) * p;
-  col += stars(sky, 15.0, 0.82) * 1.15 + stars(sky + 4.0, 32.0, 0.84) * 0.9;
+  col += stars(sky, 15.0, 0.82) * 0.8 + stars(sky + 4.0, 32.0, 0.88) * 0.6;
 
-  // a shooting star every seven seconds or so
-  float slot = floor(uT / 6.8), life = fract(uT / 6.8) * 6.8 / 1.15;
+  // a shooting star every fifteen seconds or so
+  float slot = floor(uT / 15.0), life = fract(uT / 15.0) * 15.0 / 1.15;
   if (life < 1.0) {
     float side = hash(vec2(slot, 2.0)) < 0.5 ? -1.0 : 1.0;
     vec2 dir = normalize(vec2(side, -0.34 - 0.2 * hash(vec2(slot, 4.0))));

@@ -1,347 +1,127 @@
-/* fx-card.css — Deep Smoked Obsidian Brushed Titanium + Liquid-Chrome Member Pass */
-
-/* ---------- card silhouette & deep physical elevation ---------- */
+/* fx-card.css: member pass. One black metal plate, the Donut mark cast into it, two engraved figures.
+   All colour lives in the mark. pass-metal-a/b.webp are the same plate under two lights. */
 html body.v89-body .pass-card,
 html body.v89-body .pass-card .pass-card-inner,
-html body.v89-body .pass-card .pass-face,
-html body.v89-body .pass-card .pass-front,
-html body.v89-body .pass-card .pass-back {
-  border-radius: 18px !important;
-}
-html body.v89-body .pass-card {
-  box-shadow:
-    0 34px 72px -24px rgba(0, 0, 0, 0.92),
-    0 12px 30px -12px rgba(10, 4, 24, 0.85),
-    0 0 64px -18px rgba(124, 58, 237, 0.42) !important;
-}
+html body.v89-body .pass-card .pass-face { border-radius: 18px !important; }
+html body.v89-body .pass-card { filter: none !important; box-shadow: none !important; }
+html body.v89-body .pass-card::before, html body.v89-body .pass-card::after { content: none !important; }
 
-/* ultra-clean smoked obsidian anodized titanium surface (ZERO noisy dust) */
+/* the plate has a thickness: a lit upper edge, then three dark steps down to the shadow */
+html body.v89-body .pass-card .pass-card-inner {
+  box-shadow:
+    0 1px 0 #55525f, 0 2px 0 #24222b, 0 3px 0 #131218, 0 4px 0 #08080b,
+    0 10px 16px -4px rgba(0, 0, 0, 0.6),
+    0 36px 56px -18px rgba(0, 0, 0, 0.85) !important;
+}
 html body.v89-body .pass-card .pass-front,
 html body.v89-body .pass-card .pass-back {
   container-type: inline-size;
-  background:
-    radial-gradient(66% 58% at var(--mx, 56%) var(--my, 24%), rgba(235, 228, 255, 0.10) 0%, rgba(154, 134, 255, 0.03) 44%, transparent 72%),
-    linear-gradient(152deg, #130d24 0%, #0b0716 44%, #06040d 100%) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.34),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.92),
-    inset 1px 0 0 rgba(220, 210, 255, 0.14),
-    inset -1px 0 0 rgba(246, 210, 158, 0.10) !important;
   overflow: hidden;
+  background: #0b0b0e url("./assets/pass-metal-a.webp") 50% 50% / cover no-repeat !important;
+  box-shadow: none !important;
 }
-
-/* hide stock legacy SVG lines/arch seam */
-html body.v89-body .pass-card .pass-orbit-svg,
-html body.v89-body .pass-card .pass-arch-seam,
-html body.v89-body .pass-card .pass-metal-sheen {
-  display: none !important;
-}
-
-/* ---------- injected precision material layers ---------- */
-html body.v89-body .pass-card .fxc-layer {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none !important;
-}
-
-/* micro-fine brushed anodized titanium grain */
-html body.v89-body .pass-card .fxc-brushed {
-  z-index: 1;
-  background: url("./assets/pass-obsidian-violet.webp") 50% 42% / cover no-repeat;
-  mix-blend-mode: screen;
-  opacity: 0.34 !important;
-  filter: contrast(1.12) saturate(0.85);
-}
-
-/* controlled glassy horizon aurora glow echoing the hero nebula */
-html body.v89-body .pass-card .fxc-aurora {
-  z-index: 1;
+html body.v89-body .pass-card .pass-back {
   background:
-    radial-gradient(58% 54% at 76% 36%, rgba(139, 92, 246, 0.30) 0%, rgba(115, 97, 255, 0.10) 48%, transparent 76%),
-    radial-gradient(44% 46% at 88% 82%, rgba(246, 210, 158, 0.18) 0%, rgba(232, 111, 180, 0.12) 44%, transparent 76%),
-    radial-gradient(52% 48% at 14% 92%, rgba(115, 97, 255, 0.22) 0%, transparent 72%);
+    radial-gradient(60% 74% at 50% 50%, rgba(115, 97, 255, 0.20) 0%, transparent 72%),
+    radial-gradient(90% 120% at 8% 0%, #2a2930 0%, #141318 46%, #0a0a0d 100%) !important;
 }
-html body.v89-body .pass-card .fxc-aurora-back {
+html body.v89-body .pass-card .fxc-layer { position: absolute; inset: 0; border-radius: inherit; pointer-events: none !important; }
+html body.v89-body .pass-card .fxc-lit {
   z-index: 1;
-  background:
-    radial-gradient(56% 56% at 50% 50%, rgba(139, 92, 246, 0.28) 0%, rgba(115, 97, 255, 0.08) 54%, transparent 80%),
-    radial-gradient(44% 40% at 82% 86%, rgba(246, 210, 158, 0.12) 0%, transparent 72%);
+  background: url("./assets/pass-metal-b.webp") 50% 50% / cover no-repeat;
+  animation: fxc-relight 9s ease-in-out infinite;
 }
-
-/* precision SVG chrome orbital rings & engraved divider */
-html body.v89-body .pass-card .fxc-orbit-art,
-html body.v89-body .pass-card .fxc-back-art {
+@keyframes fxc-relight { 0%, 12%, 100% { opacity: 0; } 50%, 62% { opacity: 0.86; } }
+/* a highlight that only the raised mark catches, stripe after stripe */
+html body.v89-body .pass-card .fxc-glide {
   z-index: 2;
+  background: linear-gradient(100deg, transparent 38%, rgba(255, 255, 255, 0.10) 44%, rgba(255, 255, 255, 0.72) 50%, rgba(255, 255, 255, 0.10) 56%, transparent 62%) 130% 0 / 260% 100% no-repeat;
+  -webkit-mask: url("./assets/pass-emblem-mask.webp") 50% 50% / cover no-repeat;
+  mask: url("./assets/pass-emblem-mask.webp") 50% 50% / cover no-repeat;
+  mix-blend-mode: soft-light;
+  animation: fxc-glide 9s cubic-bezier(0.45, 0, 0.3, 1) infinite;
 }
-html body.v89-body .pass-card .fxc-orbit-art svg,
-html body.v89-body .pass-card .fxc-back-art svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
+@keyframes fxc-glide { 0%, 8% { background-position: 130% 0; } 46%, 100% { background-position: -30% 0; } }
+html body.v89-body .pass-card.fxc-offscreen .fxc-lit, html body.v89-body .pass-card.fxc-offscreen .fxc-glide,
+html body.v89-body .pass-card.is-flipped .fxc-lit, html body.v89-body .pass-card.is-flipped .fxc-glide { animation-play-state: paused; }
 
-/* interactive pointer-tracked specular light reflection on brushed metal */
-html body.v89-body .pass-card .fxc-tilt-sheen {
-  z-index: 2;
-  background:
-    linear-gradient(var(--foil-ang, 126deg),
-      rgba(255, 255, 255, 0) 24%,
-      rgba(216, 206, 255, 0.08) 42%,
-      rgba(255, 255, 255, 0.18) 50%,
-      rgba(246, 210, 158, 0.10) 58%,
-      rgba(255, 255, 255, 0) 74%)
-    var(--mx, 50%) var(--my, 50%) / 240% 240% no-repeat;
-  mix-blend-mode: screen;
-  opacity: calc(0.32 + var(--hover-amt, 0) * 0.45) !important;
-}
-
-/* whisper-fine metal tooth */
-html body.v89-body .pass-card .fxc-grain {
-  z-index: 2;
-  background: var(--fxc-noise) 0 0 / 140px 140px repeat;
-  mix-blend-mode: overlay;
-  opacity: 0.06 !important;
-}
-
-/* seamless optical diagonal chrome light sweep */
-html body.v89-body .pass-card .fxc-sweep {
-  position: absolute;
-  z-index: 3;
-  top: -25%;
-  bottom: -25%;
-  left: -20%;
-  width: 68%;
-  pointer-events: none !important;
-  background: linear-gradient(90deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(212, 200, 255, 0.05) 34%,
-    rgba(255, 255, 255, 0.15) 50%,
-    rgba(246, 210, 158, 0.06) 66%,
-    rgba(255, 255, 255, 0) 100%);
-  mix-blend-mode: screen;
-  transform: translateX(-145%) skewX(-22deg);
-  animation: fxcSweep 8s cubic-bezier(0.42, 0, 0.22, 1) 1.2s infinite;
-  will-change: transform;
-}
-@keyframes fxcSweep {
-  0% { transform: translateX(-145%) skewX(-22deg); }
-  25%, 100% { transform: translateX(265%) skewX(-22deg); }
-}
-html body.v89-body .pass-card.fxc-offscreen .fxc-sweep,
-html body.v89-body .pass-card.is-flipped .pass-front .fxc-sweep {
-  animation-play-state: paused;
-}
-
-/* machined 1px liquid-chrome chamfered rim */
+/* polished chamfer: bright where it faces the light, nearly gone where it does not */
 html body.v89-body .pass-card .fxc-rim {
   z-index: 6;
   padding: 1px;
-  background: linear-gradient(138deg,
-    rgba(255, 255, 255, 0.68) 0%,
-    rgba(196, 181, 255, 0.36) 26%,
-    rgba(115, 97, 255, 0.18) 52%,
-    rgba(232, 111, 180, 0.28) 74%,
-    rgba(246, 210, 158, 0.50) 100%);
+  background: linear-gradient(128deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.22) 22%, rgba(255, 255, 255, 0.05) 52%, rgba(255, 255, 255, 0.10) 78%, rgba(255, 255, 255, 0.38) 100%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
 }
 
-/* ---------- structured architectural card typography (container-scaled) ---------- */
+/* ---------- engraving: one column on the left, clear of the mark ---------- */
 html body.v89-body .pass-card .pass-front .pass-top {
   position: absolute !important;
-  left: 7% !important;
-  right: 7% !important;
-  top: 9.2% !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 3cqw !important;
+  inset: 9.4% auto auto 7% !important;
+  display: block !important;
   z-index: 5;
 }
-html body.v89-body .pass-card .pass-front .pass-brand-lockup {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 2.2cqw !important;
+html body.v89-body .pass-card .pass-front .pass-brand-lockup { display: block !important; }
+html body.v89-body .pass-card .fxc-brand {
+  display: block;
+  font: 500 max(12px, 3.5cqw)/1.2 var(--font-body, "Geist", system-ui, sans-serif);
+  color: rgba(240, 238, 246, 0.92);
 }
-html body.v89-body .pass-card .pass-front .pass-mark {
-  width: clamp(15px, 4.5cqw, 24px) !important;
-  height: clamp(15px, 4.5cqw, 24px) !important;
-  opacity: 0.98 !important;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
-}
-html body.v89-body .pass-card .pass-front .fxc-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 1.4cqw;
-  line-height: 1;
-  white-space: nowrap;
-}
-html body.v89-body .pass-card .pass-front .fxc-brand-name {
-  font-family: var(--font-body, "Geist", system-ui, sans-serif);
-  font-size: clamp(9.5px, 2.55cqw, 13.5px);
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  color: #ffffff;
-}
-html body.v89-body .pass-card .pass-front .fxc-brand-sep {
-  font-size: clamp(8px, 2.1cqw, 11px);
-  color: rgba(196, 181, 255, 0.42);
-}
-html body.v89-body .pass-card .pass-front .fxc-brand-sub {
-  font-family: var(--font-body, "Geist", system-ui, sans-serif);
-  font-size: clamp(8px, 2.0cqw, 10.5px);
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  color: rgba(214, 206, 245, 0.68);
-}
-
-/* engraved metallic edition badge (top-right) */
-html body.v89-body .pass-card .fxc-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 1.4cqw;
-  padding: 1.15cqw 2.4cqw;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(12, 8, 24, 0.48) 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
-  white-space: nowrap;
-  pointer-events: none !important;
-  user-select: none;
-}
-html body.v89-body .pass-card .fxc-badge-tier {
-  font-family: var(--font-body, "Geist", system-ui, sans-serif);
-  font-size: clamp(7.5px, 1.85cqw, 9.5px);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0.16em;
-  color: #f6d29e;
-}
-html body.v89-body .pass-card .fxc-badge-dot {
-  width: 0.7cqw;
-  height: 0.7cqw;
-  min-width: 2.5px;
-  min-height: 2.5px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.34);
-}
-html body.v89-body .pass-card .fxc-badge-num {
-  font-family: var(--font-body, "Geist", system-ui, sans-serif);
-  font-variant-numeric: tabular-nums;
-  font-size: clamp(7.5px, 1.85cqw, 9.5px);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: 0.12em;
-  color: rgba(240, 236, 255, 0.82);
-}
-
-/* bottom value ledger (anchored cleanly beneath the engraved y=186 hairline) */
 html body.v89-body .pass-card .pass-front .pass-hero-figure {
   position: absolute !important;
-  inset: 0 !important;
+  inset: auto auto 9.4% 7% !important;
   transform: none !important;
-  display: grid !important;
-  grid-template-columns: 1fr auto !important;
-  align-items: end !important;
-  padding: 0 7% 8.2% 7% !important;
-  z-index: 5;
-}
-html body.v89-body .pass-card .pass-front .pass-zone-left,
-html body.v89-body .pass-card .pass-front .pass-zone-right {
-  padding: 0 !important;
   display: flex !important;
   align-items: flex-end !important;
+  gap: 5cqw !important;
+  width: auto !important;
+  padding: 0 !important;
+  z-index: 5;
 }
-html body.v89-body .pass-card .pass-front .pass-zone-left { justify-content: flex-start !important; }
-html body.v89-body .pass-card .pass-front .pass-zone-right { justify-content: flex-end !important; }
-
-/* "$1" Donut official logomark gradient (#2476F0 -> #A83DDA -> #C88D58, luminous on obsidian) */
-html body.v89-body .pass-card .pass-front .pass-price {
-  font-family: var(--font-display, "Timeless", serif) !important;
-  font-weight: 700 !important;
-  font-variation-settings: "wght" 700;
-  font-size: clamp(46px, 20cqw, 102px) !important;
-  line-height: 0.80 !important;
-  letter-spacing: -0.025em !important;
-  background: linear-gradient(96deg, #4B94FF 0%, #B45CE6 50%, #E0A268 100%) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  color: transparent !important;
-  -webkit-text-fill-color: transparent !important;
-  filter: drop-shadow(0 8px 22px rgba(168, 61, 218, 0.28)) !important;
-}
-
-/* "30 DAYS · FULL ACCESS" structured right-hand balance */
-html body.v89-body .pass-card .pass-front .pass-term {
-  display: inline-flex !important;
-  flex-direction: column !important;
-  align-items: flex-end !important;
-  gap: 0.9cqw !important;
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.72));
-}
+html body.v89-body .pass-card .pass-front .pass-zone { display: block !important; padding: 0 !important; width: auto !important; }
+html body.v89-body .pass-card .pass-front .pass-term { display: block !important; filter: none !important; }
+html body.v89-body .pass-card .pass-front .pass-price,
 html body.v89-body .pass-card .pass-front .pass-term-num {
-  font-family: var(--font-display, "Timeless VF", serif) !important;
-  font-weight: 700 !important;
-  font-variation-settings: "wght" 700;
-  font-size: clamp(24px, 10.2cqw, 50px) !important;
-  line-height: 0.84 !important;
+  display: block !important;
+  font-family: var(--font-display, "Timeless", serif) !important;
+  font-weight: 600 !important;
+  font-variation-settings: "wght" 600;
+  font-size: 12.4cqw !important;
+  line-height: 0.92 !important;
   letter-spacing: -0.02em !important;
-  background: linear-gradient(180deg, #ffffff 0%, #ede8ff 52%, #f6d29e 100%) !important;
+  font-variant-numeric: lining-nums tabular-nums;
+  background: linear-gradient(168deg, #ffffff 12%, #d9d6e2 48%, #8f8b9d 92%) !important;
   -webkit-background-clip: text !important;
   background-clip: text !important;
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
-  opacity: 1 !important;
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.9)) !important;
   text-shadow: none !important;
+  opacity: 1 !important;
 }
+html body.v89-body .pass-card .pass-front .fxc-label,
 html body.v89-body .pass-card .pass-front .pass-term-unit {
-  font-family: var(--font-body, "Geist", system-ui, sans-serif) !important;
-  font-weight: 600 !important;
-  font-size: clamp(8px, 2.2cqw, 11.5px) !important;
-  line-height: 1 !important;
-  letter-spacing: 0.28em !important;
-  margin-right: -0.28em !important;
-  color: rgba(244, 240, 255, 0.86) !important;
-  -webkit-text-fill-color: rgba(244, 240, 255, 0.86) !important;
-  opacity: 1 !important;
+  display: block !important;
+  margin: 2.2cqw 0 0 !important;
+  font: 500 max(9px, 2.1cqw)/1 var(--font-body, "Geist", system-ui, sans-serif) !important;
+  letter-spacing: 0.1em !important;
+  color: rgba(214, 210, 226, 0.66) !important;
+  -webkit-text-fill-color: rgba(214, 210, 226, 0.66) !important;
   text-shadow: none !important;
-}
-html body.v89-body .pass-card .pass-front .fxc-term-sub {
-  font-family: var(--font-body, "Geist", system-ui, sans-serif);
-  font-size: clamp(6.5px, 1.55cqw, 8.5px);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: 0.20em;
-  margin-right: -0.20em;
-  color: rgba(196, 181, 255, 0.52);
-  margin-top: 0.4cqw;
-  white-space: nowrap;
+  opacity: 1 !important;
 }
 
 @media (max-width: 768px) {
   html body.v89-body .pass-card,
   html body.v89-body .pass-card .pass-card-inner,
-  html body.v89-body .pass-card .pass-face,
-  html body.v89-body .pass-card .pass-front,
-  html body.v89-body .pass-card .pass-back {
-    border-radius: 14px !important;
-  }
-  html body.v89-body .v89-pass-stage {
-    overflow: visible !important;
-    padding: 16px 0 !important;
-  }
-  html body.v89-body .v89-pass-stage .pass-card {
-    width: min(100%, 300px) !important;
-    height: auto !important;
-    aspect-ratio: 480 / 304 !important;
-  }
+  html body.v89-body .pass-card .pass-face { border-radius: 14px !important; }
+  html body.v89-body .v89-pass-stage { overflow: visible !important; padding: 16px 0 !important; }
+  html body.v89-body .v89-pass-stage .pass-card { width: min(100%, 300px) !important; height: auto !important; aspect-ratio: 480 / 304 !important; }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  html body.v89-body .pass-card .fxc-sweep { display: none; }
+  html body.v89-body .pass-card .fxc-lit, html body.v89-body .pass-card .fxc-glide { display: none; }
 }
 
 /* ---------- coin & celebration burst ---------- */

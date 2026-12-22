@@ -226,12 +226,16 @@ html body.v89-body .v89-topbar .v89-top-join {
   vertical-align: middle !important;
   transition: background-color 140ms ease, border-color 140ms ease, filter 140ms ease, transform 120ms ease !important;
 }
-html body.v89-body .v89-topbar .lang-btn {
+/* music and language are the same quiet button; only sign-in is filled */
+html body.v89-body .v89-topbar :is(.music-btn, .lang-btn) {
   background: rgba(255, 255, 255, 0.06) !important;
-  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: none !important;
   color: rgba(244, 241, 255, 0.90) !important;
 }
-html body.v89-body .v89-topbar .lang-btn:hover {
+html body.v89-body .v89-topbar .music-btn.is-playing { color: #c4b9ff !important; }
+html body.v89-body .v89-topbar :is(.music-btn, .lang-btn):hover,
+html body.v89-body .v89-topbar .lang-btn[aria-expanded="true"] {
   background: rgba(255, 255, 255, 0.10) !important;
   border-color: rgba(255, 255, 255, 0.16) !important;
   color: #ffffff !important;

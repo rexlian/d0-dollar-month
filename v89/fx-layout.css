@@ -350,10 +350,7 @@ html body.v89-body .music-btn {
   width: 36px;
   height: 36px;
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 6px;
-  background: rgba(12, 9, 24, 0.55);
-  color: rgba(244, 241, 255, 0.86);
   cursor: pointer;
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
@@ -363,9 +360,7 @@ html body.v89-body .music-btn > * { grid-area: 1 / 1; transition: opacity 180ms 
 .music-bars i { flex: 1; height: 100%; border-radius: 1px; background: currentColor; transform: scaleY(var(--lv, 0.2)); transform-origin: 50% 100%; }
 .music-btn.is-playing .music-note { opacity: 0; }
 .music-btn.is-playing .music-bars { opacity: 1; }
-html body.v89-body .music-btn.is-playing { color: #c4b9ff; border-color: rgba(139, 123, 255, 0.5); }
 html body.v89-body .music-btn:focus-visible { outline: 2px solid #8b7bff; outline-offset: 2px; }
-@media (hover: hover) { html body.v89-body .music-btn:hover { background: rgba(255, 255, 255, 0.1); color: #fff; } }
 
 /* small pieces of the page that used to sit in the dialog stylesheet */
 html body.v89-body .v89-footer-demo { margin-left: 8px; padding: 2px 6px; border-radius: 5px; font-size: 12px; line-height: 16px; color: rgba(226, 220, 248, 0.56); background: rgba(255, 255, 255, 0.07); }
