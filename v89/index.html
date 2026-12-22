@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="./fx-card.css?v=92a" />
 <link rel="stylesheet" href="./fx-motion.css?v=91c" />
 <link rel="stylesheet" href="./fx-layout.css?v=92a" />
-<link rel="stylesheet" href="./fx-dialog.css?v=92a" />
+<link rel="stylesheet" href="./fx-dialog.css?v=92b" />
 <link rel="stylesheet" href="./fx-type.css?v=92a" />
 </head>
 <body class="is-hero v89-body">
@@ -432,7 +432,7 @@
           <span class="mp-top-name">D0 MEMBER PASS</span>
         </div>
         <div class="mp-top-right">
-          <span class="mp-status is-loggedout" id="mpStatusOut"><i class="mp-status-dot" aria-hidden="true"></i><span data-i18n="mpNotLoggedIn">未登录</span></span>
+          <span class="mp-status is-loggedout" id="mpStatusOut"><span data-i18n="mpNotLoggedIn">未登录</span></span>
           <span class="mp-status is-days" id="mpStatusDays" hidden>30 DAYS</span>
           <button type="button" class="mp-close" id="closeJoinModal" data-close-flow aria-label="关闭">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
@@ -468,16 +468,14 @@
             <li><span class="mp-step-num">3</span><span data-i18n="mpStep3">开通会员</span></li>
           </ol>
           <div class="mp-head-row">
-            <div class="mp-head-top">
-              <h3 class="mp-title" id="mpDepTitle" data-i18n="mpDepTitle">转入 ≥5U</h3>
-              <p class="mp-deadline" data-i18n="mpDeadline">剩余 1 天 22 小时 · 1/13 10:00 截止</p>
-            </div>
+            <h3 class="mp-title" id="mpDepTitle" data-i18n="mpDepTitle">转入 5U 以上</h3>
             <p class="mp-sub" id="mpDepSub" data-i18n="mpDepSub">资金留在本人钱包，不扣款。</p>
           </div>
           <dl class="mp-rows mp-rows-bento">
-            <div class="mp-row"><dt data-i18n="mpRowDepositK">外部单笔转入</dt><dd data-i18n="mpRowDepositV">≥5 USDC / USDT</dd></div>
+            <div class="mp-row"><dt data-i18n="mpRowDepositK">外部单笔转入</dt><dd data-i18n="mpRowDepositV">5+ USDC / USDT</dd></div>
             <div class="mp-row"><dt data-i18n="mpRowFeeK">会员费另付</dt><dd>$1.00</dd></div>
           </dl>
+          <p class="mp-deadline" data-i18n="mpDeadline">剩余 1 天 22 小时（1/13 10:00 截止）</p>
           <button type="button" class="mp-btn mp-btn-cream" id="mpGoDeposit"><span data-i18n="mpGoDeposit">去钱包入金</span></button>
           <div class="mp-util-bar">
             <button type="button" class="mp-util-pill" id="mpAlreadyDeposited" data-i18n="mpAlready">我已入金</button>
@@ -497,15 +495,13 @@
             <div class="mp-price-hero">
               <div class="mp-price-main"><span class="mp-price-amt">$1.00</span><span class="mp-price-unit" data-i18n="mpPayRow2K">30 天 D0 会员</span></div>
               <p class="mp-sub" id="mpPaySub">已到账 5 USDC，去 Infini 付 $1 即可开通。</p>
-              <div class="mp-price-chips">
-                <span class="mp-chip-ok">✓ <span id="mpPayArrived">5.00 USDC</span></span>
-                <span class="mp-deadline" data-i18n="mpDeadline">剩余 1 天 22 小时 · 1/13 10:00 截止</span>
-              </div>
             </div>
             <dl class="mp-rows">
+              <div class="mp-row"><dt data-i18n="mpPayRow1K">已到账入金</dt><dd class="mp-val-ok">✓ <span id="mpPayArrived">5.00 USDC</span></dd></div>
               <div class="mp-row"><dt data-i18n="mpPayChannelK">收银台</dt><dd>Infini</dd></div>
               <div class="mp-row"><dt data-i18n="mpPayRow3K">自动续费</dt><dd data-i18n="mpPayRow3V">关闭</dd></div>
             </dl>
+            <p class="mp-deadline" data-i18n="mpDeadline">剩余 1 天 22 小时（1/13 10:00 截止）</p>
             <button type="button" class="mp-btn mp-btn-cream" id="mpPayBtn">
               <span class="mp-btn-idle"><span data-i18n="mpPayBtn">前往 Infini 支付 $1</span></span>
               <span class="mp-btn-busy"><span class="mp-spinner" aria-hidden="true"></span><span data-i18n="mpPaying">正在打开 Infini…</span></span>
@@ -696,7 +692,7 @@
   <script src="./retro-fx.js?v=91s"></script>
   <script src="./particles.js?v=92a"></script>
   <script src="./audio.js?v=91b"></script>
-  <script src="./i18n.js?v=92a"></script>
+  <script src="./i18n.js?v=92b"></script>
   <script src="./campaign.js?v=92a"></script>
 <script src="./v89b.js?v=91b"></script>
 <script src="./orbit.js?v=91x"></script>
