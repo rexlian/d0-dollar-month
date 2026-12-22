@@ -851,3 +851,8 @@ html body.v89-body .v89-lowstock-dot {
   html body.v89-body .d0-preview-body { padding: 18px 22px 24px; }
 }
 
+/* v91w: ultra-concise modal demo disclaimer */
+html body.v89-body .v89-demo-tag::after { content: "演示原型 · 不会真实扣费或转账" !important; }
+html[lang^="zh-TW"] body.v89-body .v89-demo-tag::after { content: "演示原型 · 不會真實扣費或轉帳" !important; }
+html[lang^="en"] body.v89-body .v89-demo-tag::after { content: "Demo prototype · No real charge or transfer" !important; }
+

@@ -3180,3 +3180,298 @@ window.V86_I18N = {
     if (dict[loc]) Object.assign(dict[loc], ext[loc]);
   });
 })();
+
+/* v91w: concise, high-signal modal copy across all dialogs (login, deposit, wallet, Infini, success, preview, rules, status cards) */
+(function () {
+  var dict = window.V86_I18N;
+  if (!dict) return;
+
+  function patchStatus(loc, patch) {
+    var d = dict[loc];
+    if (!d || !d.statusDefs) return;
+    Object.keys(patch).forEach(function (k) {
+      if (!d.statusDefs[k]) return;
+      Object.assign(d.statusDefs[k], patch[k]);
+    });
+  }
+
+  var ext = {
+    "zh-CN": {
+      mpLoginTitle: "登录确认资格",
+      mpLoginSub: "仅限活动期新用户，已参加将自动查单。",
+      mpGoogle: "登录（演示）",
+      mpBackToPage: "返回",
+      mpDepTitle: "转入 ≥5U",
+      mpDepSub: "资金留在本人钱包，不扣款。",
+      mpNotFoundTitle: "暂未查到入金",
+      mpNotFoundSub: "请核对地址、网络及单笔 ≥5U，到账后自动更新。",
+      mpRowDepositK: "外部单笔转入",
+      mpRowDepositV: "≥5 USDC / USDT",
+      mpRowFeeK: "会员费另付",
+      mpDeadline: "剩余 1 天 22 小时 · 1/13 10:00 截止",
+      mpGoDeposit: "去钱包入金",
+      mpAlready: "我已入金",
+      mpNetworkFee: "不含网络费 ·",
+      mpWhich: "哪些算入金？",
+      mpWhichHint: "外部单笔转入 ≥5 USDC/USDT 且网络一致；多笔累计和站内划转不计入。",
+      mpPayTitle: "支付 $1 开通",
+      mpPaySubTpl: "已到账 5 {token}，去 Infini 付 $1 即可开通。",
+      mpPayRow1K: "已到账",
+      mpPayRow2K: "30 天 D0 会员",
+      mpPayRow3K: "自动续费",
+      mpPayRow3V: "关闭",
+      mpPayBtn: "前往 Infini 支付 $1",
+      mpPaying: "正在打开 Infini…",
+      mpInfiniBadge: "Infini 收银台",
+      mpInfiniTitle: "支付 $1.00",
+      mpInfiniSub: "完成付款后返回活动页，系统自动开通。",
+      mpInfiniDone: "已完成付款，返回",
+      mpInfiniBack: "返回",
+      mpProgConfirm: "确认付款",
+      mpProgActivate: "开通会员",
+      mpProgConfirmTitle: "正在确认付款",
+      mpProgConfirmSub: "通常 1–3 分钟完成，请勿重复付款。",
+      mpProgActivateTitle: "正在开通会员",
+      mpProgActivateSub: "付款已确认，预计几秒内完成。",
+      mpSuccessTitle: "D0 会员已开通",
+      mpSuccessSub: "5U 仍在钱包可随时转出，到期不续费。",
+      depBanner: "到账后返回活动页付 $1",
+      depDemoNote: "演示地址，请勿真实转账。",
+      depHelperTpl: "外部单笔转入 ≥5 {token}",
+      rulesFootnote: "≥5U 留钱包 · 另付 $1 · 不续费",
+      rulesOk: "关闭",
+      promptModalCta: "$1 开通 D0",
+      promptModalCopy: "复制提问",
+      promptDemos: [
+        {
+          tag: "D0 行情归因",
+          lines: [
+            "<strong>过去 24h BTC +3.8% 核心原因：</strong>",
+            "1. <strong>ETF 净流入 +$4.12 亿</strong>，连续 4 日为正。",
+            "2. <strong>通胀低于预期</strong>，10Y 美债收益率回落 7bps。",
+            "3. <strong>空头平仓 $1.35 亿</strong>，资金费率仍中性。"
+          ],
+          meta: "开通 D0 后可实时追问"
+        },
+        {
+          tag: "D0 异动监控",
+          lines: [
+            "<strong>实时预警规则已就绪：</strong>",
+            "• 标的：<strong>BTC / USDT</strong>（现货 + 永续）",
+            "• 触发：60 分钟跌幅 <strong>≥ 3%</strong>",
+            "• 推送：附带<strong>爆仓量与新闻归因</strong>"
+          ],
+          meta: "7×24 自动盯盘，开通即生效"
+        },
+        {
+          tag: "D0 隔夜简报 · 09:00",
+          lines: [
+            "• <strong>BTC +1.4%</strong>：交易所净流出 2,840 BTC，抛压轻。",
+            "• <strong>ETH +2.1%</strong>：L2 活跃回升，期权偏看涨。",
+            "• <strong>今日重点</strong>：20:30 宏观数据与美股财报。"
+          ],
+          meta: "每日 30 秒速览，支持自定义币种"
+        }
+      ]
+    },
+    "zh-TW": {
+      mpLoginTitle: "登入確認資格",
+      mpLoginSub: "僅限活動期新用戶，已參加將自動查單。",
+      mpGoogle: "登入（演示）",
+      mpBackToPage: "返回",
+      mpDepTitle: "轉入 ≥5U",
+      mpDepSub: "資金留在本人錢包，不扣款。",
+      mpNotFoundTitle: "暫未查到入金",
+      mpNotFoundSub: "請核對地址、網路及單筆 ≥5U，到帳後自動更新。",
+      mpRowDepositK: "外部單筆轉入",
+      mpRowDepositV: "≥5 USDC / USDT",
+      mpRowFeeK: "會員費另付",
+      mpDeadline: "剩餘 1 天 22 小時 · 1/13 10:00 截止",
+      mpGoDeposit: "去錢包入金",
+      mpAlready: "我已入金",
+      mpNetworkFee: "不含網路費 ·",
+      mpWhich: "哪些算入金？",
+      mpWhichHint: "外部單筆轉入 ≥5 USDC/USDT 且網路一致；多筆累計與站內劃轉不計入。",
+      mpPayTitle: "支付 $1 開通",
+      mpPaySubTpl: "已到帳 5 {token}，去 Infini 付 $1 即可開通。",
+      mpPayRow1K: "已到帳",
+      mpPayRow2K: "30 天 D0 會員",
+      mpPayRow3K: "自動續費",
+      mpPayRow3V: "關閉",
+      mpPayBtn: "前往 Infini 支付 $1",
+      mpPaying: "正在開啟 Infini…",
+      mpInfiniBadge: "Infini 收銀台",
+      mpInfiniTitle: "支付 $1.00",
+      mpInfiniSub: "完成付款後返回活動頁，系統自動開通。",
+      mpInfiniDone: "已完成付款，返回",
+      mpInfiniBack: "返回",
+      mpProgConfirm: "確認付款",
+      mpProgActivate: "開通會員",
+      mpProgConfirmTitle: "正在確認付款",
+      mpProgConfirmSub: "通常 1–3 分鐘完成，請勿重複付款。",
+      mpProgActivateTitle: "正在開通會員",
+      mpProgActivateSub: "付款已確認，預計幾秒內完成。",
+      mpSuccessTitle: "D0 會員已開通",
+      mpSuccessSub: "5U 仍在錢包可隨時轉出，到期不續費。",
+      depBanner: "到帳後返回活動頁付 $1",
+      depDemoNote: "演示地址，請勿真實轉帳。",
+      depHelperTpl: "外部單筆轉入 ≥5 {token}",
+      rulesFootnote: "≥5U 留錢包 · 另付 $1 · 不續費",
+      rulesOk: "關閉",
+      promptModalCta: "$1 開通 D0",
+      promptModalCopy: "複製提問",
+      promptDemos: [
+        {
+          tag: "D0 行情歸因",
+          lines: [
+            "<strong>過去 24h BTC +3.8% 核心原因：</strong>",
+            "1. <strong>ETF 淨流入 +$4.12 億</strong>，連續 4 日為正。",
+            "2. <strong>通膨低於預期</strong>，10Y 美債殖利率回落 7bps。",
+            "3. <strong>空頭平倉 $1.35 億</strong>，資金費率維持中性。"
+          ],
+          meta: "開通 D0 後可即時追問"
+        },
+        {
+          tag: "D0 異動監控",
+          lines: [
+            "<strong>即時預警規則已就緒：</strong>",
+            "• 標的：<strong>BTC / USDT</strong>",
+            "• 觸發：60 分鐘跌幅 <strong>≥ 3%</strong>",
+            "• 推送：附帶<strong>爆倉量與新聞歸因</strong>"
+          ],
+          meta: "7×24 自動盯盤，開通即生效"
+        },
+        {
+          tag: "D0 隔夜簡報 · 09:00",
+          lines: [
+            "• <strong>BTC +1.4%</strong>：交易所淨流出 2,840 BTC。",
+            "• <strong>ETH +2.1%</strong>：L2 活躍回升，期權偏看漲。",
+            "• <strong>今日重點</strong>：20:30 宏觀數據公布。"
+          ],
+          meta: "每日 30 秒速覽，支援自訂幣種"
+        }
+      ]
+    },
+    "en": {
+      mpLoginTitle: "Sign in to check eligibility",
+      mpLoginSub: "New users only. Returning users will see their order.",
+      mpGoogle: "Sign in (Demo)",
+      mpBackToPage: "Back",
+      mpDepTitle: "Deposit 5U+",
+      mpDepSub: "Stays in your wallet. Never charged.",
+      mpNotFoundTitle: "Deposit not found yet",
+      mpNotFoundSub: "Check address, network, and 5U+ in one transfer. Updates automatically.",
+      mpRowDepositK: "Single external transfer",
+      mpRowDepositV: "≥5 USDC / USDT",
+      mpRowFeeK: "Separate fee",
+      mpDeadline: "1d 22h left · Ends Jan 13, 10:00",
+      mpGoDeposit: "Open Donut wallet",
+      mpAlready: "I've deposited",
+      mpNetworkFee: "Network fees may apply ·",
+      mpWhich: "What counts?",
+      mpWhichHint: "One external transfer of 5+ USDC/USDT on a matching network. Splits and internal transfers don't count.",
+      mpPayTitle: "Pay $1 to activate",
+      mpPaySubTpl: "5 {token} received. Complete $1 payment via Infini.",
+      mpPayRow1K: "Deposited",
+      mpPayRow2K: "30-day D0",
+      mpPayRow3K: "Auto-renew",
+      mpPayRow3V: "Off",
+      mpPayBtn: "Pay $1 via Infini",
+      mpPaying: "Opening Infini…",
+      mpInfiniBadge: "Infini Checkout",
+      mpInfiniTitle: "Pay $1.00",
+      mpInfiniSub: "Return here after paying to activate automatically.",
+      mpInfiniDone: "Paid — return to page",
+      mpInfiniBack: "Back",
+      mpProgConfirm: "Confirming",
+      mpProgActivate: "Activating",
+      mpProgConfirmTitle: "Confirming payment",
+      mpProgConfirmSub: "Usually takes 1–3 min. Don't pay again.",
+      mpProgActivateTitle: "Activating D0",
+      mpProgActivateSub: "Payment confirmed. Ready in seconds.",
+      mpSuccessTitle: "D0 membership is live",
+      mpSuccessSub: "Your 5U stays withdrawable. No auto-renew.",
+      depBanner: "Return to page after deposit to pay $1",
+      depDemoNote: "Demo wallet — do not send real funds.",
+      depHelperTpl: "Send 5+ {token} in one external transfer.",
+      rulesFootnote: "5U+ stays yours · $1 fee · No auto-renew",
+      rulesOk: "Close",
+      promptModalCta: "Unlock D0 for $1",
+      promptModalCopy: "Copy prompt",
+      promptDemos: [
+        {
+          tag: "D0 Market Drivers",
+          lines: [
+            "<strong>BTC +3.8% (24h) key drivers:</strong>",
+            "1. <strong>+$412M spot ETF inflows</strong> (4th positive day).",
+            "2. <strong>Softer CPI</strong> pulled 10Y yields down 7bps.",
+            "3. <strong>$135M short liquidations</strong> with neutral funding."
+          ],
+          meta: "Ask follow-ups live inside D0"
+        },
+        {
+          tag: "D0 Live Alert",
+          lines: [
+            "<strong>Alert rule ready:</strong>",
+            "• Pair: <strong>BTC / USDT</strong>",
+            "• Trigger: <strong>≥3% drop</strong> in 60 min",
+            "• Includes <strong>liquidations + news catalyst</strong>"
+          ],
+          meta: "Runs 24/7 once D0 is unlocked"
+        },
+        {
+          tag: "D0 Overnight Brief · 09:00",
+          lines: [
+            "• <strong>BTC +1.4%</strong>: 2,840 BTC net exchange outflow.",
+            "• <strong>ETH +2.1%</strong>: L2 activity up, bullish options skew.",
+            "• <strong>Today</strong>: 20:30 macro print & tech earnings."
+          ],
+          meta: "30-second daily brief · Customizable"
+        }
+      ]
+    }
+  };
+
+  Object.keys(ext).forEach(function (loc) {
+    if (dict[loc]) Object.assign(dict[loc], ext[loc]);
+  });
+
+  patchStatus("zh-CN", {
+    "lookup": { title: "登录查单", desc: "登录原账号查看订单进度与会员状态。" },
+    "no-order": { title: "暂无活动订单", desc: "未查到你的活动记录，可返回活动页重新参加。" },
+    "deposit-not-found": { title: "暂未查到入金", desc: "转账可能还在处理中，稍后刷新，或核对单笔 ≥5U 及网络。" },
+    "deposit-confirming": { title: "入金确认中", desc: "已收到转入记录，请勿重复转账；到账后即可付 $1。" },
+    "ready-to-pay": { title: "已到账，可付 $1 开通", desc: "5U 留在钱包不扣费，前往 Infini 付 $1 即可开通 30 天 D0。" },
+    "pending-payment": { title: "待付款 · $1", desc: "请在 30 分钟内完成付款；超时关闭后可在截止前重新下单。" },
+    "confirming-payment": { title: "正在确认付款", desc: "已收到付款，通常 1–3 分钟完成，请勿重复付款。" },
+    "payment-still-confirming": { title: "付款仍在确认", desc: "确认比平时稍慢，请勿重复付款，可稍后刷新或凭订单号联系客服。" },
+    "activating": { title: "正在开通会员", desc: "付款已确认，预计几秒内为你开通 30 天 D0 会员。" },
+    "activated": { title: "D0 30 天会员已生效", desc: "5U 仍在钱包可随时转出，到期不自动续费。" }
+  });
+
+  patchStatus("zh-TW", {
+    "lookup": { title: "登入查單", desc: "登入原帳號查看訂單進度與會員狀態。" },
+    "no-order": { title: "暫無活動訂單", desc: "未查到你的活動紀錄，可返回活動頁重新參加。" },
+    "deposit-not-found": { title: "暫未查到入金", desc: "轉帳可能還在處理中，稍後重新整理，或核對單筆 ≥5U 及網路。" },
+    "deposit-confirming": { title: "入金確認中", desc: "已收到轉入紀錄，請勿重複轉帳；到帳後即可付 $1。" },
+    "ready-to-pay": { title: "已到帳，可付 $1 開通", desc: "5U 留在錢包不扣費，前往 Infini 付 $1 即可開通 30 天 D0。" },
+    "pending-payment": { title: "待付款 · $1", desc: "請在 30 分鐘內完成付款；逾時關閉後可在截止前重新下單。" },
+    "confirming-payment": { title: "正在確認付款", desc: "已收到付款，通常 1–3 分鐘完成，請勿重複付款。" },
+    "payment-still-confirming": { title: "付款仍在確認", desc: "確認比平時稍慢，請勿重複付款，可稍後重新整理或憑訂單號聯繫客服。" },
+    "activating": { title: "正在開通會員", desc: "付款已確認，預計幾秒內為你開通 30 天 D0 會員。" },
+    "activated": { title: "D0 30 天會員已生效", desc: "5U 仍在錢包可隨時轉出，到期不自動續費。" }
+  });
+
+  patchStatus("en", {
+    "lookup": { title: "Sign in to check order", desc: "Sign in to view your order progress and membership status." },
+    "no-order": { title: "No order found", desc: "No campaign order on this account yet. Return to join." },
+    "deposit-not-found": { title: "Deposit not found yet", desc: "Transfers may still be arriving — refresh shortly or check 5U+ & network." },
+    "deposit-confirming": { title: "Confirming deposit", desc: "Transfer detected. No need to send again — pay $1 once it settles." },
+    "ready-to-pay": { title: "Ready to pay $1", desc: "Your 5U stays in your wallet. Pay $1 via Infini for 30 days of D0." },
+    "pending-payment": { title: "Payment pending · $1", desc: "Finish within 30 min. If it expires, place a new order before your deadline." },
+    "confirming-payment": { title: "Confirming payment", desc: "Usually takes 1–3 min. Please don't pay again." },
+    "payment-still-confirming": { title: "Still confirming", desc: "Taking longer than usual. Don't pay again — refresh or contact support with your order ID." },
+    "activating": { title: "Activating D0", desc: "Payment confirmed. Setting up your 30-day membership — ready in seconds." },
+    "activated": { title: "30-day D0 is live", desc: "Your 5U stays withdrawable. No auto-renew." }
+  });
+})();
