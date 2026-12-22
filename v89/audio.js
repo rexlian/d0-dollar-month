@@ -63,6 +63,8 @@
   let delayL = null;
   let delayR = null;
   let noiseBuf = null;
+  let analyser = null;
+  let bins = null;
   let isPlaying = false;
   let timerId = null;
   let nextTime = 0;
@@ -127,6 +129,10 @@
     lowShelf.connect(warmth);
     warmth.connect(comp);
     comp.connect(ctx.destination);
+    analyser = ctx.createAnalyser();
+    analyser.fftSize = 256;
+    analyser.smoothingTimeConstant = 0.72;
+    comp.connect(analyser);
 
     musicBus = ctx.createGain();
     musicBus.gain.value = 1.0;
@@ -457,6 +463,12 @@
     return false;
   }
 
+  // background tabs throttle the scheduler, which would make the music stutter: hold it until the tab is back
+  document.addEventListener("visibilitychange", () => {
+    if (!ctx || !isPlaying) return;
+    (document.hidden ? ctx.suspend() : ctx.resume()).catch(() => {});
+  });
+
   function toggle() {
     return isPlaying ? stop() : start();
   }
@@ -466,6 +478,17 @@
     stop,
     toggle,
     isPlaying: () => isPlaying,
+    // four bands, 0 to 1, for the bars in the top bar
+    levels: () => {
+      if (!analyser || !isPlaying) return [0, 0, 0, 0];
+      bins = bins || new Uint8Array(analyser.frequencyBinCount);
+      analyser.getByteFrequencyData(bins);
+      return [[0, 1], [2, 3], [4, 7], [8, 16]].map(([a, b], i) => {
+        let m = 0;
+        for (let k = a; k <= b; k++) m = Math.max(m, bins[k]);
+        return Math.min(1, (m / 255) * [0.9, 0.95, 1.05, 1.3][i]);
+      });
+    },
     bpm: BPM,
     state: () => (ctx ? ctx.state : "none")
   };

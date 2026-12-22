@@ -346,3 +346,42 @@ html body.v89-body .state-pill {
     padding: 0 16px !important;
   }
 }
+
+/* v93: background music. A note while it is off; bars that move with the sound while it is on. */
+html body.v89-body .music-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  background: rgba(12, 9, 24, 0.55);
+  color: rgba(244, 241, 255, 0.86);
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+html body.v89-body .music-btn > * { grid-area: 1 / 1; transition: opacity 180ms ease; }
+.music-note { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.music-bars { display: flex; align-items: flex-end; gap: 2px; width: 14px; height: 14px; opacity: 0; }
+.music-bars i { flex: 1; height: 100%; border-radius: 1px; background: currentColor; transform: scaleY(var(--lv, 0.2)); transform-origin: 50% 100%; }
+.music-btn.is-playing .music-note { opacity: 0; }
+.music-btn.is-playing .music-bars { opacity: 1; }
+html body.v89-body .music-btn.is-playing { color: #c4b9ff; border-color: rgba(139, 123, 255, 0.5); }
+html body.v89-body .music-btn:focus-visible { outline: 2px solid #8b7bff; outline-offset: 2px; }
+@media (hover: hover) { html body.v89-body .music-btn:hover { background: rgba(255, 255, 255, 0.1); color: #fff; } }
+
+/* small pieces of the page that used to sit in the dialog stylesheet */
+html body.v89-body .v89-footer-demo { margin-left: 8px; padding: 2px 6px; border-radius: 5px; font-size: 12px; line-height: 16px; color: rgba(226, 220, 248, 0.56); background: rgba(255, 255, 255, 0.07); }
+html body.v89-body .state-pill { opacity: 0.62; transition: opacity 0.25s ease; }
+html body.v89-body .state-pill:is(:hover, :focus-visible, [aria-expanded="true"]) { opacity: 1; }
+html body.v89-body .v89-lowstock-dot { display: inline-block; width: 6px; height: 6px; margin: 0 5px 1px 8px; border-radius: 50%; background: #f0b354; vertical-align: middle; }
+.state-reasons { margin-bottom: 12px; }
+
+/* page controls: 44 for the main call to action, 36 in the top bar at every width */
+html body.v89-body #hero .v89-hero-actions .v89-btn-primary,
+html body.v89-body #cta .v89-btn { height: 44px !important; min-height: 44px !important; }
+html body.v89-body .v89-topbar .lang-btn,
+html body.v89-body .v89-topbar .v89-top-join { height: 36px !important; min-height: 36px !important; }
+html body.v89-body .v89-top-actions { align-items: center; gap: 8px; }
