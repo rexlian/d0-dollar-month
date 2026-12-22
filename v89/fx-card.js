@@ -1,4 +1,4 @@
-/* fx-card.js: member pass (black metal plate with the Donut mark cast into it) and the coin burst */
+/* fx-card.js: member pass (black mirror plate with the Donut mark inlaid) and the coin burst */
 (() => {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -15,12 +15,10 @@
     };
     const front = card.querySelector(".pass-front"), back = card.querySelector(".pass-back");
 
-    // the same plate rendered under two studio lights; fading between them moves the light across the metal
-    front.prepend(span("fxc-layer fxc-lit"), span("fxc-layer fxc-glide"));
+    // the plate as it looks in the light; a moving band uncovers it
+    front.prepend(span("fxc-layer fxc-lit"));
     front.append(span("fxc-layer fxc-rim"));
     back.append(span("fxc-layer fxc-rim"));
-    front.querySelector(".pass-brand-lockup").append(span("fxc-brand", "D0 Pass"));
-    front.querySelector(".pass-zone-left").append(span("fxc-label", "ONE TIME"));
 
     if ("IntersectionObserver" in window) {
       new IntersectionObserver((entries) => {

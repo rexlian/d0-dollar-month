@@ -59,12 +59,13 @@ html body.v89-body .v89-hero-window {
   -webkit-backdrop-filter: blur(12px) !important;
   backdrop-filter: blur(12px) !important;
   box-shadow: 0 4px 20px rgba(4, 2, 14, 0.32) !important;
-  margin: 0 auto 22px !important;
+  margin: 0 auto 32px !important;
 }
-html body.v89-body .v89-hero-display {
-  margin: 0 0 20px !important;
-}
-html[lang^="en"] body.v89-body .v89-hero-display { margin-bottom: 32px !important; }
+/* one line box for every language, so the gaps around the title are the same in all of them */
+html body.v89-body .v89-hero-display { margin: 0 0 36px !important; }
+html body.v89-body .v89-hero-display .hd-line { line-height: 1 !important; }
+/* Latin capitals fill less of the line box than Chinese but sit off its centre */
+@media (min-width: 769px) { html[lang^="en"] body.v89-body .v89-hero-display { margin: 14px 0 50px !important; } }
 html body.v89-body .v89-hero-active,
 html body.v89-body .v89-hero-ended {
   display: flex;
@@ -104,7 +105,7 @@ html body.v89-body .v89-ended-desc {
 html body.v89-body .v89-hero-lead {
   font-family: var(--font-body) !important;
   font-size: 20px !important;
-  line-height: 30px !important;
+  line-height: 32px !important;
   font-weight: 400 !important;
   color: rgba(248, 246, 255, 0.92) !important;
   max-width: 840px !important;
@@ -112,7 +113,7 @@ html body.v89-body .v89-hero-lead {
   text-wrap: balance;
 }
 html body.v89-body .v89-hero-actions {
-  margin: 28px 0 0 !important;
+  margin: 44px 0 0 !important;
 }
 
 /* Cards & steps: strictly even steps (24 title, 16 body, 14 meta) */
@@ -251,19 +252,19 @@ html body.v89-body .v89-faq-section {
   html body.v89-body .v89-hero-window {
     font-size: 14px !important;
     line-height: 22px !important;
-    margin: 0 auto 18px !important;
-    padding: 6px 14px !important;
+    margin: 0 auto 24px !important;
+    padding: 6px 16px !important;
     border-radius: 16px !important;
-    max-width: min(100%, 340px) !important;
+    max-width: min(100%, 288px) !important;
     overflow: visible !important;
     text-align: center !important;
     text-wrap: balance;
   }
-  html body.v89-body .v89-hero-display { margin: 0 0 16px !important; }
+  html body.v89-body .v89-hero-display { margin: 0 0 24px !important; }
   html body.v89-body .v89-hero-active,
   html body.v89-body .v89-hero-ended,
   html body.v89-body .v89-countdown { margin: 0 !important; }
-  html body.v89-body .v89-hero-actions { margin: 24px 0 0 !important; }
+  html body.v89-body .v89-hero-actions { margin: 36px 0 0 !important; }
   html body.v89-body .v89-ended-desc { font-size: 15px !important; line-height: 24px !important; }
   html body.v89-body .v89-hero-lead { font-size: 16px !important; line-height: 26px !important; }
   html body.v89-body .v89-faq-list .faq-q,
