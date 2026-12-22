@@ -210,16 +210,59 @@
 
 /* ---- activated: the pass itself lands in the dialog ---- */
 .dlg-pass { position: relative; display: grid; place-items: center; margin: 4px 0 24px; perspective: 1100px; }
-.dlg-pass-fit { width: 312px; }
-.dlg-pass-fit > * { position: relative !important; inset: auto !important; margin: 0 !important; width: 520px !important; max-width: none !important; zoom: 0.6; transform: none !important; }
-.dlg-pass.is-in > .dlg-pass-fit { animation: dlg-pass-in 900ms var(--dlg-ease) both; }
+.dlg-pass-fit { position: relative; z-index: 1; width: 312px; transform-style: preserve-3d; animation: dlg-pass-float 7s ease-in-out 1.8s infinite; }
+.dlg-pass-fit > * { position: relative !important; inset: auto !important; margin: 0 !important; width: 520px !important; max-width: none !important; zoom: 0.6; transform: none !important; transform-style: preserve-3d; }
+.dlg-pass .pass-term-num { font-variant-numeric: tabular-nums; }
+.dlg-light, .dlg-sparks { position: absolute; left: 50%; pointer-events: none; transform: translateX(-50%); }
+.dlg-light { z-index: 0; top: 0; }
+.dlg > :is(.dlg-head, .dlg-view) { position: relative; z-index: 1; }
+.dlg-sparks { z-index: 2; }
+.dlg-glint { position: absolute; z-index: 5; top: -20%; bottom: -20%; left: 0; width: 42%; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(222, 214, 255, 0.28) 38%, rgba(255, 255, 255, 0.72) 50%, rgba(255, 205, 170, 0.28) 62%, transparent); mix-blend-mode: screen; transform: translateX(-160%) skewX(-20deg); }
+.dlg-rail-bars i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, #fff, transparent); transform: translateX(-101%); }
+.dlg-rail.is-lit i::after { animation: dlg-lit 520ms ease-out 640ms both; }
+.dlg-rail.is-lit i:nth-child(2)::after { animation-delay: 740ms; }
+.dlg-rail.is-lit i:nth-child(3)::after { animation-delay: 840ms; }
 
-/* ---- rules ---- */
-.dlg-rules { margin: 12px 0 0; }
-.dlg-rules > div { display: grid; grid-template-columns: 112px 1fr; gap: 24px; padding: 14px 0; border-top: 1px solid var(--dlg-line); font-size: 14px; line-height: 22px; }
-.dlg-rules > div:first-child { border-top: 0; }
-.dlg-rules dt { font-weight: 500; color: var(--dlg-ink); }
-.dlg-rules dd { margin: 0; color: var(--dlg-ink-2); text-wrap: pretty; }
+/* ---- rules: the deal, the dates, then four short groups ---- */
+#fullRules { padding-top: 20px; padding-bottom: 24px; }
+#fullRules.has-more { -webkit-mask-image: linear-gradient(#000 calc(100% - 40px), transparent); mask-image: linear-gradient(#000 calc(100% - 40px), transparent); }
+#fullRules h3 { margin: 0; font: 500 14px/20px var(--font-body), system-ui, sans-serif !important; letter-spacing: 0; color: var(--dlg-ink); }
+.rl-facts { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; border: 1px solid var(--dlg-line); border-radius: 12px; background: var(--dlg-raise); }
+.rl-facts > div { min-width: 0; padding: 14px 16px; }
+.rl-facts > div + div { border-left: 1px solid var(--dlg-line); }
+.rl-facts dt { font-size: 12px; line-height: 16px; color: var(--dlg-ink-2); }
+.rl-facts dd { display: flex; flex-direction: column; gap: 2px; margin: 4px 0 0; }
+.rl-facts strong { font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em; color: var(--dlg-ink); }
+.rl-facts dd span { font-size: 12px; line-height: 16px; color: var(--dlg-ink-2); }
+
+.rl-time { margin-top: 20px; }
+.rl-line { --at: 0; position: relative; height: 12px; margin: 14px 0 8px; animation: rl-draw 900ms var(--dlg-ease) 180ms both; }
+.rl-line::before { content: ""; position: absolute; top: 5px; right: 0; left: 0; height: 2px; border-radius: 1px; background: linear-gradient(90deg, var(--dlg-brand) 50%, rgba(240, 179, 84, 0.8) 50%); opacity: 0.55; }
+.rl-line::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 6px 6px, var(--dlg-brand-hover) 4px, transparent 4.6px), radial-gradient(circle at 50% 6px, var(--dlg-brand-hover) 4px, transparent 4.6px), radial-gradient(circle at calc(100% - 6px) 6px, var(--dlg-amber) 4px, transparent 4.6px); }
+.rl-line i { position: absolute; z-index: 1; top: 0; left: calc(var(--at) * (100% - 12px)); display: none; width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(139, 123, 255, 0.34); }
+.rl-line.is-live i { display: block; }
+.rl-time ol { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 0; list-style: none; font-size: 12px; line-height: 16px; color: var(--dlg-ink-2); }
+.rl-time li { display: flex; flex-direction: column; gap: 2px; }
+.rl-time li:nth-child(2) { align-items: center; text-align: center; }
+.rl-time li:nth-child(3) { align-items: flex-end; text-align: right; }
+.rl-time li strong { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--dlg-ink); }
+.rl-time li.is-past { opacity: 0.6; }
+
+.rl-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 32px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--dlg-line); }
+.rl-group { position: relative; }
+.rl-group::before { content: ""; position: absolute; inset: -12px; border-radius: 12px; pointer-events: none; }
+.rl-group.is-lit::before { animation: rl-lit 2200ms ease 260ms both; }
+.rl-group > * { position: relative; }
+.rl-group ul { display: grid; gap: 4px; margin: 6px 0 0; padding: 0; list-style: none; font-size: 14px; line-height: 20px; color: var(--dlg-ink-2); }
+.rl-group li { position: relative; padding-left: 22px; text-wrap: pretty; }
+.rl-group li .dlg-i { position: absolute; top: 3px; left: 0; width: 14px; height: 14px; stroke-width: 2.2; }
+.rl-group li.is-yes .dlg-i { color: var(--dlg-up); }
+.rl-group li.is-no .dlg-i { color: var(--dlg-down); }
+.rl-group li.is-info::before { content: ""; position: absolute; top: 8px; left: 5px; width: 4px; height: 4px; border-radius: 50%; background: var(--dlg-ink-3); }
+.dlg .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.rl-group b { font-weight: 500; color: var(--dlg-ink); }
+.rl-help { display: flex; gap: 8px; margin: 20px 0 0; padding: 12px 14px; border-radius: 12px; font-size: 14px; line-height: 20px; color: var(--dlg-ink-2); background: var(--dlg-raise); text-wrap: pretty; }
+.rl-help .dlg-i { margin-top: 2px; }
 
 /* ---- foot ---- */
 .is-wide .dlg-foot { padding-top: 16px; padding-bottom: 20px; border-top: 1px solid var(--dlg-line); }
@@ -295,7 +338,10 @@ html body.v89-body #copyToast.is-show { opacity: 1; transform: translate(-50%, 0
 @keyframes dlg-menu { from { opacity: 0; transform: translateY(-4px) scale(0.98); } }
 @keyframes dlg-spin { to { transform: rotate(360deg); } }
 @keyframes dlg-breathe { 50% { opacity: 0.3; } }
-@keyframes dlg-pass-in { from { opacity: 0; transform: translateY(28px) rotateY(-52deg) rotateX(12deg) scale(0.9); } }
+@keyframes dlg-pass-float { 25% { transform: translateY(-4px) rotateX(3deg) rotateY(-9deg); } 75% { transform: translateY(3px) rotateX(-2deg) rotateY(9deg); } }
+@keyframes dlg-lit { from { transform: translateX(-101%); } to { transform: translateX(101%); } }
+@keyframes rl-draw { from { clip-path: inset(-8px 100% -8px 0); } to { clip-path: inset(-8px -8px -8px -8px); } }
+@keyframes rl-lit { 18%, 55% { background: rgba(115, 97, 255, 0.16); } }
 
 /* no room beside the card: the pet looks over its top edge instead */
 @media (max-width: 720px) {
@@ -310,7 +356,9 @@ html body.v89-body #copyToast.is-show { opacity: 1; transform: translate(-50%, 0
   .dlg-foot { padding: 16px var(--dlg-pad) 24px; }
   .dlg-btn { height: 44px; }
   .dlg-x { width: 36px; height: 36px; }
-  .dlg-rules > div { grid-template-columns: 1fr; gap: 2px; }
+  .rl-facts > div { padding: 12px 10px; }
+  .rl-facts strong { font-size: 16px; }
+  .rl-groups { grid-template-columns: 1fr; gap: 20px; }
 }
 @media (max-width: 720px) and (max-height: 700px) {
   .dlg-pet { display: none; }

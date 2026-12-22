@@ -291,8 +291,31 @@
 
   function renderFullRules() {
     if (!fullRulesEl) return;
-    const t = T();
-    fullRulesEl.innerHTML = `<dl class="dlg-rules">${t.fullRules.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
+    const R = T().dlg.rules;
+    const icon = { yes: "i-check", no: "i-x" };
+    fullRulesEl.innerHTML = `
+      <dl class="rl-facts">${R.facts.map(([k, v, note]) => `<div><dt>${k}</dt><dd><strong>${v}</strong><span>${note}</span></dd></div>`).join("")}</dl>
+      <section class="rl-time" aria-label="${R.timeTitle}">
+        <h3>${R.timeTitle}</h3>
+        <div class="rl-line" aria-hidden="true"><i id="rulesNow"></i></div>
+        <ol>${R.dates.map(([name, day, hour]) => `<li><span>${name}</span><strong>${day}</strong><span>${hour}</span></li>`).join("")}</ol>
+      </section>
+      <div class="rl-groups">${R.groups.map((g) => `<section class="rl-group" data-rules-group="${g.id}"><h3>${g.title}</h3><ul>${g.items.map(([kind, text]) => `<li class="is-${kind}">${icon[kind] ? `<svg class="dlg-i" aria-hidden="true"><use href="#${icon[kind]}"/></svg><span class="sr-only">${R[kind]}</span>` : ""}<span>${text}</span></li>`).join("")}</ul></section>`).join("")}</div>
+      <p class="rl-help"><svg class="dlg-i" aria-hidden="true"><use href="#i-info"/></svg><span>${R.help}</span></p>`;
+    syncRulesClock();
+  }
+
+  // sign-up opens, sign-up closes, last possible order: the three stops on the rules timeline
+  const RULE_TIMES = window.__d0Time.TIMES;
+  const RULE_STOPS = [RULE_TIMES.start, RULE_TIMES.signupEnd, RULE_TIMES.lastOrder].map(Date.parse);
+  function syncRulesClock() {
+    const line = fullRulesEl?.querySelector(".rl-line");
+    if (!line) return;
+    const now = Date.now(), [open, shut, last] = RULE_STOPS;
+    const at = now <= open ? 0 : now < shut ? (now - open) / (shut - open) / 2 : now < last ? 0.5 + (now - shut) / (last - shut) / 2 : 1;
+    line.style.setProperty("--at", at.toFixed(4));
+    line.classList.toggle("is-live", at > 0 && at < 1);
+    fullRulesEl.querySelectorAll(".rl-time li").forEach((li, i) => li.classList.toggle("is-past", now >= RULE_STOPS[i]));
   }
 
   /* ---- Apply Locale to 100% of Visible UI ---- */
@@ -562,9 +585,6 @@
     fit.className = "dlg-pass-fit";
     fit.append(card);
     slot.replaceChildren(fit);
-    slot.classList.remove("is-in");
-    void slot.offsetWidth;
-    slot.classList.add("is-in");
   }
 
   function showPane(name) {
@@ -577,16 +597,21 @@
     const had = joinView.contains(document.activeElement);
     const change = () => {
       panes.forEach((p, key) => { p.hidden = key !== name; });
-      if (name === "done") mountPass();
+      if (name === "done") {
+        mountPass();
+        // one frame later, once the dialog has its new height
+        requestAnimationFrame(() => { if (joinState.pane === "done") window.D0PassReveal?.play({ slot: $("joinPass"), stack: joinModal.querySelector(".dlg-stack") }); });
+      }
       if (had) joinDialog.focus({ preventScroll: true });
     };
+    window.D0PassReveal?.stop();
     joinState.pane = name;
     syncRail();
     if (DLG.isOpen(joinModal) && shown !== name) {
       let first = true;
       DLG.morph(joinView, change, { dir, swap: () => { const p = panes.get(first ? shown : name); first = false; return p; } });
     } else change();
-    if (name === "done") later(700, () => DLG.mood(joinModal, "opportunity"));
+    if (name === "done") later(800, () => DLG.mood(joinModal, "opportunity"));
   }
 
   function setNetMenu(open, focusBack) {
@@ -846,11 +871,27 @@
   })();
 
   /* ---- Full Rules ---- */
-  const openRulesModal = () => DLG.open(rulesModal);
+  // more to read below: the last lines fade out instead of being cut by the buttons
+  const syncRulesEdge = () => fullRulesEl.classList.toggle("has-more", fullRulesEl.scrollHeight - fullRulesEl.scrollTop - fullRulesEl.clientHeight > 4);
+  fullRulesEl.addEventListener("scroll", syncRulesEdge, { passive: true });
+  window.addEventListener("resize", syncRulesEdge, { passive: true });
+
+  // `group` is the part the person asked about: it is scrolled into view and lit once
+  function openRulesModal(group) {
+    syncRulesClock();
+    DLG.open(rulesModal);
+    fullRulesEl.scrollTop = 0;
+    const target = group && fullRulesEl.querySelector(`[data-rules-group="${group}"]`);
+    fullRulesEl.querySelectorAll(".is-lit").forEach((el) => el.classList.remove("is-lit"));
+    if (target) {
+      fullRulesEl.scrollTop = target.offsetTop - fullRulesEl.offsetTop - 20;
+      target.classList.add("is-lit");
+    }
+    syncRulesEdge();
+  }
   const closeRulesModal = () => DLG.close(rulesModal);
 
-  $("openRules")?.addEventListener("click", openRulesModal);
-  document.querySelectorAll("[data-open-rules]").forEach((btn) => btn.addEventListener("click", openRulesModal));
+  document.querySelectorAll("[data-open-rules]").forEach((btn) => btn.addEventListener("click", () => openRulesModal(btn.dataset.openRules)));
   rulesModal.querySelectorAll("[data-dlg-close]").forEach((b) => b.addEventListener("click", closeRulesModal));
   $("goRules").addEventListener("click", () => {
     closeRulesModal();
@@ -967,7 +1008,6 @@
     const finaleCtaSpan = finaleCta?.querySelector("span");
     const finaleCheck = document.getElementById("finaleCheckOrder");
     const ctaLead = document.querySelector(".cta-lead");
-    const ctaMicro = document.querySelector(".cta-micro");
     const goRulesBtn = document.getElementById("goRules");
 
     const isCampaignClosed = currentState === "not-started" || currentState === "ended" || currentState === "sold-out";
@@ -998,9 +1038,6 @@
     }
     if (ctaLead) {
       ctaLead.textContent = ov ? ov.ctaLead : t.ctaLead;
-    }
-    if (ctaMicro) {
-      ctaMicro.textContent = ov ? ov.ctaMicro : t.ctaMicro;
     }
     if (goRulesBtn) {
       goRulesBtn.hidden = isCampaignClosed;
@@ -1139,7 +1176,7 @@
     };
     if (act === "open-join") { applyState("intro"); openJoinModal("wallet"); }
     else if (act === "open-join-pay") { applyState("intro"); openJoinModal("pay"); }
-    else if (act === "open-rules") openRulesModal();
+    else if (act === "open-rules") openRulesModal(currentState === "ineligible" ? "who" : currentState === "deposit-invalid" ? "time" : "");
     else if (act === "goto:intro" || act === "goto:lookup" || act === "goto:activated" && !meta.orderNo) applyState(act.slice(5));
     else if (act === "lookup-signin") wait(() => applyState("ready-to-pay"));
     else if (act.startsWith("goto:")) wait(() => applyState(act.slice(5)));

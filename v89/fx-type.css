@@ -64,6 +64,7 @@ html body.v89-body .v89-hero-window {
 html body.v89-body .v89-hero-display {
   margin: 0 0 20px !important;
 }
+html[lang^="en"] body.v89-body .v89-hero-display { margin-bottom: 32px !important; }
 html body.v89-body .v89-hero-active,
 html body.v89-body .v89-hero-ended {
   display: flex;
@@ -106,17 +107,9 @@ html body.v89-body .v89-hero-lead {
   line-height: 30px !important;
   font-weight: 400 !important;
   color: rgba(248, 246, 255, 0.92) !important;
-  max-width: 720px !important;
+  max-width: 840px !important;
   margin: 0 !important;
   text-wrap: balance;
-}
-html body.v89-body .v89-hero-sublead {
-  font-family: var(--font-body) !important;
-  font-size: 14px !important;
-  line-height: 22px !important;
-  font-weight: 400 !important;
-  color: rgba(226, 222, 245, 0.86) !important;
-  margin: 0 !important;
 }
 html body.v89-body .v89-hero-actions {
   margin: 28px 0 0 !important;
@@ -212,7 +205,6 @@ html body.v89-body .v89-step-status {
   line-height: 22px !important;
   color: rgba(224, 218, 255, 0.68) !important;
 }
-html body.v89-body .v89-cta-micro,
 html body.v89-body .v89-footer-brand,
 html body.v89-body .v89-footer-link,
 html body.v89-body .v89-btn {
@@ -274,10 +266,9 @@ html body.v89-body .v89-faq-section {
   html body.v89-body .v89-hero-actions { margin: 24px 0 0 !important; }
   html body.v89-body .v89-ended-desc { font-size: 15px !important; line-height: 24px !important; }
   html body.v89-body .v89-hero-lead { font-size: 16px !important; line-height: 26px !important; }
-  html body.v89-body .v89-hero-sublead { font-size: 14px !important; line-height: 22px !important; }
   html body.v89-body .v89-faq-list .faq-q,
   html body.v89-body .faq-item button > span:first-child { font-size: 16px !important; line-height: 26px !important; }
-  html body.v89-body .v89-cta-lead { font-size: 16px !important; line-height: 26px !important; }
+  html body.v89-body .v89-cta-lead { font-size: 16px !important; line-height: 26px !important; margin-inline: -24px !important; }
   html body.v89-body .v89-cd-kicker { font-size: 14px !important; line-height: 22px !important; }
   html body.v89-body .v89-bento-section .v89-section-title,
   html body.v89-body .v89-steps-section .v89-section-title,

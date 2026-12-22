@@ -115,7 +115,6 @@ window.V86_I18N = {
       }
     ],
     "ctaLead": "转入 ≥5U 留自己钱包，另付 $1 开通 30 天会员。不会扣除，可随时转出，到期不续费。",
-    "ctaMicro": "北京时间 1/22 00:00 报名截止 · 到期不自动续费",
     "bottomRules": "完整规则",
     "statePreview": "演示原型",
     "stateDrawerTitle": "状态预览 · 21 态",
@@ -139,36 +138,6 @@ window.V86_I18N = {
     "rulesFootnote": "单笔转入 ≥5U · 另付 $1 · 到期不自动续费",
     "rulesOk": "我知道了",
     "rulesGo": "去开通",
-    "fullRules": [
-      [
-        "参加资格",
-        "仅限北京时间 2027/1/8 00:00 至 1/22 00:00 注册的新用户，每个账号限一次。持有 Pro、曾付费订阅或用过 7 天试用的账号不能参加。"
-      ],
-      [
-        "有效入金",
-        "从外部钱包或交易所转入你的 Donut 钱包，单笔到账至少 5 USDC 或 5 USDT，多笔不合并。Donut 账号之间的转账不计入。转入的 5U 不会扣除，可随时转出；转账可能产生网络费。"
-      ],
-      [
-        "名额",
-        "数量有限，入金后也可能售罄；售罄时入金仍在你的钱包里，不扣会员费。"
-      ],
-      [
-        "下单截止",
-        "注册后 72 小时内完成入金和下单（最后一天北京时间 1 月 21 日 23:30 注册也有完整 72 小时，截止 1 月 24 日 23:30），最晚北京时间 2027/1/25 00:00。"
-      ],
-      [
-        "付款与开通",
-        "1 美元会员费需在 Infini 用加密货币另付，不会从入金中扣除；付款确认后开通 30 天 <span class=\"nowrap\">D0 会员</span>。"
-      ],
-      [
-        "试用与到期",
-        "购买后不能再领取 7 天试用。到期不自动续费，没有催款和宽限。"
-      ],
-      [
-        "付款后没有开通",
-        "请用同一账号回到活动页查看原订单。显示「订单需处理」时，凭订单号联系支持，不要重新付款。"
-      ]
-    ],
     "toastCopiedAddr": "已复制钱包地址：0x1234…5678",
     "toastCopiedPrompt": "已复制问题，开通 D0 后可直接粘贴提问",
     "toastCopiedOrder": "已复制订单号",
@@ -620,7 +589,6 @@ window.V86_I18N = {
     "heroChip1": "留自己钱包",
     "heroChip2": "另付开通 30 天",
     "heroChip3": "到期不自动续费",
-    "heroSublead": "不扣除、可随时转出 · 到期不续费 · 注册后 72 小时内完成",
     "joinStepKickers": [
       "STEP 1 / 3",
       "STEP 2 / 3",
@@ -813,21 +781,18 @@ window.V86_I18N = {
         "ctaLead": "本期新用户 $1 用 D0 一个月活动将于北京时间 2027/1/8 00:00 正式开启，届时注册并单笔转入 ≥5U 即可参加。",
         "ctaPrimary": "1/8 00:00 开启",
         "ctaSecondary": "查看完整规则",
-        "ctaMicro": "北京时间 2027/1/8 00:00 开启 · 注册后 72 小时内完成"
       },
       "ended": {
         "topCta": "登录查单",
         "ctaLead": "本期活动报名已于北京时间 2027/1/22 00:00 截止。如你此前已下单或付款，可登录原账号查询订单与会员状态。",
         "ctaPrimary": "登录查单",
         "ctaSecondary": "查看完整规则",
-        "ctaMicro": "北京时间 2027/1/22 00:00 已截止 · 已购用户仍可随时查单"
       },
       "sold-out": {
         "topCta": "登录查单",
         "ctaLead": "本期限量活动名额已全部领完。若此前已转入资金，资金仍完整保留在你自己的 Donut 钱包中，不会扣除会员费。",
         "ctaPrimary": "登录查单",
         "ctaSecondary": "查看完整规则",
-        "ctaMicro": "本期限量名额已售罄 · 转入资金保留在本人钱包"
       }
     }
   },
@@ -942,7 +907,6 @@ window.V86_I18N = {
       }
     ],
     "ctaLead": "轉入 ≥5U 留自己錢包，另付 $1 開通 30 天會員。不會扣除，可隨時轉出，到期不續費。",
-    "ctaMicro": "北京時間 1/22 00:00 報名截止 · 到期不自動續費",
     "bottomRules": "完整規則",
     "statePreview": "演示原型",
     "stateDrawerTitle": "狀態預覽 · 21 態",
@@ -966,36 +930,6 @@ window.V86_I18N = {
     "rulesFootnote": "單筆轉入 ≥5U · 另付 $1 · 到期不自動續費",
     "rulesOk": "我知道了",
     "rulesGo": "去開通",
-    "fullRules": [
-      [
-        "參加資格",
-        "僅限北京時間 2027/1/8 00:00 至 1/22 00:00 註冊的新用戶，每個帳號限一次。持有 Pro、曾付費訂閱或用過 7 天試用的帳號不能參加。"
-      ],
-      [
-        "有效入金",
-        "從外部錢包或交易所轉入你的 Donut 錢包，單筆到帳至少 5 USDC 或 5 USDT，多筆不合併。Donut 帳號之間的轉帳不計入。轉入的 5U 不會扣除，可隨時轉出；轉帳可能產生網路費。"
-      ],
-      [
-        "名額",
-        "數量有限，入金後也可能售罄；售罄時入金仍在你的錢包裡，不扣會員費。"
-      ],
-      [
-        "下單截止",
-        "註冊後 72 小時內完成入金和下單（最後一天北京時間 1 月 21 日 23:30 註冊也有完整 72 小時，截止 1 月 24 日 23:30），最晚北京時間 2027/1/25 00:00。"
-      ],
-      [
-        "付款與開通",
-        "1 美元會員費需在 Infini 用加密貨幣另付，不會從入金中扣除；付款確認後開通 30 天 D0 會員。"
-      ],
-      [
-        "試用與到期",
-        "購買後不能再領取 7 天試用。到期不自動續費，沒有催款和寬限。"
-      ],
-      [
-        "付款後沒有開通",
-        "請用同一帳號回到活動頁查看原訂單。顯示「訂單需處理」時，憑訂單號聯繫支援，不要重新付款。"
-      ]
-    ],
     "toastCopiedAddr": "已複製錢包地址：0x1234…5678",
     "toastCopiedPrompt": "已複製問題，開通 D0 後可直接貼上提問",
     "toastCopiedOrder": "已複製訂單號",
@@ -1447,7 +1381,6 @@ window.V86_I18N = {
     "heroChip1": "留自己錢包",
     "heroChip2": "另付開通 30 天",
     "heroChip3": "到期不自動續費",
-    "heroSublead": "不扣除、可隨時轉出 · 到期不續費 · 註冊後 72 小時內完成",
     "joinStepKickers": [
       "STEP 1 / 3",
       "STEP 2 / 3",
@@ -1640,21 +1573,18 @@ window.V86_I18N = {
         "ctaLead": "本期新用戶 $1 用 D0 一個月活動將於 2027/1/8 00:00 (UTC+8) 正式開啟，屆時註冊並單筆轉入 ≥5U 即可參加。",
         "ctaPrimary": "1/8 00:00 開啟",
         "ctaSecondary": "查看完整規則",
-        "ctaMicro": "2027/1/8 00:00 (UTC+8) 開啟 · 註冊後 72 小時內完成"
       },
       "ended": {
         "topCta": "登入查單",
         "ctaLead": "本期活動報名已於 2027/1/22 00:00 (UTC+8) 截止。如你先前已下單或付款，可登入原帳號查詢訂單與會員狀態。",
         "ctaPrimary": "登入查單",
         "ctaSecondary": "查看完整規則",
-        "ctaMicro": "2027/1/22 00:00 (UTC+8) 已截止 · 已購用戶仍可隨時查單"
       },
       "sold-out": {
         "topCta": "登入查單",
         "ctaLead": "本期限量活動名額已全數領完。若先前已轉入資金，資金仍完整保留在你自己的 Donut 錢包中，不會扣除會員費。",
         "ctaPrimary": "登入查單",
         "ctaSecondary": "查看完整規則",
-        "ctaMicro": "本期限量名額已售罄 · 轉入資金保留在本人錢包"
       }
     }
   },
@@ -1769,7 +1699,6 @@ window.V86_I18N = {
       }
     ],
     "ctaLead": "Keep your ≥5U deposit in your own wallet and pay $1 separately for 30 days of D0. Withdraw anytime, no auto-renewal.",
-    "ctaMicro": "Ends Jan 22, 00:00 UTC+8 · No auto-renewal",
     "bottomRules": "Full Rules",
     "statePreview": "Demo prototype",
     "stateDrawerTitle": "State Preview · 21",
@@ -1793,36 +1722,6 @@ window.V86_I18N = {
     "rulesFootnote": "Single deposit ≥5U · Pay $1 separately · No auto-renewal",
     "rulesOk": "Got it",
     "rulesGo": "Activate Now",
-    "fullRules": [
-      [
-        "Eligibility",
-        "Open only to new users registered between Jan 8, 2027 00:00 and Jan 22, 2027 00:00  (UTC+8), limited to once per account. Accounts with active Pro, prior paid subscriptions, or prior 7-day trials are not eligible."
-      ],
-      [
-        "Qualifying Deposit",
-        "Transfer at least 5 USDC or 5 USDT in a single transaction from an external wallet or exchange to your Donut wallet. Multiple transfers cannot be combined, and internal Donut transfers do not qualify. Your 5U is never deducted and can be withdrawn anytime; standard network fees may apply."
-      ],
-      [
-        "Limited Supply",
-        "Supply is limited and may sell out even after a deposit. If sold out, your deposit remains safely in your wallet and no membership fee is charged."
-      ],
-      [
-        "Order Window",
-        "Complete your deposit and order within 72 hours of registration (e.g., signing up at Jan 21, 23:30 UTC+8 gives until Jan 24, 23:30 UTC+8), and no later than Jan 25, 2027 00:00  (UTC+8)."
-      ],
-      [
-        "Payment & Activation",
-        "The $1 membership fee is paid separately in crypto via Infini and is never deducted from your deposit. Your 30-day D0 membership activates once payment is confirmed."
-      ],
-      [
-        "Trial & Expiration",
-        "Once purchased, the 7-day free trial is no longer claimable. Membership does not auto-renew, with no dunning or grace-period billing."
-      ],
-      [
-        "Paid But Not Active",
-        "Return to this campaign page with the same account to inspect your original order. If it shows 'Order Needs Attention', contact support with your order ID and do not pay again."
-      ]
-    ],
     "toastCopiedAddr": "Wallet address copied: 0x1234…5678",
     "toastCopiedPrompt": "Prompt copied — paste directly into D0 once active",
     "toastCopiedOrder": "Order ID copied",
@@ -2274,7 +2173,6 @@ window.V86_I18N = {
     "heroChip1": "stays in your wallet",
     "heroChip2": "separately for 30 days",
     "heroChip3": "No auto-renewal",
-    "heroSublead": "Never deducted, withdraw anytime · No auto-renewal · Complete within 72 hours of signing up",
     "joinStepKickers": [
       "STEP 1 / 3",
       "STEP 2 / 3",
@@ -2467,21 +2365,18 @@ window.V86_I18N = {
         "ctaLead": "The $1 D0 Pass for new users opens on Jan 8, 2027, 00:00 UTC+8. Sign up once live, deposit ≥5U to your own wallet, and pay $1 for 30 days.",
         "ctaPrimary": "Opens Jan 8, 00:00",
         "ctaSecondary": "View Full Rules",
-        "ctaMicro": "Opens Jan 8, 2027, 00:00 UTC+8 · Complete within 72h of sign-up"
       },
       "ended": {
         "topCta": "Check Order",
         "ctaLead": "New sign-ups closed on Jan 22, 2027, 00:00 UTC+8. If you already placed or paid for an order, sign in to check your status.",
         "ctaPrimary": "Check Order",
         "ctaSecondary": "View Full Rules",
-        "ctaMicro": "Closed Jan 22, 2027, 00:00 UTC+8 · Existing participants can still check orders"
       },
       "sold-out": {
         "topCta": "Check Order",
         "ctaLead": "All limited passes for this campaign have been claimed. Any funds you deposited remain safely in your Donut wallet with no fee charged.",
         "ctaPrimary": "Check Order",
         "ctaSecondary": "View Full Rules",
-        "ctaMicro": "Quota filled · Deposited funds remain in your own wallet"
       }
     }
   }
@@ -2504,7 +2399,6 @@ window.V86_I18N = {
       v89CdWhen: "北京时间 2027/1/8 00:00 正式开启",
       heroBarText: "新用户专享 · 注册 72 小时内完成 · 1/22 截止",
       heroLeadHtml: "单笔转入 <strong>≥5U</strong> 留在钱包，另付 <strong>$1</strong> 开通",
-      heroSublead: "不扣款 · 随时可转出 · 到期不自动续费",
       bentoTitle: "为什么是 $1 开启 D0",
       b1Title: "≥5U 留在自己钱包",
       b1Desc: "外部单笔转入 ≥5 USDC/USDT，不会扣除、不锁仓，随时可原路转出。",
@@ -2542,7 +2436,6 @@ window.V86_I18N = {
       v89CdWhen: "台北時間 2027/1/8 00:00 正式開啟",
       heroBarText: "新用戶專享 · 註冊 72 小時內完成 · 1/22 截止",
       heroLeadHtml: "單筆轉入 <strong>≥5U</strong> 留在錢包，另付 <strong>$1</strong> 開通",
-      heroSublead: "不扣款 · 隨時可轉出 · 到期不自動續費",
       bentoTitle: "為什麼是 $1 開啟 D0",
       b1Title: "≥5U 留在自己錢包",
       b1Desc: "外部單筆轉入 ≥5 USDC/USDT，不會扣除、不鎖倉，隨時可原路轉出。",
@@ -2580,7 +2473,6 @@ window.V86_I18N = {
       v89CdWhen: "Opens Jan 8, 2027, 00:00 UTC+8",
       heroBarText: "New users only · 72 hrs to finish · Ends Jan 22",
       heroLeadHtml: "Deposit <strong>≥5 USDC/USDT</strong> in one transfer (stays in your wallet), pay <strong>$1</strong> to activate.",
-      heroSublead: "Withdraw anytime · No auto-renew",
       bentoTitle: "Your $1 month with D0",
       b1Title: "≥5U stays in your wallet",
       b1Desc: "Single external transfer of ≥5 USDC/USDT stays in your Donut wallet. Never deducted, withdraw anytime.",
@@ -2622,7 +2514,6 @@ window.V86_I18N = {
   var ext = {
     "zh-CN": {
       heroBarText: "新用户专享 · 1/22 截止",
-      heroSublead: "不扣款 · 随时转出 · 不自动续费",
       b1Title: "≥5U 留在自己钱包",
       b1Desc: "钱一直在你的钱包里，随时可转出。",
       b2Title: "$1 用满 30 天",
@@ -2653,11 +2544,9 @@ window.V86_I18N = {
         ["到期会自动扣费吗？", "不会。只收一次，每个账号限购一次，购买后不再享 7 天试用。"]
       ],
       ctaLead: "转入 ≥5U 留在钱包，另付 $1 开通 30 天。随时转出，不自动续费。",
-      ctaMicro: "1/22 00:00 报名截止（北京时间）"
     },
     "zh-TW": {
       heroBarText: "新用戶專享 · 1/22 截止",
-      heroSublead: "不扣款 · 隨時轉出 · 不自動續費",
       b1Title: "≥5U 留在自己錢包",
       b1Desc: "錢一直在你的錢包裡，隨時可轉出。",
       b2Title: "$1 用滿 30 天",
@@ -2688,7 +2577,6 @@ window.V86_I18N = {
         ["到期會自動扣費嗎？", "不會。只收一次，每個帳號限購一次，購買後不再享 7 天試用。"]
       ],
       ctaLead: "轉入 ≥5U 留在錢包，另付 $1 開通 30 天。隨時轉出，不自動續費。",
-      ctaMicro: "1/22 00:00 報名截止（北京時間）"
     },
     "en": {
       heroBarText: "New users only · Ends Jan 22",
@@ -2722,7 +2610,6 @@ window.V86_I18N = {
         ["Will I be charged when it ends?", "No. One charge, one per account. Buying it replaces the 7-day trial."]
       ],
       ctaLead: "Deposit ≥5 USDC or USDT in one transfer (stays in your wallet), then pay $1 separately for 30 days. Withdraw anytime. No auto-renew.",
-      ctaMicro: "Sign-ups close Jan 22, 00:00 (UTC+8)"
     }
   };
   Object.keys(ext).forEach(function (loc) {
@@ -2847,19 +2734,16 @@ window.V86_I18N = {
   if (dict["zh-CN"] && dict["zh-CN"].campaignOverrides && dict["zh-CN"].campaignOverrides.ended) {
     Object.assign(dict["zh-CN"].campaignOverrides.ended, {
       ctaLead: "本期活动报名已结束，不再接受新报名。如你此前已下单或付款，可登录原账号查询订单与会员状态。",
-      ctaMicro: "本期活动报名已结束 · 已下单用户仍可随时登录查单"
     });
   }
   if (dict["zh-TW"] && dict["zh-TW"].campaignOverrides && dict["zh-TW"].campaignOverrides.ended) {
     Object.assign(dict["zh-TW"].campaignOverrides.ended, {
       ctaLead: "本期活動報名已結束，不再接受新報名。如你此前已下單或付款，可登入原帳號查詢訂單與會員狀態。",
-      ctaMicro: "本期活動報名已結束 · 已下單用戶仍可隨時登入查單"
     });
   }
   if (dict["en"] && dict["en"].campaignOverrides && dict["en"].campaignOverrides.ended) {
     Object.assign(dict["en"].campaignOverrides.ended, {
       ctaLead: "Sign-ups for this campaign have closed. If you already placed an order or paid, sign in to check your status.",
-      ctaMicro: "Campaign closed · Existing orders can still be checked anytime"
     });
   }
 
@@ -3500,7 +3384,6 @@ window.V86_I18N = {
       heroBarText: "新用户专享，注册 72 小时内完成，1/22 截止",
       heroLeadHtml: "单笔转入 <strong>5U 以上</strong>留在自己钱包，另付 <strong>$1</strong> 开通 30 天",
       heroLead: "单笔转入 5U 以上留在自己钱包，另付 $1 开通 30 天",
-      heroSublead: "不扣款，随时可转出，到期不自动续费",
       b1Badge: "不扣除，随时可转出",
       b2Badge: "30 天完整会员，不自动续费",
       b3Desc: "实时异动预警、每日隔夜简报与全天候问答",
@@ -3510,7 +3393,6 @@ window.V86_I18N = {
       s2Status: "付费开通",
       s3Title: "自动激活，不自动续费",
       s3Status: "自动生效",
-      ctaMicro: "北京时间 1/22 00:00 报名截止，到期不自动续费",
       stateDrawerTitle: "状态预览（21 态）",
       signupClosedHeroBar: "报名已截止，已注册用户在 72 小时内仍可下单",
       mpPerk1: "5U 以上留钱包",
@@ -3529,7 +3411,6 @@ window.V86_I18N = {
       heroBarText: "新用戶專享，註冊 72 小時內完成，1/22 截止",
       heroLeadHtml: "單筆轉入 <strong>5U 以上</strong>留在自己錢包，另付 <strong>$1</strong> 開通 30 天",
       heroLead: "單筆轉入 5U 以上留在自己錢包，另付 $1 開通 30 天",
-      heroSublead: "不扣款，隨時可轉出，到期不自動續費",
       b1Badge: "不扣除，隨時可轉出",
       b2Badge: "30 天完整會員，不自動續費",
       b3Desc: "即時異動預警、每日隔夜簡報與全天候問答",
@@ -3539,7 +3420,6 @@ window.V86_I18N = {
       s2Status: "付費開通",
       s3Title: "自動啟用，不自動續費",
       s3Status: "自動生效",
-      ctaMicro: "北京時間 1/22 00:00 報名截止，到期不自動續費",
       stateDrawerTitle: "狀態預覽（21 態）",
       signupClosedHeroBar: "報名已截止，已註冊用戶在 72 小時內仍可下單",
       mpPerk1: "5U 以上留錢包",
@@ -3558,7 +3438,6 @@ window.V86_I18N = {
       heroBarText: "New users only, ends Jan 22",
       heroLeadHtml: "Deposit <strong>5 USDC or USDT</strong> to your wallet, then pay <strong>$1</strong> for 30 days.",
       heroLead: "Deposit 5 USDC or USDT to your wallet, then pay $1 for 30 days.",
-      heroSublead: "Stays in your wallet, withdraw anytime. No auto-renewal.",
       b1Badge: "Never deducted, withdraw anytime",
       b2Badge: "30 days full access, no auto-renewal",
       b3Desc: "Live market alerts, overnight briefs, and 24/7 Q&A.",
@@ -3569,7 +3448,6 @@ window.V86_I18N = {
       s3Title: "Activates instantly, no auto-renew",
       s3Status: "Ready to use",
       ctaLead: "Deposit 5 USDC or USDT to your wallet, then pay $1 for 30 days. Withdraw anytime, no auto-renewal.",
-      ctaMicro: "Sign-ups close Jan 22, 00:00 UTC+8. No auto-renewal.",
       stateDrawerTitle: "State Preview (21)",
       signupClosedHeroBar: "Sign-ups closed, registered users still have 72 hours to order",
       mpPerk1: "5U+ stays in wallet",
@@ -3668,7 +3546,10 @@ window.V86_I18N = {
     userDeadline: "2027-01-13T10:00:00+08:00"
   };
 
-  window.__d0Time = { TIMES: TIMES, fmtLocal: fmtLocal, getTzLabel: getTzLabel };
+  window.__d0Time = { TIMES: TIMES, fmtLocal: fmtLocal, getTzLabel: getTzLabel, forLocale: buildLocaleTimes };
+
+  // word joiners: a short phrase moves to the next line whole instead of splitting inside
+  function keep(phrase) { return Array.from(phrase).join("\u2060"); }
 
   function buildLocaleTimes(loc) {
     return {
@@ -3678,7 +3559,14 @@ window.V86_I18N = {
       lastOrderFull: fmtLocal(TIMES.lastOrder, loc, { year: true, tz: true }),
       exSignup: fmtLocal(TIMES.exSignup, loc, { year: false, tz: true }),
       exDeadline: fmtLocal(TIMES.exDeadline, loc, { year: false, tz: true }),
-      userDeadline: fmtLocal(TIMES.userDeadline, loc, { year: false, tz: true })
+      userDeadline: fmtLocal(TIMES.userDeadline, loc, { year: false, tz: true }),
+      stops: [TIMES.start, TIMES.signupEnd, TIMES.lastOrder].map(function (iso) {
+        var cut = fmtLocal(iso, loc, { year: false, tz: true }).match(/^(.*?),? (\d\d:\d\d .*)$/);
+        return [cut[1], cut[2]];
+      }),
+      signupFrom: fmtLocal(TIMES.start, loc, { year: false, tz: false }),
+      signupTo: fmtLocal(TIMES.signupEnd, loc, { year: false, tz: true }),
+      exFrom: fmtLocal(TIMES.exSignup, loc, { year: false, tz: false })
     };
   }
 
@@ -3722,9 +3610,8 @@ window.V86_I18N = {
       passSpecDepositV: "至少 5 USDC 或 USDT（留自己钱包）",
       heroEyebrow: "新用户专享，报名截止 " + tCN.signupEndShort,
       heroBarText: "新用户专享，注册后 72 小时内下单，" + tCN.signupEndShort + " 截止",
-      heroLeadHtml: "单笔转入<strong>至少 5 USDC 或 USDT</strong> 留在自己钱包，另付 <strong>$1</strong> 开通 30 天 D0",
+      heroLeadHtml: "单笔转入<strong>至少 5 USDC 或 USDT</strong> " + keep("留在自己钱包") + "，不扣款，随时可转出。<br>另付 <strong>$1</strong> 开通 30 天 D0，" + keep("到期不自动续费") + "。",
       heroLead: "单笔转入至少 5 USDC 或 USDT 留在自己钱包，另付 $1 开通 30 天 D0",
-      heroSublead: "不扣款，随时可转出，到期不自动续费",
       v89CdWhen: tCN.startFull + " 正式开启",
       bentoTitle: "用 D0 能做什么",
       b1Title: "看清涨跌背后原因",
@@ -3758,17 +3645,7 @@ window.V86_I18N = {
         ["付款后没开通怎么办？", "回到活动页登录查看订单。若显示「订单需处理」，凭订单号联系客服即可，请勿重复付款。"],
         ["到期会自动扣费吗？", "不会。只收一次费用，每个账号限购一次，购买后不再享 7 天试用。"]
       ],
-      fullRules: [
-        ["参加资格", "仅限 " + tCN.startFull + " 至 " + tCN.signupEndFull + " 期间注册的新用户，每个账号限一次。持有 Pro、曾付费订阅或用过 7 天试用的账号不能参加。"],
-        ["入金门槛", "从外部钱包或交易所转入你的 Donut 钱包，单笔到账至少 5 USDC 或 USDT，多笔不合并。Donut 账号之间的转账不计入。转入资金不会扣除，可随时转出；转账可能产生网络费。"],
-        ["活动名额", "名额有限，入金后也可能售罄；售罄时入金仍在你的钱包里，不会扣费。"],
-        ["下单截止时间", "注册后 72 小时内完成入金和下单（例如 " + tCN.exSignup + " 注册，下单截止时间是 " + tCN.exDeadline + "），最晚不超过 " + tCN.lastOrderFull + "。"],
-        ["支付与开通", "$1 需在 Infini 用加密货币另付，不会从入金中扣除；付款确认后开通 30 天 D0。"],
-        ["使用与到期", "购买后不能再领取 7 天试用。到期不自动续费，没有催款和宽限扣费。"],
-        ["异常处理", "付款后如未开通，请回到活动页登录查看订单，切勿重复付款；如显示订单需处理，请凭订单号联系支持团队。"]
-      ],
-      ctaLead: "单笔转入至少 5 USDC 或 USDT 留在自己钱包，另付 $1 开通 30 天 D0。随时可转出，到期不自动续费。",
-      ctaMicro: "报名截止 " + tCN.signupEndShort + "，到期不自动续费",
+      ctaLead: "单笔转入至少 5 USDC 或 USDT " + keep("留在自己钱包") + "，不扣款，随时可转出。\n另付 $1 开通 30 天 D0，" + keep("到期不自动续费") + "。" + keep("报名截止") + " " + tCN.signupEndShort + "。",
       rulesFootnote: "单笔转入至少 5 USDC 或 USDT，另付 $1，到期不自动续费",
       scheduleStartVal: tCN.startFull,
       scheduleEndVal: tCN.signupEndFull,
@@ -3817,9 +3694,8 @@ window.V86_I18N = {
       passSpecDepositV: "至少 5 USDC 或 USDT（留自己錢包）",
       heroEyebrow: "新用戶專享，報名截止 " + tTW.signupEndShort,
       heroBarText: "新用戶專享，註冊後 72 小時內下單，" + tTW.signupEndShort + " 截止",
-      heroLeadHtml: "單筆轉入<strong>至少 5 USDC 或 USDT</strong> 留在自己錢包，另付 <strong>$1</strong> 開通 30 天 D0",
+      heroLeadHtml: "單筆轉入<strong>至少 5 USDC 或 USDT</strong> " + keep("留在自己錢包") + "，不扣款，隨時可轉出。<br>另付 <strong>$1</strong> 開通 30 天 D0，" + keep("到期不自動續費") + "。",
       heroLead: "單筆轉入至少 5 USDC 或 USDT 留在自己錢包，另付 $1 開通 30 天 D0",
-      heroSublead: "不扣款，隨時可轉出，到期不自動續費",
       v89CdWhen: tTW.startFull + " 正式開啟",
       bentoTitle: "用 D0 能做什麼",
       b1Title: "看清漲跌背後原因",
@@ -3853,17 +3729,7 @@ window.V86_I18N = {
         ["付款後沒開通怎麼辦？", "回到活動頁登入查看訂單。若顯示「訂單需處理」，憑訂單號聯繫客服即可，請勿重複付款。"],
         ["到期會自動扣費嗎？", "不會。只收一次費用，每個帳號限購一次，購買後不再享 7 天試用。"]
       ],
-      fullRules: [
-        ["參加資格", "僅限 " + tTW.startFull + " 至 " + tTW.signupEndFull + " 期間註冊的新用戶，每個帳號限一次。持有 Pro、曾付費訂閱或用過 7 天試用的帳號不能參加。"],
-        ["入金門檻", "從外部錢包或交易所轉入你的 Donut 錢包，單筆到帳至少 5 USDC 或 USDT，多筆不合併。Donut 帳號之間的轉帳不計入。轉入資金不會扣除，可隨時轉出；轉帳可能產生網路費。"],
-        ["活動名額", "名額有限，入金後也可能售罄；售罄時入金仍在你的錢包裡，不會扣費。"],
-        ["下單截止時間", "註冊後 72 小時內完成入金和下單（例如 " + tTW.exSignup + " 註冊，下單截止時間是 " + tTW.exDeadline + "），最晚不超過 " + tTW.lastOrderFull + "。"],
-        ["支付與開通", "$1 需在 Infini 用加密貨幣另付，不會從入金中扣除；付款確認後開通 30 天 D0。"],
-        ["使用與到期", "購買後不能再領取 7 天試用。到期不自動續費，沒有催款和寬限扣費。"],
-        ["異常處理", "付款後如未開通，請回到活動頁登入查看訂單，切勿重複付款；如顯示訂單需處理，請憑訂單號聯繫支援團隊。"]
-      ],
-      ctaLead: "單筆轉入至少 5 USDC 或 USDT 留在自己錢包，另付 $1 開通 30 天 D0。隨時可轉出，到期不自動續費。",
-      ctaMicro: "報名截止 " + tTW.signupEndShort + "，到期不自動續費",
+      ctaLead: "單筆轉入至少 5 USDC 或 USDT " + keep("留在自己錢包") + "，不扣款，隨時可轉出。\n另付 $1 開通 30 天 D0，" + keep("到期不自動續費") + "。" + keep("報名截止") + " " + tTW.signupEndShort + "。",
       rulesFootnote: "單筆轉入至少 5 USDC 或 USDT，另付 $1，到期不自動續費",
       scheduleStartVal: tTW.startFull,
       scheduleEndVal: tTW.signupEndFull,
@@ -3912,9 +3778,8 @@ window.V86_I18N = {
       passSpecDepositV: "At least 5 USDC or USDT (in your wallet)",
       heroEyebrow: "New users only, closes " + tEN.signupEndShort,
       heroBarText: "New users only, order within 72h, closes " + tEN.signupEndShort,
-      heroLeadHtml: "Deposit <strong>at least 5 USDC or USDT</strong> in one transfer (stays in your wallet), then pay <strong>$1</strong> for 30 days of D0.",
+      heroLeadHtml: "Send <strong>at least 5 USDC or USDT</strong> to your own wallet in one transfer, withdraw anytime.<br>Pay <strong>$1</strong> separately for 30 days of D0. No " + keep("auto-renewal") + ".",
       heroLead: "Deposit at least 5 USDC or USDT in one transfer (stays in your wallet), then pay $1 for 30 days of D0.",
-      heroSublead: "Stays in your wallet, withdraw anytime. No auto-renewal.",
       v89CdWhen: "Opens " + tEN.startFull,
       bentoTitle: "What you can do with D0",
       b1Title: "Understand why markets move",
@@ -3948,17 +3813,7 @@ window.V86_I18N = {
         ["Paid but not activated?", "Return to this page and sign in to view your order. If it says action needed, contact support with your order ID and do not pay again."],
         ["Will I be charged when it ends?", "No. One-time $1 payment, one per account, no auto-renewal. Buying it replaces the 7-day trial."]
       ],
-      fullRules: [
-        ["Eligibility", "Open only to new users registered between " + tEN.startFull + " and " + tEN.signupEndFull + ", limited to once per account. Accounts with active Pro, prior paid subscriptions, or prior 7-day trials are not eligible."],
-        ["Deposit requirement", "Send at least 5 USDC or USDT in a single transaction from an external wallet or exchange to your Donut wallet. Multiple transfers cannot be combined, and internal Donut transfers do not count. Your deposit is never deducted and can be withdrawn anytime; network fees may apply."],
-        ["Limited spots", "Spots are limited and may sell out even after a deposit. If sold out, your deposit remains in your wallet and no fee is charged."],
-        ["Order deadline", "Complete your deposit and order within 72 hours of sign-up (e.g., signing up at " + tEN.exSignup + " closes at " + tEN.exDeadline + "), and no later than " + tEN.lastOrderFull + "."],
-        ["Payment & activation", "The $1 fee is paid separately in crypto via Infini and is never deducted from your deposit. 30 days of D0 activates once payment clears."],
-        ["After purchase", "The 7-day free trial is no longer claimable after purchase. Does not auto-renew, with no recurring charges."],
-        ["Support", "If D0 is not active after paying, return here and sign in to view your order — do not pay again. Contact support with your order ID if your order needs review."]
-      ],
-      ctaLead: "Deposit at least 5 USDC or USDT in one transfer (stays in your wallet), then pay $1 separately for 30 days of D0. Withdraw anytime, no auto-renewal.",
-      ctaMicro: "Sign-ups close " + tEN.signupEndShort + ". No auto-renewal.",
+      ctaLead: "Send at least 5 USDC or USDT to your own wallet in one transfer, withdraw anytime.\nPay $1 for 30 days of D0, no " + keep("auto-renewal") + ". Sign-ups close " + tEN.signupEndShort + ".",
       rulesFootnote: "Deposit at least 5 USDC or USDT, pay $1 separately, no auto-renewal",
       scheduleStartVal: tEN.startFull,
       scheduleEndVal: tEN.signupEndFull,
@@ -4006,64 +3861,55 @@ window.V86_I18N = {
   if (dict["zh-CN"] && dict["zh-CN"].campaignOverrides) {
     Object.assign(dict["zh-CN"].campaignOverrides["not-started"], {
       topCta: "登录",
-      ctaLead: "本期新用户 $1 用 D0 一个月活动将于 " + tCN.startFull + " 开启，届时注册并单笔转入至少 5 USDC 或 USDT，另付 $1 即可开通 30 天 D0。",
-      ctaMicro: tCN.startFull + " 开启，注册后 72 小时内下单"
+      ctaLead: "活动 " + tCN.startFull + " 开启，仅限新用户。\n注册后 72 小时内单笔转入至少 5 USDC 或 USDT，另付 $1 开通 30 天 D0。",
     });
     Object.assign(dict["zh-CN"].campaignOverrides.ended, {
       topCta: "登录",
       ctaLead: "本期活动报名已结束，不再接受新报名。如你此前已下单或付款，可登录原账号查看订单与 30 天 D0 状态。",
       ctaPrimary: "登录查看订单",
       ctaSecondary: "查看完整规则",
-      ctaMicro: "本期活动报名已结束，已下单用户仍可随时登录查看订单"
     });
     Object.assign(dict["zh-CN"].campaignOverrides["sold-out"], {
       topCta: "登录",
       ctaLead: "本期限量活动名额已全部领完。若此前已转入资金，资金仍完整保留在你自己的 Donut 钱包中，不会扣费。",
       ctaPrimary: "登录查看订单",
       ctaSecondary: "查看完整规则",
-      ctaMicro: "名额已领完，已转入资金仍保留在你的钱包中"
     });
   }
   if (dict["zh-TW"] && dict["zh-TW"].campaignOverrides) {
     Object.assign(dict["zh-TW"].campaignOverrides["not-started"], {
       topCta: "登入",
-      ctaLead: "本期新用戶 $1 用 D0 一個月活動將於 " + tTW.startFull + " 開啟，屆時註冊並單筆轉入至少 5 USDC 或 USDT，另付 $1 即可開通 30 天 D0。",
-      ctaMicro: tTW.startFull + " 開啟，註冊後 72 小時內下單"
+      ctaLead: "活動 " + tTW.startFull + " 開啟，僅限新用戶。\n註冊後 72 小時內單筆轉入至少 5 USDC 或 USDT，另付 $1 開通 30 天 D0。",
     });
     Object.assign(dict["zh-TW"].campaignOverrides.ended, {
       topCta: "登入",
       ctaLead: "本期活動報名已結束，不再接受新報名。如你先前已下單或付款，可登入原帳號查看訂單與 30 天 D0 狀態。",
       ctaPrimary: "登入查看訂單",
       ctaSecondary: "查看完整規則",
-      ctaMicro: "本期活動報名已結束，已下單用戶仍可隨時登入查看訂單"
     });
     Object.assign(dict["zh-TW"].campaignOverrides["sold-out"], {
       topCta: "登入",
       ctaLead: "本期限量活動名額已全數領完。若先前已轉入資金，資金仍完整保留在你自己的 Donut 錢包中，不會扣費。",
       ctaPrimary: "登入查看訂單",
       ctaSecondary: "查看完整規則",
-      ctaMicro: "名額已領完，已轉入資金仍保留在你的錢包中"
     });
   }
   if (dict["en"] && dict["en"].campaignOverrides) {
     Object.assign(dict["en"].campaignOverrides["not-started"], {
       topCta: "Sign in",
-      ctaLead: "The $1 D0 offer for new users opens " + tEN.startFull + ". Sign up once live, deposit at least 5 USDC or USDT to your wallet, and pay $1 for 30 days of D0.",
-      ctaMicro: "Opens " + tEN.startFull + ". Order within 72 hours of sign-up."
+      ctaLead: "Opens " + tEN.startFull + ", for new users only.\nWithin 72 hours of sign-up, deposit at least 5 USDC or USDT and pay $1 for 30 days of D0.",
     });
     Object.assign(dict["en"].campaignOverrides.ended, {
       topCta: "Sign in",
       ctaLead: "Sign-ups for this campaign have closed. If you already placed an order or paid, sign in to view your order and 30-day D0 status.",
       ctaPrimary: "Sign in to view order",
       ctaSecondary: "View Full Rules",
-      ctaMicro: "Campaign closed. Existing orders can still be viewed anytime."
     });
     Object.assign(dict["en"].campaignOverrides["sold-out"], {
       topCta: "Sign in",
       ctaLead: "All spots for this campaign have been claimed. Any funds you deposited remain safely in your Donut wallet with no fee charged.",
       ctaPrimary: "Sign in to view order",
       ctaSecondary: "View Full Rules",
-      ctaMicro: "Sold out. Deposited funds remain safely in your wallet."
     });
   }
 

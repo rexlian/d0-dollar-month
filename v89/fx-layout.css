@@ -283,22 +283,17 @@ html body.v89-body .v89-cta-display {
 }
 html body.v89-body .v89-cta-lead {
   text-align: center !important;
-  max-width: 520px !important;
+  max-width: 640px !important;
   margin: 0 0 28px !important;
+  white-space: pre-line;
+  text-wrap: balance !important;
 }
 html body.v89-body .v89-cta-actions {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
   gap: 12px !important;
-  margin: 0 0 16px !important;
-}
-html body.v89-body .v89-cta-micro {
-  text-align: center !important;
   margin: 0 !important;
-  font-size: 12px !important;
-  line-height: 18px !important;
-  color: rgba(226, 222, 245, 0.56) !important;
 }
 
 /* Footer: clean grounded hairline bar with bottom clearance above the fixed demo state pill */

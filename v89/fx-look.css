@@ -79,9 +79,7 @@ body.v89-body .layer-grain {
 body.v89-body .fx-halation {
   display: none !important;
 }
-
 body.v89-body .v89-hero-display,
-body.v89-body .v89-hero-sublead,
 body.v89-body .v89-hero-lead,
 body.v89-body .v89-section-title { text-shadow: 0 2px 24px rgba(8, 5, 24, 0.42); }
 
@@ -204,6 +202,9 @@ html body.v89-body .retro-bg-layer::after {
     radial-gradient(34% 28% at 50% 30%, rgba(218, 108, 244, 0.14) 0%, transparent 72%),
     linear-gradient(180deg, #130624 0%, #0c0318 58%, #06020e 100%) !important;
 }
+/* the live version of that backdrop (closing-sky.js) lies over it; the gradient is what remains without WebGL2 */
+#closingSky { position: fixed; inset: 0; z-index: 0; width: 100vw; height: 100vh; opacity: 0; pointer-events: none; }
+html.v89-intro-active #closingSky { display: none; }
 /* v91l: closing screen — plain dark field behind the copy, glow only around the donut */
 html body.v89-body .layer-atmosphere { opacity: calc(1 - var(--v89-close, 0)) !important; }
 

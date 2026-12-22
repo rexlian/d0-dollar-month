@@ -57,9 +57,9 @@
       // Target point on the center-screen 3D donut torus projection (matches particles.js closing torus)
       var ang = Rm() * 6.2832;
       var tubeAng = Rm() * 6.2832;
-      var maj = 0.20 + Math.cos(tubeAng) * 0.085;
-      var tx = 0.50 + Math.cos(ang) * maj * 0.62;
-      var ty = 0.43 + Math.sin(ang) * maj * 1.15;
+      var maj = 0.70 + Math.cos(tubeAng) * 0.30;
+      var tx = Math.cos(ang) * maj;
+      var ty = Math.sin(ang) * maj;
       metalPts.push({
         u: pick[0], v: pick[1], w: pick[2],
         tx: tx, ty: ty,
@@ -375,8 +375,10 @@
 
       if (morph > 0.01) {
         // Curved swirling trajectory from exact chrome ring pixel -> center donut torus silhouette
-        var tx = pt.tx * W;
-        var ty = pt.ty * H;
+        // Donut centre and outer radius on screen, as particles.js projects it
+        var donutR = H * (mobile ? 0.127 : 0.21);
+        var tx = W * 0.5 + pt.tx * donutR;
+        var ty = H * (mobile ? 0.302 : 0.322) + pt.ty * donutR;
         var ease = lp * lp * (3 - 2 * lp);
         var mx = ox + (tx - ox) * ease;
         var my = oy + (ty - oy) * ease;

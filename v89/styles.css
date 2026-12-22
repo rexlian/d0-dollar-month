@@ -66,7 +66,6 @@ body {
   line-height: 1.6;
 }
 
-
 a {
   color: inherit;
   text-decoration: none;
@@ -976,13 +975,6 @@ body:not(.is-hero) .top-scroll-hint {
   margin-bottom: 18px;
 }
 
-.cta-micro {
-  margin: 0;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  color: rgba(255, 255, 255, 0.54);
-}
-
 /* ==========================================================================
    3-Step Interactive Join Modal ("立即参加")
    ========================================================================== */
@@ -1661,7 +1653,6 @@ body:not(.is-hero) .top-scroll-hint {
   .scroll-dot { animation: none; }
 }
 
-
 /* ==========================================================================
    v86d UPGRADE LAYER: Timeless Headings + Geist Body, Focal $1 Hierarchy,
    Seamless Dark Radial Scrims, Sound Equalizer,
@@ -1798,13 +1789,6 @@ h3,
 .hero-lead strong {
   color: var(--accent-gold);
   font-weight: 600;
-}
-.hero-sublead {
-  font-family: var(--font-body);
-  font-size: 13.5px;
-  color: rgba(244, 238, 255, 0.66);
-  margin: 0 0 24px;
-  letter-spacing: 0.02em;
 }
 
 /* High-contrast Warm Ivory Primary Pill Button */
@@ -2112,9 +2096,6 @@ h3,
   line-height: 1.6;
   color: rgba(255, 250, 244, 0.9);
   margin: 0 0 6px;
-}
-.hero-copy .hero-sublead {
-  margin: 0 0 26px;
 }
 .hero-left .hero-focal-strip {
   margin-top: 18px;
@@ -2628,9 +2609,6 @@ h3,
   .hero-copy {
     margin-top: 16px;
   }
-  .hero-copy .hero-sublead {
-    margin-bottom: 20px;
-  }
   .hero-left .hero-focal-strip {
     margin-top: 14px;
   }
@@ -3000,8 +2978,7 @@ h3,
 .rule-v,
 .faq-sub,
 .faq-a,
-.cta-lead,
-.cta-micro {
+.cta-lead {
   text-wrap: pretty;
 }
 
@@ -3017,7 +2994,6 @@ h3,
 .faq-q-text,
 .faq-a,
 .cta-lead,
-.cta-micro,
 .pass-specs,
 .pass-days {
   font-variant-numeric: tabular-nums;
@@ -3175,13 +3151,6 @@ h3,
 
 .cta-actions {
   gap: 12px;
-}
-
-.cta-micro {
-  font-size: 13px;
-  line-height: 1.55;
-  color: rgba(255, 255, 255, 0.54);
-  margin-top: 16px;
 }
 
 /* Mobile button & typography fit (390px) */
@@ -3369,8 +3338,6 @@ h3,
   padding: 6% 8% 0;
   gap: 0;
 }
-
-
 
 .pass-back .pass-back-head {
   display: flex;
@@ -3643,7 +3610,6 @@ h3,
   .pass-days-divider { width: 1px; }
 }
 
-
 /* === v86ad-2: extruded champagne-gold slab from the plate silhouette === */
 .pass-slab {
   position: absolute;
@@ -3742,8 +3708,6 @@ h3,
 .pass-card-inner > .pass-slab { transform: none; }
 .pass-slab-img-front { transform: translateZ(-3px); }
 .pass-slab-img-back { transform: rotateY(180deg) translateZ(-3px); }
-
-
 
 /* === v86ad-6: back face gets its own slab on the same screen side as the front ===
    .pass-slab was transform-style: flat, so the slabs' translateZ(-3px) was ignored and they were
@@ -4156,21 +4120,12 @@ h3,
   max-width: none;
 }
 .hero-left .hero-copy .hero-lead strong { font-weight: 500; color: #ffffff; }
-.hero-left .hero-copy .hero-sublead {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 1.6;
-  letter-spacing: 0.02em;
-  color: rgba(255, 255, 255, 0.52);
-}
 .hero-left .hero-actions { margin-top: 36px; }
 html[lang="en"] .hero-left .hero-copy { max-width: 620px; }
 @media (max-width: 860px) {
   .hero-left .hero-eyebrow { margin-bottom: 14px; font-size: 12px; }
   .hero-left .hero-copy { margin-top: 18px; }
   .hero-left .hero-copy .hero-lead { font-size: 15px; }
-  .hero-left .hero-copy .hero-sublead { font-size: 12.5px; }
   .hero-left .hero-actions { margin-top: 24px; }
 }
 
@@ -4500,7 +4455,6 @@ html[lang="en"] .hero-left .hero-copy { max-width: 620px; }
   .pass-back .pass-pet-wrap::after,
   .pass-back .pass-pet-glow { animation: none !important; }
 }
-
 
 /* ==========================================================================
    v86n: Minimal Obsidian-Black Top → Background-Echo Silk Gradient Bottom Card
@@ -4863,14 +4817,6 @@ html[lang^="zh"] .cta-display .hd-accent { margin-right: 0.12em; }
   letter-spacing: 0;
   color: rgba(255, 255, 255, 0.92);
 }
-.hero-left .hero-copy .hero-sublead,
-.hero-sublead {
-  font-size: var(--type-body);
-  font-weight: 400;
-  line-height: 1.6;
-  letter-spacing: 0;
-  color: rgba(255, 255, 255, 0.64);
-}
 .hero-left .hero-actions,
 .hero-actions { margin-top: var(--space-32); }
 
@@ -4935,13 +4881,6 @@ html[lang^="zh"] .ed-title { letter-spacing: -0.015em; }
 .cta-display { font-size: clamp(40px, 4.5vw, 64px); line-height: 1.08; }
 html[lang^="zh"] .cta-display { line-height: 1.14; letter-spacing: -0.015em; }
 .cta-lead { font-size: var(--type-body); line-height: 1.6; }
-.cta-micro {
-  font-size: var(--type-body);
-  line-height: 1.6;
-  letter-spacing: 0;
-  color: rgba(255, 255, 255, 0.64);
-  margin-top: var(--space-16);
-}
 
 /* ---- Footer ---- */
 .bottom-brand, .bottom-link, .bottom-sep { color: rgba(255, 255, 255, 0.64); font-size: var(--type-caption); }
@@ -4978,7 +4917,6 @@ html[lang^="zh"] .cta-display { line-height: 1.14; letter-spacing: -0.015em; }
   .hero-left .hero-eyebrow { margin-bottom: var(--space-16); }
   .hero-left .hero-copy { margin-top: var(--space-24); }
   .hero-left .hero-copy .hero-lead, .hero-lead { font-size: var(--type-16); line-height: 1.55; }
-  .hero-left .hero-copy .hero-sublead, .hero-sublead { font-size: var(--type-body); }
   .hero-left .hero-actions, .hero-actions { margin-top: var(--space-32); }
 }
 @media (max-width: 860px) {
@@ -5280,16 +5218,14 @@ html[lang="en"] .hero-eyebrow {
 }
 
 /* 14px body / descriptions / rules / modal copy / status card body */
-.hero-left .hero-copy .hero-sublead,
-.hero-sublead,
+
 .hl-desc,
 .step-row .hl-desc,
 .rule-k,
 .rule-v,
 .faq-sub,
 .faq-a,
-.cta-lead,
-.cta-micro {
+.cta-lead {
   line-height: var(--lh-body);
 }
 
@@ -5391,7 +5327,6 @@ html[lang="en"] .hero-eyebrow {
 
 /* ---------- Mobile ---------- */
 
-
 /* v86at: integer line-heights — ledger values are single-line (18px → 29px); mobile 12px labels → 19px */
 
 /* v86at: deposit sheet integer line-heights; mobile 16px ledger values → 26px */
@@ -5429,7 +5364,6 @@ html[lang="en"] .hero-eyebrow {
   .hero-visual > .hero-status-wrap { width: min(100%, 440px); }
   /* mobile join flow replaces the hero copy so the card fits between the bars; status cards follow */
 }
-
 
 /* ==========================================================================
    v87: 1980s Airbrush Chrome × Space-Age Horizon Retro-Futuristic Theme
@@ -5628,9 +5562,6 @@ body {
 .hero-lead strong {
   color: #f5b7a9 !important;
   font-weight: 500 !important;
-}
-.hero-sublead {
-  color: rgb(192, 175, 253, 0.72) !important;
 }
 
 /* ---- 3D MEMBER PASS: 1980s Space-Age Chrome Collector's Slab ---- */
@@ -5991,7 +5922,6 @@ body {
 
 /* Include .mp-btn-white in Liquid Chrome Primary Button system */
 
-
 /* ==========================================================================
    v87c: 1980s Airbrush Liquid-Chrome Planetary Rings Backdrop (retro-bg-orbit)
    Zero wavy silk. Seamless #020308 deep space left, crisp chrome rings right.
@@ -6143,7 +6073,6 @@ body {
   }
 }
 
-
 /* ==========================================================================
    v87d: D0 brand — electric violet × orchid pink × champagne gold × liquid silver chrome
    ========================================================================== */
@@ -6259,7 +6188,6 @@ html, body { background-color: #03020a !important; }
 .state-pill-dot { background: #8b5cf6 !important; box-shadow: 0 0 8px rgba(139, 92, 246, 0.85) !important; }
 .toast { background: linear-gradient(180deg, rgba(20, 12, 40, 0.95) 0%, rgba(8, 5, 18, 0.98) 100%) !important; }
 
-
 /* v87d fix: background shorthand above reset background-clip; restore text clipping on $1 */
 .hero-display .hd-accent,
 .cta-display .hd-accent,
@@ -6269,7 +6197,6 @@ html, body { background-color: #03020a !important; }
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
 }
-
 
 /* ==========================================================================
    v87e: living 1980s space-film backdrop — slow orbital camera breath (parallax +
@@ -6334,7 +6261,6 @@ html, body { background-color: #03020a !important; }
   .retro-bg-drift { animation: none !important; }
 }
 
-
 /* ==========================================================================
    v87h: stronger living backdrop (deeper orbital camera breath), neutral
    white / silver typography (no lavender text), cinematic chrome-ring intro.
@@ -6375,7 +6301,6 @@ html, body { background-color: #03020a !important; }
   --text-muted: rgba(255, 255, 255, 0.58);
 }
 .hero-lead { color: rgba(255, 255, 255, 0.88) !important; }
-.hero-sublead { color: rgba(255, 255, 255, 0.56) !important; }
 .lang-btn,
 .lang-current { color: rgba(255, 255, 255, 0.86) !important; }
 .lang-opt { color: rgba(255, 255, 255, 0.76); }

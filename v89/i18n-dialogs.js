@@ -31,6 +31,19 @@
       okTitle: "30 天 D0 已开通", okLead: "入金还在你的钱包里，随时可转出。到期不自动续费。",
       okBtn: "开始使用 D0", okClose: "完成", okToast: "演示原型，正式版会打开 D0",
       rulesTitle: "活动规则", rulesBtn: "去参加", rulesClose: "关闭",
+      rules: {
+        yes: "可以", no: "不可以",
+        facts: [["转入自己钱包", "至少 5 枚", "USDC 或 USDT"], ["另付活动费", "$1", "加密货币支付"], ["开通", "30 天 D0", "不自动续费"]],
+        timeTitle: "2027 年活动时间",
+        dates: ["开始报名", "新用户报名截止", "最晚下单"],
+        groups: [
+          { id: "who", title: "谁可以参加", items: [["yes", "活动期内<b>注册的新用户</b>，每个账号限一次"], ["no", "持有 Pro、曾付费订阅，或用过 7 天试用的账号"]] },
+          { id: "deposit", title: "怎样算入金", items: [["yes", "从外部钱包或交易所转入 Donut 钱包，<b>单笔到账至少 5 USDC 或 USDT</b>"], ["no", "多笔合并，或 Donut 账号之间转账"], ["info", "入金不会扣除，可随时转出。转账可能产生网络费"]] },
+          { id: "time", title: "什么时候下单", items: [["info", "<b>注册后 72 小时内</b>完成入金和下单。例如 {exFrom} 注册，{exDeadline} 截止"], ["info", "名额有限，入金后也可能售罄。售罄时入金仍在你的钱包里，不会扣费"]] },
+          { id: "after", title: "付款之后", items: [["info", "$1 在 Infini 用加密货币另付，付款确认后开通 30 天 D0"], ["info", "到期<b>不自动续费</b>，没有催款和宽限扣费"], ["info", "购买后不能再领取 7 天试用"]] }
+        ],
+        help: "付款后没有开通，请回到活动页登录查看订单，切勿重复付款。订单显示需要处理时，凭订单号联系支持团队。"
+      },
       netCopied: "已复制收款地址", variant: "原因",
       signupClosed: ["新用户报名已截止", "你的 72 小时窗口仍有效，可以继续。"],
       lowStock: ["名额即将售罄", "如果售罄，入金仍在你的钱包里。"],
@@ -39,7 +52,7 @@
         "no-order": { tag: "未查到订单", title: "这个账号没有活动订单", desc: "可以现在参加，或换一个账号查看。", act: ["返回活动页", "切换账号"] },
         "login-incomplete": { tag: "登录未完成", title: "登录中断了", desc: "授权被取消或已过期。钱包资金和活动进度不受影响。", act: ["重新登录", "返回"] },
         ineligible: { tag: "不可参加", title: "这个账号不能参加", desc: "活动仅限活动期内注册的新用户。", act: ["查看活动规则"], reasons: {
-          "registered-early": { title: "注册时间早于活动开始", desc: "活动仅限活动期内注册的新用户，不需要为此入金。", rows: [["可参加的注册时间", "1/7 至 1/21，16:00 (UTC)"]] },
+          "registered-early": { title: "注册时间早于活动开始", desc: "活动仅限活动期内注册的新用户，不需要为此入金。", rows: [["可参加的注册时间", "{signupFrom} 至 {signupTo}"]] },
           "expired-72h": { title: "72 小时下单时间已过", desc: "注册后 72 小时内没有完成入金和下单。已转入的钱仍在你的钱包里。" },
           "already-purchased": { title: "这个账号已经参加过", desc: "每个账号限一次。原订单和 30 天 D0 随时可查。", act: "查看订单" },
           "active-pro": { title: "Pro 账号不参加本次活动", desc: "你现有的 Pro 权益和有效期不受影响，不需要为此入金。" },
@@ -98,6 +111,19 @@
       okTitle: "30 天 D0 已開通", okLead: "入金還在你的錢包裡，隨時可轉出。到期不自動續費。",
       okBtn: "開始使用 D0", okClose: "完成", okToast: "演示原型，正式版會開啟 D0",
       rulesTitle: "活動規則", rulesBtn: "去參加", rulesClose: "關閉",
+      rules: {
+        yes: "可以", no: "不可以",
+        facts: [["轉入自己錢包", "至少 5 枚", "USDC 或 USDT"], ["另付活動費", "$1", "加密貨幣支付"], ["開通", "30 天 D0", "不自動續費"]],
+        timeTitle: "2027 年活動時間",
+        dates: ["開始報名", "新用戶報名截止", "最晚下單"],
+        groups: [
+          { id: "who", title: "誰可以參加", items: [["yes", "活動期內<b>註冊的新用戶</b>，每個帳號限一次"], ["no", "持有 Pro、曾付費訂閱，或用過 7 天試用的帳號"]] },
+          { id: "deposit", title: "怎樣算入金", items: [["yes", "從外部錢包或交易所轉入 Donut 錢包，<b>單筆到帳至少 5 USDC 或 USDT</b>"], ["no", "多筆合併，或 Donut 帳號之間轉帳"], ["info", "入金不會扣除，可隨時轉出。轉帳可能產生網路費"]] },
+          { id: "time", title: "什麼時候下單", items: [["info", "<b>註冊後 72 小時內</b>完成入金和下單。例如 {exFrom} 註冊，{exDeadline} 截止"], ["info", "名額有限，入金後也可能售罄。售罄時入金仍在你的錢包裡，不會扣費"]] },
+          { id: "after", title: "付款之後", items: [["info", "$1 在 Infini 用加密貨幣另付，付款確認後開通 30 天 D0"], ["info", "到期<b>不自動續費</b>，沒有催款和寬限扣費"], ["info", "購買後不能再領取 7 天試用"]] }
+        ],
+        help: "付款後沒有開通，請回到活動頁登入查看訂單，切勿重複付款。訂單顯示需要處理時，憑訂單號聯繫支援團隊。"
+      },
       netCopied: "已複製收款地址", variant: "原因",
       signupClosed: ["新用戶報名已截止", "你的 72 小時窗口仍有效，可以繼續。"],
       lowStock: ["名額即將售罄", "如果售罄，入金仍在你的錢包裡。"],
@@ -106,7 +132,7 @@
         "no-order": { tag: "未查到訂單", title: "這個帳號沒有活動訂單", desc: "可以現在參加，或換一個帳號查看。", act: ["返回活動頁", "切換帳號"] },
         "login-incomplete": { tag: "登入未完成", title: "登入中斷了", desc: "授權被取消或已過期。錢包資金和活動進度不受影響。", act: ["重新登入", "返回"] },
         ineligible: { tag: "不可參加", title: "這個帳號不能參加", desc: "活動僅限活動期內註冊的新用戶。", act: ["查看活動規則"], reasons: {
-          "registered-early": { title: "註冊時間早於活動開始", desc: "活動僅限活動期內註冊的新用戶，不需要為此入金。", rows: [["可參加的註冊時間", "1/7 至 1/21，16:00 (UTC)"]] },
+          "registered-early": { title: "註冊時間早於活動開始", desc: "活動僅限活動期內註冊的新用戶，不需要為此入金。", rows: [["可參加的註冊時間", "{signupFrom} 至 {signupTo}"]] },
           "expired-72h": { title: "72 小時下單時間已過", desc: "註冊後 72 小時內沒有完成入金和下單。已轉入的錢仍在你的錢包裡。" },
           "already-purchased": { title: "這個帳號已經參加過", desc: "每個帳號限一次。原訂單和 30 天 D0 隨時可查。", act: "查看訂單" },
           "active-pro": { title: "Pro 帳號不參加本次活動", desc: "你現有的 Pro 權益和有效期不受影響，不需要為此入金。" },
@@ -165,6 +191,19 @@
       okTitle: "30 days of D0, active", okLead: "Your deposit is still in your wallet and yours to withdraw. No auto-renewal.",
       okBtn: "Start using D0", okClose: "Done", okToast: "Prototype. The live page opens D0 here",
       rulesTitle: "Offer rules", rulesBtn: "Join now", rulesClose: "Close",
+      rules: {
+        yes: "Yes", no: "No",
+        facts: [["Into your wallet", "5 or more", "USDC or USDT"], ["Offer fee", "$1", "Paid in crypto"], ["You get", "30 days", "No auto-renewal"]],
+        timeTitle: "Offer dates, 2027",
+        dates: ["Sign-up opens", "Sign-up closes", "Last order"],
+        groups: [
+          { id: "who", title: "Who can join", items: [["yes", "<b>New users who register during the offer</b>, once per account"], ["no", "Accounts with Pro, a past paid plan, or a used 7-day trial"]] },
+          { id: "deposit", title: "What counts as a deposit", items: [["yes", "<b>One transfer of at least 5 USDC or USDT</b> from an external wallet or exchange to your Donut wallet"], ["no", "Several transfers added up, or transfers between Donut accounts"], ["info", "Never deducted, and yours to withdraw anytime. Network fees may apply"]] },
+          { id: "time", title: "When to order", items: [["info", "Deposit and order <b>within 72 hours of sign-up</b>. Sign up {exFrom} and you have until {exDeadline}"], ["info", "Spots are limited. If they sell out after you deposit, it stays in your wallet and nothing is charged"]] },
+          { id: "after", title: "After you pay", items: [["info", "The $1 is paid separately in crypto on Infini. D0 starts once it is confirmed"], ["info", "<b>No auto-renewal</b> and no recurring charges"], ["info", "The 7-day trial can't be claimed after purchase"]] }
+        ],
+        help: "Paid but not active? Sign in here to view your order, and do not pay again. If it needs review, contact support with your order ID."
+      },
       netCopied: "Address copied", variant: "Reason",
       signupClosed: ["Sign-ups have closed", "Your 72-hour window is still open, so you can continue."],
       lowStock: ["Almost sold out", "If it sells out, your deposit stays in your wallet."],
@@ -173,7 +212,7 @@
         "no-order": { tag: "No order", title: "No order on this account", desc: "Join now, or check with another account.", act: ["Back to the offer", "Switch account"] },
         "login-incomplete": { tag: "Not signed in", title: "Sign-in was interrupted", desc: "It was cancelled or it expired. Your funds and progress are safe.", act: ["Sign in again", "Back"] },
         ineligible: { tag: "Not eligible", title: "This account can't join", desc: "Only for new users who register during the offer.", act: ["View offer rules"], reasons: {
-          "registered-early": { title: "Registered before the offer began", desc: "Only for new users who register during the offer. No deposit is needed.", rows: [["Eligible sign-up", "Jan 7 to Jan 21, 16:00 (UTC)"]] },
+          "registered-early": { title: "Registered before the offer began", desc: "Only for new users who register during the offer. No deposit is needed.", rows: [["Eligible sign-up", "{signupFrom} to {signupTo}"]] },
           "expired-72h": { title: "Your 72 hours have passed", desc: "The deposit and order were not finished in time. Anything you sent is still in your wallet." },
           "already-purchased": { title: "This account already joined", desc: "One per account. Your order and 30 days of D0 are always viewable.", act: "View order" },
           "active-pro": { title: "Not available on Pro", desc: "Your Pro plan and billing are unchanged. No deposit is needed." },
@@ -205,5 +244,14 @@
     }
   };
   const I = window.V86_I18N || {};
-  Object.keys(D).forEach((loc) => { if (I[loc]) I[loc].dlg = D[loc]; });
+  // dates are written as {name} and filled in the visitor's own time zone, like the rest of the page
+  const fill = (v, times) => typeof v === "string" ? v.replace(/\{(signupFrom|signupTo|exFrom|exDeadline)\}/g, (_, k) => times[k])
+    : Array.isArray(v) ? v.map((x) => fill(x, times))
+    : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fill(x, times)])) : v;
+  Object.keys(D).forEach((loc) => {
+    if (!I[loc]) return;
+    const times = window.__d0Time.forLocale(loc);
+    I[loc].dlg = fill(D[loc], times);
+    I[loc].dlg.rules.dates = D[loc].rules.dates.map((name, i) => [name, ...times.stops[i]]);
+  });
 })();
