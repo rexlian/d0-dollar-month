@@ -191,10 +191,10 @@ html body.v89-body .pass-card .pass-front .fxc-brand-sep {
   color: rgba(196, 181, 255, 0.42);
 }
 html body.v89-body .pass-card .pass-front .fxc-brand-sub {
-  font-family: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  font-family: var(--font-body, "Geist", system-ui, sans-serif);
   font-size: clamp(8px, 2.0cqw, 10.5px);
   font-weight: 500;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   color: rgba(214, 206, 245, 0.68);
 }
 
@@ -229,11 +229,12 @@ html body.v89-body .pass-card .fxc-badge-dot {
   background: rgba(255, 255, 255, 0.34);
 }
 html body.v89-body .pass-card .fxc-badge-num {
-  font-family: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  font-family: var(--font-body, "Geist", system-ui, sans-serif);
+  font-variant-numeric: tabular-nums;
   font-size: clamp(7.5px, 1.85cqw, 9.5px);
   font-weight: 500;
   line-height: 1;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   color: rgba(240, 236, 255, 0.82);
 }
 
@@ -257,31 +258,20 @@ html body.v89-body .pass-card .pass-front .pass-zone-right {
 html body.v89-body .pass-card .pass-front .pass-zone-left { justify-content: flex-start !important; }
 html body.v89-body .pass-card .pass-front .pass-zone-right { justify-content: flex-end !important; }
 
-/* "$1" Hero-matched liquid-chrome horizon foil (razor sharp on obsidian) */
+/* "$1" Donut official logomark gradient (#2476F0 -> #A83DDA -> #C88D58, luminous on obsidian) */
 html body.v89-body .pass-card .pass-front .pass-price {
-  font-family: var(--font-display, "Timeless VF", serif) !important;
+  font-family: var(--font-display, "Timeless", serif) !important;
   font-weight: 700 !important;
   font-variation-settings: "wght" 700;
   font-size: clamp(46px, 20cqw, 102px) !important;
   line-height: 0.80 !important;
   letter-spacing: -0.025em !important;
-  background: linear-gradient(180deg,
-    #ffffff 0%,
-    #f1ecff 22%,
-    #c4b5fd 42%,
-    #6b45cc 49.5%,
-    #251648 51.5%,
-    #e886bf 56.5%,
-    #f6d29e 80%,
-    #fff8ee 100%) !important;
+  background: linear-gradient(96deg, #4B94FF 0%, #B45CE6 50%, #E0A268 100%) !important;
   -webkit-background-clip: text !important;
   background-clip: text !important;
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
-  filter:
-    drop-shadow(0 1px 0 rgba(255, 255, 255, 0.25))
-    drop-shadow(0 10px 24px rgba(0, 0, 0, 0.85))
-    drop-shadow(0 0 22px rgba(139, 92, 246, 0.28)) !important;
+  filter: drop-shadow(0 8px 22px rgba(168, 61, 218, 0.28)) !important;
 }
 
 /* "30 DAYS · FULL ACCESS" structured right-hand balance */
@@ -320,13 +310,13 @@ html body.v89-body .pass-card .pass-front .pass-term-unit {
   text-shadow: none !important;
 }
 html body.v89-body .pass-card .pass-front .fxc-term-sub {
-  font-family: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  font-family: var(--font-body, "Geist", system-ui, sans-serif);
   font-size: clamp(6.5px, 1.55cqw, 8.5px);
   font-weight: 500;
   line-height: 1;
-  letter-spacing: 0.22em;
-  margin-right: -0.22em;
-  color: rgba(196, 181, 255, 0.48);
+  letter-spacing: 0.20em;
+  margin-right: -0.20em;
+  color: rgba(196, 181, 255, 0.52);
   margin-top: 0.4cqw;
   white-space: nowrap;
 }

@@ -128,7 +128,7 @@
         const brand = document.createElement("span");
         brand.className = "fxc-brand";
         brand.setAttribute("aria-hidden", "true");
-        brand.innerHTML = `<strong class="fxc-brand-name">DONUT</strong><span class="fxc-brand-sep">·</span><span class="fxc-brand-sub">D0 PASS</span>`;
+        brand.innerHTML = `<strong class="fxc-brand-name">DONUT</strong><span class="fxc-brand-sub">D0 PASS</span>`;
         lockup.appendChild(brand);
       }
       if (topBar && !topBar.querySelector(".fxc-badge")) {

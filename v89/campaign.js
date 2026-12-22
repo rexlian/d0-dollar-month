@@ -492,7 +492,7 @@
   function syncDepositSheetText() {
     const t = T();
     const tk = joinState.token;
-    if (depBoxTitle) depBoxTitle.textContent = joinState.network + " · " + tk;
+    if (depBoxTitle) depBoxTitle.textContent = tk + " (" + joinState.network + ")";
     if (depNetLabel) depNetLabel.textContent = joinState.network;
     if (depNetDot) depNetDot.style.setProperty("--net", NET_COLORS[joinState.network] || "#14f195");
     if (depHelper) depHelper.textContent = (t.depHelperTpl || "从外部钱包或交易所单笔转入至少 5 {token}。").replace("{token}", tk);

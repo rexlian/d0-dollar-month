@@ -3477,13 +3477,128 @@ window.V86_I18N = {
   patchStatus("en", {
     "lookup": { title: "Sign in to check order", desc: "Sign in to view your order progress and membership status." },
     "no-order": { title: "No order found", desc: "No campaign order on this account yet. Return to join." },
-    "deposit-not-found": { title: "Deposit not found yet", desc: "Transfers may still be arriving — refresh shortly or check 5U+ & network." },
-    "deposit-confirming": { title: "Confirming deposit", desc: "Transfer detected. No need to send again — pay $1 once it settles." },
+    "deposit-not-found": { title: "Deposit not found yet", desc: "Transfers may still be arriving. Refresh shortly or check your amount and network." },
+    "deposit-confirming": { title: "Confirming deposit", desc: "Transfer detected. No need to send again; pay $1 once it settles." },
     "ready-to-pay": { title: "Ready to pay $1", desc: "Your 5U stays in your wallet. Pay $1 via Infini for 30 days of D0." },
-    "pending-payment": { title: "Payment pending · $1", desc: "Finish within 30 min. If it expires, place a new order before your deadline." },
-    "confirming-payment": { title: "Confirming payment", desc: "Usually takes 1–3 min. Please don't pay again." },
-    "payment-still-confirming": { title: "Still confirming", desc: "Taking longer than usual. Don't pay again — refresh or contact support with your order ID." },
-    "activating": { title: "Activating D0", desc: "Payment confirmed. Setting up your 30-day membership — ready in seconds." },
-    "activated": { title: "30-day D0 is live", desc: "Your 5U stays withdrawable. No auto-renew." }
+    "pending-payment": { title: "Payment pending ($1)", desc: "Finish within 30 min. If it expires, place a new order before your deadline." },
+    "confirming-payment": { title: "Confirming payment", desc: "Usually takes 1 to 3 min. Please do not pay again." },
+    "payment-still-confirming": { title: "Still confirming", desc: "Taking longer than usual. Do not pay again; refresh or contact support with your order ID." },
+    "activating": { title: "Activating D0", desc: "Payment confirmed. Setting up your 30-day membership, ready in seconds." },
+    "activated": { title: "30-day D0 is live", desc: "Your 5U stays withdrawable. No auto-renewal." }
   });
+})();
+
+/* v92a: De-AI typography & punctuation pass — remove excessive middle dots (·), arrows (↗),
+   and repetitive badge prefixes across zh-CN / zh-TW / en; clean Hero subcopy & closing CTA. */
+(function () {
+  var dict = window.V86_I18N;
+  if (!dict) return;
+
+  var clean = {
+    "zh-CN": {
+      title: "$1 用 D0 一个月 - Donut Labs",
+      heroBarText: "新用户专享，注册 72 小时内完成，1/22 截止",
+      heroLeadHtml: "单笔转入 <strong>5U 以上</strong>留在自己钱包，另付 <strong>$1</strong> 开通 30 天",
+      heroLead: "单笔转入 5U 以上留在自己钱包，另付 $1 开通 30 天",
+      heroSublead: "不扣款，随时可转出，到期不自动续费",
+      b1Badge: "不扣除，随时可转出",
+      b2Badge: "30 天完整会员，不自动续费",
+      b3Desc: "实时异动预警、每日隔夜简报与全天候问答",
+      b5Title: "透明规则",
+      copyLabel: "试看",
+      s1Status: "资格确认",
+      s2Status: "付费开通",
+      s3Title: "自动激活，不自动续费",
+      s3Status: "自动生效",
+      ctaMicro: "北京时间 1/22 00:00 报名截止，到期不自动续费",
+      stateDrawerTitle: "状态预览（21 态）",
+      signupClosedHeroBar: "报名已截止，已注册用户在 72 小时内仍可下单",
+      mpPerk1: "5U 以上留钱包",
+      mpPerk2: "$1 用 30 天",
+      mpPerk3: "不自动续费",
+      mpDeadline: "剩余 1 天 22 小时（1/13 10:00 截止）",
+      mpNetworkFee: "转账可能产生网络费",
+      depTitle: "D0 钱包入金",
+      rulesFootnote: "单笔转入 5U 以上，另付 $1，到期不自动续费",
+      footerDemo: "原型演示"
+    },
+    "zh-TW": {
+      title: "$1 用 D0 一個月 - Donut Labs",
+      heroBarText: "新用戶專享，註冊 72 小時內完成，1/22 截止",
+      heroLeadHtml: "單筆轉入 <strong>5U 以上</strong>留在自己錢包，另付 <strong>$1</strong> 開通 30 天",
+      heroLead: "單筆轉入 5U 以上留在自己錢包，另付 $1 開通 30 天",
+      heroSublead: "不扣款，隨時可轉出，到期不自動續費",
+      b1Badge: "不扣除，隨時可轉出",
+      b2Badge: "30 天完整會員，不自動續費",
+      b3Desc: "即時異動預警、每日隔夜簡報與全天候問答",
+      b5Title: "透明規則",
+      copyLabel: "試看",
+      s1Status: "資格確認",
+      s2Status: "付費開通",
+      s3Title: "自動啟用，不自動續費",
+      s3Status: "自動生效",
+      ctaMicro: "北京時間 1/22 00:00 報名截止，到期不自動續費",
+      stateDrawerTitle: "狀態預覽（21 態）",
+      signupClosedHeroBar: "報名已截止，已註冊用戶在 72 小時內仍可下單",
+      mpPerk1: "5U 以上留錢包",
+      mpPerk2: "$1 用 30 天",
+      mpPerk3: "不自動續費",
+      mpDeadline: "剩餘 1 天 22 小時（1/13 10:00 截止）",
+      mpNetworkFee: "轉帳可能產生網路費",
+      depTitle: "D0 錢包入金",
+      rulesFootnote: "單筆轉入 5U 以上，另付 $1，到期不自動續費",
+      footerDemo: "原型演示"
+    },
+    "en": {
+      title: "Use D0 for $1 a Month - Donut Labs",
+      heroBarText: "New users only, ends Jan 22",
+      heroLeadHtml: "Deposit <strong>5 USDC or USDT</strong> to your wallet, then pay <strong>$1</strong> for 30 days.",
+      heroLead: "Deposit 5 USDC or USDT to your wallet, then pay $1 for 30 days.",
+      heroSublead: "Stays in your wallet, withdraw anytime. No auto-renewal.",
+      b1Badge: "Never deducted, withdraw anytime",
+      b2Badge: "30 days full access, no auto-renewal",
+      b3Desc: "Live market alerts, overnight briefs, and 24/7 Q&A.",
+      b5Title: "Clear terms",
+      copyLabel: "Preview",
+      s1Status: "Eligibility",
+      s2Status: "Payment",
+      s3Title: "Activates instantly, no auto-renew",
+      s3Status: "Ready to use",
+      ctaLead: "Deposit 5 USDC or USDT to your wallet, then pay $1 for 30 days. Withdraw anytime, no auto-renewal.",
+      ctaMicro: "Sign-ups close Jan 22, 00:00 UTC+8. No auto-renewal.",
+      stateDrawerTitle: "State Preview (21)",
+      signupClosedHeroBar: "Sign-ups closed, registered users still have 72 hours to order",
+      mpPerk1: "5U+ stays in wallet",
+      mpPerk2: "$1 for 30 days",
+      mpPerk3: "No auto-renew",
+      mpDeadline: "1d 22h left (closes Jan 13, 10:00)",
+      mpNetworkFee: "Network fees may apply",
+      depTitle: "D0 Wallet Deposit",
+      rulesFootnote: "Deposit 5U+, pay $1 separately, no auto-renewal",
+      footerDemo: "Prototype"
+    }
+  };
+
+  Object.keys(clean).forEach(function (loc) {
+    if (dict[loc]) Object.assign(dict[loc], clean[loc]);
+  });
+
+  if (dict["zh-CN"] && dict["zh-CN"].statusDefs && dict["zh-CN"].statusDefs["pending-payment"]) {
+    dict["zh-CN"].statusDefs["pending-payment"].title = "待付款（$1）";
+  }
+  if (dict["zh-TW"] && dict["zh-TW"].statusDefs && dict["zh-TW"].statusDefs["pending-payment"]) {
+    dict["zh-TW"].statusDefs["pending-payment"].title = "待付款（$1）";
+  }
+  if (dict["zh-CN"] && dict["zh-CN"].promptDemos && dict["zh-CN"].promptDemos[2]) {
+    dict["zh-CN"].promptDemos[2].tag = "D0 隔夜简报（09:00）";
+    dict["zh-CN"].promptDemos[2].meta = "每天 30 秒看完重点，支持自定义";
+  }
+  if (dict["zh-TW"] && dict["zh-TW"].promptDemos && dict["zh-TW"].promptDemos[2]) {
+    dict["zh-TW"].promptDemos[2].tag = "D0 隔夜簡報（09:00）";
+    dict["zh-TW"].promptDemos[2].meta = "每天 30 秒看完重點，支援自訂";
+  }
+  if (dict["en"] && dict["en"].promptDemos && dict["en"].promptDemos[2]) {
+    dict["en"].promptDemos[2].tag = "D0 Overnight Brief (09:00)";
+    dict["en"].promptDemos[2].meta = "30-second daily brief, customizable";
+  }
 })();

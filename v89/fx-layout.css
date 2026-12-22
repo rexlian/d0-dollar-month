@@ -7,8 +7,8 @@ html body.v89-body {
   --lx-line-inner: rgba(255, 255, 255, 0.06);
   --lx-line-strong: rgba(255, 255, 255, 0.15);
   --lx-muted: rgba(244, 241, 255, 0.82);
-  --lx-faint: rgba(224, 216, 255, 0.68);
-  --lx-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --lx-faint: rgba(224, 216, 255, 0.62);
+  --lx-mono: var(--font-body);
 }
 
 /* section headers: left-aligned, clean without redundant bottom hairline */
@@ -54,8 +54,10 @@ html body.v89-body .v89-faq-list .faq-item::before { display: none !important; }
   }
 }
 
-/* index numbers: clean mono labels without extra trailing hairline dashes */
-html body.v89-body .v89-card > .v89-card-badge,
+/* v92a: remove redundant AI-template 01-05 card badges on Bento cards; keep clean step numbers on 3-step cards */
+html body.v89-body .v89-card > .v89-card-badge {
+  display: none !important;
+}
 html body.v89-body .v89-step-card > .v89-card-badge {
   position: static !important;
   transform: none !important;
@@ -71,13 +73,6 @@ html body.v89-body .v89-step-card > .v89-card-badge {
   border-radius: 0 !important;
   background: none !important;
   box-shadow: none !important;
-  font-family: var(--lx-mono) !important;
-  font-size: 13px !important;
-  line-height: 18px !important;
-  font-weight: 500 !important;
-  letter-spacing: 0.14em;
-  color: var(--lx-faint) !important;
-  -webkit-text-fill-color: var(--lx-faint) !important;
 }
 html body.v89-body .v89-card > .v89-card-badge::after,
 html body.v89-body .v89-step-card > .v89-card-badge::after {
@@ -125,21 +120,21 @@ html body.v89-body .v89-metric-figure {
 }
 html body.v89-body .v89-metric-sep { margin: 0 0.04em !important; }
 
-/* pass showcase: copy left, card right */
+/* pass showcase: copy left (vertically centered), card right */
 @media (min-width: 1024px) {
   html body.v89-body .v89-pass-showcase {
     display: grid !important;
     grid-template-columns: minmax(280px, 5fr) 7fr;
-    grid-template-rows: 1fr auto auto;
+    grid-template-rows: auto auto;
+    align-content: center;
     column-gap: 48px;
-    min-height: 480px;
+    min-height: 440px;
   }
-  html body.v89-body .v89-pass-showcase > .v89-card-badge { grid-column: 1; grid-row: 1; align-self: start; }
-  html body.v89-body .v89-pass-showcase > .v89-card-title { grid-column: 1; grid-row: 2; }
-  html body.v89-body .v89-pass-showcase > .v89-card-desc { grid-column: 1; grid-row: 3; align-self: end; }
+  html body.v89-body .v89-pass-showcase > .v89-card-title { grid-column: 1; grid-row: 1; align-self: end; }
+  html body.v89-body .v89-pass-showcase > .v89-card-desc { grid-column: 1; grid-row: 2; align-self: start; }
   html body.v89-body .v89-pass-showcase > .v89-pass-stage {
     grid-column: 2;
-    grid-row: 1 / span 3;
+    grid-row: 1 / span 2;
     margin: 0 !important;
     align-self: center;
   }
@@ -256,4 +251,73 @@ html body.v89-body .v89-faq-list .faq-a { color: rgba(244, 241, 255, 0.82) !impo
   html body.v89-body .v89-prompt-item { grid-template-columns: 28px 1fr; row-gap: 8px; }
   html body.v89-body .v89-prompt-item .v89-prompt-copy { grid-column: 2; }
   html body.v89-body .v89-faq-list .faq-q { font-size: 16px !important; line-height: 24px !important; }
+}
+
+/* ==========================================================================
+   v92a: Symmetrical centered closing CTA + clean non-overlapping footer
+   ========================================================================== */
+html body.v89-body .v89-cta-section {
+  min-height: 92svh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-end !important;
+  padding-top: 320px !important;
+  padding-bottom: 84px !important;
+}
+html body.v89-body .v89-cta-container {
+  max-width: 720px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 0 24px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  gap: 0 !important;
+}
+html body.v89-body .v89-cta-display {
+  text-align: center !important;
+  margin: 0 0 16px !important;
+}
+html body.v89-body .v89-cta-lead {
+  text-align: center !important;
+  max-width: 540px !important;
+  margin: 0 0 28px !important;
+}
+html body.v89-body .v89-cta-actions {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  margin: 0 0 18px !important;
+}
+html body.v89-body .v89-cta-micro {
+  text-align: center !important;
+  margin: 0 !important;
+  color: rgba(226, 222, 245, 0.56) !important;
+}
+
+/* Footer: crisp single row with zero middle-dot separators & clear margin above state dock */
+html body.v89-body .v89-footer {
+  padding-bottom: 76px !important;
+}
+html body.v89-body .v89-footer-sep,
+html body.v89-body .state-pill-sep {
+  display: none !important;
+}
+html body.v89-body .v89-footer-right {
+  gap: 20px !important;
+}
+html body.v89-body .v89-footer-left {
+  gap: 10px !important;
+}
+html body.v89-body .state-pill {
+  gap: 8px !important;
+  font-family: var(--font-body) !important;
+}
+@media (max-width: 768px) {
+  html body.v89-body .v89-cta-section {
+    padding-top: 240px !important;
+    padding-bottom: 64px !important;
+  }
 }

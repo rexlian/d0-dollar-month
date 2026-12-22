@@ -7,7 +7,7 @@ html body.v89-body {
   --dx-text: #f4f1ff;
   --dx-muted: rgba(244, 241, 255, 0.58);
   --dx-faint: rgba(244, 241, 255, 0.38);
-  --dx-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --dx-mono: ui-monospace, "SF Mono", Menlo, monospace;
   --dx-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -852,9 +852,9 @@ html body.v89-body .v89-lowstock-dot {
 }
 
 /* v91w: ultra-concise modal demo disclaimer */
-html body.v89-body .v89-demo-tag::after { content: "演示原型 · 不会真实扣费或转账" !important; }
-html[lang^="zh-TW"] body.v89-body .v89-demo-tag::after { content: "演示原型 · 不會真實扣費或轉帳" !important; }
-html[lang^="en"] body.v89-body .v89-demo-tag::after { content: "Demo prototype · No real charge or transfer" !important; }
+html body.v89-body .v89-demo-tag::after { content: "设计原型，不会真实扣费或转账" !important; }
+html[lang^="zh-TW"] body.v89-body .v89-demo-tag::after { content: "設計原型，不會真實扣費或轉帳" !important; }
+html[lang^="en"] body.v89-body .v89-demo-tag::after { content: "Interactive prototype, no real charges or transfers" !important; }
 
 /* ==========================================================================
    v91y: Silicon Valley Dark Fintech Modal System (Linear / Stripe / Raycast)
@@ -1726,5 +1726,29 @@ html body.v89-body #rulesModal .rule-text p {
   html body.v89-body .mp-rows-bento .mp-row dd { font-size: 14px !important; letter-spacing: -0.025em !important; }
   html body.v89-body .dep-controls-bar { flex-direction: column; align-items: stretch; }
   html body.v89-body .dep-controls-bar .dep-net-btn { width: 100%; justify-content: space-between; }
+}
+
+/* v92a: unify all modal UI/meta labels to Geist (zero accidental system monospace on headers/footnotes) */
+html body.v89-body .mp-top-name,
+html body.v89-body .mp-status,
+html body.v89-body .mp-stepper,
+html body.v89-body .status-eyebrow,
+html body.v89-body #rulesModal .rule-idx,
+html body.v89-body #rulesModal .modal-footnote,
+html body.v89-body .v89-demo-tag::after {
+  font-family: var(--font-body) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+html body.v89-body .mp-top-name {
+  font-size: 12px !important;
+  letter-spacing: 0.06em !important;
+}
+html body.v89-body .mp-status {
+  font-size: 12px !important;
+  letter-spacing: 0.02em !important;
+}
+html body.v89-body .v89-demo-tag::after {
+  font-size: 12px !important;
+  letter-spacing: 0 !important;
 }
 
