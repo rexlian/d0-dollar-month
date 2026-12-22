@@ -6,16 +6,14 @@
   const IW = 1280, IH = 720;
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Pixel-snapped control points strictly along the visible thin silver wire in retro-bg-orbit.webp:
-  // emerges from behind the thick front chrome ring at (715, 357), sweeps left around (478, 549),
-  // and glides along the entire bottom arc to the right edge (1278, 598).
+  // Pixel-verified centerline of the main thick liquid-chrome orbital ring in retro-bg-orbit.webp (1280x720):
+  // enters upper-right (1288, 128), glides down-left around the left apex (682, 476),
+  // and sweeps across the near foreground bottom rail to (1288, 584).
   const RAW = [
-    [715, 357], [692, 362], [668, 372], [644, 384], [620, 396], [596, 409],
-    [572, 425], [548, 443], [525, 463], [504, 486], [488, 511], [479, 535],
-    [478, 549], [480, 565], [488, 583], [503, 601], [524, 616], [550, 630],
-    [580, 642], [615, 653], [655, 659], [700, 667], [750, 676], [805, 679],
-    [865, 681], [930, 679], [995, 674], [1060, 666], [1125, 653], [1188, 636],
-    [1245, 609], [1278, 598],
+    [1288, 128], [1236, 126], [1180, 130], [1118, 144], [1048, 168],
+    [974, 200], [900, 240], [830, 288], [766, 344], [714, 404],
+    [684, 456], [682, 496], [706, 530], [754, 558], [822, 580],
+    [904, 594], [998, 602], [1096, 603], [1192, 598], [1288, 584],
   ];
   const CTRL = RAW.map(([x, y]) => [x / IW, y / IH]);
 
@@ -180,27 +178,60 @@
   window.addEventListener("resize", resize);
   if (window.ResizeObserver) new ResizeObserver(resize).observe(imgEl);
 
-  function drawWake(u, R, alpha) {
+  // Load the crisp HD mirror-chrome sphere sprite extracted from the original artwork
+  const orbImg = new Image();
+  let orbReady = false;
+  orbImg.onload = () => { orbReady = true; };
+  orbImg.src = "./assets/chrome-orb.webp?v=91t";
+
+  // Pre-seeded fine silver stardust grains trailing behind the sphere strictly along the ring
+  const trailGrains = Array.from({ length: 48 }, (_, i) => {
+    const f = (i + 1) / 48;
+    const spread = ((((i * 73) % 100) / 100) - 0.5) * 2;
+    return { f, spread, r: 0.7 + (((i * 41) % 100) / 100) * 1.4, ph: i * 1.7 };
+  });
+
+  function drawWake(u, R, alpha, now) {
     if (alpha <= 0.01) return;
     ctx.save();
-    // Luminous silver-violet-champagne comet trail strictly along the spline behind the orb
-    const STEPS = 36;
+    // 1. Soft silver-violet comet glow hugging the ring groove behind the orb
+    const STEPS = 28;
     ctx.lineCap = "round";
     for (let i = STEPS; i >= 1; i--) {
-      const u1 = u - i * 0.0036;
-      const u0 = u - (i - 1) * 0.0036;
+      const u1 = u - i * 0.0046;
+      const u0 = u - (i - 1) * 0.0046;
       if (u1 < 0) continue;
       const [a0, b0] = at(u0);
       const [a1, b1] = at(u1);
       const k = 1 - i / STEPS;
-      ctx.strokeStyle = i % 5 === 0
-        ? `rgba(246, 210, 158, ${(alpha * k * k * 0.45).toFixed(3)})`
-        : `rgba(220, 208, 255, ${(alpha * k * k * 0.55).toFixed(3)})`;
-      ctx.lineWidth = Math.max(0.7, R * 0.22 * k * k);
+      ctx.strokeStyle = `rgba(232, 224, 255, ${(alpha * k * k * 0.34).toFixed(3)})`;
+      ctx.lineWidth = Math.max(1.2, R * 0.34 * k * k);
       ctx.beginPath();
       ctx.moveTo(sx(a0), sy(b0));
       ctx.lineTo(sx(a1), sy(b1));
       ctx.stroke();
+    }
+    // 2. Fine sparkling silver stardust ribbon along the ring tangent (echoing original video)
+    ctx.globalCompositeOperation = "lighter";
+    for (let i = 0; i < trailGrains.length; i++) {
+      const g = trailGrains[i];
+      const ug = u - 0.014 - g.f * 0.14;
+      if (ug < 0.005) continue;
+      const [pu, pv] = at(ug);
+      const [pu2, pv2] = at(Math.min(1, ug + 0.004));
+      const x = sx(pu), y = sy(pv);
+      const dx = sx(pu2) - x, dy = sy(pv2) - y;
+      const len = Math.hypot(dx, dy) || 1;
+      const nx = -dy / len, ny = dx / len;
+      const width = R * (0.16 + 0.36 * g.f);
+      const px = x + nx * g.spread * width;
+      const py = y + ny * g.spread * width;
+      const fade = (1 - g.f) * (1 - g.f);
+      const tw = 0.55 + 0.45 * Math.sin(now * 0.006 + g.ph);
+      ctx.fillStyle = `rgba(248, 244, 255, ${(alpha * fade * tw * 0.85).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(px, py, g.r * (0.75 + 0.45 * (1 - g.f)), 0, TAU);
+      ctx.fill();
     }
     ctx.restore();
   }
@@ -210,70 +241,41 @@
     ctx.save();
     ctx.globalAlpha = alpha;
 
-    // 1. Soft atmospheric violet-champagne bloom
-    const halo = ctx.createRadialGradient(x, y, r * 0.65, x, y, r * 2.8);
-    halo.addColorStop(0, "rgba(216, 196, 255, 0.36)");
-    halo.addColorStop(0.42, "rgba(139, 92, 246, 0.14)");
+    // 1. Subtle contact drop shadow seating the heavy steel marble onto the chrome track
+    const sh = ctx.createRadialGradient(x + r * 0.08, y + r * 0.24, r * 0.25, x + r * 0.08, y + r * 0.24, r * 1.38);
+    sh.addColorStop(0, "rgba(4, 2, 12, 0.62)");
+    sh.addColorStop(0.65, "rgba(6, 3, 18, 0.22)");
+    sh.addColorStop(1, "rgba(6, 3, 18, 0)");
+    ctx.fillStyle = sh;
+    ctx.beginPath();
+    ctx.arc(x + r * 0.08, y + r * 0.24, r * 1.38, 0, TAU);
+    ctx.fill();
+
+    // 2. Soft silver-violet atmospheric rim glow
+    const halo = ctx.createRadialGradient(x, y, r * 0.72, x, y, r * 1.9);
+    halo.addColorStop(0, "rgba(218, 198, 255, 0.28)");
+    halo.addColorStop(0.55, "rgba(154, 96, 255, 0.10)");
     halo.addColorStop(1, "rgba(115, 97, 255, 0)");
     ctx.fillStyle = halo;
     ctx.beginPath();
-    ctx.arc(x, y, r * 2.8, 0, TAU);
+    ctx.arc(x, y, r * 1.9, 0, TAU);
     ctx.fill();
 
-    // 2. Sphere clip
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, TAU);
-    ctx.clip();
-
-    // Base obsidian-chrome body
-    const base = ctx.createRadialGradient(x - r * 0.36, y - r * 0.40, r * 0.04, x + r * 0.08, y + r * 0.12, r * 1.18);
-    base.addColorStop(0, "#ffffff");
-    base.addColorStop(0.14, "#ece8ff");
-    base.addColorStop(0.32, "#9a8fc4");
-    base.addColorStop(0.50, "#1d1433");
-    base.addColorStop(0.68, "#3d2266");
-    base.addColorStop(0.86, "#884fa8");
-    base.addColorStop(1, "#120820");
-    ctx.fillStyle = base;
-    ctx.fillRect(x - r, y - r, r * 2, r * 2);
-
-    // Reflected horizon line across the equator (matches hero liquid chrome)
-    const hz = ctx.createLinearGradient(x, y - r * 0.35, x, y + r * 0.95);
-    hz.addColorStop(0, "rgba(255, 255, 255, 0)");
-    hz.addColorStop(0.34, "rgba(12, 6, 26, 0.68)");
-    hz.addColorStop(0.52, "rgba(232, 111, 180, 0.50)");
-    hz.addColorStop(0.76, "rgba(246, 210, 158, 0.52)");
-    hz.addColorStop(1, "rgba(255, 247, 237, 0.18)");
-    ctx.fillStyle = hz;
-    ctx.fillRect(x - r, y - r, r * 2, r * 2);
-
-    // Crisp upper-left keylight dome
-    const spec = ctx.createRadialGradient(x - r * 0.38, y - r * 0.42, 0, x - r * 0.38, y - r * 0.42, r * 0.38);
-    spec.addColorStop(0, "rgba(255, 255, 255, 1)");
-    spec.addColorStop(0.35, "rgba(255, 255, 255, 0.55)");
-    spec.addColorStop(1, "rgba(255, 255, 255, 0)");
-    ctx.fillStyle = spec;
-    ctx.fillRect(x - r, y - r, r * 2, r * 2);
-
-    // Specular rim catchlight around the circumference
-    const rim = ctx.createRadialGradient(x, y, r * 0.72, x, y, r * 1.02);
-    rim.addColorStop(0, "rgba(255, 255, 255, 0)");
-    rim.addColorStop(0.78, "rgba(220, 206, 255, 0.25)");
-    rim.addColorStop(0.95, "rgba(255, 248, 255, 0.85)");
-    rim.addColorStop(1, "rgba(255, 255, 255, 0)");
-    ctx.fillStyle = rim;
-    ctx.fillRect(x - r, y - r, r * 2, r * 2);
-    ctx.restore();
-
-    // 3. Pinpoint 4-point cross glint on the upper-left highlight
-    const gx = x - r * 0.36, gy = y - r * 0.40, gl = r * 0.95;
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
-    ctx.lineWidth = Math.max(0.9, r * 0.055);
-    ctx.beginPath();
-    ctx.moveTo(gx - gl, gy); ctx.lineTo(gx + gl, gy);
-    ctx.moveTo(gx, gy - gl); ctx.lineTo(gx, gy + gl);
-    ctx.stroke();
+    // 3. Draw the real HD 3D mirror-chrome sphere sprite (with crisp circular fallback before load)
+    if (orbReady) {
+      const sz = r * 2.22; // accounts for the 16px clean margin in the 256px sprite
+      ctx.drawImage(orbImg, x - sz / 2, y - sz / 2, sz, sz);
+    } else {
+      const g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.08, x, y, r);
+      g.addColorStop(0, "#ffffff");
+      g.addColorStop(0.35, "#a8a2bc");
+      g.addColorStop(0.7, "#1b102e");
+      g.addColorStop(1, "#0a0616");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, TAU);
+      ctx.fill();
+    }
 
     ctx.restore();
   }
@@ -350,8 +352,9 @@
     }
 
     const mobile = window.innerWidth <= 860;
-    const persp = 0.84 + 0.30 * Math.sin(u * Math.PI * 0.85);
-    const R = Math.max(9, (mobile ? 0.019 : 0.0165) * map.sw * persp);
+    // Perspective scaling along the tilted thick chrome ring: sleeker on upper back rail, fuller on near front rail
+    const persp = 0.82 + 0.34 * u;
+    const R = Math.max(18, (mobile ? 0.042 : 0.036) * map.sw * persp);
 
     const dissolve = Math.max(0, shownClose);
     const solidMul = Math.max(0, 1 - dissolve * 1.35);
@@ -359,7 +362,7 @@
     const ox = sx(pu), oy = sy(pv);
 
     if (solidMul > 0.01) {
-      drawWake(u, R, edgeAlpha * solidMul);
+      drawWake(u, R, edgeAlpha * solidMul, now);
       drawChromeSphere(ox, oy, R, edgeAlpha * solidMul);
     }
     if (dissolve > 0.02) {

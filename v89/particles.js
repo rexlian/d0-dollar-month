@@ -1268,8 +1268,7 @@
 
       const rootEl = document.documentElement;
       const scrollNorm = Math.min(1, Math.max(0, state.currentScroll / 1.15));
-      rootEl.style.setProperty("--retro-mx", (state.mouseX * 14).toFixed(2) + "px");
-      rootEl.style.setProperty("--retro-my", (state.mouseY * 10).toFixed(2) + "px");
+      // v91t: keep background image completely steady (no mouse-driven sway)
       rootEl.style.setProperty("--retro-scroll", scrollNorm.toFixed(4));
 
       // Closing section only: the scene is pinned to its final CTA state and fades in near the page end

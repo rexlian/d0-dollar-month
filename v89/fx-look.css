@@ -1,7 +1,16 @@
 /* fx-look: clean luminous background (no foggy grain or dark veils) */
 
 body.v89-body .v89-bg-video { filter: brightness(1.06) contrast(1.05) saturate(1.16) !important; }
-body.v89-body .retro-bg-image { filter: brightness(1.12) contrast(1.06) saturate(1.18) !important; }
+/* v91t: completely lock background image & camera — zero mouse parallax sway, drift, or breathing wobble */
+html body.v89-body .retro-bg-camera,
+html body.v89-body.v89-bottom-orbit .retro-bg-camera,
+html body.v89-body .retro-bg-drift,
+html body.v89-body .retro-bg-image {
+  transform: none !important;
+  animation: none !important;
+  will-change: auto !important;
+}
+html body.v89-body .retro-bg-image { filter: brightness(1.12) contrast(1.06) saturate(1.18) !important; }
 
 body.v89-body .retro-bg-vignette,
 body.v89-body.v89-bottom-orbit .retro-bg-vignette { background: none !important; }
