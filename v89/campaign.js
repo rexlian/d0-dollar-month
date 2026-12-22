@@ -487,7 +487,33 @@
 
   const NET_COLORS = { Solana: "#14f195", Base: "#3b82f6", Arbitrum: "#5aa7e8", Ethereum: "#9aa3c7" };
   const joinState = { loggedIn: false, deposited: false, notFound: false, token: "USDC", network: "Solana", step: 0 };
+  const ORDER_PROGRESS_STATES = new Set([
+    "deposit", "wallet-preparing", "deposit-not-found", "deposit-confirming", "deposit-invalid",
+    "ready-to-pay", "pending-payment", "confirming-payment", "payment-still-confirming",
+    "activating", "activated", "order-issue"
+  ]);
+  let lastOrderState = null;
+  let pendingExternalReturn = null;
   let joinBusy = false;
+
+  function hasUserProgress() {
+    return joinState.loggedIn || !!lastOrderState || ORDER_PROGRESS_STATES.has(currentState);
+  }
+
+  function markExternalReturn(source) {
+    pendingExternalReturn = source;
+    try { sessionStorage.setItem("d0:pendingReturn", source); } catch {}
+  }
+
+  function consumeExternalReturn() {
+    let src = pendingExternalReturn;
+    pendingExternalReturn = null;
+    try {
+      if (!src) src = sessionStorage.getItem("d0:pendingReturn");
+      sessionStorage.removeItem("d0:pendingReturn");
+    } catch {}
+    return src;
+  }
 
   function syncDepositSheetText() {
     const t = T();
@@ -635,6 +661,22 @@
     setTimeout(() => { if (!jm.classList.contains("is-open")) jm.hidden = true; }, 420);
   }
 
+  // Topbar right button: "登录" (or "我的进度" once signed in / has order)
+  document.getElementById("topCta")?.addEventListener("click", () => {
+    if (currentState === "ended" || currentState === "sold-out") {
+      openCheckOrder();
+      return;
+    }
+    if (lastOrderState && currentState === "intro" && !joinState.loggedIn) {
+      applyState(lastOrderState);
+      return;
+    }
+    if (currentState !== "intro") {
+      applyState("intro");
+    }
+    openJoinModal(joinState.loggedIn ? undefined : 0);
+  });
+
   document.querySelectorAll("[data-open-join]").forEach((btn) => {
     btn.addEventListener("click", () => {
       if (currentState === "not-started") {
@@ -647,6 +689,10 @@
       }
       if (currentState === "ended" || currentState === "sold-out") {
         openCheckOrder();
+        return;
+      }
+      if (lastOrderState && currentState === "intro" && !joinState.loggedIn) {
+        applyState(lastOrderState);
         return;
       }
       if (currentState !== "intro") {
@@ -663,7 +709,7 @@
   document.getElementById("mpBackToPage")?.addEventListener("click", closeJoinModal);
 
 
-  // Step 0 → Google sign-in (demo) → Step 1
+  // Step 0 → sign-in (demo) → Step 1
   mpGoogleBtn?.addEventListener("click", () => {
     if (joinBusy) return;
     joinBusy = true;
@@ -671,6 +717,7 @@
     setTimeout(() => {
       joinState.loggedIn = true;
       setJoinStep(1);
+      syncCampaignChrome();
     }, 350);
   });
 
@@ -684,7 +731,10 @@
     mpDepTitle?.classList.add("is-swap");
   });
 
-  document.getElementById("mpGoDeposit")?.addEventListener("click", openDepositSheet);
+  document.getElementById("mpGoDeposit")?.addEventListener("click", () => {
+    markExternalReturn("wallet");
+    openDepositSheet();
+  });
 
   mpWhichBtn?.addEventListener("click", () => {
     if (!mpWhichHint) return;
@@ -753,6 +803,7 @@
   mpPayBtn?.addEventListener("click", () => {
     if (joinBusy) return;
     joinBusy = true;
+    markExternalReturn("infini");
     mpPayBtn.classList.add("is-loading");
     payTimers.push(setTimeout(() => {
       joinBusy = false;
@@ -769,10 +820,12 @@
     resetInfiniPayStage();
   });
 
-  mpInfiniDone?.addEventListener("click", () => {
+  function startInfiniConfirmFlow() {
     if (joinBusy) return;
     joinBusy = true;
     const t = T();
+    if (mpPayMain) mpPayMain.hidden = true;
+    if (mpPayStage) mpPayStage.hidden = false;
     if (mpInfiniCheckout) mpInfiniCheckout.hidden = true;
     if (mpInfiniProgress) mpInfiniProgress.hidden = false;
     if (mpInfiniProgTitle) mpInfiniProgTitle.textContent = t.mpProgConfirmTitle || "正在确认付款";
@@ -782,8 +835,8 @@
 
     payTimers.push(setTimeout(() => {
       const t2 = T();
-      if (mpInfiniProgTitle) mpInfiniProgTitle.textContent = t2.mpProgActivateTitle || "正在开通 D0 会员";
-      if (mpInfiniProgSub) mpInfiniProgSub.textContent = t2.mpProgActivateSub || "付款已确认，正在为你开通 30 天 D0 会员，预计几秒内完成。";
+      if (mpInfiniProgTitle) mpInfiniProgTitle.textContent = t2.mpProgActivateTitle || "正在开通 30 天 D0";
+      if (mpInfiniProgSub) mpInfiniProgSub.textContent = t2.mpProgActivateSub || "付款已确认，正在为你开通 30 天 D0，预计几秒内完成。";
       if (mpProgStep1) { mpProgStep1.classList.remove("is-active"); mpProgStep1.classList.add("is-done"); }
       if (mpProgStep2) { mpProgStep2.classList.add("is-active"); }
     }, 1050));
@@ -791,7 +844,37 @@
     payTimers.push(setTimeout(() => {
       resetInfiniPayStage();
       setJoinStep(3);
+      syncCampaignChrome();
     }, 2050));
+  }
+
+  mpInfiniDone?.addEventListener("click", startInfiniConfirmFlow);
+
+  /* ---- Auto-open order & countdown modal when returning from Wallet or Infini ---- */
+  function handleExternalReturn(forcedSource) {
+    const src = forcedSource || consumeExternalReturn();
+    if (!src) return;
+    if (currentState === "not-started" || currentState === "ended" || currentState === "sold-out") return;
+    joinState.loggedIn = true;
+    if (src === "infini") {
+      joinState.deposited = true;
+      openJoinModal(2);
+      startInfiniConfirmFlow();
+    } else {
+      openJoinModal(joinState.deposited ? 2 : 1);
+    }
+    syncCampaignChrome();
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && pendingExternalReturn) {
+      if (joinModal && joinModal.hidden) handleExternalReturn();
+    }
+  });
+  window.addEventListener("focus", () => {
+    if (pendingExternalReturn && joinModal && joinModal.hidden) {
+      handleExternalReturn();
+    }
   });
 
   /* ---- Hero Member Pass: Frosted Smoked Obsidian Glass Plate + Spring 3D Hover FX + 180° Flip ---- */
@@ -876,74 +959,6 @@
     if (!reduce) requestAnimationFrame(tick);
   })();
 
-  /* ---- Prompt Live Preview Modal (Card 04: let users feel real D0 output with zero layout bloat) ---- */
-  const promptModal = document.getElementById("promptModal");
-  const promptModalQ = document.getElementById("promptModalQ");
-  const promptModalTag = document.getElementById("promptModalTag");
-  const promptModalBody = document.getElementById("promptModalBody");
-  const promptModalCta = document.getElementById("promptModalCta");
-  const promptModalCopy = document.getElementById("promptModalCopy");
-  let activePromptText = "";
-
-  function openPromptModal(idx, text) {
-    if (!promptModal) return;
-    const t = T();
-    activePromptText = text || "";
-    const demos = t.promptDemos || [];
-    const demo = demos[idx] || demos[0] || { tag: "D0", lines: [] };
-    if (promptModalQ) promptModalQ.textContent = activePromptText;
-    if (promptModalTag) promptModalTag.textContent = demo.tag || t.promptModalTag || "D0 实时回答示例";
-    if (promptModalBody) {
-      promptModalBody.innerHTML = (demo.lines || []).map((l) => `<p>${l}</p>`).join("")
-        + (demo.meta ? `<p class="d0-preview-meta">${demo.meta}</p>` : "");
-    }
-    const ctaSpan = promptModalCta?.querySelector("span");
-    if (ctaSpan) {
-      if (currentState === "ended" || currentState === "sold-out") ctaSpan.textContent = t.checkOrder || "登录查单";
-      else if (currentState === "not-started") ctaSpan.textContent = t.viewFullRules || "查看完整规则";
-      else ctaSpan.textContent = t.promptModalCta || "$1 开通 D0，立即使用完整版";
-    }
-    promptModal.hidden = false;
-    void promptModal.offsetWidth;
-    promptModal.classList.add("is-open");
-    document.body.style.overflow = "hidden";
-  }
-
-  function closePromptModal() {
-    if (!promptModal || promptModal.hidden) return;
-    promptModal.classList.remove("is-open");
-    document.body.style.overflow = "";
-    setTimeout(() => { if (!promptModal.classList.contains("is-open")) promptModal.hidden = true; }, 320);
-  }
-
-  document.getElementById("closePromptModal")?.addEventListener("click", closePromptModal);
-  promptModal?.addEventListener("click", (e) => { if (e.target === promptModal) closePromptModal(); });
-  promptModalCta?.addEventListener("click", () => {
-    closePromptModal();
-    if (currentState === "not-started") openRulesModal();
-    else if (currentState === "ended" || currentState === "sold-out") openCheckOrder();
-    else openJoinModal();
-  });
-  promptModalCopy?.addEventListener("click", () => {
-    if (navigator.clipboard?.writeText && activePromptText) {
-      navigator.clipboard.writeText(activePromptText).catch(() => {});
-    }
-    showToast(T().toastCopiedPrompt || T().toastOpenD0);
-  });
-
-  document.querySelectorAll(".prompt-row").forEach((row) => {
-    row.addEventListener("click", () => {
-      const text = row.getAttribute("data-copy") || "";
-      const idx = Number(row.getAttribute("data-prompt-idx") || 0);
-      if (navigator.clipboard?.writeText) {
-        navigator.clipboard.writeText(text).catch(() => {});
-      }
-      row.classList.add("is-copied");
-      setTimeout(() => row.classList.remove("is-copied"), 900);
-      openPromptModal(idx, text);
-    });
-  });
-
   /* ---- Full Rules Modal ---- */
   function openRulesModal() {
     if (!rulesModal) return;
@@ -977,7 +992,6 @@
         if (ds && !ds.hidden) { document.getElementById("depClose")?.click(); }
         else closeJoinModal();
       }
-      if (promptModal && !promptModal.hidden) closePromptModal();
       if (rulesModal && !rulesModal.hidden) closeRulesModal();
       if (stateDrawer && !stateDrawer.hidden) toggleStateDrawer(false);
     }
@@ -1083,6 +1097,7 @@
     const t = T();
     const ov = (t.campaignOverrides && t.campaignOverrides[currentState]) || null;
     const topCta = document.getElementById("topCta");
+    const heroJoinSpan = document.querySelector("#heroJoinBtn span");
     const finaleCta = document.getElementById("finaleCta");
     const finaleCtaSpan = finaleCta?.querySelector("span");
     const finaleCheck = document.getElementById("finaleCheckOrder");
@@ -1091,21 +1106,30 @@
     const goRulesBtn = document.getElementById("goRules");
 
     const isCampaignClosed = currentState === "not-started" || currentState === "ended" || currentState === "sold-out";
+    const userHasOrder = hasUserProgress() && !isCampaignClosed;
     document.body.dataset.campaignState = currentState;
 
     if (topCta) {
       const topSpan = topCta.querySelector("span") || topCta;
-      topSpan.textContent = ov ? ov.topCta : (t.joinNow || t.topCta);
-      topCta.classList.toggle("is-muted", currentState === "not-started");
+      topSpan.textContent = userHasOrder
+        ? (t.topMyProgress || "我的进度")
+        : (t.topSignIn || "登录");
+      topCta.classList.toggle("is-muted", false);
+    }
+    if (heroJoinSpan && !isCampaignClosed) {
+      heroJoinSpan.textContent = userHasOrder ? (t.checkMyProgress || "查看我的进度") : (t.joinNow || "立即参加");
     }
     if (finaleCtaSpan) {
-      finaleCtaSpan.textContent = ov ? ov.ctaPrimary : t.joinNow;
+      finaleCtaSpan.textContent = ov
+        ? ov.ctaPrimary
+        : (userHasOrder ? (t.checkMyProgress || "查看我的进度") : t.joinNow);
     }
     if (finaleCta) {
       finaleCta.classList.toggle("is-scheduled", currentState === "not-started");
     }
     if (finaleCheck) {
-      finaleCheck.textContent = ov ? ov.ctaSecondary : t.checkOrder;
+      finaleCheck.hidden = !isCampaignClosed;
+      finaleCheck.textContent = ov ? ov.ctaSecondary : (t.viewFullRules || "查看完整规则");
     }
     if (ctaLead) {
       ctaLead.textContent = ov ? ov.ctaLead : t.ctaLead;
@@ -1117,7 +1141,7 @@
       goRulesBtn.hidden = isCampaignClosed;
     }
 
-    // Keep footer & step CTAs 100% consistent with lifecycle state (zero contradictory "立即参加")
+    // Keep footer & step CTAs 100% consistent with lifecycle state
     const footerJoinBtn = document.getElementById("footerJoinBtn");
     const footerJoinSep = document.getElementById("footerJoinSep");
     if (footerJoinBtn) {
@@ -1125,15 +1149,15 @@
       footerJoinBtn.hidden = hideFooterJoin;
       if (footerJoinSep) footerJoinSep.hidden = hideFooterJoin;
       footerJoinBtn.textContent = (currentState === "ended" || currentState === "sold-out")
-        ? (t.checkOrder || "登录查单")
-        : (t.joinNow || "立即参加");
+        ? (t.checkOrder || "登录查看订单")
+        : (userHasOrder ? (t.checkMyProgress || "查看我的进度") : (t.joinNow || "立即参加"));
     }
     const step2Action = document.querySelector('[data-step-action="2"]');
     if (step2Action) {
       step2Action.hidden = currentState === "not-started";
       step2Action.textContent = (currentState === "ended" || currentState === "sold-out")
-        ? (t.checkOrder || "登录查单")
-        : ((t.steps && t.steps[2] && t.steps[2].action) || "去开通");
+        ? (t.checkOrder || "登录查看订单")
+        : (userHasOrder ? (t.checkMyProgress || "查看我的进度") : ((t.steps && t.steps[2] && t.steps[2].action) || "去开通"));
     }
 
     // Reflect lifecycle, low-stock & signup-closed states cleanly inside the Hero eyebrow
@@ -1371,7 +1395,16 @@
 
   function applyState(stateId, opts = {}) {
     const resolved = resolveStateAlias(stateId, opts.reason);
+    const prevState = currentState;
     currentState = resolved.state;
+    if (ORDER_PROGRESS_STATES.has(currentState)) {
+      lastOrderState = currentState;
+    } else if (currentState === "intro" && !opts.preserveOrder) {
+      // Returning to intro from a non-order preview state resets preview order state unless user signed in via join flow
+      if (!ORDER_PROGRESS_STATES.has(prevState)) lastOrderState = null;
+    } else if (currentState === "not-started" || currentState === "ended" || currentState === "sold-out") {
+      lastOrderState = null;
+    }
     const meta = STATUS_META[currentState];
     if (resolved.reason && meta && meta.reasonKind) {
       reasonSelection[meta.reasonKind] = resolved.reason;
@@ -1465,14 +1498,22 @@
     syncSoundUi();
   });
 
-  // Initialize locale, URL deep-linked state & scroll state
+  // Initialize locale, URL deep-linked state & external return auto-open
   applyLocale(currentLocale, false);
   try {
     const params = new URLSearchParams(window.location.search);
     const urlState = params.get("state");
     const urlReason = params.get("reason");
+    const urlReturn = params.get("return");
     if (urlState) {
       applyState(urlState, { reason: urlReason, syncUrl: false });
+    } else if (urlReturn === "wallet" || urlReturn === "infini") {
+      handleExternalReturn(urlReturn);
+    } else {
+      const savedRet = consumeExternalReturn();
+      if (savedRet === "wallet" || savedRet === "infini") {
+        handleExternalReturn(savedRet);
+      }
     }
   } catch {}
   updateScroll();

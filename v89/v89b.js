@@ -60,7 +60,7 @@
     setHidden(ended, mode !== "ended");
 
     setHidden(joinBtn, mode !== "active");
-    setHidden(checkBtn, mode === "before");
+    setHidden(checkBtn, mode !== "ended");
     setHidden(rulesBtn, mode !== "before");
     setHidden(reminderBtn, mode !== "before");
     setHidden(endedRules, mode !== "ended");
@@ -79,6 +79,7 @@
     } else if (mode === "ended") {
       var ed = defs[state] || {};
       if (phase) phase.hidden = true;
+      if (checkBtn) checkBtn.textContent = t.checkOrder || "登录查看订单";
       var et = $("v89EndedTitle");
       if (et) et.textContent = state === "sold-out" ? (ed.badge || ed.title || "") : (ed.badge || "活动已结束");
       var eds = $("v89EndedDesc");

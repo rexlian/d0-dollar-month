@@ -644,9 +644,9 @@ window.V86_I18N = {
     "passFlipFront": "翻转背面",
     "passFlipBack": "返回正面",
     "passSpecAccessK": "权益",
-    "passSpecAccessV": "D0 Pro · 30 天",
+    "passSpecAccessV": "30 天 D0",
     "passSpecDepositK": "入金",
-    "passSpecDepositV": "≥ 5 USDC/USDT（留自己钱包）",
+    "passSpecDepositV": "至少 5 USDC 或 USDT（留自己钱包）",
     "passSpecFeeK": "费用",
     "passSpecFeeV": "$1 · 到期不自动续费",
     "passSpecWindowK": "窗口",
@@ -1471,9 +1471,9 @@ window.V86_I18N = {
     "passFlipFront": "翻轉背面",
     "passFlipBack": "返回正面",
     "passSpecAccessK": "權益",
-    "passSpecAccessV": "D0 Pro · 30 天",
+    "passSpecAccessV": "30 天 D0",
     "passSpecDepositK": "入金",
-    "passSpecDepositV": "≥ 5 USDC/USDT（留自己錢包）",
+    "passSpecDepositV": "至少 5 USDC 或 USDT（留自己錢包）",
     "passSpecFeeK": "費用",
     "passSpecFeeV": "$1 · 到期不自動續費",
     "passSpecWindowK": "窗口",
@@ -2298,9 +2298,9 @@ window.V86_I18N = {
     "passFlipFront": "Flip card",
     "passFlipBack": "Front",
     "passSpecAccessK": "ACCESS",
-    "passSpecAccessV": "D0 Pro · 30 Days",
+    "passSpecAccessV": "30-day D0",
     "passSpecDepositK": "DEPOSIT",
-    "passSpecDepositV": "≥ 5 USDC/USDT (in your wallet)",
+    "passSpecDepositV": "At least 5 USDC or USDT (in your wallet)",
     "passSpecFeeK": "PASS FEE",
     "passSpecFeeV": "$1 · No auto-renewal",
     "passSpecWindowK": "WINDOW",
@@ -3606,4 +3606,673 @@ window.V86_I18N = {
     dict["en"].promptDemos[2].tag = "D0 Overnight Brief (09:00)";
     dict["en"].promptDemos[2].meta = "30-second daily brief, customizable";
   }
+})();
+
+/* ==========================================================================
+   v92c: Ye Zou Product Review Alignment (PRODUCT-6134)
+   - Card back access: "30 天 D0" (no "D0 Pro")
+   - Terminology: "至少 5 USDC 或 USDT" (no "5U"), "30 天 D0" (no "会员"),
+     top-right "登录" / Hero no "登录查单" / ended & sold-out "登录查看订单",
+     "查看我的进度" for users with active orders
+   - Local browser timezone formatting with explicit timezone label (no "北京时间")
+   - Bento section rewritten to "用 D0 能做什么" (no Hero repetition, no fake prompt answers)
+   ========================================================================== */
+(function () {
+  var dict = window.V86_I18N;
+  if (!dict) return;
+
+  function pad2(n) { return n < 10 ? "0" + n : String(n); }
+
+  function getTzLabel(date) {
+    var offsetMin = -date.getTimezoneOffset();
+    if (offsetMin === 0) return "UTC";
+    var sign = offsetMin > 0 ? "+" : "-";
+    var abs = Math.abs(offsetMin);
+    var hh = Math.floor(abs / 60);
+    var mm = abs % 60;
+    return "UTC" + sign + hh + (mm ? ":" + pad2(mm) : "");
+  }
+
+  var EN_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  function fmtLocal(iso, locale, opts) {
+    var d = new Date(iso);
+    var tz = getTzLabel(d);
+    var withYear = !opts || opts.year !== false;
+    var withTz = !opts || opts.tz !== false;
+    var y = d.getFullYear();
+    var m = d.getMonth() + 1;
+    var day = d.getDate();
+    var hh = pad2(d.getHours());
+    var mm = pad2(d.getMinutes());
+    var core;
+    if (locale === "en") {
+      var mon = EN_MONTHS[d.getMonth()];
+      core = withYear
+        ? (mon + " " + day + ", " + y + ", " + hh + ":" + mm)
+        : (mon + " " + day + ", " + hh + ":" + mm);
+    } else {
+      core = withYear
+        ? (y + "/" + m + "/" + day + " " + hh + ":" + mm)
+        : (m + "/" + day + " " + hh + ":" + mm);
+    }
+    return withTz ? (core + " (" + tz + ")") : core;
+  }
+
+  var TIMES = {
+    start: "2027-01-08T00:00:00+08:00",
+    signupEnd: "2027-01-22T00:00:00+08:00",
+    lastOrder: "2027-01-25T00:00:00+08:00",
+    exSignup: "2027-01-21T23:30:00+08:00",
+    exDeadline: "2027-01-24T23:30:00+08:00",
+    userDeadline: "2027-01-13T10:00:00+08:00"
+  };
+
+  window.__d0Time = { TIMES: TIMES, fmtLocal: fmtLocal, getTzLabel: getTzLabel };
+
+  function buildLocaleTimes(loc) {
+    return {
+      startFull: fmtLocal(TIMES.start, loc, { year: true, tz: true }),
+      signupEndFull: fmtLocal(TIMES.signupEnd, loc, { year: true, tz: true }),
+      signupEndShort: fmtLocal(TIMES.signupEnd, loc, { year: false, tz: true }),
+      lastOrderFull: fmtLocal(TIMES.lastOrder, loc, { year: true, tz: true }),
+      exSignup: fmtLocal(TIMES.exSignup, loc, { year: false, tz: true }),
+      exDeadline: fmtLocal(TIMES.exDeadline, loc, { year: false, tz: true }),
+      userDeadline: fmtLocal(TIMES.userDeadline, loc, { year: false, tz: true })
+    };
+  }
+
+  var tCN = buildLocaleTimes("zh-CN");
+  var tTW = buildLocaleTimes("zh-TW");
+  var tEN = buildLocaleTimes("en");
+
+  function patchStatus(loc, patch) {
+    var d = dict[loc];
+    if (!d || !d.statusDefs) return;
+    Object.keys(patch).forEach(function (k) {
+      if (!d.statusDefs[k]) return;
+      var p = patch[k];
+      if (p.reasons && Array.isArray(d.statusDefs[k].reasons)) {
+        d.statusDefs[k].reasons.forEach(function (r) {
+          if (p.reasons[r.id]) Object.assign(r, p.reasons[r.id]);
+        });
+      }
+      var copy = Object.assign({}, p);
+      delete copy.reasons;
+      Object.assign(d.statusDefs[k], copy);
+    });
+  }
+
+  var ext = {
+    "zh-CN": {
+      metaDesc: "新用户限时专享：外部单笔转入至少 5 USDC 或 USDT（不会扣除，可随时转出），另付 $1 即可开通 30 天 D0。",
+      topSignIn: "登录",
+      topMyProgress: "我的进度",
+      checkMyProgress: "查看我的进度",
+      checkOrder: "登录查看订单",
+      mpBrandTitle: "30 天 D0",
+      passSpecAccessK: "权益",
+      passSpecAccessV: "30 天 D0",
+      passSpecDepositV: "至少 5 USDC 或 USDT（留自己钱包）",
+      heroEyebrow: "新用户专享，报名截止 " + tCN.signupEndShort,
+      heroBarText: "新用户专享，注册后 72 小时内下单，" + tCN.signupEndShort + " 截止",
+      heroLeadHtml: "单笔转入<strong>至少 5 USDC 或 USDT</strong> 留在自己钱包，另付 <strong>$1</strong> 开通 30 天 D0",
+      heroLead: "单笔转入至少 5 USDC 或 USDT 留在自己钱包，另付 $1 开通 30 天 D0",
+      heroSublead: "不扣款，随时可转出，到期不自动续费",
+      v89CdWhen: tCN.startFull + " 正式开启",
+      bentoTitle: "用 D0 能做什么",
+      b1Title: "看清涨跌背后原因",
+      b1Desc: "整合资金流、链上异动、宏观快讯与衍生品数据，直接给出结构化结论。",
+      b1Badge: "实时行情归因与深度研究",
+      b2Title: "设好条件自动盯盘",
+      b2Desc: "自定义涨跌幅预警和每日隔夜简报，触发异动第一时间同步原因与关键数据。",
+      b2Badge: "每日隔夜简报与异动提醒",
+      b3Title: "30 天完整版 D0",
+      b3Desc: "实时异动预警、每日隔夜简报与全天候问答，悬停或点击可翻转查看 D0 形象",
+      b4Title: "你可以这样问 D0",
+      b4Desc: "开通后直接在对话框输入，即可让 D0 帮你查原因、盯异动、写简报。",
+      b5Title: "透明规则",
+      b5Desc: "没有隐藏费用。",
+      rules: [
+        { k: "资格", v: "活动期新用户（不含 Pro、曾付费及 7 天试用用户）" },
+        { k: "入金", vHtml: "外部单笔转入<strong>至少 5 USDC 或 USDT</strong>，随时可转出" },
+        { k: "付款", vHtml: "在 Infini 用加密货币另付 <strong>$1</strong>，开通 <strong>30 天 D0</strong>" },
+        { k: "名额", v: "名额有限，到期不自动续费" }
+      ],
+      s1Title: "转入至少 5 USDC 或 USDT",
+      s1Desc: "在 Donut 钱包获取地址，从交易所或其他钱包单笔转入至少 5 USDC 或 USDT，不扣除、随时可转出。",
+      s2Title: "前往 Infini 付 $1",
+      s2Desc: "确认到账后在活动页下单，前往 Infini 完成 $1 加密货币支付，开通 30 天 D0。",
+      s3Title: "自动激活，不自动续费",
+      s3Desc: "付款确认后 30 天 D0 即刻开通，到期不自动续费；转入的资金始终留在你的钱包里。",
+      faq: [
+        ["转入的资金会被扣掉吗？支持哪些币种和网络？", "不会扣除。资金始终留在你自己的 Donut 钱包，随时可转出；需从外部钱包或交易所单笔转入至少 5 USDC 或 USDT（支持 Solana、Base、Arbitrum 等主流网络）。"],
+        ["最后一天注册，还有完整 72 小时吗？", "有。例如在 " + tCN.exSignup + " 注册，下单截止时间是 " + tCN.exDeadline + "。"],
+        ["付款后没开通怎么办？", "回到活动页登录查看订单。若显示「订单需处理」，凭订单号联系客服即可，请勿重复付款。"],
+        ["到期会自动扣费吗？", "不会。只收一次费用，每个账号限购一次，购买后不再享 7 天试用。"]
+      ],
+      fullRules: [
+        ["参加资格", "仅限 " + tCN.startFull + " 至 " + tCN.signupEndFull + " 期间注册的新用户，每个账号限一次。持有 Pro、曾付费订阅或用过 7 天试用的账号不能参加。"],
+        ["入金门槛", "从外部钱包或交易所转入你的 Donut 钱包，单笔到账至少 5 USDC 或 USDT，多笔不合并。Donut 账号之间的转账不计入。转入资金不会扣除，可随时转出；转账可能产生网络费。"],
+        ["活动名额", "名额有限，入金后也可能售罄；售罄时入金仍在你的钱包里，不会扣费。"],
+        ["下单截止时间", "注册后 72 小时内完成入金和下单（例如 " + tCN.exSignup + " 注册，下单截止时间是 " + tCN.exDeadline + "），最晚不超过 " + tCN.lastOrderFull + "。"],
+        ["支付与开通", "$1 需在 Infini 用加密货币另付，不会从入金中扣除；付款确认后开通 30 天 D0。"],
+        ["使用与到期", "购买后不能再领取 7 天试用。到期不自动续费，没有催款和宽限扣费。"],
+        ["异常处理", "付款后如未开通，请回到活动页登录查看订单，切勿重复付款；如显示订单需处理，请凭订单号联系支持团队。"]
+      ],
+      ctaLead: "单笔转入至少 5 USDC 或 USDT 留在自己钱包，另付 $1 开通 30 天 D0。随时可转出，到期不自动续费。",
+      ctaMicro: "报名截止 " + tCN.signupEndShort + "，到期不自动续费",
+      rulesFootnote: "单笔转入至少 5 USDC 或 USDT，另付 $1，到期不自动续费",
+      scheduleStartVal: tCN.startFull,
+      scheduleEndVal: tCN.signupEndFull,
+      toastReminderSet: "已记录开售提醒（" + tCN.startFull + " 开启）",
+      toastCheckOrder: "请登录原账号查看订单进度",
+      mpStep3: "开通 D0",
+      mpLoginTitle: "登录确认资格",
+      mpLoginSub: "仅限活动期新用户，已参加将自动查看订单。",
+      mpPerk1: "至少 5 USDC/USDT",
+      mpPerk2: "$1 用 30 天 D0",
+      mpPerk3: "不自动续费",
+      mpDepTitle: "转入至少 5 USDC 或 USDT",
+      mpDepSub: "资金留在本人钱包，不扣款。",
+      mpNotFoundTitle: "暂未查到入金",
+      mpNotFoundSub: "请核对地址、网络以及单笔至少 5 USDC 或 USDT，到账后自动更新。",
+      mpRowDepositK: "外部单笔转入",
+      mpRowDepositV: "至少 5 USDC / USDT",
+      mpRowFeeK: "另付活动费",
+      mpDeadline: "剩余 1 天 22 小时（" + tCN.userDeadline + " 截止）",
+      mpWhichHint: "需外部单笔转入至少 5 USDC 或 USDT 且网络一致；多笔累计和站内划转不计入。",
+      mpPaySubTpl: "已到账 5 {token}，前往 Infini 另付 $1 即可开通 30 天 D0。",
+      mpPayRow2K: "30 天 D0",
+      mpInfiniSub: "完成付款后返回活动页，系统将自动确认付款并开通 30 天 D0。",
+      mpProgActivate: "开通 D0",
+      mpProgActivateTitle: "正在开通 30 天 D0",
+      mpProgActivateSub: "付款已确认，正在为你开通 30 天 D0，预计几秒内完成。",
+      mpSuccessTitle: "已开通 30 天 D0",
+      mpSuccessSub: "入金仍留在你的 Donut 钱包里，可随时转出。到期不自动续费。",
+      depHelperTpl: "外部单笔转入至少 5 {token}"
+    },
+    "zh-TW": {
+      metaDesc: "新用戶限時專享：外部單筆轉入至少 5 USDC 或 USDT（不會扣除，可隨時轉出），另付 $1 即可開通 30 天 D0。",
+      topSignIn: "登入",
+      topMyProgress: "我的進度",
+      checkMyProgress: "查看我的進度",
+      checkOrder: "登入查看訂單",
+      mpBrandTitle: "30 天 D0",
+      passSpecAccessK: "權益",
+      passSpecAccessV: "30 天 D0",
+      passSpecDepositV: "至少 5 USDC 或 USDT（留自己錢包）",
+      heroEyebrow: "新用戶專享，報名截止 " + tTW.signupEndShort,
+      heroBarText: "新用戶專享，註冊後 72 小時內下單，" + tTW.signupEndShort + " 截止",
+      heroLeadHtml: "單筆轉入<strong>至少 5 USDC 或 USDT</strong> 留在自己錢包，另付 <strong>$1</strong> 開通 30 天 D0",
+      heroLead: "單筆轉入至少 5 USDC 或 USDT 留在自己錢包，另付 $1 開通 30 天 D0",
+      heroSublead: "不扣款，隨時可轉出，到期不自動續費",
+      v89CdWhen: tTW.startFull + " 正式開啟",
+      bentoTitle: "用 D0 能做什麼",
+      b1Title: "看清漲跌背後原因",
+      b1Desc: "整合資金流、鏈上異動、宏觀快訊與衍生品數據，直接給出結構化結論。",
+      b1Badge: "即時行情歸因與深度研究",
+      b2Title: "設好條件自動盯盤",
+      b2Desc: "自訂漲跌幅預警和每日隔夜簡報，觸發異動第一時間同步原因與關鍵數據。",
+      b2Badge: "每日隔夜簡報與異動提醒",
+      b3Title: "30 天完整版 D0",
+      b3Desc: "即時異動預警、每日隔夜簡報與全天候問答，懸停或點擊可翻轉查看 D0 形象",
+      b4Title: "你可以這樣問 D0",
+      b4Desc: "開通後直接在對話框輸入，即可讓 D0 幫你查原因、盯異動、寫簡報。",
+      b5Title: "透明規則",
+      b5Desc: "沒有隱藏費用。",
+      rules: [
+        { k: "資格", v: "活動期新用戶（不含 Pro、曾付費及 7 天試用用戶）" },
+        { k: "入金", vHtml: "外部單筆轉入<strong>至少 5 USDC 或 USDT</strong>，隨時可轉出" },
+        { k: "付款", vHtml: "在 Infini 用加密貨幣另付 <strong>$1</strong>，開通 <strong>30 天 D0</strong>" },
+        { k: "名額", v: "名額有限，到期不自動續費" }
+      ],
+      s1Title: "轉入至少 5 USDC 或 USDT",
+      s1Desc: "在 Donut 錢包取得地址，從交易所或其他錢包單筆轉入至少 5 USDC 或 USDT，不扣除、隨時可轉出。",
+      s2Title: "前往 Infini 付 $1",
+      s2Desc: "確認到帳後在活動頁下單，前往 Infini 完成 $1 加密貨幣支付，開通 30 天 D0。",
+      s3Title: "自動啟用，不自動續費",
+      s3Desc: "付款確認後 30 天 D0 即刻開通，到期不自動續費；轉入的資金始終留在你的錢包裡。",
+      faq: [
+        ["轉入的資金會被扣掉嗎？支援哪些幣種和網路？", "不會扣除。資金始終留在你自己的 Donut 錢包，隨時可轉出；需從外部錢包或交易所單筆轉入至少 5 USDC 或 USDT（支援 Solana、Base、Arbitrum 等主流網路）。"],
+        ["最後一天註冊，還有完整 72 小時嗎？", "有。例如在 " + tTW.exSignup + " 註冊，下單截止時間是 " + tTW.exDeadline + "。"],
+        ["付款後沒開通怎麼辦？", "回到活動頁登入查看訂單。若顯示「訂單需處理」，憑訂單號聯繫客服即可，請勿重複付款。"],
+        ["到期會自動扣費嗎？", "不會。只收一次費用，每個帳號限購一次，購買後不再享 7 天試用。"]
+      ],
+      fullRules: [
+        ["參加資格", "僅限 " + tTW.startFull + " 至 " + tTW.signupEndFull + " 期間註冊的新用戶，每個帳號限一次。持有 Pro、曾付費訂閱或用過 7 天試用的帳號不能參加。"],
+        ["入金門檻", "從外部錢包或交易所轉入你的 Donut 錢包，單筆到帳至少 5 USDC 或 USDT，多筆不合併。Donut 帳號之間的轉帳不計入。轉入資金不會扣除，可隨時轉出；轉帳可能產生網路費。"],
+        ["活動名額", "名額有限，入金後也可能售罄；售罄時入金仍在你的錢包裡，不會扣費。"],
+        ["下單截止時間", "註冊後 72 小時內完成入金和下單（例如 " + tTW.exSignup + " 註冊，下單截止時間是 " + tTW.exDeadline + "），最晚不超過 " + tTW.lastOrderFull + "。"],
+        ["支付與開通", "$1 需在 Infini 用加密貨幣另付，不會從入金中扣除；付款確認後開通 30 天 D0。"],
+        ["使用與到期", "購買後不能再領取 7 天試用。到期不自動續費，沒有催款和寬限扣費。"],
+        ["異常處理", "付款後如未開通，請回到活動頁登入查看訂單，切勿重複付款；如顯示訂單需處理，請憑訂單號聯繫支援團隊。"]
+      ],
+      ctaLead: "單筆轉入至少 5 USDC 或 USDT 留在自己錢包，另付 $1 開通 30 天 D0。隨時可轉出，到期不自動續費。",
+      ctaMicro: "報名截止 " + tTW.signupEndShort + "，到期不自動續費",
+      rulesFootnote: "單筆轉入至少 5 USDC 或 USDT，另付 $1，到期不自動續費",
+      scheduleStartVal: tTW.startFull,
+      scheduleEndVal: tTW.signupEndFull,
+      toastReminderSet: "已記錄開售提醒（" + tTW.startFull + " 開啟）",
+      toastCheckOrder: "請登入原帳號查看訂單進度",
+      mpStep3: "開通 D0",
+      mpLoginTitle: "登入確認資格",
+      mpLoginSub: "僅限活動期新用戶，已參加將自動查看訂單。",
+      mpPerk1: "至少 5 USDC/USDT",
+      mpPerk2: "$1 用 30 天 D0",
+      mpPerk3: "不自動續費",
+      mpDepTitle: "轉入至少 5 USDC 或 USDT",
+      mpDepSub: "資金留在本人錢包，不扣款。",
+      mpNotFoundTitle: "暫未查到入金",
+      mpNotFoundSub: "請核對地址、網路以及單筆至少 5 USDC 或 USDT，到帳後自動更新。",
+      mpRowDepositK: "外部單筆轉入",
+      mpRowDepositV: "至少 5 USDC / USDT",
+      mpRowFeeK: "另付活動費",
+      mpDeadline: "剩餘 1 天 22 小時（" + tTW.userDeadline + " 截止）",
+      mpWhichHint: "需外部單筆轉入至少 5 USDC 或 USDT 且網路一致；多筆累計與站內劃轉不計入。",
+      mpPaySubTpl: "已到帳 5 {token}，前往 Infini 另付 $1 即可開通 30 天 D0。",
+      mpPayRow2K: "30 天 D0",
+      mpInfiniSub: "完成付款後返回活動頁，系統將自動確認付款並開通 30 天 D0。",
+      mpProgActivate: "開通 D0",
+      mpProgActivateTitle: "正在開通 30 天 D0",
+      mpProgActivateSub: "付款已確認，正在為你開通 30 天 D0，預計幾秒內完成。",
+      mpSuccessTitle: "已開通 30 天 D0",
+      mpSuccessSub: "入金仍留在你的 Donut 錢包裡，可隨時轉出。到期不自動續費。",
+      depHelperTpl: "外部單筆轉入至少 5 {token}"
+    },
+    "en": {
+      metaDesc: "Limited-time offer for new users: deposit at least 5 USDC or USDT in one external transfer (stays in your wallet), then pay $1 separately for 30 days of D0.",
+      topSignIn: "Sign in",
+      topMyProgress: "Progress",
+      checkMyProgress: "Check my progress",
+      checkOrder: "Sign in to view order",
+      mpBrandTitle: "30-DAY D0",
+      passSpecAccessK: "ACCESS",
+      passSpecAccessV: "30-day D0",
+      passSpecDepositV: "At least 5 USDC or USDT (in your wallet)",
+      heroEyebrow: "New users only, closes " + tEN.signupEndShort,
+      heroBarText: "New users only, order within 72h, closes " + tEN.signupEndShort,
+      heroLeadHtml: "Deposit <strong>at least 5 USDC or USDT</strong> in one transfer (stays in your wallet), then pay <strong>$1</strong> for 30 days of D0.",
+      heroLead: "Deposit at least 5 USDC or USDT in one transfer (stays in your wallet), then pay $1 for 30 days of D0.",
+      heroSublead: "Stays in your wallet, withdraw anytime. No auto-renewal.",
+      v89CdWhen: "Opens " + tEN.startFull,
+      bentoTitle: "What you can do with D0",
+      b1Title: "Understand why markets move",
+      b1Desc: "Combines flows, on-chain shifts, macro headlines, and derivatives into structured takeaways in one place.",
+      b1Badge: "Market drivers & research",
+      b2Title: "Automated alerts & daily briefs",
+      b2Desc: "Set price-move triggers and scheduled overnight briefs with context attached, so you never watch charts all night.",
+      b2Badge: "Overnight briefs & live alerts",
+      b3Title: "30 days of full D0",
+      b3Desc: "Live market alerts, overnight briefs, and 24/7 Q&A. Hover or tap to flip the card.",
+      b4Title: "Prompts you can ask D0",
+      b4Desc: "Type questions like these straight into D0 once your 30-day access is active.",
+      b5Title: "Clear terms",
+      b5Desc: "No hidden fees.",
+      rules: [
+        { k: "Who", v: "New users only (not Pro, paid, or 7-day trial users)" },
+        { k: "Deposit", vHtml: "Single external transfer of <strong>at least 5 USDC or USDT</strong>. Withdraw anytime." },
+        { k: "Payment", vHtml: "Pay <strong>$1</strong> separately in crypto via Infini for <strong>30 days of D0</strong>" },
+        { k: "Spots", v: "Limited spots. No auto-renewal." }
+      ],
+      s1Title: "Deposit at least 5 USDC or USDT",
+      s1Desc: "Get your Donut wallet address and send at least 5 USDC or USDT in one external transfer. Never deducted, withdraw anytime.",
+      s2Title: "Pay $1 via Infini",
+      s2Desc: "Once your deposit lands, place your order here and complete the $1 crypto payment on Infini for 30 days of D0.",
+      s3Title: "Activates instantly, no auto-renew",
+      s3Desc: "Your 30-day D0 access activates automatically once payment clears. Your deposit stays in your wallet.",
+      faq: [
+        ["Will my deposit be charged? Which tokens and networks work?", "No. Your funds stay in your own Donut wallet and can be withdrawn anytime. Send at least 5 USDC or USDT in one external transfer over Solana, Base, Arbitrum, or other supported networks."],
+        ["Signing up on the last day — do I still get 72 hours?", "Yes. Signing up at " + tEN.exSignup + " gives you until " + tEN.exDeadline + " to place your order."],
+        ["Paid but not activated?", "Return to this page and sign in to view your order. If it says action needed, contact support with your order ID and do not pay again."],
+        ["Will I be charged when it ends?", "No. One-time $1 payment, one per account, no auto-renewal. Buying it replaces the 7-day trial."]
+      ],
+      fullRules: [
+        ["Eligibility", "Open only to new users registered between " + tEN.startFull + " and " + tEN.signupEndFull + ", limited to once per account. Accounts with active Pro, prior paid subscriptions, or prior 7-day trials are not eligible."],
+        ["Deposit requirement", "Send at least 5 USDC or USDT in a single transaction from an external wallet or exchange to your Donut wallet. Multiple transfers cannot be combined, and internal Donut transfers do not count. Your deposit is never deducted and can be withdrawn anytime; network fees may apply."],
+        ["Limited spots", "Spots are limited and may sell out even after a deposit. If sold out, your deposit remains in your wallet and no fee is charged."],
+        ["Order deadline", "Complete your deposit and order within 72 hours of sign-up (e.g., signing up at " + tEN.exSignup + " closes at " + tEN.exDeadline + "), and no later than " + tEN.lastOrderFull + "."],
+        ["Payment & activation", "The $1 fee is paid separately in crypto via Infini and is never deducted from your deposit. 30 days of D0 activates once payment clears."],
+        ["After purchase", "The 7-day free trial is no longer claimable after purchase. Does not auto-renew, with no recurring charges."],
+        ["Support", "If D0 is not active after paying, return here and sign in to view your order — do not pay again. Contact support with your order ID if your order needs review."]
+      ],
+      ctaLead: "Deposit at least 5 USDC or USDT in one transfer (stays in your wallet), then pay $1 separately for 30 days of D0. Withdraw anytime, no auto-renewal.",
+      ctaMicro: "Sign-ups close " + tEN.signupEndShort + ". No auto-renewal.",
+      rulesFootnote: "Deposit at least 5 USDC or USDT, pay $1 separately, no auto-renewal",
+      scheduleStartVal: tEN.startFull,
+      scheduleEndVal: tEN.signupEndFull,
+      toastReminderSet: "Reminder saved (opens " + tEN.startFull + ")",
+      toastCheckOrder: "Sign in with your account to view your order",
+      mpStep3: "Activate D0",
+      mpLoginTitle: "Sign in to check eligibility",
+      mpLoginSub: "New users only. Returning users will view their order.",
+      mpPerk1: "5+ USDC / USDT",
+      mpPerk2: "$1 for 30-day D0",
+      mpPerk3: "No auto-renew",
+      mpDepTitle: "Deposit at least 5 USDC or USDT",
+      mpDepSub: "Stays in your wallet. Never charged.",
+      mpNotFoundTitle: "Deposit not found yet",
+      mpNotFoundSub: "Check address, network, and at least 5 USDC or USDT in one transfer. Updates automatically.",
+      mpRowDepositK: "Single external transfer",
+      mpRowDepositV: "At least 5 USDC / USDT",
+      mpRowFeeK: "Separate fee",
+      mpDeadline: "1d 22h left (" + tEN.userDeadline + ")",
+      mpWhichHint: "Single external transfer of at least 5 USDC or USDT on a matching network. Splits and internal transfers do not count.",
+      mpPaySubTpl: "5 {token} received. Complete $1 payment via Infini for 30 days of D0.",
+      mpPayRow2K: "30-day D0",
+      mpInfiniSub: "Return here after paying to automatically confirm payment and activate 30 days of D0.",
+      mpProgActivate: "Activate D0",
+      mpProgActivateTitle: "Activating 30-day D0",
+      mpProgActivateSub: "Payment confirmed. Setting up 30 days of D0 — ready in seconds.",
+      mpSuccessTitle: "30-day D0 is live",
+      mpSuccessSub: "Your deposit stays withdrawable in your wallet. No auto-renewal.",
+      depHelperTpl: "Send at least 5 {token} in one external transfer."
+    }
+  };
+
+  Object.keys(ext).forEach(function (loc) {
+    if (dict[loc]) {
+      Object.assign(dict[loc], ext[loc]);
+      delete dict[loc].promptDemos;
+      delete dict[loc].promptModalTag;
+      delete dict[loc].promptModalCta;
+      delete dict[loc].promptHint;
+      delete dict[loc].promptExamplesSub;
+    }
+  });
+
+  // Update campaignOverrides across all 3 locales with local timezone + "登录查看订单" + no "5U"/"会员"
+  if (dict["zh-CN"] && dict["zh-CN"].campaignOverrides) {
+    Object.assign(dict["zh-CN"].campaignOverrides["not-started"], {
+      topCta: "登录",
+      ctaLead: "本期新用户 $1 用 D0 一个月活动将于 " + tCN.startFull + " 开启，届时注册并单笔转入至少 5 USDC 或 USDT，另付 $1 即可开通 30 天 D0。",
+      ctaMicro: tCN.startFull + " 开启，注册后 72 小时内下单"
+    });
+    Object.assign(dict["zh-CN"].campaignOverrides.ended, {
+      topCta: "登录",
+      ctaLead: "本期活动报名已结束，不再接受新报名。如你此前已下单或付款，可登录原账号查看订单与 30 天 D0 状态。",
+      ctaPrimary: "登录查看订单",
+      ctaSecondary: "查看完整规则",
+      ctaMicro: "本期活动报名已结束，已下单用户仍可随时登录查看订单"
+    });
+    Object.assign(dict["zh-CN"].campaignOverrides["sold-out"], {
+      topCta: "登录",
+      ctaLead: "本期限量活动名额已全部领完。若此前已转入资金，资金仍完整保留在你自己的 Donut 钱包中，不会扣费。",
+      ctaPrimary: "登录查看订单",
+      ctaSecondary: "查看完整规则",
+      ctaMicro: "名额已领完，已转入资金仍保留在你的钱包中"
+    });
+  }
+  if (dict["zh-TW"] && dict["zh-TW"].campaignOverrides) {
+    Object.assign(dict["zh-TW"].campaignOverrides["not-started"], {
+      topCta: "登入",
+      ctaLead: "本期新用戶 $1 用 D0 一個月活動將於 " + tTW.startFull + " 開啟，屆時註冊並單筆轉入至少 5 USDC 或 USDT，另付 $1 即可開通 30 天 D0。",
+      ctaMicro: tTW.startFull + " 開啟，註冊後 72 小時內下單"
+    });
+    Object.assign(dict["zh-TW"].campaignOverrides.ended, {
+      topCta: "登入",
+      ctaLead: "本期活動報名已結束，不再接受新報名。如你先前已下單或付款，可登入原帳號查看訂單與 30 天 D0 狀態。",
+      ctaPrimary: "登入查看訂單",
+      ctaSecondary: "查看完整規則",
+      ctaMicro: "本期活動報名已結束，已下單用戶仍可隨時登入查看訂單"
+    });
+    Object.assign(dict["zh-TW"].campaignOverrides["sold-out"], {
+      topCta: "登入",
+      ctaLead: "本期限量活動名額已全數領完。若先前已轉入資金，資金仍完整保留在你自己的 Donut 錢包中，不會扣費。",
+      ctaPrimary: "登入查看訂單",
+      ctaSecondary: "查看完整規則",
+      ctaMicro: "名額已領完，已轉入資金仍保留在你的錢包中"
+    });
+  }
+  if (dict["en"] && dict["en"].campaignOverrides) {
+    Object.assign(dict["en"].campaignOverrides["not-started"], {
+      topCta: "Sign in",
+      ctaLead: "The $1 D0 offer for new users opens " + tEN.startFull + ". Sign up once live, deposit at least 5 USDC or USDT to your wallet, and pay $1 for 30 days of D0.",
+      ctaMicro: "Opens " + tEN.startFull + ". Order within 72 hours of sign-up."
+    });
+    Object.assign(dict["en"].campaignOverrides.ended, {
+      topCta: "Sign in",
+      ctaLead: "Sign-ups for this campaign have closed. If you already placed an order or paid, sign in to view your order and 30-day D0 status.",
+      ctaPrimary: "Sign in to view order",
+      ctaSecondary: "View Full Rules",
+      ctaMicro: "Campaign closed. Existing orders can still be viewed anytime."
+    });
+    Object.assign(dict["en"].campaignOverrides["sold-out"], {
+      topCta: "Sign in",
+      ctaLead: "All spots for this campaign have been claimed. Any funds you deposited remain safely in your Donut wallet with no fee charged.",
+      ctaPrimary: "Sign in to view order",
+      ctaSecondary: "View Full Rules",
+      ctaMicro: "Sold out. Deposited funds remain safely in your wallet."
+    });
+  }
+
+  // Patch statusDefs across zh-CN, zh-TW, en with local timezone + clean terms
+  patchStatus("zh-CN", {
+    "not-started": {
+      desc: "本次新用户 $1 用 D0 一个月活动将于 " + tCN.startFull + " 开启。开启后注册的新用户，72 小时内单笔转入至少 5 USDC 或 USDT 并另付 $1 即可开通 30 天 D0。",
+      actions: [
+        { label: "查看完整规则" },
+        { label: "开启提醒", feedback: "已记录开售提醒（" + tCN.startFull + " 开启）" }
+      ]
+    },
+    "ended": {
+      desc: "本期活动报名已结束，不再接受新报名。如果你此前已下单或完成付款，仍可登录原账号查看订单进度与 30 天 D0 状态。",
+      actions: [{ label: "登录查看订单" }, { label: "查看完整规则" }]
+    },
+    "sold-out": {
+      desc: "本期限量名额已全部领完。如果你此前已转入资金，资金仍完整保留在你自己的 Donut 钱包中，不会扣费，可随时转出。",
+      actions: [{ label: "登录查看订单" }, { label: "查看完整规则" }]
+    },
+    "lookup": {
+      title: "登录查看订单",
+      desc: "登录原账号查看订单进度与 30 天 D0 状态。",
+      actions: [{ label: "登录查看订单" }, { label: "返回活动页" }]
+    },
+    "ineligible": {
+      desc: "活动仅限 " + tCN.startFull + " 至 " + tCN.signupEndFull + " 期间注册的新用户参加。",
+      reasons: {
+        "registered-early": { desc: "本次活动仅限 " + tCN.startFull + " 至 " + tCN.signupEndFull + " 期间注册的新用户参加。无需为本次活动入金。" },
+        "already-bought": { desc: "每个账号仅限参与一次本次 $1 活动。你的原订单与 30 天 D0 状态仍可随时登录查看。", primaryAction: { label: "登录查看订单", action: "goto:lookup" } },
+        "has-pro": { title: "当前 Pro 账号不参加本次活动", desc: "你当前的 Pro 订阅与有效期不受任何影响，无需为本次新用户活动入金。" }
+      }
+    },
+    "deposit": { title: "先往你的 Donut 钱包转入至少 5 USDC 或 USDT" },
+    "deposit-not-found": { title: "暂未查到入金", desc: "转账可能还在处理中，请稍后刷新，或核对单笔至少 5 USDC 或 USDT 及网络。" },
+    "deposit-confirming": { title: "入金确认中", desc: "已查到你的转入记录，请勿重复转账；到账后即可另付 $1 开通 30 天 D0。" },
+    "deposit-invalid": {
+      reasons: {
+        "under-amount": { label: "金额不足", title: "单笔实际到账金额不足 5 USDC 或 USDT", detail: "最近一笔实到 4.80 USDC，需单笔至少 5 USDC 或 USDT" }
+      }
+    },
+    "ready-to-pay": { title: "已到账，可付 $1 开通 30 天 D0", desc: "转入资金留在钱包不扣费，前往 Infini 另付 $1 即可开通 30 天 D0。" },
+    "activating": { title: "正在开通 30 天 D0", desc: "付款已确认，预计几秒内为你开通 30 天 D0。" },
+    "activated": { title: "30 天 D0 已生效", desc: "入金仍留在你的 Donut 钱包里，可随时转出。到期不自动续费。" },
+    "order-issue": {
+      reasons: {
+        "underpaid": { desc: "该订单实际收款金额低于 $1.00，系统无法自动开通 30 天 D0。请勿重新付款，直接复制下方订单号联系支持团队处理。" },
+        "provision-failed": { desc: "已收到你的 $1.00 付款，但自动开通 30 天 D0 时发生异常。请勿重新付款，凭订单号联系支持为你补发或退款。" },
+        "became-pro": { desc: "付款确认期间检测到当前账号已开通 Pro，活动 30 天 D0 无法叠加。请勿重新付款，凭订单号联系支持退款处理。" }
+      }
+    }
+  });
+
+  patchStatus("zh-TW", {
+    "not-started": {
+      desc: "本次新用戶 $1 用 D0 一個月活動將於 " + tTW.startFull + " 開啟。開啟後註冊的新用戶，72 小時內單筆轉入至少 5 USDC 或 USDT 並另付 $1 即可開通 30 天 D0。",
+      actions: [
+        { label: "查看完整規則" },
+        { label: "開啟提醒", feedback: "已記錄開售提醒（" + tTW.startFull + " 開啟）" }
+      ]
+    },
+    "ended": {
+      desc: "本期活動報名已結束，不再接受新報名。如果你此前已下單或完成付款，仍可登入原帳號查看訂單進度與 30 天 D0 狀態。",
+      actions: [{ label: "登入查看訂單" }, { label: "查看完整規則" }]
+    },
+    "sold-out": {
+      desc: "本期限量名額已全數領完。如果你此前已轉入資金，資金仍完整保留在你自己的 Donut 錢包中，不會扣費，可隨時轉出。",
+      actions: [{ label: "登入查看訂單" }, { label: "查看完整規則" }]
+    },
+    "lookup": {
+      title: "登入查看訂單",
+      desc: "登入原帳號查看訂單進度與 30 天 D0 狀態。",
+      actions: [{ label: "登入查看訂單" }, { label: "返回活動頁" }]
+    },
+    "ineligible": {
+      desc: "活動僅限 " + tTW.startFull + " 至 " + tTW.signupEndFull + " 期間註冊的新用戶參加。",
+      reasons: {
+        "registered-early": { desc: "本次活動僅限 " + tTW.startFull + " 至 " + tTW.signupEndFull + " 期間註冊的新用戶參加。無需為本次活動入金。" },
+        "already-bought": { desc: "每個帳號僅限參與一次本次 $1 活動。你的原訂單與 30 天 D0 狀態仍可隨時登入查看。", primaryAction: { label: "登入查看訂單", action: "goto:lookup" } },
+        "has-pro": { title: "目前 Pro 帳號不參加本次活動", desc: "你目前的 Pro 訂閱與有效期不受任何影響，無需為本次新用戶活動入金。" }
+      }
+    },
+    "deposit": { title: "先往你的 Donut 錢包轉入至少 5 USDC 或 USDT" },
+    "deposit-not-found": { title: "暫未查到入金", desc: "轉帳可能還在處理中，請稍後重新整理，或核對單筆至少 5 USDC 或 USDT 及網路。" },
+    "deposit-confirming": { title: "入金確認中", desc: "已查到你的轉入紀錄，請勿重複轉帳；到帳後即可另付 $1 開通 30 天 D0。" },
+    "deposit-invalid": {
+      reasons: {
+        "under-amount": { label: "金額不足", title: "單筆實際到帳金額不足 5 USDC 或 USDT", detail: "最近一筆實到 4.80 USDC，需單筆至少 5 USDC 或 USDT" }
+      }
+    },
+    "ready-to-pay": { title: "已到帳，可付 $1 開通 30 天 D0", desc: "轉入資金留在錢包不扣費，前往 Infini 另付 $1 即可開通 30 天 D0。" },
+    "activating": { title: "正在開通 30 天 D0", desc: "付款已確認，預計幾秒內為你開通 30 天 D0。" },
+    "activated": { title: "30 天 D0 已生效", desc: "入金仍留在你的 Donut 錢包裡，可隨時轉出。到期不自動續費。" },
+    "order-issue": {
+      reasons: {
+        "underpaid": { desc: "該訂單實際收款金額低於 $1.00，系統無法自動開通 30 天 D0。請勿重新付款，直接複製下方訂單號聯繫支援團隊處理。" },
+        "provision-failed": { desc: "已收到你的 $1.00 付款，但自動開通 30 天 D0 時發生異常。請勿重新付款，憑訂單號聯繫支援為你補發或退款。" },
+        "became-pro": { desc: "付款確認期間偵測到目前帳號已開通 Pro，活動 30 天 D0 無法疊加。請勿重新付款，憑訂單號聯繫支援退款處理。" }
+      }
+    }
+  });
+
+  patchStatus("en", {
+    "not-started": {
+      desc: "The $1 offer for 30 days of D0 opens " + tEN.startFull + ". New users who register after launch can deposit at least 5 USDC or USDT and pay $1 within 72 hours.",
+      actions: [
+        { label: "View Full Rules" },
+        { label: "Notify me", feedback: "Reminder saved (opens " + tEN.startFull + ")" }
+      ]
+    },
+    "ended": {
+      desc: "Sign-ups for this campaign have closed. If you already placed an order or completed payment, sign in to view your order and 30-day D0 status.",
+      actions: [{ label: "Sign in to view order" }, { label: "View Full Rules" }]
+    },
+    "sold-out": {
+      desc: "All spots for this campaign have been claimed. Any funds you deposited remain safely in your Donut wallet with no fee charged.",
+      actions: [{ label: "Sign in to view order" }, { label: "View Full Rules" }]
+    },
+    "lookup": {
+      title: "Sign in to view order",
+      desc: "Sign in with your account to view your order progress and 30-day D0 status.",
+      actions: [{ label: "Sign in to view order" }, { label: "Back to campaign" }]
+    },
+    "ineligible": {
+      desc: "Open only to new users registered between " + tEN.startFull + " and " + tEN.signupEndFull + ".",
+      reasons: {
+        "registered-early": { desc: "This offer is only for new users registered between " + tEN.startFull + " and " + tEN.signupEndFull + ". No deposit is needed." },
+        "already-bought": { desc: "Limited to once per account. Sign in anytime to view your existing order and 30-day D0 status.", primaryAction: { label: "Sign in to view order", action: "goto:lookup" } },
+        "has-pro": { title: "Active Pro accounts aren't eligible", desc: "Your existing Pro plan remains unaffected. No deposit is needed for this new-user offer." }
+      }
+    },
+    "deposit": { title: "Deposit at least 5 USDC or USDT to your Donut wallet" },
+    "deposit-not-found": { title: "Deposit not found yet", desc: "Transfers may still be arriving. Refresh shortly, or verify you sent at least 5 USDC or USDT in one transfer on a matching network." },
+    "deposit-confirming": { title: "Confirming deposit", desc: "Transfer detected. Please do not send again — once it lands, pay $1 for 30 days of D0." },
+    "deposit-invalid": {
+      reasons: {
+        "under-amount": { label: "Under minimum", title: "Net amount is under 5 USDC or USDT", detail: "Received 4.80 USDC — requires at least 5 USDC or USDT in one transfer" }
+      }
+    },
+    "ready-to-pay": { title: "Ready to pay $1", desc: "Your deposit stays in your wallet. Pay $1 via Infini for 30 days of D0." },
+    "activating": { title: "Activating 30-day D0", desc: "Payment confirmed. Setting up 30 days of D0 — ready in seconds." },
+    "activated": { title: "30-day D0 is live", desc: "Your deposit stays withdrawable in your wallet. No auto-renewal." }
+  });
+
+  // Update state preview labels to avoid "登录查单" & "5U"
+  if (dict["zh-CN"]) {
+    if (dict["zh-CN"].stateLabels) dict["zh-CN"].stateLabels.lookup = "登录查看订单";
+    if (dict["zh-CN"].statePillLabels) dict["zh-CN"].statePillLabels.lookup = "登录查看订单";
+    if (dict["zh-CN"].stateDrawerGroups && dict["zh-CN"].stateDrawerGroups[0]) dict["zh-CN"].stateDrawerGroups[0].title = "01 活动周期与查单";
+  }
+  if (dict["zh-TW"]) {
+    if (dict["zh-TW"].stateLabels) dict["zh-TW"].stateLabels.lookup = "登入查看訂單";
+    if (dict["zh-TW"].statePillLabels) dict["zh-TW"].statePillLabels.lookup = "登入查看訂單";
+    if (dict["zh-TW"].stateDrawerGroups && dict["zh-TW"].stateDrawerGroups[0]) dict["zh-TW"].stateDrawerGroups[0].title = "01 活動週期與查單";
+  }
+  if (dict["en"]) {
+    if (dict["en"].stateLabels) {
+      dict["en"].stateLabels.lookup = "View order";
+      dict["en"].stateLabels.deposit = "Deposit 5+ USDC/USDT";
+    }
+    if (dict["en"].statePillLabels) dict["en"].statePillLabels.lookup = "View order";
+  }
+
+  // Final defensive sweep across all nested strings in runtime dict so zero forbidden terms slip through
+  function sweepString(loc, s) {
+    if (typeof s !== "string") return s;
+    if (loc === "zh-CN") {
+      return s
+        .replace(/D0 Pro\s*[·•]\s*30\s*天/g, "30 天 D0")
+        .replace(/登录查单/g, "登录查看订单")
+        .replace(/切换账号查单/g, "切换账号查看订单")
+        .replace(/≥\s*5U\b|5U\+|5U\s*以上|至少\s*5U\b|<5U\b|\b5U\b/g, "至少 5 USDC 或 USDT")
+        .replace(/D0\s*30\s*天正式会员|D0\s*30\s*天会员|30\s*天\s*D0\s*正式会员|30\s*天\s*D0\s*会员|30\s*天正式会员|30\s*天会员/g, "30 天 D0")
+        .replace(/D0\s*会员权益|会员权益/g, "30 天 D0")
+        .replace(/D0\s*会员/g, "30 天 D0")
+        .replace(/会员费/g, "活动费")
+        .replace(/开通会员/g, "开通 D0")
+        .replace(/会员状态/g, "30 天 D0 状态")
+        .replace(/活动会员/g, "本次活动")
+        .replace(/会员到期/g, "到期")
+        .replace(/Pro\s*会员/g, "Pro 账号")
+        .replace(/会员/g, "30 天 D0")
+        .replace(/北京时间\s*/g, "");
+    }
+    if (loc === "zh-TW") {
+      return s
+        .replace(/D0 Pro\s*[·•]\s*30\s*天/g, "30 天 D0")
+        .replace(/登入查單/g, "登入查看訂單")
+        .replace(/切換帳號查單/g, "切換帳號查看訂單")
+        .replace(/≥\s*5U\b|5U\+|5U\s*以上|至少\s*5U\b|<5U\b|\b5U\b/g, "至少 5 USDC 或 USDT")
+        .replace(/D0\s*30\s*天正式會員|D0\s*30\s*天會員|30\s*天\s*D0\s*正式會員|30\s*天\s*D0\s*會員|30\s*天正式會員|30\s*天會員/g, "30 天 D0")
+        .replace(/D0\s*會員權益|會員權益/g, "30 天 D0")
+        .replace(/D0\s*會員/g, "30 天 D0")
+        .replace(/會員費/g, "活動費")
+        .replace(/開通會員/g, "開通 D0")
+        .replace(/會員狀態/g, "30 天 D0 狀態")
+        .replace(/活動會員/g, "本次活動")
+        .replace(/會員到期/g, "到期")
+        .replace(/Pro\s*會員/g, "Pro 帳號")
+        .replace(/會員/g, "30 天 D0")
+        .replace(/(?:北京時間|台北時間)\s*/g, "");
+    }
+    return s
+      .replace(/D0 Pro\s*[·•]\s*30\s*Days/gi, "30-day D0")
+      .replace(/≥\s*5U\b|5U\+|under\s*5U\b|\b5U\b/gi, "5 USDC or USDT")
+      .replace(/30-day\s+D0\s+membership/gi, "30-day D0")
+      .replace(/D0\s+membership/gi, "30-day D0")
+      .replace(/membership\s+fee/gi, "fee")
+      .replace(/membership\s+status/gi, "30-day D0 status")
+      .replace(/\bmembership\b/gi, "30-day D0")
+      .replace(/\bMember\s+Pass\b/gi, "30-Day D0")
+      .replace(/Beijing\s+Time/gi, "");
+  }
+
+  function sweepTree(loc, node) {
+    if (!node || typeof node !== "object") return;
+    if (Array.isArray(node)) {
+      for (var i = 0; i < node.length; i++) {
+        if (typeof node[i] === "string") node[i] = sweepString(loc, node[i]);
+        else sweepTree(loc, node[i]);
+      }
+      return;
+    }
+    Object.keys(node).forEach(function (k) {
+      if (typeof node[k] === "string") node[k] = sweepString(loc, node[k]);
+      else sweepTree(loc, node[k]);
+    });
+  }
+
+  ["zh-CN", "zh-TW", "en"].forEach(function (loc) {
+    if (dict[loc]) sweepTree(loc, dict[loc]);
+  });
 })();

@@ -139,7 +139,7 @@
 
       const term = front.querySelector(".pass-term");
       if (term && !term.querySelector(".fxc-term-sub")) {
-        term.appendChild(span("fxc-term-sub", "D0 MEMBER"));
+        term.appendChild(span("fxc-term-sub", "30-DAY D0"));
       }
       front.appendChild(span("fxc-layer fxc-rim"));
     }

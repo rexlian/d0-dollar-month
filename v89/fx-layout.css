@@ -140,13 +140,13 @@ html body.v89-body .v89-metric-sep { margin: 0 0.04em !important; }
   }
 }
 
-/* prompts: clean subtle inner dividers only between items (no top/last hairlines) */
+/* prompts: static read-only question examples (no clickable fake-answer popup) */
 html body.v89-body .v89-prompt-list { gap: 0 !important; border-top: 0 !important; }
 html body.v89-body .v89-prompt-item {
   display: grid !important;
-  grid-template-columns: 32px 1fr auto;
-  align-items: center;
-  gap: 16px;
+  grid-template-columns: 32px 1fr;
+  align-items: start;
+  gap: 14px;
   padding: 18px 0 !important;
   margin: 0 !important;
   border: 0 !important;
@@ -155,6 +155,7 @@ html body.v89-body .v89-prompt-item {
   background: none !important;
   box-shadow: none !important;
   text-align: left !important;
+  cursor: default !important;
 }
 html body.v89-body .v89-prompt-item:last-child { border-bottom: 0 !important; padding-bottom: 4px !important; }
 html body.v89-body .v89-prompt-item .v89-prompt-num {

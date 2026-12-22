@@ -166,8 +166,9 @@ html body.v89-body .v89-topbar::after {
 html body.v89-body .v89-topbar.is-scrolled,
 html body.v89-body.is-scrolled .v89-topbar {
   background: rgba(10, 6, 22, 0.94) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
-  box-shadow: 0 12px 34px -10px rgba(3, 1, 10, 0.88) !important;
+  border: 0 !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
 }
 
 /* v91r: closing backdrop — deep royal purple (zero navy/blue cast) + luminous purple aura behind donut */

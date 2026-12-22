@@ -66,7 +66,7 @@ html body.v89-body .v89-hero-lead {
   line-height: 30px !important;
   font-weight: 400 !important;
   color: rgba(248, 246, 255, 0.92) !important;
-  max-width: 560px !important;
+  max-width: 720px !important;
   margin: 0 !important;
   text-wrap: balance;
 }
@@ -198,7 +198,15 @@ html body.v89-body .v89-faq-section {
 }
 
 @media (max-width: 768px) {
-  html body.v89-body .v89-hero-window { font-size: 14px !important; line-height: 22px !important; }
+  html body.v89-body .v89-hero-window {
+    font-size: 13px !important;
+    line-height: 20px !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    text-align: center !important;
+    text-wrap: balance;
+  }
   html body.v89-body .v89-hero-lead { font-size: 16px !important; line-height: 26px !important; }
   html body.v89-body .v89-hero-sublead { font-size: 14px !important; line-height: 22px !important; }
   html body.v89-body .v89-faq-list .faq-q,
