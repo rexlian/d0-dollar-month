@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="./fx-card.css?v=92a" />
 <link rel="stylesheet" href="./fx-motion.css?v=91c" />
 <link rel="stylesheet" href="./fx-layout.css?v=92c" />
-<link rel="stylesheet" href="./fx-dialog.css?v=92b" />
+<link rel="stylesheet" href="./fx-dialog.css?v=92e" />
 <link rel="stylesheet" href="./fx-type.css?v=92d" />
 </head>
 <body class="is-hero v89-body">
@@ -582,7 +582,10 @@
   <div class="dep-overlay" id="depositOverlay" hidden>
     <div class="dep-sheet v89-demo-tag" id="depositSheet" role="dialog" aria-modal="true" aria-labelledby="depSheetTitle" hidden>
       <header class="dep-top">
-        <h3 class="dep-title" id="depSheetTitle" data-i18n="depTitle">D0 · 钱包入金</h3>
+        <div class="mp-top-brand">
+          <img class="mp-mark" src="./assets/d0-logomark-white.svg" width="18" height="18" alt="" />
+          <h3 class="dep-title" id="depSheetTitle" data-i18n="depTitle">D0 · 钱包入金</h3>
+        </div>
         <button type="button" class="mp-close" id="depClose" aria-label="关闭"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </header>
       <div class="dep-banner">
@@ -635,7 +638,10 @@
         <div class="dep-box-info">
           <span class="dep-wallet-chip" data-i18n="depWalletV">我的 Donut 钱包</span>
           <strong class="dep-box-title" id="depBoxTitle">Solana · USDC</strong>
-          <span class="dep-addr-pill">7xK9…4mPq (Demo)</span>
+          <button type="button" class="dep-addr-pill" id="depAddrCopy" data-addr="7xK9vN2rQ8pL5mT3wF6yH1cB4mPq">
+            <span>7xK9…4mPq</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
           <span class="dep-box-note" id="depHelper">外部单笔转入 ≥5 USDC</span>
         </div>
       </div>
@@ -652,7 +658,7 @@
   <script src="./particles.js?v=92a"></script>
   <script src="./audio.js?v=91b"></script>
   <script src="./i18n.js?v=92d"></script>
-  <script src="./campaign.js?v=92c"></script>
+  <script src="./campaign.js?v=92e"></script>
 <script src="./v89b.js?v=92d"></script>
 <script src="./orbit.js?v=91x"></script>
 <script src="./particle-mask.js?v=91b"></script>

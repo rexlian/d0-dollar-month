@@ -2261,3 +2261,375 @@ html body.v89-body .status-card .status-actions {
   }
 }
 
+/* ==========================================================================
+   v92e: Modal Precision Craft Pass
+   - Zero system monospace (crisp Geist tabular-nums for order IDs & addresses)
+   - Balanced text wrapping across every subtitle (zero 2-char orphan lines)
+   - Single-row aligned auth perks + zero redundant header/footer controls
+   - Balanced Step 1 asymmetric metrics + clean stacked secondary button
+   - Unified Deposit Sheet header + clickable copy address pill
+   - Clean single-column scannable editorial list for Full Rules
+   - Semantic status card tones + unified close icon + borderless micro-chips
+   ========================================================================== */
+
+/* 1. Unify all numbers, order IDs, addresses to Geist tabular-nums */
+html body.v89-body .mp-mono,
+html body.v89-body .mp-row dd.mp-mono,
+html body.v89-body .status-order-no,
+html body.v89-body .dep-addr-pill {
+  font-family: var(--font-body) !important;
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: 0.02em !important;
+}
+
+/* Prevent orphan 2-character wraps across all dialog descriptions */
+html body.v89-body .mp-sub,
+html body.v89-body .mp-success-sub,
+html body.v89-body .status-desc {
+  text-wrap: balance;
+}
+
+/* Remove stray underline on back links; hide redundant close-equivalent back links */
+html body.v89-body .mp-link,
+html body.v89-body .mp-back {
+  text-decoration: none !important;
+}
+html body.v89-body #mpStatusOut,
+html body.v89-body #mpBackToPage,
+html body.v89-body #mpPayMain .mp-back {
+  display: none !important;
+}
+
+/* 2. Step 0 Auth: single-line vertically centered 3-column perks bar */
+html body.v89-body .mp-pane-login {
+  padding-top: 24px !important;
+  padding-bottom: 24px !important;
+}
+html body.v89-body .mp-perks {
+  display: grid !important;
+  grid-template-columns: 1.38fr 1fr 0.86fr !important;
+  align-items: center !important;
+  padding: 11px 4px !important;
+  margin-bottom: 22px !important;
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, 0.035) !important;
+}
+html body.v89-body .mp-perks span {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  white-space: nowrap !important;
+  padding: 2px 6px !important;
+  font-size: 11.5px !important;
+  line-height: 16px !important;
+  color: rgba(238, 235, 255, 0.78) !important;
+}
+
+/* 3. Step 1 Deposit: balanced asymmetric metrics + full-width quiet secondary action */
+html body.v89-body .mp-rows.mp-rows-bento {
+  grid-template-columns: 1.38fr 0.82fr !important;
+  gap: 10px !important;
+  margin: 0 0 14px !important;
+}
+html body.v89-body .mp-rows.mp-rows-bento .mp-row {
+  padding: 14px 16px !important;
+  gap: 6px !important;
+}
+html body.v89-body .mp-rows.mp-rows-bento .mp-row dd {
+  font-size: 15px !important;
+  line-height: 22px !important;
+  white-space: nowrap !important;
+}
+html body.v89-body .mp-util-bar {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-top: 8px !important;
+}
+html body.v89-body #mpAlreadyDeposited.mp-util-pill {
+  width: 100% !important;
+  height: 40px !important;
+  padding: 0 16px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: rgba(242, 239, 255, 0.86) !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+}
+@media (hover: hover) {
+  html body.v89-body #mpAlreadyDeposited.mp-util-pill:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    color: #ffffff !important;
+  }
+}
+html body.v89-body .mp-util-bar .mp-inline-link {
+  font-size: 12px !important;
+  color: rgba(232, 228, 250, 0.48) !important;
+  padding: 2px 6px !important;
+}
+
+/* 4. Wallet Deposit Sheet: unified brand header + copyable address pill */
+html body.v89-body .dep-sheet .dep-top {
+  padding: 20px 20px 0 24px !important;
+}
+html body.v89-body .dep-sheet .dep-title {
+  font-size: 13px !important;
+  line-height: 20px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.03em !important;
+  color: rgba(238, 235, 255, 0.86) !important;
+}
+html body.v89-body .dep-sheet > *:not(.dep-top) {
+  margin-left: 24px !important;
+  margin-right: 24px !important;
+}
+html body.v89-body #depositSheet #depSimulate {
+  margin-left: 24px !important;
+  margin-right: 24px !important;
+  width: calc(100% - 48px) !important;
+  margin-bottom: 18px !important;
+}
+html body.v89-body .dep-banner {
+  margin-top: 16px !important;
+  padding: 10px 12px !important;
+  justify-content: flex-start !important;
+}
+html body.v89-body #depBack {
+  display: none !important;
+}
+html body.v89-body .dep-addr-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 5px 10px !important;
+  margin: 4px 0 2px !important;
+  border-radius: 7px !important;
+  border: 0 !important;
+  background: rgba(255, 255, 255, 0.065) !important;
+  color: rgba(244, 242, 255, 0.86) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  transition: background-color 150ms ease, color 150ms ease !important;
+}
+html body.v89-body .dep-addr-pill svg {
+  opacity: 0.65;
+  flex-shrink: 0;
+}
+@media (hover: hover) {
+  html body.v89-body .dep-addr-pill:hover {
+    background: rgba(255, 255, 255, 0.12) !important;
+    color: #ffffff !important;
+  }
+  html body.v89-body .dep-addr-pill:hover svg { opacity: 1; }
+}
+html body.v89-body .dep-qr-mock {
+  width: 88px !important;
+  height: 88px !important;
+  background: rgba(255, 255, 255, 0.055) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+}
+
+/* 5. Step 2 / Infini / Confirming: balanced copy + live status cue */
+html body.v89-body #mpInfiniCheckout .mp-sub {
+  max-width: 340px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+html body.v89-body #mpInfiniBack {
+  margin-top: 12px !important;
+  color: rgba(232, 228, 250, 0.52) !important;
+}
+html body.v89-body .mp-infini-steps li.is-active::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #a598ff;
+  box-shadow: 0 0 8px rgba(165, 152, 255, 0.85);
+  animation: mpDotPulse 1.4s ease-in-out infinite;
+}
+@keyframes mpDotPulse {
+  0%, 100% { opacity: 0.55; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+html body.v89-body .mp-progress-tray .mp-step-conn {
+  background: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* 6. Step 3 Activated: balanced subtitle + crisp milled pass shadow */
+html body.v89-body .mp-pane-success .mp-sub {
+  max-width: 320px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  margin-bottom: 20px !important;
+}
+html body.v89-body .mp-success-pass::before {
+  opacity: 0.32 !important;
+  filter: blur(24px) !important;
+}
+html body.v89-body .mp-success-pass .pass-card {
+  box-shadow:
+    0 20px 44px -18px rgba(0, 0, 0, 0.78),
+    0 0 0 1px rgba(255, 255, 255, 0.08) !important;
+}
+
+/* 7. Full Rules Modal: single-column scannable hairline list (eliminates uneven bento voids) */
+html body.v89-body #rulesModal .modal {
+  width: min(560px, calc(100vw - 28px)) !important;
+}
+html body.v89-body #rulesModal .modal-head {
+  padding: 22px 20px 14px 24px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+html body.v89-body #fullRules {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  padding: 4px 24px 8px !important;
+  max-height: min(56vh, 456px) !important;
+  overflow-y: auto !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+}
+html body.v89-body #rulesModal .rule-block {
+  display: grid !important;
+  grid-template-columns: 28px 1fr !important;
+  gap: 8px !important;
+  padding: 15px 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 0 !important;
+  background: none !important;
+}
+html body.v89-body #rulesModal .rule-block:last-child {
+  border-bottom: 0 !important;
+}
+html body.v89-body #rulesModal .rule-idx {
+  font-size: 12px !important;
+  line-height: 21px !important;
+  color: rgba(185, 173, 255, 0.62) !important;
+  -webkit-text-fill-color: rgba(185, 173, 255, 0.62) !important;
+}
+html body.v89-body #rulesModal .rule-text h4 {
+  font-size: 14px !important;
+  line-height: 21px !important;
+  font-weight: 600 !important;
+  color: #f8f7ff !important;
+  margin: 0 0 4px !important;
+}
+html body.v89-body #rulesModal .rule-text p {
+  font-size: 13px !important;
+  line-height: 21px !important;
+  color: rgba(235, 232, 255, 0.72) !important;
+}
+html body.v89-body #rulesModal .modal-foot {
+  padding: 14px 20px 18px 24px !important;
+  gap: 12px !important;
+}
+html body.v89-body #rulesModal .modal-footnote {
+  font-size: 12px !important;
+  color: rgba(232, 228, 250, 0.44) !important;
+}
+
+/* 8. Status Card: semantic tones + borderless reason chips + clean copy button */
+html body.v89-body .status-eyebrow.status-tone-ok,
+html body.v89-body .status-eyebrow.status-tone-success {
+  background: rgba(52, 211, 153, 0.12) !important;
+  color: #8ef0c2 !important;
+}
+html body.v89-body .status-eyebrow.status-tone-ok .status-eyebrow-dot,
+html body.v89-body .status-eyebrow.status-tone-success .status-eyebrow-dot {
+  background: #34d399 !important;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.7) !important;
+}
+html body.v89-body .status-eyebrow.status-tone-warn,
+html body.v89-body .status-eyebrow.status-tone-warm {
+  background: rgba(245, 158, 11, 0.12) !important;
+  color: #fcd38d !important;
+}
+html body.v89-body .status-eyebrow.status-tone-warn .status-eyebrow-dot,
+html body.v89-body .status-eyebrow.status-tone-warm .status-eyebrow-dot {
+  background: #f59e0b !important;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.65) !important;
+}
+html body.v89-body .status-eyebrow.status-tone-danger {
+  background: rgba(248, 113, 113, 0.12) !important;
+  color: #fca5a5 !important;
+}
+html body.v89-body .status-eyebrow.status-tone-danger .status-eyebrow-dot {
+  background: #f87171 !important;
+  box-shadow: 0 0 8px rgba(248, 113, 113, 0.65) !important;
+}
+html body.v89-body .status-eyebrow.status-tone-neutral {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: rgba(235, 232, 255, 0.80) !important;
+}
+html body.v89-body .status-eyebrow.status-tone-neutral .status-eyebrow-dot {
+  background: rgba(226, 222, 245, 0.56) !important;
+  box-shadow: none !important;
+}
+html body.v89-body .status-reason-chips,
+html body.v89-body .reason-chips {
+  gap: 6px !important;
+  margin-bottom: 18px !important;
+}
+html body.v89-body .status-reason-chip,
+html body.v89-body .reason-chip {
+  padding: 5px 10px !important;
+  border-radius: 7px !important;
+  border: 0 !important;
+  background: rgba(255, 255, 255, 0.045) !important;
+  color: rgba(235, 232, 255, 0.62) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  transition: background-color 150ms ease, color 150ms ease !important;
+}
+html body.v89-body .status-reason-chip.is-active,
+html body.v89-body .reason-chip.is-active {
+  background: rgba(115, 97, 255, 0.22) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 0 0 1px rgba(140, 126, 255, 0.42) !important;
+}
+html body.v89-body [data-copy-order],
+html body.v89-body .btn-copy-order {
+  height: 26px !important;
+  padding: 0 10px !important;
+  border-radius: 6px !important;
+  border: 0 !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  color: rgba(242, 239, 255, 0.84) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+@media (hover: hover) {
+  html body.v89-body [data-copy-order]:hover,
+  html body.v89-body .btn-copy-order:hover {
+    background: rgba(255, 255, 255, 0.13) !important;
+    color: #ffffff !important;
+  }
+}
+
+@media (max-width: 520px) {
+  html body.v89-body .mp-perks {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+  html body.v89-body .mp-perks span {
+    font-size: 11px !important;
+    white-space: normal !important;
+  }
+  html body.v89-body .mp-rows.mp-rows-bento {
+    grid-template-columns: 1.32fr 0.84fr !important;
+  }
+  html body.v89-body .mp-rows.mp-rows-bento .mp-row dd {
+    font-size: 13.5px !important;
+    white-space: normal !important;
+  }
+  html body.v89-body #fullRules {
+    padding: 4px 20px 8px !important;
+  }
+}
+

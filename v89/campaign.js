@@ -762,6 +762,13 @@
   document.addEventListener("click", (e) => {
     if (depNetMenu && !depNetMenu.hidden && !document.getElementById("depNet")?.contains(e.target)) setNetMenu(false);
   });
+  const depAddrCopy = document.getElementById("depAddrCopy");
+  depAddrCopy?.addEventListener("click", () => {
+    const addr = depAddrCopy.getAttribute("data-addr") || "7xK9vN2rQ8pL5mT3wF6yH1cB4mPq";
+    try { navigator.clipboard?.writeText(addr); } catch {}
+    showToast(currentLocale === "en" ? "Wallet address copied" : currentLocale === "zh-TW" ? "已複製錢包地址" : "已复制钱包地址");
+  });
+
   depSimulate?.addEventListener("click", () => {
     if (joinBusy) return;
     joinBusy = true;
@@ -1301,7 +1308,9 @@
           <span>${copy.badge}</span>
           ${meta.allowLowStock && lowStockOn ? `<span class="status-eyebrow-tag">· ${t.lowStockBadge}</span>` : ""}
         </div>
-        <button type="button" class="status-back" id="statusBackBtn">${t.backToIntroBtn}</button>
+        <button type="button" class="mp-close status-close" id="statusBackBtn" aria-label="${t.backToIntroBtn}">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
       </div>
       ${reasonChipsHtml}
       <h2 class="status-title">${title}</h2>
