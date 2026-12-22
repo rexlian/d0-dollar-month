@@ -33,7 +33,7 @@
   animation: dlg-fade 220ms ease both;
 }
 .dlg-scrim[hidden], .dlg-scrim [hidden] { display: none !important; }
-.dlg-scrim[data-closing] { animation: dlg-fade-out 200ms ease both; pointer-events: none; }
+.dlg-scrim[data-closing] { animation: dlg-fade-out 240ms cubic-bezier(0.4, 0, 0.6, 1) both; pointer-events: none; }
 .dlg-scrim *, .dlg-scrim *::before { box-sizing: border-box; }
 
 .dlg-lock, .dlg-lock body { overflow: hidden !important; }
@@ -57,7 +57,8 @@
   outline: none;
   animation: dlg-in 420ms var(--dlg-ease) both;
 }
-[data-closing] .dlg { animation: dlg-out 200ms ease both; }
+/* the scrim carries the fade: a second one here would multiply with it and read as a cut */
+[data-closing] .dlg { animation: dlg-out 240ms cubic-bezier(0.4, 0, 0.6, 1) both; }
 
 /* ---- the pet, behind the card and leaning out past its right side ---- */
 .dlg-pet {
@@ -73,7 +74,7 @@
 }
 .dlg-pet > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity 160ms ease; }
 .dlg-pet > .is-mood { opacity: 0; }
-[data-closing] .dlg-pet { animation: dlg-peek-out 200ms cubic-bezier(0.4, 0, 0.6, 1) both; }
+[data-closing] .dlg-pet { animation: dlg-peek-out 240ms cubic-bezier(0.4, 0, 0.6, 1) both; }
 
 /* ---- head ---- */
 .dlg-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 32px; margin: 20px 20px 0 var(--dlg-pad); }
@@ -286,7 +287,7 @@ html body.v89-body #copyToast.is-show { opacity: 1; transform: translate(-50%, 0
 @keyframes dlg-fade { from { opacity: 0; } }
 @keyframes dlg-fade-out { to { opacity: 0; } }
 @keyframes dlg-in { from { opacity: 0; transform: translateY(16px) scale(0.985); } }
-@keyframes dlg-out { to { opacity: 0; transform: translateY(8px) scale(0.98); } }
+@keyframes dlg-out { to { transform: translateY(8px) scale(0.98); } }
 @keyframes dlg-peek { from { transform: translateX(-64%) rotate(0deg); } to { transform: rotate(9deg); } }
 @keyframes dlg-peek-out { from { transform: rotate(9deg); } to { transform: translateX(-64%) rotate(0deg); } }
 @keyframes dlg-peek-up { from { transform: translateY(70%); } to { transform: none; } }

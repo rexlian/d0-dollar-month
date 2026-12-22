@@ -2,7 +2,8 @@
    scroll lock, the pet that leans out from behind the card, and the height change between panes. */
 (() => {
   "use strict";
-  const CLOSE_MS = 200;
+  // only a fallback: the close normally ends with the fade itself, however slow the frames are
+  const CLOSE_MAX_MS = 700;
   const reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
   // Safari plays VP9 without its alpha channel, which would show the pet on a black square
   const alphaVideo = !/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);
@@ -68,6 +69,17 @@
     requestAnimationFrame(() => card(scrim).focus({ preventScroll: true }));
   }
 
+  function finishClose(scrim) {
+    if (!scrim.hasAttribute("data-closing")) return;
+    clearTimeout(scrim._t);
+    scrim.hidden = true;
+    scrim.removeAttribute("data-closing");
+    petOf(scrim)?.querySelectorAll("video").forEach((v) => v.pause());
+  }
+  document.addEventListener("animationend", (e) => {
+    if (e.animationName === "dlg-fade-out") finishClose(e.target);
+  });
+
   function close(scrim) {
     if (!scrim || scrim.hidden || scrim.hasAttribute("data-closing")) return;
     const i = stack.findIndex((s) => s.el === scrim);
@@ -76,11 +88,7 @@
     if (!stack.length) lock(false);
     const back = entry && entry.back;
     if (back && back.isConnected && visible(back)) back.focus({ preventScroll: true });
-    scrim._t = setTimeout(() => {
-      scrim.hidden = true;
-      scrim.removeAttribute("data-closing");
-      petOf(scrim)?.querySelectorAll("video").forEach((v) => v.pause());
-    }, reduceMQ.matches ? 0 : CLOSE_MS);
+    scrim._t = setTimeout(() => finishClose(scrim), reduceMQ.matches ? 0 : CLOSE_MAX_MS);
   }
 
   const isOpen = (scrim) => !!scrim && !scrim.hidden && !scrim.hasAttribute("data-closing");
