@@ -184,87 +184,142 @@
   orbImg.onload = () => { orbReady = true; };
   orbImg.src = "./assets/chrome-orb.webp?v=91t";
 
-  // Pre-seeded fine silver stardust grains trailing behind the sphere strictly along the ring
-  const trailGrains = Array.from({ length: 48 }, (_, i) => {
-    const f = (i + 1) / 48;
-    const spread = ((((i * 73) % 100) / 100) - 0.5) * 2;
-    return { f, spread, r: 0.7 + (((i * 41) % 100) / 100) * 1.4, ph: i * 1.7 };
+  // Pre-rendered crisp crystalline stardust spark sprites for 60fps 300-particle metallic wake
+  function makeSparkSprite(rgbCore, rgbHalo, star) {
+    const c = document.createElement("canvas");
+    c.width = c.height = 24;
+    const g = c.getContext("2d");
+    const rg = g.createRadialGradient(12, 12, 0, 12, 12, 11);
+    rg.addColorStop(0, `rgba(${rgbCore},1)`);
+    rg.addColorStop(0.18, `rgba(${rgbCore},0.82)`);
+    rg.addColorStop(0.42, `rgba(${rgbHalo},0.22)`);
+    rg.addColorStop(1, `rgba(${rgbHalo},0)`);
+    g.fillStyle = rg;
+    g.fillRect(0, 0, 24, 24);
+    if (star) {
+      g.strokeStyle = `rgba(${rgbCore},0.78)`;
+      g.lineWidth = 1.1;
+      g.beginPath();
+      g.moveTo(12, 3); g.lineTo(12, 21);
+      g.moveTo(3, 12); g.lineTo(21, 12);
+      g.stroke();
+    }
+    return c;
+  }
+  const sparkSilver = makeSparkSprite("255,255,255", "224,218,255", false);
+  const sparkGlint = makeSparkSprite("255,255,255", "238,224,255", true);
+  const sparkViolet = makeSparkSprite("248,236,255", "184,126,255", false);
+  const sparkWarm = makeSparkSprite("255,248,238", "246,204,162", false);
+
+  // 300 crisp crystalline stardust particles streaming behind the rolling sphere along the ring groove
+  let seed = 918821;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  const trailGrains = Array.from({ length: 300 }, (_, i) => {
+    const core = i < 150;
+    const f = Math.pow(rnd(), core ? 1.55 : 0.92);
+    const spread = (rnd() - 0.5) * 2 * (core ? 0.52 : 1.38);
+    const kind = rnd();
+    return {
+      f,
+      spread,
+      core,
+      r: core ? (0.7 + rnd() * 1.45) : (0.55 + rnd() * 1.35),
+      ph: rnd() * TAU,
+      sp: 4.0 + rnd() * 7.5,
+      spr: kind < 0.14 ? sparkGlint : (kind < 0.66 ? sparkSilver : (kind < 0.90 ? sparkViolet : sparkWarm)),
+    };
   });
 
   function drawWake(u, R, alpha, now) {
     if (alpha <= 0.01) return;
     ctx.save();
-    // 1. Soft silver-violet comet glow hugging the ring groove behind the orb
-    const STEPS = 28;
+    // 1. Luminous silver-violet comet ribbon hugging the ring groove directly behind the sphere
+    const STEPS = 36;
     ctx.lineCap = "round";
     for (let i = STEPS; i >= 1; i--) {
-      const u1 = u - i * 0.0046;
-      const u0 = u - (i - 1) * 0.0046;
+      const u1 = u - i * 0.0058;
+      const u0 = u - (i - 1) * 0.0058;
       if (u1 < 0) continue;
       const [a0, b0] = at(u0);
       const [a1, b1] = at(u1);
       const k = 1 - i / STEPS;
-      ctx.strokeStyle = `rgba(232, 224, 255, ${(alpha * k * k * 0.34).toFixed(3)})`;
-      ctx.lineWidth = Math.max(1.2, R * 0.34 * k * k);
+      ctx.strokeStyle = `rgba(232, 222, 255, ${(alpha * k * k * 0.36).toFixed(3)})`;
+      ctx.lineWidth = Math.max(1.4, R * 0.48 * k * k);
       ctx.beginPath();
       ctx.moveTo(sx(a0), sy(b0));
       ctx.lineTo(sx(a1), sy(b1));
       ctx.stroke();
     }
-    // 2. Fine sparkling silver stardust ribbon along the ring tangent (echoing original video)
+
+    // 2. Dense 240-particle shimmering silver & violet stardust plume fanning off the rolling sphere
     ctx.globalCompositeOperation = "lighter";
+    const tSec = now * 0.001;
+    const tailLen = 0.25; // covers a rich sweeping quarter-arc behind the sphere
     for (let i = 0; i < trailGrains.length; i++) {
       const g = trailGrains[i];
-      const ug = u - 0.014 - g.f * 0.14;
-      if (ug < 0.005) continue;
+      // Continuous streaming phase so particles visibly shed backward off the rolling sphere
+      const flow = (g.f + tSec * (g.core ? 0.12 : 0.08)) % 1;
+      const ug = u - 0.006 - flow * tailLen;
+      if (ug < 0.004) continue;
       const [pu, pv] = at(ug);
       const [pu2, pv2] = at(Math.min(1, ug + 0.004));
       const x = sx(pu), y = sy(pv);
       const dx = sx(pu2) - x, dy = sy(pv2) - y;
       const len = Math.hypot(dx, dy) || 1;
       const nx = -dy / len, ny = dx / len;
-      const width = R * (0.16 + 0.36 * g.f);
-      const px = x + nx * g.spread * width;
-      const py = y + ny * g.spread * width;
-      const fade = (1 - g.f) * (1 - g.f);
-      const tw = 0.55 + 0.45 * Math.sin(now * 0.006 + g.ph);
-      ctx.fillStyle = `rgba(248, 244, 255, ${(alpha * fade * tw * 0.85).toFixed(3)})`;
-      ctx.beginPath();
-      ctx.arc(px, py, g.r * (0.75 + 0.45 * (1 - g.f)), 0, TAU);
-      ctx.fill();
+      const cone = R * (0.20 + 0.85 * Math.pow(flow, 0.78));
+      const swirl = Math.sin(tSec * 2.2 + g.ph) * R * 0.08 * flow;
+      const px = x + nx * (g.spread * cone + swirl);
+      const py = y + ny * (g.spread * cone + swirl);
+      const env = Math.min(1, flow / 0.08) * Math.pow(1 - flow, g.core ? 1.25 : 1.05);
+      const tw = 0.45 + 0.55 * Math.sin(tSec * g.sp + g.ph);
+      const al = Math.min(1, alpha * env * tw * (g.core ? 0.96 : 0.78));
+      if (al <= 0.015) continue;
+      const sz = g.r * (1.7 + 0.9 * (1 - flow)) * (R / 44);
+      ctx.globalAlpha = al;
+      ctx.drawImage(g.spr, px - sz * 2.2, py - sz * 2.2, sz * 4.4, sz * 4.4);
     }
     ctx.restore();
   }
 
-  function drawChromeSphere(x, y, r, alpha) {
+  function drawChromeSphere(x, y, r, alpha, rollRad) {
     if (alpha <= 0.005) return;
     ctx.save();
     ctx.globalAlpha = alpha;
 
-    // 1. Subtle contact drop shadow seating the heavy steel marble onto the chrome track
-    const sh = ctx.createRadialGradient(x + r * 0.08, y + r * 0.24, r * 0.25, x + r * 0.08, y + r * 0.24, r * 1.38);
-    sh.addColorStop(0, "rgba(4, 2, 12, 0.62)");
+    // 1. Grounded contact drop shadow seating the heavy steel marble onto the chrome track
+    const sh = ctx.createRadialGradient(x + r * 0.08, y + r * 0.24, r * 0.25, x + r * 0.08, y + r * 0.24, r * 1.42);
+    sh.addColorStop(0, "rgba(4, 2, 12, 0.65)");
     sh.addColorStop(0.65, "rgba(6, 3, 18, 0.22)");
     sh.addColorStop(1, "rgba(6, 3, 18, 0)");
     ctx.fillStyle = sh;
     ctx.beginPath();
-    ctx.arc(x + r * 0.08, y + r * 0.24, r * 1.38, 0, TAU);
+    ctx.arc(x + r * 0.08, y + r * 0.24, r * 1.42, 0, TAU);
     ctx.fill();
 
     // 2. Soft silver-violet atmospheric rim glow
-    const halo = ctx.createRadialGradient(x, y, r * 0.72, x, y, r * 1.9);
-    halo.addColorStop(0, "rgba(218, 198, 255, 0.28)");
-    halo.addColorStop(0.55, "rgba(154, 96, 255, 0.10)");
+    const halo = ctx.createRadialGradient(x, y, r * 0.72, x, y, r * 1.95);
+    halo.addColorStop(0, "rgba(218, 198, 255, 0.30)");
+    halo.addColorStop(0.55, "rgba(154, 96, 255, 0.11)");
     halo.addColorStop(1, "rgba(115, 97, 255, 0)");
     ctx.fillStyle = halo;
     ctx.beginPath();
-    ctx.arc(x, y, r * 1.9, 0, TAU);
+    ctx.arc(x, y, r * 1.95, 0, TAU);
     ctx.fill();
 
-    // 3. Draw the real HD 3D mirror-chrome sphere sprite (with crisp circular fallback before load)
+    // 3. Physically rolling HD 3D mirror-chrome sphere inside circular clip + fixed world-space studio keylight
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, TAU);
+    ctx.clip();
+
     if (orbReady) {
-      const sz = r * 2.22; // accounts for the 16px clean margin in the 256px sprite
-      ctx.drawImage(orbImg, x - sz / 2, y - sz / 2, sz, sz);
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rollRad);
+      const sz = r * 2.24; // exact framing for the 256px sprite
+      ctx.drawImage(orbImg, -sz / 2, -sz / 2, sz, sz);
+      ctx.restore();
     } else {
       const g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.08, x, y, r);
       g.addColorStop(0, "#ffffff");
@@ -272,11 +327,33 @@
       g.addColorStop(0.7, "#1b102e");
       g.addColorStop(1, "#0a0616");
       ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.arc(x, y, r, 0, TAU);
-      ctx.fill();
+      ctx.fillRect(x - r, y - r, r * 2, r * 2);
     }
 
+    // World-space fixed upper-left keylight & subtle bottom ambient shading so rotation reads as true 3D rolling
+    const shade = ctx.createRadialGradient(x - r * 0.36, y - r * 0.38, r * 0.05, x + r * 0.14, y + r * 0.18, r * 1.25);
+    shade.addColorStop(0, "rgba(255, 255, 255, 0.36)");
+    shade.addColorStop(0.26, "rgba(255, 255, 255, 0.06)");
+    shade.addColorStop(0.72, "rgba(8, 4, 22, 0.06)");
+    shade.addColorStop(1, "rgba(4, 2, 14, 0.38)");
+    ctx.fillStyle = shade;
+    ctx.fillRect(x - r, y - r, r * 2, r * 2);
+
+    // Crisp fixed specular pinpoint catchlight & chrome rim
+    const key = ctx.createRadialGradient(x - r * 0.34, y - r * 0.38, 0, x - r * 0.34, y - r * 0.38, r * 0.34);
+    key.addColorStop(0, "rgba(255, 255, 255, 0.72)");
+    key.addColorStop(0.45, "rgba(244, 240, 255, 0.18)");
+    key.addColorStop(1, "rgba(255, 255, 255, 0)");
+    ctx.fillStyle = key;
+    ctx.fillRect(x - r, y - r, r * 2, r * 2);
+
+    ctx.strokeStyle = "rgba(244, 238, 255, 0.42)";
+    ctx.lineWidth = Math.max(1, r * 0.04);
+    ctx.beginPath();
+    ctx.arc(x, y, r - 0.5, 0, TAU);
+    ctx.stroke();
+
+    ctx.restore();
     ctx.restore();
   }
 
@@ -362,8 +439,11 @@
     const ox = sx(pu), oy = sy(pv);
 
     if (solidMul > 0.01) {
+      // Physical rolling rotation strictly proportional to arc distance traveled (s / R)
+      const distPx = u * PATH.len * map.sw;
+      const rollRad = -distPx / Math.max(18, R * 1.05);
       drawWake(u, R, edgeAlpha * solidMul, now);
-      drawChromeSphere(ox, oy, R, edgeAlpha * solidMul);
+      drawChromeSphere(ox, oy, R, edgeAlpha * solidMul, rollRad);
     }
     if (dissolve > 0.02) {
       drawOrbDissolve(ox, oy, R, dissolve, edgeAlpha);

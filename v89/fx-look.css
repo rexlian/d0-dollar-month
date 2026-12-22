@@ -1,6 +1,11 @@
 /* fx-look: clean luminous background (no foggy grain or dark veils) */
 
 body.v89-body .v89-bg-video { filter: brightness(1.06) contrast(1.05) saturate(1.16) !important; }
+/* v91u: intro aperture never intercepts clicks on hero CTA buttons */
+html body.v89-body .v89-intro {
+  pointer-events: none !important;
+}
+
 /* v91t: completely lock background image & camera — zero mouse parallax sway, drift, or breathing wobble */
 html body.v89-body .retro-bg-camera,
 html body.v89-body.v89-bottom-orbit .retro-bg-camera,

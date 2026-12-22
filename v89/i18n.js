@@ -2729,3 +2729,263 @@ window.V86_I18N = {
     if (dict[loc]) Object.assign(dict[loc], ext[loc]);
   });
 })();
+
+/* v91u: Group 1 product & copy alignment (generic ended, 72h hero bar, Infini flow, plain status copy, unified terms) */
+(function () {
+  var dict = window.V86_I18N;
+  if (!dict) return;
+
+  function patchStatus(loc, patch) {
+    var d = dict[loc];
+    if (!d || !d.statusDefs) return;
+    Object.keys(patch).forEach(function (k) {
+      if (!d.statusDefs[k]) return;
+      var p = patch[k];
+      if (p.reasons && Array.isArray(d.statusDefs[k].reasons)) {
+        d.statusDefs[k].reasons.forEach(function (r) {
+          if (p.reasons[r.id]) Object.assign(r, p.reasons[r.id]);
+        });
+      }
+      var copy = Object.assign({}, p);
+      delete copy.reasons;
+      Object.assign(d.statusDefs[k], copy);
+    });
+  }
+
+  var ext = {
+    "zh-CN": {
+      heroBarText: "新用户专享 · 注册后 72 小时内下单 · 1/22 截止",
+      scheduleStartVal: "2027/1/8 00:00（北京时间）",
+      scheduleEndVal: "2027/1/22 00:00（北京时间）",
+      rules: [
+        { k: "资格", v: "活动期新用户（不含 Pro、付费及 7 天试用用户）" },
+        { k: "入金", vHtml: "外部单笔 <strong>≥5 USDC/USDT</strong>，随时可转出" },
+        { k: "付款", vHtml: "在 Infini 用加密货币支付 <strong>$1</strong>" },
+        { k: "名额", v: "名额有限，到期不自动续费" }
+      ],
+      mpPaySubTpl: "已检测到你的 Donut 钱包到账 5 {token}，现在可前往 Infini 支付 $1 开通 30 天 D0 会员。",
+      mpPayRow2K: "30 天 D0 会员",
+      mpPayBtn: "前往 Infini 支付 $1.00",
+      mpPaying: "正在打开 Infini…",
+      mpSuccessTitle: "已开通 D0 30 天会员",
+      mpInfiniBadge: "Infini 收银台 · 演示",
+      mpInfiniTitle: "在 Infini 支付 $1.00",
+      mpInfiniSub: "你已离开活动页前往 Infini 收银台。付款完成后返回活动页，系统将自动确认付款并为你开通 30 天 D0 会员。",
+      mpInfiniOrderK: "订单号",
+      mpInfiniAmtK: "应付金额",
+      mpInfiniDone: "已完成付款，返回活动页",
+      mpInfiniBack: "返回上一步",
+      mpProgConfirm: "正在确认付款",
+      mpProgActivate: "正在开通会员",
+      mpProgConfirmTitle: "正在确认付款",
+      mpProgConfirmSub: "已收到你的付款，正在确认中，通常 1–3 分钟完成。请勿重复付款。",
+      mpProgActivateTitle: "正在为你开通 D0 会员",
+      mpProgActivateSub: "付款已确认，正在为你开通 30 天 D0 会员，预计几秒内完成。"
+    },
+    "zh-TW": {
+      heroBarText: "新用戶專享 · 註冊後 72 小時內下單 · 1/22 截止",
+      scheduleStartVal: "2027/1/8 00:00（北京時間）",
+      scheduleEndVal: "2027/1/22 00:00（北京時間）",
+      rules: [
+        { k: "資格", v: "活動期新用戶（不含 Pro、付費及 7 天試用用戶）" },
+        { k: "入金", vHtml: "外部單筆 <strong>≥5 USDC/USDT</strong>，隨時可轉出" },
+        { k: "付款", vHtml: "在 Infini 用加密貨幣支付 <strong>$1</strong>" },
+        { k: "名額", v: "名額有限，到期不自動續費" }
+      ],
+      mpPaySubTpl: "已偵測到你的 Donut 錢包到帳 5 {token}，現在可前往 Infini 支付 $1 開通 30 天 D0 會員。",
+      mpPayRow2K: "30 天 D0 會員",
+      mpPayBtn: "前往 Infini 支付 $1.00",
+      mpPaying: "正在開啟 Infini…",
+      mpSuccessTitle: "已開通 D0 30 天會員",
+      mpInfiniBadge: "Infini 收銀台 · 演示",
+      mpInfiniTitle: "在 Infini 支付 $1.00",
+      mpInfiniSub: "你已離開活動頁前往 Infini 收銀台。付款完成後返回活動頁，系統將自動確認付款並為你開通 30 天 D0 會員。",
+      mpInfiniOrderK: "訂單號",
+      mpInfiniAmtK: "應付金額",
+      mpInfiniDone: "已完成付款，返回活動頁",
+      mpInfiniBack: "返回上一步",
+      mpProgConfirm: "正在確認付款",
+      mpProgActivate: "正在開通會員",
+      mpProgConfirmTitle: "正在確認付款",
+      mpProgConfirmSub: "已收到你的付款，正在確認中，通常 1–3 分鐘完成。請勿重複付款。",
+      mpProgActivateTitle: "正在為你開通 D0 會員",
+      mpProgActivateSub: "付款已確認，正在為你開通 30 天 D0 會員，預計幾秒內完成。"
+    },
+    "en": {
+      heroBarText: "New users only · Order within 72h · Ends Jan 22",
+      rules: [
+        { k: "Who", v: "New users only (not Pro, paid, or 7-day trial users)" },
+        { k: "Deposit", vHtml: "One external transfer of <strong>5+ USDC/USDT</strong>. Withdraw anytime." },
+        { k: "Payment", vHtml: "Pay <strong>$1</strong> in crypto via Infini" },
+        { k: "Spots", v: "Limited spots. No auto-renew." }
+      ],
+      mpPaySubTpl: "5 {token} received in your Donut wallet. Continue to Infini to pay $1 for 30 days of D0 membership.",
+      mpPayRow2K: "30-day D0 membership",
+      mpPayBtn: "Pay $1.00 via Infini",
+      mpPaying: "Opening Infini…",
+      mpSuccessTitle: "30-day D0 membership is live",
+      mpInfiniBadge: "Infini Checkout · Demo",
+      mpInfiniTitle: "Pay $1.00 on Infini",
+      mpInfiniSub: "You've moved to Infini checkout. Once payment completes, return here and we'll confirm your payment and activate D0.",
+      mpInfiniOrderK: "Order ID",
+      mpInfiniAmtK: "Amount due",
+      mpInfiniDone: "Payment sent — return to page",
+      mpInfiniBack: "Back",
+      mpProgConfirm: "Confirming payment",
+      mpProgActivate: "Activating D0",
+      mpProgConfirmTitle: "Confirming your payment",
+      mpProgConfirmSub: "Payment received. Confirmation usually takes 1–3 minutes. Please don't pay again.",
+      mpProgActivateTitle: "Activating your D0 membership",
+      mpProgActivateSub: "Payment confirmed. Setting up your 30-day D0 membership — this takes just a few seconds."
+    }
+  };
+
+  Object.keys(ext).forEach(function (loc) {
+    if (dict[loc]) Object.assign(dict[loc], ext[loc]);
+  });
+
+  if (dict["zh-CN"] && dict["zh-CN"].campaignOverrides && dict["zh-CN"].campaignOverrides.ended) {
+    Object.assign(dict["zh-CN"].campaignOverrides.ended, {
+      ctaLead: "本期活动报名已结束，不再接受新报名。如你此前已下单或付款，可登录原账号查询订单与会员状态。",
+      ctaMicro: "本期活动报名已结束 · 已下单用户仍可随时登录查单"
+    });
+  }
+  if (dict["zh-TW"] && dict["zh-TW"].campaignOverrides && dict["zh-TW"].campaignOverrides.ended) {
+    Object.assign(dict["zh-TW"].campaignOverrides.ended, {
+      ctaLead: "本期活動報名已結束，不再接受新報名。如你此前已下單或付款，可登入原帳號查詢訂單與會員狀態。",
+      ctaMicro: "本期活動報名已結束 · 已下單用戶仍可隨時登入查單"
+    });
+  }
+  if (dict["en"] && dict["en"].campaignOverrides && dict["en"].campaignOverrides.ended) {
+    Object.assign(dict["en"].campaignOverrides.ended, {
+      ctaLead: "Sign-ups for this campaign have closed. If you already placed an order or paid, sign in to check your status.",
+      ctaMicro: "Campaign closed · Existing orders can still be checked anytime"
+    });
+  }
+
+  patchStatus("zh-CN", {
+    "ended": {
+      desc: "本期活动报名已结束，不再接受新报名。如果你此前已下单或完成付款，仍可登录原账号查看订单进度与会员状态。"
+    },
+    "deposit-not-found": {
+      desc: "还没查到符合条件的转入。转账可能还在处理中，请稍后刷新查看；或核对是否从外部单笔转入 ≥5U，且地址与网络一致。"
+    },
+    "deposit-confirming": {
+      desc: "已查到你的转入，正在确认到账，请勿重复转账。确认完成后即可支付 $1 开通 D0 会员。"
+    },
+    "deposit-invalid": {
+      reasons: {
+        "late-deposit": {
+          desc: "这笔转入在你的 72 小时下单截止后才到账，无法再下单。资金完整留在你的钱包里，不会扣费。"
+        }
+      }
+    },
+    "ready-to-pay": {
+      desc: "1 美元会员费需在 Infini 用加密货币另付，不会从你的 ≥5U 中扣除。付款确认后即开通 30 天 D0 会员。",
+      actions: [{ label: "前往 Infini 支付 $1" }]
+    },
+    "pending-payment": {
+      desc: "请在 30 分钟内完成付款；超时后订单自动关闭，在 72 小时下单截止前可重新下单。"
+    },
+    "confirming-payment": {
+      desc: "已收到你的付款，正在确认中，通常 1–3 分钟完成。请勿重复付款。"
+    },
+    "payment-still-confirming": {
+      desc: "付款确认比平时稍慢，请勿重新下单或重复付款。请保留下方订单号，稍后刷新查看或联系客服。"
+    },
+    "activating": {
+      desc: "付款已确认，正在为你开通 30 天 D0 会员，预计几秒内完成，请稍候。"
+    },
+    "order-issue": {
+      reasons: {
+        "paid-after-expiry": {
+          desc: "这笔付款在订单 30 分钟超时后才完成，系统无法自动开通。请勿重复付款，凭订单号联系客服核对。"
+        }
+      }
+    }
+  });
+
+  patchStatus("zh-TW", {
+    "ended": {
+      desc: "本期活動報名已結束，不再接受新報名。如果你此前已下單或完成付款，仍可登入原帳號查看訂單進度與會員狀態。"
+    },
+    "deposit-not-found": {
+      desc: "還沒查到符合條件的轉入。轉帳可能還在處理中，請稍後重新整理查看；或核對是否從外部單筆轉入 ≥5U，且地址與網路一致。"
+    },
+    "deposit-confirming": {
+      desc: "已查到你的轉入，正在確認到帳，請勿重複轉帳。確認完成後即可支付 $1 開通 D0 會員。"
+    },
+    "deposit-invalid": {
+      reasons: {
+        "late-deposit": {
+          desc: "這筆轉入在你的 72 小時下單截止後才到帳，無法再下單。資金完整留在你的錢包裡，不會扣費。"
+        }
+      }
+    },
+    "ready-to-pay": {
+      desc: "1 美元會員費需在 Infini 用加密貨幣另付，不會從你的 ≥5U 中扣除。付款確認後即開通 30 天 D0 會員。",
+      actions: [{ label: "前往 Infini 支付 $1" }]
+    },
+    "pending-payment": {
+      desc: "請在 30 分鐘內完成付款；逾時後訂單自動關閉，在 72 小時下單截止前可重新下單。"
+    },
+    "confirming-payment": {
+      desc: "已收到你的付款，正在確認中，通常 1–3 分鐘完成。請勿重複付款。"
+    },
+    "payment-still-confirming": {
+      desc: "付款確認比平時稍慢，請勿重新下單或重複付款。請保留下方訂單號，稍後重新整理查看或聯繫客服。"
+    },
+    "activating": {
+      desc: "付款已確認，正在為你開通 30 天 D0 會員，預計幾秒內完成，請稍候。"
+    },
+    "order-issue": {
+      reasons: {
+        "paid-after-expiry": {
+          desc: "這筆付款在訂單 30 分鐘逾時後才完成，系統無法自動開通。請勿重複付款，憑訂單號聯繫客服核對。"
+        }
+      }
+    }
+  });
+
+  patchStatus("en", {
+    "ended": {
+      desc: "Sign-ups for this campaign have closed. If you already placed an order or completed payment, sign in with your account to check your order and membership status."
+    },
+    "deposit-not-found": {
+      desc: "No qualifying transfer found yet. Transfers can take a moment to arrive — refresh shortly, or double-check that you sent 5+ USDC/USDT in one external transfer on a matching network."
+    },
+    "deposit-confirming": {
+      desc: "We see your transfer and are waiting for it to finish settling. No need to send again — once it lands, you can pay $1 for D0."
+    },
+    "deposit-invalid": {
+      reasons: {
+        "late-deposit": {
+          desc: "This transfer arrived after your 72-hour order window closed, so an order can no longer be placed. Your funds remain safely in your wallet."
+        }
+      }
+    },
+    "ready-to-pay": {
+      desc: "The $1 fee is paid separately in crypto via Infini — your 5U+ stays in your wallet. Your 30-day D0 membership activates as soon as payment clears.",
+      actions: [{ label: "Pay $1 via Infini" }]
+    },
+    "pending-payment": {
+      desc: "Complete payment within 30 minutes. If it expires, the order closes automatically and you can start a new one before your 72-hour deadline."
+    },
+    "confirming-payment": {
+      desc: "Payment received — confirming now. This usually takes 1–3 minutes. Please don't pay again."
+    },
+    "payment-still-confirming": {
+      desc: "Confirmation is taking a bit longer than usual. Please don't place another order or pay again — save your order ID below and refresh shortly or contact support."
+    },
+    "activating": {
+      desc: "Payment confirmed. Setting up your 30-day D0 membership — this takes just a few seconds."
+    },
+    "order-issue": {
+      reasons: {
+        "paid-after-expiry": {
+          desc: "This payment arrived after the 30-minute order window expired, so it couldn't activate automatically. Please don't pay again — contact support with your order ID."
+        }
+      }
+    }
+  });
+})();

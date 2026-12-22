@@ -544,6 +544,7 @@
     const prevStep = joinState.step;
     joinState.step = step;
     joinBusy = false;
+    if (typeof resetInfiniPayStage === "function") resetInfiniPayStage();
     [mpGoogleBtn, mpPayBtn, depSimulate].forEach((b) => b && b.classList.remove("is-loading"));
     depositSheet?.classList.remove("is-confirming");
     mpPanes.forEach((pane, i) => {
@@ -725,12 +726,72 @@
     }, 680);
   });
 
-  // Step 2: pay $1 → success
+  // Step 2: Infini checkout handoff → returning "正在确认付款" → "开通中" → Step 3
+  const mpPayMain = document.getElementById("mpPayMain");
+  const mpPayStage = document.getElementById("mpPayStage");
+  const mpInfiniCheckout = document.getElementById("mpInfiniCheckout");
+  const mpInfiniProgress = document.getElementById("mpInfiniProgress");
+  const mpInfiniDone = document.getElementById("mpInfiniDone");
+  const mpInfiniBack = document.getElementById("mpInfiniBack");
+  const mpInfiniProgTitle = document.getElementById("mpInfiniProgTitle");
+  const mpInfiniProgSub = document.getElementById("mpInfiniProgSub");
+  const mpProgStep1 = document.getElementById("mpProgStep1");
+  const mpProgStep2 = document.getElementById("mpProgStep2");
+  let payTimers = [];
+
+  function resetInfiniPayStage() {
+    payTimers.forEach((id) => clearTimeout(id));
+    payTimers = [];
+    if (mpPayMain) mpPayMain.hidden = false;
+    if (mpPayStage) mpPayStage.hidden = true;
+    if (mpInfiniCheckout) mpInfiniCheckout.hidden = false;
+    if (mpInfiniProgress) mpInfiniProgress.hidden = true;
+    if (mpProgStep1) { mpProgStep1.classList.add("is-active"); mpProgStep1.classList.remove("is-done"); }
+    if (mpProgStep2) { mpProgStep2.classList.remove("is-active", "is-done"); }
+  }
+
   mpPayBtn?.addEventListener("click", () => {
     if (joinBusy) return;
     joinBusy = true;
     mpPayBtn.classList.add("is-loading");
-    setTimeout(() => setJoinStep(3), 680);
+    payTimers.push(setTimeout(() => {
+      joinBusy = false;
+      mpPayBtn.classList.remove("is-loading");
+      if (mpPayMain) mpPayMain.hidden = true;
+      if (mpPayStage) mpPayStage.hidden = false;
+      if (mpInfiniCheckout) mpInfiniCheckout.hidden = false;
+      if (mpInfiniProgress) mpInfiniProgress.hidden = true;
+    }, 360));
+  });
+
+  mpInfiniBack?.addEventListener("click", () => {
+    if (joinBusy) return;
+    resetInfiniPayStage();
+  });
+
+  mpInfiniDone?.addEventListener("click", () => {
+    if (joinBusy) return;
+    joinBusy = true;
+    const t = T();
+    if (mpInfiniCheckout) mpInfiniCheckout.hidden = true;
+    if (mpInfiniProgress) mpInfiniProgress.hidden = false;
+    if (mpInfiniProgTitle) mpInfiniProgTitle.textContent = t.mpProgConfirmTitle || "正在确认付款";
+    if (mpInfiniProgSub) mpInfiniProgSub.textContent = t.mpProgConfirmSub || "已收到你的付款，正在确认中，通常 1–3 分钟完成。请勿重复付款。";
+    if (mpProgStep1) { mpProgStep1.classList.add("is-active"); mpProgStep1.classList.remove("is-done"); }
+    if (mpProgStep2) { mpProgStep2.classList.remove("is-active", "is-done"); }
+
+    payTimers.push(setTimeout(() => {
+      const t2 = T();
+      if (mpInfiniProgTitle) mpInfiniProgTitle.textContent = t2.mpProgActivateTitle || "正在开通 D0 会员";
+      if (mpInfiniProgSub) mpInfiniProgSub.textContent = t2.mpProgActivateSub || "付款已确认，正在为你开通 30 天 D0 会员，预计几秒内完成。";
+      if (mpProgStep1) { mpProgStep1.classList.remove("is-active"); mpProgStep1.classList.add("is-done"); }
+      if (mpProgStep2) { mpProgStep2.classList.add("is-active"); }
+    }, 1050));
+
+    payTimers.push(setTimeout(() => {
+      resetInfiniPayStage();
+      setJoinStep(3);
+    }, 2050));
   });
 
   /* ---- Hero Member Pass: Frosted Smoked Obsidian Glass Plate + Spring 3D Hover FX + 180° Flip ---- */

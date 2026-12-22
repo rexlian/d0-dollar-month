@@ -13,11 +13,11 @@
 <script>(function(){var q=location.search;if(/[?&]nointro=1/.test(q)||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;document.documentElement.classList.add("v89-intro-active","v89-intro-iris-out")})();</script>
 <link rel="stylesheet" href="./styles.css?v=91b" />
 <link rel="stylesheet" href="./v89.css?v=91b" />
-<link rel="stylesheet" href="./fx-look.css?v=91t" />
+<link rel="stylesheet" href="./fx-look.css?v=91u" />
 <link rel="stylesheet" href="./fx-card.css?v=91r" />
 <link rel="stylesheet" href="./fx-motion.css?v=91c" />
 <link rel="stylesheet" href="./fx-layout.css?v=91s" />
-<link rel="stylesheet" href="./fx-dialog.css?v=91r" />
+<link rel="stylesheet" href="./fx-dialog.css?v=91u" />
 <link rel="stylesheet" href="./fx-type.css?v=91s" />
 </head>
 <body class="is-hero v89-body">
@@ -117,7 +117,7 @@
         <!-- 已结束 / 已售罄 -->
         <div class="v89-hero-ended" id="v89HeroEnded" hidden>
           <p class="v89-ended-title" id="v89EndedTitle">活动已结束</p>
-          <p class="v89-ended-desc" id="v89EndedDesc">新用户报名通道已于北京时间 2027/1/22 00:00 关闭。如果你此前已参与下单或完成付款，仍可登录原账号查询订单进度与会员状态。</p>
+          <p class="v89-ended-desc" id="v89EndedDesc">本期活动报名已结束，不再接受新报名。如你此前已下单或付款，仍可登录原账号查看订单进度与会员状态。</p>
         </div>
 
         <div class="hero-actions v89-hero-actions">
@@ -294,7 +294,7 @@
               </div>
               <div class="v89-rule-row">
                 <span class="v89-rule-k" data-rule-k="3">名额</span>
-                <p class="v89-rule-v" data-rule-v="3">限量发售，售罄不扣费，入金仍在本人钱包；到期<strong>不自动续费</strong>。</p>
+                <p class="v89-rule-v" data-rule-v="3">名额有限，到期<strong>不自动续费</strong>。</p>
               </div>
             </div>
             <div class="v89-card-foot">
@@ -479,19 +479,46 @@
             <li class="is-active"><span class="mp-step-num">2</span><span data-i18n="mpStep2">支付 $1</span></li>
             <li><span class="mp-step-num">3</span><span data-i18n="mpStep3">开通会员</span></li>
           </ol>
-          <h3 class="mp-title" data-i18n="mpPayTitle">支付 $1 开通会员</h3>
-          <p class="mp-sub" id="mpPaySub">已检测到你的 Donut 钱包到账 5 USDC，现在可以 $1 开通 30 天正式会员。</p>
-          <dl class="mp-rows">
-            <div class="mp-row"><dt data-i18n="mpPayRow1K">已到账入金</dt><dd id="mpPayArrived">5.00 USDC</dd></div>
-            <div class="mp-row"><dt data-i18n="mpPayRow2K">30 天正式会员</dt><dd>$1.00</dd></div>
-            <div class="mp-row"><dt data-i18n="mpPayRow3K">到期自动续费</dt><dd data-i18n="mpPayRow3V">关闭 · 不续费</dd></div>
-          </dl>
-          <p class="mp-deadline" data-i18n="mpDeadline">下单还剩 1 天 22 小时 · 1/13 10:00 截止</p>
-          <button type="button" class="mp-btn mp-btn-cream" id="mpPayBtn">
-            <span class="mp-btn-idle"><span data-i18n="mpPayBtn">模拟支付 $1.00（不扣款）</span></span>
-            <span class="mp-btn-busy"><span class="mp-spinner" aria-hidden="true"></span><span data-i18n="mpPaying">正在确认支付…</span></span>
-          </button>
-          <button type="button" class="mp-link mp-link-coral mp-back mp-back-subtle" data-close-flow data-i18n="mpBackToPage">返回活动页</button>
+          <div id="mpPayMain">
+            <h3 class="mp-title" data-i18n="mpPayTitle">支付 $1 开通会员</h3>
+            <p class="mp-sub" id="mpPaySub">已检测到你的 Donut 钱包到账 5 USDC，现在可以前往 Infini 支付 $1 开通 30 天 D0 会员。</p>
+            <dl class="mp-rows">
+              <div class="mp-row"><dt data-i18n="mpPayRow1K">已到账入金</dt><dd id="mpPayArrived">5.00 USDC</dd></div>
+              <div class="mp-row"><dt data-i18n="mpPayRow2K">30 天 D0 会员</dt><dd>$1.00</dd></div>
+              <div class="mp-row"><dt data-i18n="mpPayRow3K">到期自动续费</dt><dd data-i18n="mpPayRow3V">关闭 · 不续费</dd></div>
+            </dl>
+            <p class="mp-deadline" data-i18n="mpDeadline">下单还剩 1 天 22 小时 · 1/13 10:00 截止</p>
+            <button type="button" class="mp-btn mp-btn-cream" id="mpPayBtn">
+              <span class="mp-btn-idle"><span data-i18n="mpPayBtn">前往 Infini 支付 $1.00</span></span>
+              <span class="mp-btn-busy"><span class="mp-spinner" aria-hidden="true"></span><span data-i18n="mpPaying">正在打开 Infini…</span></span>
+            </button>
+            <button type="button" class="mp-link mp-link-coral mp-back mp-back-subtle" data-close-flow data-i18n="mpBackToPage">返回活动页</button>
+          </div>
+
+          <!-- Infini checkout handoff + returning confirming/activating progress -->
+          <div id="mpPayStage" class="mp-infini-stage" hidden>
+            <div id="mpInfiniCheckout">
+              <div class="mp-infini-pill"><span class="mp-infini-dot" aria-hidden="true"></span><span data-i18n="mpInfiniBadge">Infini 收银台 · 演示</span></div>
+              <h3 class="mp-title" data-i18n="mpInfiniTitle">在 Infini 支付 $1.00</h3>
+              <p class="mp-sub" data-i18n="mpInfiniSub">你已离开活动页前往 Infini 收银台。付款完成后返回活动页，系统将自动确认付款并为你开通 30 天 D0 会员。</p>
+              <dl class="mp-rows">
+                <div class="mp-row"><dt data-i18n="mpInfiniOrderK">订单号</dt><dd class="mp-mono">D0-20270112-8492</dd></div>
+                <div class="mp-row"><dt data-i18n="mpInfiniAmtK">应付金额</dt><dd>$1.00 USDC / USDT</dd></div>
+              </dl>
+              <button type="button" class="mp-btn mp-btn-cream" id="mpInfiniDone"><span data-i18n="mpInfiniDone">已完成付款，返回活动页</span></button>
+              <button type="button" class="mp-link mp-link-coral mp-back mp-back-subtle" id="mpInfiniBack" data-i18n="mpInfiniBack">返回上一步</button>
+            </div>
+            <div id="mpInfiniProgress" class="mp-infini-progress" hidden>
+              <div class="mp-infini-orbit" aria-hidden="true"><span class="mp-infini-ring"></span><span class="mp-infini-core"></span></div>
+              <h3 class="mp-title" id="mpInfiniProgTitle">正在确认付款</h3>
+              <p class="mp-sub" id="mpInfiniProgSub">已收到你的付款，正在确认中，通常 1–3 分钟完成。请勿重复付款。</p>
+              <div class="mp-infini-order"><span data-i18n="mpInfiniOrderK">订单号</span> <span class="mp-mono">D0-20270112-8492</span></div>
+              <ol class="mp-infini-steps" aria-label="payment status">
+                <li id="mpProgStep1" class="is-active"><span data-i18n="mpProgConfirm">正在确认付款</span></li>
+                <li id="mpProgStep2"><span data-i18n="mpProgActivate">正在开通会员</span></li>
+              </ol>
+            </div>
+          </div>
         </section>
 
         <!-- Step 3: 开通会员（成功） -->
@@ -502,7 +529,7 @@
             <li class="is-done is-active"><span class="mp-step-num">✓</span><span data-i18n="mpStep3">开通会员</span></li>
           </ol>
           <div class="mp-success-pass" id="mpSuccessPass" aria-hidden="true"></div>
-          <h3 class="mp-title mp-success-title" data-i18n="mpSuccessTitle">已开通 D0 30 天正式会员</h3>
+          <h3 class="mp-title mp-success-title" data-i18n="mpSuccessTitle">已开通 D0 30 天会员</h3>
           <p class="mp-sub mp-success-sub" data-i18n="mpSuccessSub">入金仍留在你的 Donut 钱包里，可随时转出。会员到期不自动续费。</p>
           <button type="button" class="mp-btn mp-btn-cream" id="joinDoneBtn" data-i18n="joinDoneBtn">完成</button>
         </section>
@@ -593,13 +620,13 @@
   <script src="./retro-fx.js?v=91s"></script>
   <script src="./particles.js?v=91t"></script>
   <script src="./audio.js?v=91b"></script>
-  <script src="./i18n.js?v=91s"></script>
-  <script src="./campaign.js?v=91s"></script>
+  <script src="./i18n.js?v=91u"></script>
+  <script src="./campaign.js?v=91u"></script>
 <script src="./v89b.js?v=91b"></script>
-<script src="./orbit.js?v=91t"></script>
+<script src="./orbit.js?v=91u"></script>
 <script src="./particle-mask.js?v=91b"></script>
 <script src="./fx-look.js?v=91s"></script>
-<script src="./fx-card.js?v=91r"></script>
+<script src="./fx-card.js?v=91u"></script>
 <script src="./fx-motion.js?v=91c"></script>
 </body>
 </html>

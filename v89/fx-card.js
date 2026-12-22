@@ -133,13 +133,13 @@
       }
       if (topBar && !topBar.querySelector(".fxc-badge")) {
         const badge = span("fxc-badge");
-        badge.innerHTML = `<span class="fxc-badge-tier">PRO</span><span class="fxc-badge-dot"></span><span class="fxc-badge-num">N° 0001</span>`;
+        badge.innerHTML = `<span class="fxc-badge-tier">D0</span><span class="fxc-badge-dot"></span><span class="fxc-badge-num">N° 0001</span>`;
         topBar.appendChild(badge);
       }
 
       const term = front.querySelector(".pass-term");
       if (term && !term.querySelector(".fxc-term-sub")) {
-        term.appendChild(span("fxc-term-sub", "FULL ACCESS"));
+        term.appendChild(span("fxc-term-sub", "D0 MEMBER"));
       }
       front.appendChild(span("fxc-layer fxc-rim"));
     }
