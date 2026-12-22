@@ -876,16 +876,71 @@
     if (!reduce) requestAnimationFrame(tick);
   })();
 
-  /* ---- Prompt Copy (02 TRY) ---- */
+  /* ---- Prompt Live Preview Modal (Card 04: let users feel real D0 output with zero layout bloat) ---- */
+  const promptModal = document.getElementById("promptModal");
+  const promptModalQ = document.getElementById("promptModalQ");
+  const promptModalTag = document.getElementById("promptModalTag");
+  const promptModalBody = document.getElementById("promptModalBody");
+  const promptModalCta = document.getElementById("promptModalCta");
+  const promptModalCopy = document.getElementById("promptModalCopy");
+  let activePromptText = "";
+
+  function openPromptModal(idx, text) {
+    if (!promptModal) return;
+    const t = T();
+    activePromptText = text || "";
+    const demos = t.promptDemos || [];
+    const demo = demos[idx] || demos[0] || { tag: "D0", lines: [] };
+    if (promptModalQ) promptModalQ.textContent = activePromptText;
+    if (promptModalTag) promptModalTag.textContent = demo.tag || t.promptModalTag || "D0 实时回答示例";
+    if (promptModalBody) {
+      promptModalBody.innerHTML = (demo.lines || []).map((l) => `<p>${l}</p>`).join("")
+        + (demo.meta ? `<p class="d0-preview-meta">${demo.meta}</p>` : "");
+    }
+    const ctaSpan = promptModalCta?.querySelector("span");
+    if (ctaSpan) {
+      if (currentState === "ended" || currentState === "sold-out") ctaSpan.textContent = t.checkOrder || "登录查单";
+      else if (currentState === "not-started") ctaSpan.textContent = t.viewFullRules || "查看完整规则";
+      else ctaSpan.textContent = t.promptModalCta || "$1 开通 D0，立即使用完整版";
+    }
+    promptModal.hidden = false;
+    void promptModal.offsetWidth;
+    promptModal.classList.add("is-open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closePromptModal() {
+    if (!promptModal || promptModal.hidden) return;
+    promptModal.classList.remove("is-open");
+    document.body.style.overflow = "";
+    setTimeout(() => { if (!promptModal.classList.contains("is-open")) promptModal.hidden = true; }, 320);
+  }
+
+  document.getElementById("closePromptModal")?.addEventListener("click", closePromptModal);
+  promptModal?.addEventListener("click", (e) => { if (e.target === promptModal) closePromptModal(); });
+  promptModalCta?.addEventListener("click", () => {
+    closePromptModal();
+    if (currentState === "not-started") openRulesModal();
+    else if (currentState === "ended" || currentState === "sold-out") openCheckOrder();
+    else openJoinModal();
+  });
+  promptModalCopy?.addEventListener("click", () => {
+    if (navigator.clipboard?.writeText && activePromptText) {
+      navigator.clipboard.writeText(activePromptText).catch(() => {});
+    }
+    showToast(T().toastCopiedPrompt || T().toastOpenD0);
+  });
+
   document.querySelectorAll(".prompt-row").forEach((row) => {
     row.addEventListener("click", () => {
       const text = row.getAttribute("data-copy") || "";
+      const idx = Number(row.getAttribute("data-prompt-idx") || 0);
       if (navigator.clipboard?.writeText) {
         navigator.clipboard.writeText(text).catch(() => {});
       }
       row.classList.add("is-copied");
-      showToast(T().toastOpenD0 || T().toastCopiedPrompt);
-      setTimeout(() => row.classList.remove("is-copied"), 1200);
+      setTimeout(() => row.classList.remove("is-copied"), 900);
+      openPromptModal(idx, text);
     });
   });
 
@@ -922,6 +977,7 @@
         if (ds && !ds.hidden) { document.getElementById("depClose")?.click(); }
         else closeJoinModal();
       }
+      if (promptModal && !promptModal.hidden) closePromptModal();
       if (rulesModal && !rulesModal.hidden) closeRulesModal();
       if (stateDrawer && !stateDrawer.hidden) toggleStateDrawer(false);
     }
@@ -1038,7 +1094,8 @@
     document.body.dataset.campaignState = currentState;
 
     if (topCta) {
-      topCta.textContent = ov ? ov.topCta : t.topCta;
+      const topSpan = topCta.querySelector("span") || topCta;
+      topSpan.textContent = ov ? ov.topCta : (t.joinNow || t.topCta);
       topCta.classList.toggle("is-muted", currentState === "not-started");
     }
     if (finaleCtaSpan) {
@@ -1058,6 +1115,41 @@
     }
     if (goRulesBtn) {
       goRulesBtn.hidden = isCampaignClosed;
+    }
+
+    // Keep footer & step CTAs 100% consistent with lifecycle state (zero contradictory "立即参加")
+    const footerJoinBtn = document.getElementById("footerJoinBtn");
+    const footerJoinSep = document.getElementById("footerJoinSep");
+    if (footerJoinBtn) {
+      const hideFooterJoin = currentState === "not-started";
+      footerJoinBtn.hidden = hideFooterJoin;
+      if (footerJoinSep) footerJoinSep.hidden = hideFooterJoin;
+      footerJoinBtn.textContent = (currentState === "ended" || currentState === "sold-out")
+        ? (t.checkOrder || "登录查单")
+        : (t.joinNow || "立即参加");
+    }
+    const step2Action = document.querySelector('[data-step-action="2"]');
+    if (step2Action) {
+      step2Action.hidden = currentState === "not-started";
+      step2Action.textContent = (currentState === "ended" || currentState === "sold-out")
+        ? (t.checkOrder || "登录查单")
+        : ((t.steps && t.steps[2] && t.steps[2].action) || "去开通");
+    }
+
+    // Reflect lifecycle, low-stock & signup-closed states cleanly inside the Hero eyebrow
+    const heroBarEl = document.querySelector('[data-i18n="heroBarText"]');
+    if (heroBarEl) {
+      if (currentState === "ended" || currentState === "sold-out" || currentState === "not-started") {
+        const sd = t.statusDefs && t.statusDefs[currentState];
+        heroBarEl.textContent = (sd && sd.badge) || t.heroBarText;
+      } else {
+        const base = signupClosedOn ? (t.signupClosedHeroBar || t.heroBarText) : t.heroBarText;
+        if (lowStockOn) {
+          heroBarEl.innerHTML = `${base}<span class="v89-lowstock-dot" aria-hidden="true"></span><span>${t.lowStockInline || "名额即将领完"}</span>`;
+        } else {
+          heroBarEl.textContent = base;
+        }
+      }
     }
   }
 
@@ -1327,6 +1419,7 @@
   });
   document.getElementById("toggleLowStock")?.addEventListener("change", (e) => {
     lowStockOn = e.target.checked;
+    syncCampaignChrome();
     renderStatusCard();
   });
   document.getElementById("toggleSub24h")?.addEventListener("change", (e) => {
@@ -1335,6 +1428,7 @@
   });
   document.getElementById("toggleSignupClosed")?.addEventListener("change", (e) => {
     signupClosedOn = e.target.checked;
+    syncCampaignChrome();
     renderStatusCard();
   });
 

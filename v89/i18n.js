@@ -2989,3 +2989,194 @@ window.V86_I18N = {
     }
   });
 })();
+
+/* v91v: Group 2 & 3 polish — non-repetitive Bento vs Steps copy, 4th FAQ, D0 live prompt previews, low-stock/signup-closed inline cues */
+(function () {
+  var dict = window.V86_I18N;
+  if (!dict) return;
+  var ext = {
+    "zh-CN": {
+      b1Title: "≥5U 归你所有",
+      b1Desc: "存在本人 Donut 钱包，0 锁仓、随时转出。",
+      b2Title: "$1 用满 30 天",
+      b2Desc: "单次付费即享完整权益，到期绝不自动续费。",
+      b3Desc: "实时异动预警 · 每日隔夜简报 · 7×24 智能问答 · 悬停翻转看 D0",
+      b4Desc: "点击任意一条，立即预览 D0 的真实回答。",
+      copyLabel: "试看回答 ↗",
+      s1Title: "从外部转入 ≥5U",
+      s1Desc: "在 Donut 钱包获取地址，从交易所或其他钱包单笔转入 ≥5 USDC 或 USDT。",
+      s2Title: "前往 Infini 付 $1",
+      s2Desc: "确认到账后在活动页下单，前往 Infini 完成 $1 加密货币支付。",
+      s3Title: "几秒内自动生效",
+      s3Desc: "付款确认后 30 天 D0 会员即刻开通，打开 D0 即可提问。",
+      faq: [
+        ["转入的 5U 会被扣掉吗？支持哪些网络？", "不会扣除。5U 始终留在你自己的 Donut 钱包，随时可转出；支持 Solana、Base、Arbitrum 等主流网络的 USDC / USDT，外部单笔到账 ≥5U 即可。"],
+        ["最后一天注册，还有完整 72 小时吗？", "有。1 月 21 日 23:30 注册，可在 1 月 24 日 23:30 前完成（北京时间）。"],
+        ["付款后没开通怎么办？", "回到活动页登录查单。若显示「需处理」，凭订单号联系客服即可，请勿重复付款。"],
+        ["到期会自动扣费吗？", "不会。只收一次，每个账号限购一次，购买后不再享 7 天试用。"]
+      ],
+      mpLoginHint: "已参加过？登录后自动为你查询订单与会员状态。",
+      lowStockInline: "名额即将领完",
+      signupClosedHeroBar: "报名已截止 · 已注册用户在 72 小时内仍可下单",
+      footerDemo: "Demo",
+      promptModalCta: "$1 开通 D0，立即使用完整版",
+      promptModalCopy: "复制这条提问",
+      promptModalTag: "D0 实时回答示例",
+      promptDemos: [
+        {
+          tag: "D0 行情归因 · 实时示例",
+          lines: [
+            "<strong>过去 24h BTC 波动核心催化（+3.8%）：</strong>",
+            "1. <strong>现货 ETF 净流入扩大</strong>：美东昨日净流入 +$4.12 亿，连续 4 日为正，主要集中在美盘开盘后 2 小时。",
+            "2. <strong>宏观预期转鸽</strong>：核心通胀分项低于预期，10Y 美债收益率回落 7bps，风险资产同步走强。",
+            "3. <strong>空头集中平仓</strong>：突破前高触发约 $1.35 亿空单强平，资金费率仍维持中性（0.011%）。"
+          ],
+          meta: "综合自 ETF 资金流、宏观快讯与衍生品盘口 · 开通后支持随时追问"
+        },
+        {
+          tag: "D0 异动监控 · 自动盯盘示例",
+          lines: [
+            "<strong>已为你创建实时异动预警规则：</strong>",
+            "• 监控标的：<strong>BTC / USDT</strong>（现货与永续同步）",
+            "• 触发条件：任意 60 分钟内跌幅 ≥ <strong>3.0%</strong>",
+            "• 推送内容：第一时间附带<strong>涨跌幅、爆仓量与核心新闻归因</strong>，不再只给冷冰冰的价格弹窗。"
+          ],
+          meta: "7×24 自动运行 · 触发即推，开通 D0 后可一键生效"
+        },
+        {
+          tag: "D0 隔夜简报 · 每日 09:00 示例",
+          lines: [
+            "<strong>BTC / ETH 隔夜速览（北京时间 09:00）：</strong>",
+            "• <strong>BTC</strong>：夜盘高位窄幅震荡（+1.4%），链上大额交易所净流出 2,840 BTC，抛压偏轻。",
+            "• <strong>ETH</strong>：汇率小幅走强（+2.1%），L2 活跃地址回升，期权偏度转向看涨。",
+            "• <strong>今日关注</strong>：晚间 20:30 宏观数据公布与美股科技财报联动。"
+          ],
+          meta: "每天早上 30 秒看完重点 · 开通 D0 后可自定义关注币种与时间"
+        }
+      ]
+    },
+    "zh-TW": {
+      b1Title: "≥5U 歸你所有",
+      b1Desc: "存在本人 Donut 錢包，0 鎖倉、隨時轉出。",
+      b2Title: "$1 用滿 30 天",
+      b2Desc: "單次付費即享完整權益，到期絕不自動續費。",
+      b3Desc: "即時異動預警 · 每日隔夜簡報 · 7×24 智慧問答 · 懸停翻轉看 D0",
+      b4Desc: "點擊任意一條，立即預覽 D0 的真實回答。",
+      copyLabel: "試看回答 ↗",
+      s1Title: "從外部轉入 ≥5U",
+      s1Desc: "在 Donut 錢包取得地址，從交易所或其他錢包單筆轉入 ≥5 USDC 或 USDT。",
+      s2Title: "前往 Infini 付 $1",
+      s2Desc: "確認到帳後在活動頁下單，前往 Infini 完成 $1 加密貨幣支付。",
+      s3Title: "幾秒內自動生效",
+      s3Desc: "付款確認後 30 天 D0 會員即刻開通，開啟 D0 即可提問。",
+      faq: [
+        ["轉入的 5U 會被扣掉嗎？支援哪些網路？", "不會扣除。5U 始終留在你自己的 Donut 錢包，隨時可轉出；支援 Solana、Base、Arbitrum 等主流網路的 USDC / USDT，外部單筆到帳 ≥5U 即可。"],
+        ["最後一天註冊，還有完整 72 小時嗎？", "有。1 月 21 日 23:30 註冊，可在 1 月 24 日 23:30 前完成（北京時間）。"],
+        ["付款後沒開通怎麼辦？", "回到活動頁登入查單。若顯示「需處理」，憑訂單號聯繫客服即可，請勿重複付款。"],
+        ["到期會自動扣費嗎？", "不會。只收一次，每個帳號限購一次，購買後不再享 7 天試用。"]
+      ],
+      mpLoginHint: "已參加過？登入後自動為你查詢訂單與會員狀態。",
+      lowStockInline: "名額即將領完",
+      signupClosedHeroBar: "報名已截止 · 已註冊用戶在 72 小時內仍可下單",
+      footerDemo: "Demo",
+      promptModalCta: "$1 開通 D0，立即使用完整版",
+      promptModalCopy: "複製這條提問",
+      promptModalTag: "D0 即時回答範例",
+      promptDemos: [
+        {
+          tag: "D0 行情歸因 · 即時範例",
+          lines: [
+            "<strong>過去 24h BTC 波動核心催化（+3.8%）：</strong>",
+            "1. <strong>現貨 ETF 淨流入擴大</strong>：美東昨日淨流入 +$4.12 億，連續 4 日為正。",
+            "2. <strong>宏觀預期轉鴿</strong>：核心通膨低於預期，10Y 美債殖利率回落 7bps。",
+            "3. <strong>空頭集中平倉</strong>：突破前高觸發約 $1.35 億空單強平，資金費率維持中性。"
+          ],
+          meta: "綜合自 ETF 資金流、宏觀快訊與衍生品盤口 · 開通後支援隨時追問"
+        },
+        {
+          tag: "D0 異動監控 · 自動盯盤範例",
+          lines: [
+            "<strong>已為你建立即時異動預警規則：</strong>",
+            "• 監控標的：<strong>BTC / USDT</strong>",
+            "• 觸發條件：任意 60 分鐘內跌幅 ≥ <strong>3.0%</strong>",
+            "• 推送內容：第一時間附帶<strong>漲跌幅、爆倉量與核心新聞歸因</strong>。"
+          ],
+          meta: "7×24 自動運行 · 開通 D0 後可一鍵生效"
+        },
+        {
+          tag: "D0 隔夜簡報 · 每日 09:00 範例",
+          lines: [
+            "<strong>BTC / ETH 隔夜速覽（北京時間 09:00）：</strong>",
+            "• <strong>BTC</strong>：夜盤高位震盪（+1.4%），鏈上交易所淨流出 2,840 BTC。",
+            "• <strong>ETH</strong>：匯率小幅走強（+2.1%），L2 活躍度回升。",
+            "• <strong>今日關注</strong>：晚間 20:30 宏觀數據公布。"
+          ],
+          meta: "每天早上 30 秒看完重點 · 開通 D0 後可自訂幣種與時間"
+        }
+      ]
+    },
+    "en": {
+      b1Title: "Your 5U stays yours",
+      b1Desc: "Sits in your own Donut wallet. Zero lock-up, withdraw anytime.",
+      b2Title: "$1 for 30 full days",
+      b2Desc: "One-time fee for full access. Never auto-renews.",
+      b3Desc: "Live alerts · Overnight briefs · 24/7 market Q&A · Hover to flip",
+      b4Desc: "Tap any prompt to preview a real D0 response.",
+      copyLabel: "Preview ↗",
+      s1Title: "Transfer 5U+ in",
+      s1Desc: "Get your Donut wallet address and send 5+ USDC or USDT in one external transfer.",
+      s2Title: "Pay $1 via Infini",
+      s2Desc: "Once your deposit lands, place your order here and complete the $1 crypto payment on Infini.",
+      s3Title: "Live in seconds",
+      s3Desc: "Your 30-day D0 membership activates automatically as soon as payment clears.",
+      faq: [
+        ["Will my 5U be charged? Which networks work?", "No. Your 5U stays in your own Donut wallet and can be withdrawn anytime. Send 5+ USDC or USDT in one external transfer over Solana, Base, Arbitrum, or other supported networks."],
+        ["Signing up on the last day — do I still get 72 hours?", "Yes. Sign up by Jan 21, 23:30 and you have until Jan 24, 23:30 (UTC+8)."],
+        ["Paid but not activated?", "Sign in on this page to check your order. If it says action needed, contact support with your order ID and don't pay again."],
+        ["Will I be charged when it ends?", "No. One charge, one per account. Buying it replaces the 7-day trial."]
+      ],
+      mpLoginHint: "Already joined? Sign in to check your order and membership status.",
+      lowStockInline: "Almost sold out",
+      signupClosedHeroBar: "Sign-ups closed · Registered users still have 72h to order",
+      footerDemo: "Demo",
+      promptModalCta: "Unlock full D0 for $1",
+      promptModalCopy: "Copy prompt",
+      promptModalTag: "Sample D0 response",
+      promptDemos: [
+        {
+          tag: "D0 Market Drivers · Live Sample",
+          lines: [
+            "<strong>What moved BTC over the last 24h (+3.8%):</strong>",
+            "1. <strong>Spot ETF inflows accelerated</strong>: +$412M net inflow yesterday — 4th straight positive day.",
+            "2. <strong>Softer macro print</strong>: Core inflation came in below consensus; 10Y yields dropped 7bps.",
+            "3. <strong>Short squeeze</strong>: Breaking the prior range liquidated ~$135M in shorts while funding stayed neutral (0.011%)."
+          ],
+          meta: "Synthesized from ETF flows, macro wires & perp data · Ask follow-ups inside D0"
+        },
+        {
+          tag: "D0 Live Alert · Rule Sample",
+          lines: [
+            "<strong>Real-time alert rule ready:</strong>",
+            "• Asset: <strong>BTC / USDT</strong> (spot & perps)",
+            "• Trigger: Drop of <strong>≥ 3.0%</strong> within any 60-minute window",
+            "• Delivery: Instant alert with <strong>move size, liquidation data & primary news catalyst</strong>."
+          ],
+          meta: "Runs 24/7 automatically · Enable with 1 tap after unlocking D0"
+        },
+        {
+          tag: "D0 Overnight Brief · 09:00 Sample",
+          lines: [
+            "<strong>BTC / ETH Overnight Brief (09:00):</strong>",
+            "• <strong>BTC</strong>: Held upper range (+1.4%) with 2,840 BTC net exchange outflow.",
+            "• <strong>ETH</strong>: Outperformed slightly (+2.1%) as L2 activity ticked up.",
+            "• <strong>Watch today</strong>: Macro print at 20:30 and US tech earnings."
+          ],
+          meta: "30-second morning summary · Customize coins & schedule in D0"
+        }
+      ]
+    }
+  };
+  Object.keys(ext).forEach(function (loc) {
+    if (dict[loc]) Object.assign(dict[loc], ext[loc]);
+  });
+})();

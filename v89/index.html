@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="./fx-card.css?v=91r" />
 <link rel="stylesheet" href="./fx-motion.css?v=91c" />
 <link rel="stylesheet" href="./fx-layout.css?v=91s" />
-<link rel="stylesheet" href="./fx-dialog.css?v=91u" />
+<link rel="stylesheet" href="./fx-dialog.css?v=91v" />
 <link rel="stylesheet" href="./fx-type.css?v=91s" />
 </head>
 <body class="is-hero v89-body">
@@ -71,7 +71,7 @@
           </button>
         </div>
       </div>
-      <button type="button" class="v89-top-rules v89-top-join" data-open-join>
+      <button type="button" class="v89-top-rules v89-top-join" id="topCta" data-open-join>
         <span data-i18n="joinNow">立即参加</span>
       </button>
     </div>
@@ -378,12 +378,13 @@
     <div class="v89-footer-inner">
       <div class="v89-footer-left">
         <img src="./assets/d0-logomark-white.svg" width="18" height="18" alt="" />
-        <span class="v89-footer-brand">D0 · Donut Labs · 设计原型，不会真实登录、收款或扣费</span>
+        <span class="v89-footer-brand">D0 · Donut Labs</span>
+        <span class="v89-footer-demo" data-i18n="footerDemo">Demo</span>
       </div>
       <div class="v89-footer-right">
         <button type="button" class="v89-footer-link" data-open-rules data-i18n="bottomRules">完整规则</button>
-        <span class="v89-footer-sep" aria-hidden="true">·</span>
-        <button type="button" class="v89-footer-link" data-open-join data-i18n="joinNow">立即参加</button>
+        <span class="v89-footer-sep" id="footerJoinSep" aria-hidden="true">·</span>
+        <button type="button" class="v89-footer-link" id="footerJoinBtn" data-open-join data-i18n="joinNow">立即参加</button>
       </div>
     </div>
   </footer>
@@ -448,6 +449,7 @@
             <span class="mp-btn-idle"><span data-i18n="mpGoogle">演示登录（不连接 Google）</span></span>
             <span class="mp-btn-busy"><span class="mp-spinner mp-spinner-dark" aria-hidden="true"></span><span data-i18n="mpSigningIn">正在登录…</span></span>
           </button>
+          <p class="mp-foot mp-login-hint" data-i18n="mpLoginHint">已参加过？登录后自动为你查询订单与会员状态。</p>
           <button type="button" class="mp-link mp-link-coral mp-back" id="mpBackToPage" data-i18n="mpBackToPage">返回活动页</button>
         </section>
 
@@ -542,6 +544,35 @@
     <div class="status-card v89-stage-card v89-demo-tag" id="statusCard" role="dialog" aria-modal="true" aria-live="polite" aria-label="活动状态"></div>
   </div>
 
+  <!-- Interactive D0 Live Prompt Preview Modal (zero layout impact on Bento grid) -->
+  <div class="hero-flow v89-stage-overlay" id="promptModal" hidden>
+    <div class="mp-dialog v89-stage-card d0-preview-dialog" id="promptDialog" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="promptModalQ">
+      <header class="mp-top">
+        <div class="mp-top-brand">
+          <img class="mp-mark" src="./assets/d0-logomark-white.svg" width="18" height="18" alt="" />
+          <span class="mp-top-name">D0 · LIVE PREVIEW</span>
+        </div>
+        <div class="mp-top-right">
+          <button type="button" class="mp-close" id="closePromptModal" aria-label="关闭">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      </header>
+      <div class="d0-preview-body">
+        <div class="d0-preview-q" id="promptModalQ"></div>
+        <div class="d0-preview-a">
+          <div class="d0-preview-a-head">
+            <span class="d0-preview-dot" aria-hidden="true"></span>
+            <span id="promptModalTag">D0 实时回答示例</span>
+          </div>
+          <div class="d0-preview-a-text" id="promptModalBody"></div>
+        </div>
+        <button type="button" class="mp-btn mp-btn-cream" id="promptModalCta"><span data-i18n="promptModalCta">$1 开通 D0，立即使用完整版</span></button>
+        <button type="button" class="mp-link mp-link-coral mp-back mp-back-subtle" id="promptModalCopy" data-i18n="promptModalCopy">复制这条提问</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Full Rules Modal -->
   <div class="modal-backdrop" id="rulesModal" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
@@ -620,10 +651,10 @@
   <script src="./retro-fx.js?v=91s"></script>
   <script src="./particles.js?v=91t"></script>
   <script src="./audio.js?v=91b"></script>
-  <script src="./i18n.js?v=91u"></script>
-  <script src="./campaign.js?v=91u"></script>
+  <script src="./i18n.js?v=91v"></script>
+  <script src="./campaign.js?v=91v"></script>
 <script src="./v89b.js?v=91b"></script>
-<script src="./orbit.js?v=91u"></script>
+<script src="./orbit.js?v=91v"></script>
 <script src="./particle-mask.js?v=91b"></script>
 <script src="./fx-look.js?v=91s"></script>
 <script src="./fx-card.js?v=91u"></script>

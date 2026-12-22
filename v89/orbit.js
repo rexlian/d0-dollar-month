@@ -6,14 +6,16 @@
   const IW = 1280, IH = 720;
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Pixel-verified centerline of the main thick liquid-chrome orbital ring in retro-bg-orbit.webp (1280x720):
-  // enters upper-right (1288, 128), glides down-left around the left apex (682, 476),
-  // and sweeps across the near foreground bottom rail to (1288, 584).
+  // Pixel-verified centerline of the main thick liquid-chrome orbital ring in retro-bg-orbit.webp (1280x720),
+  // extended cleanly past the right viewport margin on both entry and exit so the orb rolls in from
+  // off-screen and glides off-screen without ever popping or snapping in mid-air.
   const RAW = [
+    [1396, 152], [1342, 136],
     [1288, 128], [1236, 126], [1180, 130], [1118, 144], [1048, 168],
     [974, 200], [900, 240], [830, 288], [766, 344], [714, 404],
     [684, 456], [682, 496], [706, 530], [754, 558], [822, 580],
     [904, 594], [998, 602], [1096, 603], [1192, 598], [1288, 584],
+    [1346, 570], [1408, 548],
   ];
   const CTRL = RAW.map(([x, y]) => [x / IW, y / IH]);
 
@@ -239,9 +241,9 @@
     for (let i = STEPS; i >= 1; i--) {
       const u1 = u - i * 0.0058;
       const u0 = u - (i - 1) * 0.0058;
-      if (u1 < 0) continue;
-      const [a0, b0] = at(u0);
-      const [a1, b1] = at(u1);
+      if (u1 < 0 || u0 > 1) continue;
+      const [a0, b0] = at(Math.min(1, u0));
+      const [a1, b1] = at(Math.max(0, u1));
       const k = 1 - i / STEPS;
       ctx.strokeStyle = `rgba(232, 222, 255, ${(alpha * k * k * 0.36).toFixed(3)})`;
       ctx.lineWidth = Math.max(1.4, R * 0.48 * k * k);
@@ -251,16 +253,16 @@
       ctx.stroke();
     }
 
-    // 2. Dense 240-particle shimmering silver & violet stardust plume fanning off the rolling sphere
+    // 2. Dense 300-particle shimmering silver & violet stardust plume fanning off the rolling sphere
     ctx.globalCompositeOperation = "lighter";
     const tSec = now * 0.001;
-    const tailLen = 0.25; // covers a rich sweeping quarter-arc behind the sphere
+    const tailLen = 0.27; // covers a rich sweeping arc behind the sphere
     for (let i = 0; i < trailGrains.length; i++) {
       const g = trailGrains[i];
       // Continuous streaming phase so particles visibly shed backward off the rolling sphere
-      const flow = (g.f + tSec * (g.core ? 0.12 : 0.08)) % 1;
+      const flow = (g.f + tSec * (g.core ? 0.16 : 0.11)) % 1;
       const ug = u - 0.006 - flow * tailLen;
-      if (ug < 0.004) continue;
+      if (ug < 0.004 || ug > 0.996) continue;
       const [pu, pv] = at(ug);
       const [pu2, pv2] = at(Math.min(1, ug + 0.004));
       const x = sx(pu), y = sy(pv);
@@ -397,9 +399,14 @@
   let forcedU = null;
   window.__orbitSetU = (val) => { forcedU = typeof val === "number" ? val : null; };
 
-  const PERIOD = 13.5; // seconds per smooth unidirectional pass
-  const PAUSE = 0.08;  // gentle pause behind ring before re-emerging
+  const PERIOD = 8.2;       // brisk, silky orbital pass across the chrome ring
+  const TAIL_OVERRUN = 0.26; // stardust tail keeps flowing smoothly after the orb clears the right edge
+  const PAUSE = 0.09;       // brief cosmic breath between passes
   const t0 = performance.now();
+  const smoother = (t) => {
+    const x = Math.max(0, Math.min(1, t));
+    return x * x * x * (x * (x * 6 - 15) + 10);
+  };
 
   function frame(now) {
     if (document.hidden || shownClose > 0.995) {
@@ -411,42 +418,49 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
 
-    let u, edgeAlpha = 1;
+    let u, orbAlpha = 1, wakeAlpha = 1;
     if (forcedU !== null) {
       u = Math.max(0, Math.min(1, forcedU));
     } else if (reduce) {
       u = 0.36;
     } else {
-      const cyc = (((now - t0) / 1000) / PERIOD) % (1 + PAUSE);
-      if (cyc > 1) {
+      const totalSpan = 1 + TAIL_OVERRUN + PAUSE;
+      const cyc = (((now - t0) / 1000) / PERIOD) % totalSpan;
+      if (cyc > 1 + TAIL_OVERRUN) {
         requestAnimationFrame(frame);
         return;
       }
       u = cyc;
-      const fadeIn = Math.min(1, u / 0.07);
-      const fadeOut = Math.min(1, (1 - u) / 0.06);
-      edgeAlpha = fadeIn * fadeIn * (3 - 2 * fadeIn) * fadeOut * fadeOut * (3 - 2 * fadeOut);
+      // Velvety 1.8s quintic fade-in & fade-out on the orb; stardust wake lingers gently past exit
+      const fadeIn = smoother(u / 0.22);
+      const orbFadeOut = smoother((1 - u) / 0.22);
+      const wakeFadeOut = smoother((1 + TAIL_OVERRUN - u) / (TAIL_OVERRUN + 0.14));
+      orbAlpha = fadeIn * orbFadeOut;
+      wakeAlpha = fadeIn * wakeFadeOut;
     }
 
     const mobile = window.innerWidth <= 860;
-    // Perspective scaling along the tilted thick chrome ring: sleeker on upper back rail, fuller on near front rail
-    const persp = 0.82 + 0.34 * u;
-    const R = Math.max(18, (mobile ? 0.042 : 0.036) * map.sw * persp);
+    const uClamped = Math.max(0, Math.min(1, u));
+    // Perspective scaling + subtle emergence breath on entry/exit
+    const persp = 0.82 + 0.34 * uClamped;
+    const R = Math.max(18, (mobile ? 0.042 : 0.036) * map.sw * persp * (0.88 + 0.12 * orbAlpha));
 
     const dissolve = Math.max(0, shownClose);
     const solidMul = Math.max(0, 1 - dissolve * 1.35);
-    const [pu, pv] = at(u);
+    const [pu, pv] = at(uClamped);
     const ox = sx(pu), oy = sy(pv);
 
     if (solidMul > 0.01) {
       // Physical rolling rotation strictly proportional to arc distance traveled (s / R)
       const distPx = u * PATH.len * map.sw;
-      const rollRad = -distPx / Math.max(18, R * 1.05);
-      drawWake(u, R, edgeAlpha * solidMul, now);
-      drawChromeSphere(ox, oy, R, edgeAlpha * solidMul, rollRad);
+      const rollRad = -distPx / Math.max(18, R * 1.02);
+      drawWake(u, R, wakeAlpha * solidMul, now);
+      if (orbAlpha > 0.005 && u <= 1.0) {
+        drawChromeSphere(ox, oy, R, orbAlpha * solidMul, rollRad);
+      }
     }
-    if (dissolve > 0.02) {
-      drawOrbDissolve(ox, oy, R, dissolve, edgeAlpha);
+    if (dissolve > 0.02 && orbAlpha > 0.005) {
+      drawOrbDissolve(ox, oy, R, dissolve, orbAlpha);
     }
 
     requestAnimationFrame(frame);
