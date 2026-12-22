@@ -1322,3 +1322,409 @@ html body.v89-body .status-card.v89-demo-tag::after { margin: 16px 0 0 !importan
   html body.v89-body .v89-demo-tag::after { margin: 0 20px 14px !important; }
 }
 
+/* ==========================================================================
+   v91z: True Interior Visual Composition Redesign Across Every Modal
+   ========================================================================== */
+
+/* 1. Step 0 Login: Centered emblem + perks strip */
+html body.v89-body .mp-pane[hidden],
+html body.v89-body .mp-infini-checkout[hidden],
+html body.v89-body .mp-infini-progress[hidden],
+html body.v89-body #mpPayMain[hidden],
+html body.v89-body #mpPayStage[hidden],
+html body.v89-body .mp-hint[hidden] {
+  display: none !important;
+}
+html body.v89-body .mp-pane-login:not([hidden]) {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  padding-top: 26px !important;
+}
+html body.v89-body .mp-pane-login .mp-title,
+html body.v89-body .mp-pane-login .mp-sub {
+  text-align: center !important;
+}
+html body.v89-body .mp-pane-login .mp-sub { margin-bottom: 18px !important; }
+html body.v89-body .mp-emblem {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 16px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(167, 139, 250, 0.32), rgba(109, 88, 245, 0.08) 70%),
+    rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(196, 181, 255, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 12px 32px -8px rgba(109, 88, 245, 0.45);
+}
+html body.v89-body .mp-perks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+html body.v89-body .mp-perks span {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(236, 232, 255, 0.82);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* 2. Step 1 Deposit: Split header + 2-col Bento metrics + compact utility footer */
+html body.v89-body .mp-head-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+html body.v89-body .mp-head-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+html body.v89-body .mp-head-top .mp-title { margin-bottom: 0 !important; }
+html body.v89-body .mp-head-row .mp-sub { margin-bottom: 0 !important; }
+html body.v89-body .mp-head-row .mp-deadline {
+  margin: 0 !important;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+html body.v89-body .mp-rows-bento {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  margin: 0 0 20px !important;
+}
+html body.v89-body .mp-rows-bento .mp-row {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  padding: 14px 15px !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgba(139, 92, 246, 0.08), transparent 65%),
+    rgba(255, 255, 255, 0.028) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+}
+html body.v89-body .mp-rows-bento .mp-row dt {
+  font-size: 12px !important;
+  color: rgba(226, 222, 245, 0.56) !important;
+}
+html body.v89-body .mp-rows-bento .mp-row dd {
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  text-align: left !important;
+  color: #ffffff !important;
+}
+html body.v89-body .mp-util-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+html body.v89-body #mpAlreadyDeposited.mp-util-pill {
+  width: auto !important;
+  height: 32px !important;
+  margin-top: 0 !important;
+  padding: 0 13px !important;
+  border-radius: 999px !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  border: 1px solid rgba(255, 255, 255, 0.11) !important;
+  background: rgba(255, 255, 255, 0.045) !important;
+  color: rgba(242, 239, 255, 0.86) !important;
+}
+html body.v89-body .mp-util-bar .mp-inline-link {
+  font-size: 12.5px !important;
+  color: rgba(226, 222, 245, 0.48) !important;
+}
+
+/* 3. Step 2 & Infini: Stripe / Apple Pay centered price hero + connected progress tray */
+html body.v89-body .mp-price-hero,
+html body.v89-body .mp-infini-checkout:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+html body.v89-body .mp-price-hero .mp-sub,
+html body.v89-body .mp-infini-checkout .mp-sub {
+  text-align: center !important;
+  margin-bottom: 14px !important;
+}
+html body.v89-body .mp-price-hero .mp-rows,
+html body.v89-body .mp-infini-checkout .mp-rows {
+  width: 100%;
+}
+html body.v89-body .mp-price-main {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+html body.v89-body .mp-price-amt {
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+  font-size: 38px;
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  background: linear-gradient(180deg, #ffffff 15%, #cdc5ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+html body.v89-body .mp-price-unit {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(226, 222, 245, 0.56);
+}
+html body.v89-body .mp-price-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+html body.v89-body .mp-price-chips .mp-deadline { margin: 0 !important; }
+html body.v89-body .mp-chip-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: #8ef0c2;
+  background: rgba(52, 211, 153, 0.09);
+  border: 1px solid rgba(52, 211, 153, 0.22);
+}
+html body.v89-body .mp-progress-tray {
+  margin-top: 6px;
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.028);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+}
+html body.v89-body .mp-progress-tray .mp-infini-steps {
+  align-items: center;
+  gap: 0;
+  margin-bottom: 14px;
+}
+html body.v89-body .mp-progress-tray .mp-step-conn {
+  flex: 0 0 28px;
+  height: 1px;
+  padding: 0 !important;
+  border: 0 !important;
+  background: rgba(196, 181, 255, 0.25) !important;
+  border-radius: 0 !important;
+}
+html body.v89-body .mp-progress-tray .mp-infini-order {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0 !important;
+  padding: 12px 2px 0 !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 0 !important;
+  background: none !important;
+}
+
+/* 4. Wallet Deposit Sheet: Single-row token+network bar + Horizontal QR Web3 card */
+html body.v89-body .dep-controls-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  margin-bottom: 14px;
+}
+html body.v89-body .dep-controls-bar .dep-tokens {
+  flex: 1 1 auto;
+  margin: 0 !important;
+}
+html body.v89-body .dep-controls-bar .dep-token { height: 36px !important; font-size: 13px !important; }
+html body.v89-body .dep-controls-bar .dep-net { flex-shrink: 0; }
+html body.v89-body .dep-controls-bar .dep-net-btn {
+  height: 44px !important;
+  padding: 0 13px !important;
+  border-radius: 13px !important;
+  background: rgba(255, 255, 255, 0.035) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+html body.v89-body .dep-box-split {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 16px !important;
+  text-align: left !important;
+  padding: 16px !important;
+  margin-bottom: 16px !important;
+}
+html body.v89-body .dep-qr-mock {
+  width: 78px;
+  height: 78px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 6, 18, 0.9);
+  border: 1px solid rgba(167, 139, 250, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+html body.v89-body .dep-box-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+html body.v89-body .dep-wallet-chip {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(196, 181, 255, 0.85);
+}
+html body.v89-body .dep-addr-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  margin: 2px 0;
+  border-radius: 6px;
+  font-family: var(--dx-mono);
+  font-size: 11.5px;
+  color: rgba(235, 232, 255, 0.72);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* 5. D0 Live Preview Modal: Authentic Chat Thread + Horizontal Action Footer */
+html body.v89-body .d0-preview-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+html body.v89-body .d0-preview-q {
+  align-self: flex-end;
+  max-width: 88%;
+  margin-bottom: 0 !important;
+  padding: 10px 14px !important;
+  border-radius: 15px 15px 4px 15px !important;
+  background: rgba(139, 92, 246, 0.20) !important;
+  border: 1px solid rgba(167, 139, 250, 0.34) !important;
+  color: #ffffff !important;
+}
+html body.v89-body .d0-preview-reply {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+html body.v89-body .d0-preview-avatar {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(139, 92, 246, 0.16);
+  border: 1px solid rgba(167, 139, 250, 0.32);
+  margin-top: 2px;
+}
+html body.v89-body .d0-preview-reply .d0-preview-a {
+  flex: 1 1 auto;
+  margin-bottom: 0 !important;
+}
+html body.v89-body .d0-preview-actions {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 10px;
+  align-items: center;
+}
+html body.v89-body .d0-preview-copy-btn {
+  height: 46px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.045);
+  color: rgba(238, 235, 255, 0.84);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 160ms var(--dx-ease), color 160ms var(--dx-ease);
+}
+@media (hover: hover) {
+  html body.v89-body .d0-preview-copy-btn:hover {
+    background: rgba(255, 255, 255, 0.09);
+    color: #ffffff;
+  }
+}
+
+/* 6. Full Rules Modal: Scannable 2x3 Bento Grid (zero endless vertical list!) */
+html body.v89-body #rulesModal .modal { width: min(680px, calc(100vw - 28px)) !important; }
+html body.v89-body #fullRules {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  padding: 6px 24px 14px !important;
+}
+html body.v89-body #rulesModal .rule-block {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  padding: 14px 16px !important;
+  border-radius: 13px !important;
+  border: 1px solid rgba(255, 255, 255, 0.075) !important;
+  background: rgba(255, 255, 255, 0.026) !important;
+}
+html body.v89-body #fullRules .rule-block:last-child:nth-child(odd) {
+  grid-column: 1 / -1 !important;
+}
+html body.v89-body #rulesModal .rule-idx {
+  font-size: 10.5px !important;
+  line-height: 14px !important;
+  color: rgba(182, 166, 255, 0.72) !important;
+  -webkit-text-fill-color: rgba(182, 166, 255, 0.72) !important;
+}
+html body.v89-body #rulesModal .rule-text h4 {
+  font-size: 14px !important;
+  line-height: 20px !important;
+  margin: 0 0 4px !important;
+}
+html body.v89-body #rulesModal .rule-text p {
+  font-size: 12.5px !important;
+  line-height: 19px !important;
+  color: rgba(226, 222, 245, 0.62) !important;
+}
+
+@media (max-width: 680px) {
+  html body.v89-body #fullRules { grid-template-columns: 1fr !important; padding: 6px 18px 14px !important; }
+  html body.v89-body .mp-head-row { gap: 8px; }
+  html body.v89-body .mp-rows-bento { gap: 8px !important; }
+  html body.v89-body .mp-rows-bento .mp-row { padding: 12px 13px !important; gap: 6px !important; }
+  html body.v89-body .mp-rows-bento .mp-row dd { font-size: 14px !important; letter-spacing: -0.025em !important; }
+  html body.v89-body .dep-controls-bar { flex-direction: column; align-items: stretch; }
+  html body.v89-body .dep-controls-bar .dep-net-btn { width: 100%; justify-content: space-between; }
+}
+

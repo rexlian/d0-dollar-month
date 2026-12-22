@@ -3199,6 +3199,10 @@ window.V86_I18N = {
     "zh-CN": {
       mpLoginTitle: "登录确认资格",
       mpLoginSub: "仅限活动期新用户，已参加将自动查单。",
+      mpPerk1: "≥5U 留钱包",
+      mpPerk2: "$1 · 30 天",
+      mpPerk3: "不自动续费",
+      mpPayChannelK: "收银台",
       mpGoogle: "登录（演示）",
       mpBackToPage: "返回",
       mpDepTitle: "转入 ≥5U",
@@ -3277,6 +3281,10 @@ window.V86_I18N = {
     "zh-TW": {
       mpLoginTitle: "登入確認資格",
       mpLoginSub: "僅限活動期新用戶，已參加將自動查單。",
+      mpPerk1: "≥5U 留錢包",
+      mpPerk2: "$1 · 30 天",
+      mpPerk3: "不自動續費",
+      mpPayChannelK: "收銀台",
       mpGoogle: "登入（演示）",
       mpBackToPage: "返回",
       mpDepTitle: "轉入 ≥5U",
@@ -3355,6 +3363,10 @@ window.V86_I18N = {
     "en": {
       mpLoginTitle: "Sign in to check eligibility",
       mpLoginSub: "New users only. Returning users will see their order.",
+      mpPerk1: "≥5U stays in wallet",
+      mpPerk2: "$1 · 30 days",
+      mpPerk3: "No auto-renew",
+      mpPayChannelK: "Checkout",
       mpGoogle: "Sign in (Demo)",
       mpBackToPage: "Back",
       mpDepTitle: "Deposit 5U+",

@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="./fx-card.css?v=91r" />
 <link rel="stylesheet" href="./fx-motion.css?v=91c" />
 <link rel="stylesheet" href="./fx-layout.css?v=91s" />
-<link rel="stylesheet" href="./fx-dialog.css?v=91y" />
+<link rel="stylesheet" href="./fx-dialog.css?v=91z" />
 <link rel="stylesheet" href="./fx-type.css?v=91s" />
 </head>
 <body class="is-hero v89-body">
@@ -441,10 +441,18 @@
       </header>
 
       <div class="mp-stage" id="joinStage">
-        <!-- Step 0: 未登录 -->
-        <section class="mp-pane" id="mpPane0" data-mp="0">
-          <h3 class="mp-title" id="joinStepLabel" data-i18n="mpLoginTitle">登录后确认参加资格</h3>
-          <p class="mp-sub" data-i18n="mpLoginSub">仅限活动期间注册的新用户。请先登录，确认符合条件后再入金。</p>
+        <!-- Step 0: 未登录 (Centered Jewel Layout) -->
+        <section class="mp-pane mp-pane-login" id="mpPane0" data-mp="0">
+          <div class="mp-emblem" aria-hidden="true">
+            <img src="./assets/d0-logomark-white.svg" width="24" height="24" alt="" />
+          </div>
+          <h3 class="mp-title" id="joinStepLabel" data-i18n="mpLoginTitle">登录确认资格</h3>
+          <p class="mp-sub" data-i18n="mpLoginSub">仅限活动期新用户，已参加将自动查单。</p>
+          <div class="mp-perks" aria-hidden="true">
+            <span data-i18n="mpPerk1">≥5U 留钱包</span>
+            <span data-i18n="mpPerk2">$1 · 30 天</span>
+            <span data-i18n="mpPerk3">不自动续费</span>
+          </div>
           <button type="button" class="mp-btn mp-btn-white" id="mpGoogleBtn">
             <span class="mp-btn-idle"><span data-i18n="mpGoogle">登录（演示）</span></span>
             <span class="mp-btn-busy"><span class="mp-spinner mp-spinner-dark" aria-hidden="true"></span><span data-i18n="mpSigningIn">正在登录…</span></span>
@@ -452,28 +460,33 @@
           <button type="button" class="mp-link mp-link-coral mp-back" id="mpBackToPage" data-i18n="mpBackToPage">返回</button>
         </section>
 
-        <!-- Step 1: 钱包入金 -->
+        <!-- Step 1: 钱包入金 (Split Header + 2-Col Bento Metrics + Compact Utility Bar) -->
         <section class="mp-pane" id="mpPane1" data-mp="1" hidden>
           <ol class="mp-stepper" id="mpStepper1" aria-label="steps">
             <li class="is-active"><span class="mp-step-num">1</span><span data-i18n="mpStep1">钱包入金</span></li>
             <li><span class="mp-step-num">2</span><span data-i18n="mpStep2">支付 $1</span></li>
             <li><span class="mp-step-num">3</span><span data-i18n="mpStep3">开通会员</span></li>
           </ol>
-          <h3 class="mp-title" id="mpDepTitle" data-i18n="mpDepTitle">向自己的钱包入金</h3>
-          <p class="mp-sub" id="mpDepSub" data-i18n="mpDepSub">入金留在你的 Donut 钱包里，不会自动扣款。</p>
-          <dl class="mp-rows">
-            <div class="mp-row"><dt data-i18n="mpRowDepositK">外部转入，单笔实际到账</dt><dd data-i18n="mpRowDepositV">≥ 5 USDC 或 5 USDT</dd></div>
-            <div class="mp-row"><dt data-i18n="mpRowFeeK">之后另付会员费</dt><dd>$1.00</dd></div>
+          <div class="mp-head-row">
+            <div class="mp-head-top">
+              <h3 class="mp-title" id="mpDepTitle" data-i18n="mpDepTitle">转入 ≥5U</h3>
+              <p class="mp-deadline" data-i18n="mpDeadline">剩余 1 天 22 小时 · 1/13 10:00 截止</p>
+            </div>
+            <p class="mp-sub" id="mpDepSub" data-i18n="mpDepSub">资金留在本人钱包，不扣款。</p>
+          </div>
+          <dl class="mp-rows mp-rows-bento">
+            <div class="mp-row"><dt data-i18n="mpRowDepositK">外部单笔转入</dt><dd data-i18n="mpRowDepositV">≥5 USDC / USDT</dd></div>
+            <div class="mp-row"><dt data-i18n="mpRowFeeK">会员费另付</dt><dd>$1.00</dd></div>
           </dl>
-          <p class="mp-deadline" data-i18n="mpDeadline">下单还剩 1 天 22 小时 · 1/13 10:00 截止</p>
-          <button type="button" class="mp-btn mp-btn-cream" id="mpGoDeposit"><span data-i18n="mpGoDeposit">去 Donut 钱包入金</span></button>
-          <button type="button" class="mp-link mp-link-coral" id="mpAlreadyDeposited" data-i18n="mpAlready">我已入金</button>
-          <p class="mp-foot"><span data-i18n="mpNetworkFee">转账可能产生网络费。</span> <button type="button" class="mp-inline-link" id="mpWhichBtn" aria-expanded="false" data-i18n="mpWhich">哪些转账算入金？</button></p>
-          <p class="mp-hint" id="mpWhichHint" hidden data-i18n="mpWhichHint">从外部钱包或交易所，向你本人的 Donut 钱包地址单笔转入至少 5 USDC 或 5 USDT，且网络一致，即算入金。多笔小额累计、站内划转不计入。</p>
-          <button type="button" class="mp-link mp-link-coral mp-back mp-back-subtle" data-close-flow data-i18n="mpBackToPage">返回活动页</button>
+          <button type="button" class="mp-btn mp-btn-cream" id="mpGoDeposit"><span data-i18n="mpGoDeposit">去钱包入金</span></button>
+          <div class="mp-util-bar">
+            <button type="button" class="mp-util-pill" id="mpAlreadyDeposited" data-i18n="mpAlready">我已入金</button>
+            <button type="button" class="mp-inline-link" id="mpWhichBtn" aria-expanded="false" data-i18n="mpWhich">哪些算入金？</button>
+          </div>
+          <p class="mp-hint" id="mpWhichHint" hidden data-i18n="mpWhichHint">外部单笔转入 ≥5 USDC/USDT 且网络一致；多笔累计和站内划转不计入。</p>
         </section>
 
-        <!-- Step 2: 支付 $1 -->
+        <!-- Step 2: 支付 $1 (Stripe / Apple Pay Price Hero + Infini Checkout) -->
         <section class="mp-pane" id="mpPane2" data-mp="2" hidden>
           <ol class="mp-stepper" aria-label="steps">
             <li class="is-done"><span class="mp-step-num">✓</span><span data-i18n="mpStep1">钱包入金</span></li>
@@ -481,43 +494,50 @@
             <li><span class="mp-step-num">3</span><span data-i18n="mpStep3">开通会员</span></li>
           </ol>
           <div id="mpPayMain">
-            <h3 class="mp-title" data-i18n="mpPayTitle">支付 $1 开通会员</h3>
-            <p class="mp-sub" id="mpPaySub">已检测到你的 Donut 钱包到账 5 USDC，现在可以前往 Infini 支付 $1 开通 30 天 D0 会员。</p>
+            <div class="mp-price-hero">
+              <div class="mp-price-main"><span class="mp-price-amt">$1.00</span><span class="mp-price-unit" data-i18n="mpPayRow2K">30 天 D0 会员</span></div>
+              <p class="mp-sub" id="mpPaySub">已到账 5 USDC，去 Infini 付 $1 即可开通。</p>
+              <div class="mp-price-chips">
+                <span class="mp-chip-ok">✓ <span id="mpPayArrived">5.00 USDC</span></span>
+                <span class="mp-deadline" data-i18n="mpDeadline">剩余 1 天 22 小时 · 1/13 10:00 截止</span>
+              </div>
+            </div>
             <dl class="mp-rows">
-              <div class="mp-row"><dt data-i18n="mpPayRow1K">已到账入金</dt><dd id="mpPayArrived">5.00 USDC</dd></div>
-              <div class="mp-row"><dt data-i18n="mpPayRow2K">30 天 D0 会员</dt><dd>$1.00</dd></div>
-              <div class="mp-row"><dt data-i18n="mpPayRow3K">到期自动续费</dt><dd data-i18n="mpPayRow3V">关闭 · 不续费</dd></div>
+              <div class="mp-row"><dt data-i18n="mpPayChannelK">收银台</dt><dd>Infini · Crypto</dd></div>
+              <div class="mp-row"><dt data-i18n="mpPayRow3K">自动续费</dt><dd data-i18n="mpPayRow3V">关闭</dd></div>
             </dl>
-            <p class="mp-deadline" data-i18n="mpDeadline">下单还剩 1 天 22 小时 · 1/13 10:00 截止</p>
             <button type="button" class="mp-btn mp-btn-cream" id="mpPayBtn">
-              <span class="mp-btn-idle"><span data-i18n="mpPayBtn">前往 Infini 支付 $1.00</span></span>
+              <span class="mp-btn-idle"><span data-i18n="mpPayBtn">前往 Infini 支付 $1</span></span>
               <span class="mp-btn-busy"><span class="mp-spinner" aria-hidden="true"></span><span data-i18n="mpPaying">正在打开 Infini…</span></span>
             </button>
-            <button type="button" class="mp-link mp-link-coral mp-back mp-back-subtle" data-close-flow data-i18n="mpBackToPage">返回活动页</button>
+            <button type="button" class="mp-link mp-link-coral mp-back mp-back-subtle" data-close-flow data-i18n="mpBackToPage">返回</button>
           </div>
 
           <!-- Infini checkout handoff + returning confirming/activating progress -->
           <div id="mpPayStage" class="mp-infini-stage" hidden>
-            <div id="mpInfiniCheckout">
-              <div class="mp-infini-pill"><span class="mp-infini-dot" aria-hidden="true"></span><span data-i18n="mpInfiniBadge">Infini 收银台 · 演示</span></div>
-              <h3 class="mp-title" data-i18n="mpInfiniTitle">在 Infini 支付 $1.00</h3>
-              <p class="mp-sub" data-i18n="mpInfiniSub">你已离开活动页前往 Infini 收银台。付款完成后返回活动页，系统将自动确认付款并为你开通 30 天 D0 会员。</p>
+            <div id="mpInfiniCheckout" class="mp-infini-checkout">
+              <div class="mp-infini-pill"><span class="mp-infini-dot" aria-hidden="true"></span><span data-i18n="mpInfiniBadge">Infini 收银台</span></div>
+              <div class="mp-price-main mp-price-center"><span class="mp-price-amt">$1.00</span><span class="mp-price-unit">USDC / USDT</span></div>
+              <p class="mp-sub" data-i18n="mpInfiniSub">完成付款后返回活动页，系统自动开通。</p>
               <dl class="mp-rows">
                 <div class="mp-row"><dt data-i18n="mpInfiniOrderK">订单号</dt><dd class="mp-mono">D0-20270112-8492</dd></div>
                 <div class="mp-row"><dt data-i18n="mpInfiniAmtK">应付金额</dt><dd>$1.00 USDC / USDT</dd></div>
               </dl>
-              <button type="button" class="mp-btn mp-btn-cream" id="mpInfiniDone"><span data-i18n="mpInfiniDone">已完成付款，返回活动页</span></button>
-              <button type="button" class="mp-link mp-link-coral mp-back mp-back-subtle" id="mpInfiniBack" data-i18n="mpInfiniBack">返回上一步</button>
+              <button type="button" class="mp-btn mp-btn-cream" id="mpInfiniDone"><span data-i18n="mpInfiniDone">已完成付款，返回</span></button>
+              <button type="button" class="mp-link mp-link-coral mp-back mp-back-subtle" id="mpInfiniBack" data-i18n="mpInfiniBack">返回</button>
             </div>
             <div id="mpInfiniProgress" class="mp-infini-progress" hidden>
               <div class="mp-infini-orbit" aria-hidden="true"><span class="mp-infini-ring"></span><span class="mp-infini-core"></span></div>
               <h3 class="mp-title" id="mpInfiniProgTitle">正在确认付款</h3>
-              <p class="mp-sub" id="mpInfiniProgSub">已收到你的付款，正在确认中，通常 1–3 分钟完成。请勿重复付款。</p>
-              <div class="mp-infini-order"><span data-i18n="mpInfiniOrderK">订单号</span> <span class="mp-mono">D0-20270112-8492</span></div>
-              <ol class="mp-infini-steps" aria-label="payment status">
-                <li id="mpProgStep1" class="is-active"><span data-i18n="mpProgConfirm">正在确认付款</span></li>
-                <li id="mpProgStep2"><span data-i18n="mpProgActivate">正在开通会员</span></li>
-              </ol>
+              <p class="mp-sub" id="mpInfiniProgSub">通常 1–3 分钟完成，请勿重复付款。</p>
+              <div class="mp-progress-tray">
+                <ol class="mp-infini-steps" aria-label="payment status">
+                  <li id="mpProgStep1" class="is-active"><span data-i18n="mpProgConfirm">确认付款</span></li>
+                  <li class="mp-step-conn" aria-hidden="true"></li>
+                  <li id="mpProgStep2"><span data-i18n="mpProgActivate">开通会员</span></li>
+                </ol>
+                <div class="mp-infini-order"><span data-i18n="mpInfiniOrderK">订单号</span> <span class="mp-mono">D0-20270112-8492</span></div>
+              </div>
             </div>
           </div>
         </section>
@@ -558,16 +578,25 @@
         </div>
       </header>
       <div class="d0-preview-body">
-        <div class="d0-preview-q" id="promptModalQ"></div>
-        <div class="d0-preview-a">
-          <div class="d0-preview-a-head">
-            <span class="d0-preview-dot" aria-hidden="true"></span>
-            <span id="promptModalTag">D0 实时回答示例</span>
+        <div class="d0-preview-thread">
+          <div class="d0-preview-q" id="promptModalQ"></div>
+          <div class="d0-preview-reply">
+            <div class="d0-preview-avatar" aria-hidden="true">
+              <img src="./assets/d0-logomark-white.svg" width="14" height="14" alt="" />
+            </div>
+            <div class="d0-preview-a">
+              <div class="d0-preview-a-head">
+                <span class="d0-preview-dot" aria-hidden="true"></span>
+                <span id="promptModalTag">D0 实时回答示例</span>
+              </div>
+              <div class="d0-preview-a-text" id="promptModalBody"></div>
+            </div>
           </div>
-          <div class="d0-preview-a-text" id="promptModalBody"></div>
         </div>
-        <button type="button" class="mp-btn mp-btn-cream" id="promptModalCta"><span data-i18n="promptModalCta">$1 开通 D0，立即使用完整版</span></button>
-        <button type="button" class="mp-link mp-link-coral mp-back mp-back-subtle" id="promptModalCopy" data-i18n="promptModalCopy">复制这条提问</button>
+        <div class="d0-preview-actions">
+          <button type="button" class="d0-preview-copy-btn" id="promptModalCopy" data-i18n="promptModalCopy">复制提问</button>
+          <button type="button" class="mp-btn mp-btn-cream" id="promptModalCta"><span data-i18n="promptModalCta">$1 开通 D0</span></button>
+        </div>
       </div>
     </div>
   </div>
@@ -605,20 +634,15 @@
         <span class="dep-banner-text"><i class="dep-banner-mark" aria-hidden="true">1</i><span data-i18n="depBanner">1 美元活动：入金到账后，回活动页下单</span></span>
         <button type="button" class="mp-link-coral dep-back" id="depBack" data-i18n="depBack">回活动页</button>
       </div>
-      <div class="dep-wallet-row">
-        <span class="dep-k" data-i18n="depWalletK">收款钱包</span>
-        <strong class="dep-wallet-name" data-i18n="depWalletV">我的 Donut 钱包</strong>
-      </div>
-      <div class="dep-tokens" role="radiogroup" aria-label="token">
-        <button type="button" class="dep-token is-active" data-token="USDC" role="radio" aria-checked="true">
-          <span class="dep-token-ico dep-ico-usdc" aria-hidden="true">$</span><span>USDC</span><span class="dep-token-check" aria-hidden="true">✓</span>
-        </button>
-        <button type="button" class="dep-token" data-token="USDT" role="radio" aria-checked="false">
-          <span class="dep-token-ico dep-ico-usdt" aria-hidden="true">₮</span><span>USDT</span><span class="dep-token-check" aria-hidden="true">✓</span>
-        </button>
-      </div>
-      <div class="dep-net-row">
-        <span class="dep-k" data-i18n="depNetworkK">网络</span>
+      <div class="dep-controls-bar">
+        <div class="dep-tokens" role="radiogroup" aria-label="token">
+          <button type="button" class="dep-token is-active" data-token="USDC" role="radio" aria-checked="true">
+            <span class="dep-token-ico dep-ico-usdc" aria-hidden="true">$</span><span>USDC</span><span class="dep-token-check" aria-hidden="true">✓</span>
+          </button>
+          <button type="button" class="dep-token" data-token="USDT" role="radio" aria-checked="false">
+            <span class="dep-token-ico dep-ico-usdt" aria-hidden="true">₮</span><span>USDT</span><span class="dep-token-check" aria-hidden="true">✓</span>
+          </button>
+        </div>
         <div class="dep-net" id="depNet">
           <button type="button" class="dep-net-btn" id="depNetBtn" aria-haspopup="listbox" aria-expanded="false">
             <i class="dep-net-dot" id="depNetDot" aria-hidden="true"></i><span id="depNetLabel">Solana</span>
@@ -632,12 +656,34 @@
           </div>
         </div>
       </div>
-      <div class="dep-box">
-        <span class="dep-box-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span>
-        <strong class="dep-box-title" id="depBoxTitle">Solana · USDC</strong>
-        <span class="dep-box-note" data-i18n="depDemoNote">演示钱包，未生成真实收款地址，请勿转账。</span>
+      <div class="dep-box dep-box-split">
+        <div class="dep-qr-mock" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="60" height="60" fill="none">
+            <rect x="3" y="3" width="14" height="14" rx="2.5" stroke="rgba(255,255,255,0.78)" stroke-width="2.2"/>
+            <rect x="7" y="7" width="6" height="6" rx="1" fill="rgba(196,181,255,0.9)"/>
+            <rect x="31" y="3" width="14" height="14" rx="2.5" stroke="rgba(255,255,255,0.78)" stroke-width="2.2"/>
+            <rect x="35" y="7" width="6" height="6" rx="1" fill="rgba(196,181,255,0.9)"/>
+            <rect x="3" y="31" width="14" height="14" rx="2.5" stroke="rgba(255,255,255,0.78)" stroke-width="2.2"/>
+            <rect x="7" y="35" width="6" height="6" rx="1" fill="rgba(196,181,255,0.9)"/>
+            <rect x="22" y="6" width="4" height="4" rx="1" fill="rgba(255,255,255,0.5)"/>
+            <rect x="22" y="14" width="4" height="8" rx="1" fill="rgba(255,255,255,0.7)"/>
+            <rect x="6" y="22" width="10" height="4" rx="1" fill="rgba(255,255,255,0.6)"/>
+            <rect x="21" y="26" width="6" height="6" rx="1.5" fill="rgba(167,139,250,0.95)"/>
+            <rect x="31" y="22" width="6" height="4" rx="1" fill="rgba(255,255,255,0.65)"/>
+            <rect x="40" y="22" width="5" height="9" rx="1" fill="rgba(255,255,255,0.55)"/>
+            <rect x="22" y="36" width="5" height="9" rx="1" fill="rgba(255,255,255,0.65)"/>
+            <rect x="31" y="31" width="6" height="6" rx="1" fill="rgba(255,255,255,0.75)"/>
+            <rect x="31" y="40" width="14" height="5" rx="1" fill="rgba(255,255,255,0.6)"/>
+            <rect x="40" y="34" width="5" height="4" rx="1" fill="rgba(196,181,255,0.85)"/>
+          </svg>
+        </div>
+        <div class="dep-box-info">
+          <span class="dep-wallet-chip" data-i18n="depWalletV">我的 Donut 钱包</span>
+          <strong class="dep-box-title" id="depBoxTitle">Solana · USDC</strong>
+          <span class="dep-addr-pill">7xK9…4mPq · Demo</span>
+          <span class="dep-box-note" id="depHelper">外部单笔转入 ≥5 USDC</span>
+        </div>
       </div>
-      <p class="dep-helper" id="depHelper">从外部钱包或交易所单笔转入至少 5 USDC。</p>
       <button type="button" class="mp-btn mp-btn-cream" id="depSimulate">
         <span class="mp-btn-idle" id="depSimulateLabel">模拟转入 5 USDC</span>
         <span class="mp-btn-busy"><span class="mp-spinner" aria-hidden="true"></span><span data-i18n="depArriving">到账确认中…</span></span>
