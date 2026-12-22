@@ -30,6 +30,19 @@ html body.v89-body .retro-bg-image {
   will-change: transform, opacity !important;
 }
 
+/* the live orb shares the artwork's framing and leaves with it */
+.orb-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 7;
+  pointer-events: none;
+  opacity: calc(1 - var(--v89-close, 0) * 1.4);
+  transform: scale(calc(1 + var(--v89-close, 0) * 0.045));
+  transform-origin: 68% 54%;
+}
+
 body.v89-body .retro-bg-vignette,
 body.v89-body.v89-bottom-orbit .retro-bg-vignette { background: none !important; }
 body.v89-body .retro-bg-vignette::after { display: none !important; }
@@ -307,4 +320,18 @@ html body.v89-body .state-drawer {
     min-height: 34px !important;
     padding: 0 12px !important;
   }
+}
+
+/* v93: the orbit keeps its own blacks. The violet wash used to sit on top of the chrome and lift them to grey;
+   it now only tints the empty sky at the edges, and the copy is held by one soft shade. */
+html body.v89-body .layer-atmosphere {
+  background:
+    radial-gradient(46% 56% at 2% 14%, rgba(115, 97, 255, 0.20) 0%, rgba(86, 62, 210, 0.07) 55%, transparent 85%),
+    radial-gradient(32% 38% at 78% 74%, rgba(246, 179, 211, 0.12) 0%, transparent 78%),
+    radial-gradient(30% 28% at 90% 96%, rgba(243, 217, 164, 0.14) 0%, transparent 80%) !important;
+}
+html body.v89-body .v89-hero-scrim { background: none !important; }
+html body.v89-body .v89-hero-center::before {
+  inset: -40px -96px !important;
+  background: radial-gradient(50% 50% at 50% 54%, rgba(5, 3, 14, 0.62) 0%, rgba(5, 3, 14, 0.44) 42%, rgba(5, 3, 14, 0.12) 74%, transparent 100%) !important;
 }
