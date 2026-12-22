@@ -11,14 +11,14 @@
 <link rel="preload" as="font" type="font/woff2" href="./assets/Geist-Variable.woff2" crossorigin />
 <link rel="icon" href="./assets/donut-icon.svg" type="image/svg+xml" />
 <script>(function(){var q=location.search;if(/[?&]nointro=1/.test(q)||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;document.documentElement.classList.add("v89-intro-active","v89-intro-iris-out")})();</script>
-<link rel="stylesheet" href="./styles.css?v=91b" />
-<link rel="stylesheet" href="./v89.css?v=91b" />
-<link rel="stylesheet" href="./fx-look.css?v=92g" />
-<link rel="stylesheet" href="./fx-card.css?v=92a" />
-<link rel="stylesheet" href="./fx-motion.css?v=91c" />
-<link rel="stylesheet" href="./fx-layout.css?v=92g" />
-<link rel="stylesheet" href="./fx-dialog.css?v=92g" />
-<link rel="stylesheet" href="./fx-type.css?v=92f" />
+<link rel="stylesheet" href="./styles.css?v=93a" />
+<link rel="stylesheet" href="./v89.css?v=93a" />
+<link rel="stylesheet" href="./fx-look.css?v=93a" />
+<link rel="stylesheet" href="./fx-card.css?v=93a" />
+<link rel="stylesheet" href="./fx-motion.css?v=93a" />
+<link rel="stylesheet" href="./fx-layout.css?v=93a" />
+<link rel="stylesheet" href="./modal.css?v=93a" />
+<link rel="stylesheet" href="./fx-type.css?v=93a" />
 </head>
 <body class="is-hero v89-body">
 
@@ -31,6 +31,7 @@
       <div class="retro-bg-drift">
         <div class="retro-bg-image"></div>
         <canvas class="retro-bg-fx" id="retroFx"></canvas>
+        <canvas class="orb-canvas" id="orbCanvas"></canvas>
       </div>
     </div>
     <div class="retro-bg-vignette"></div>
@@ -46,6 +47,10 @@
       <img class="brand-wordmark" src="./assets/donut-wordmark.svg" width="82" height="23" alt="" />
     </a>
     <div class="top-actions v89-top-actions">
+      <button type="button" class="music-btn" id="soundToggle" aria-pressed="false">
+        <svg class="music-note" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
       <div class="lang-switcher" id="langSwitcher">
         <button type="button" class="lang-btn" id="langToggle" aria-haspopup="listbox" aria-expanded="false" aria-label="切换语言">
           <span class="lang-current" id="langCurrentLabel">简体</span>
@@ -402,6 +407,7 @@
             <span data-i18n="toggleSignupClosed">报名截止仍可参加</span>
           </label>
         </div>
+        <div class="state-reasons" id="stateReasons" hidden></div>
         <div class="state-groups" id="stateGroups"></div>
       </div>
       <button type="button" class="state-pill" id="statePill" aria-expanded="false" aria-controls="stateDrawer">
@@ -414,247 +420,169 @@
     </div>
   </div>
 
-  <!-- CENTERED 480px MODAL STAGE: Join Flow Card -->
-  <div class="hero-flow v89-stage-overlay" id="joinModal" hidden>
-    <div class="mp-dialog v89-stage-card v89-demo-tag" id="joinDialog" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="joinStepLabel">
-      <header class="mp-top">
-        <div class="mp-top-brand">
-          <img class="mp-mark" src="./assets/d0-logomark-white.svg" width="18" height="18" alt="" />
-          <span class="mp-top-name" data-i18n="mpBrandTitle">30 天 D0</span>
-        </div>
-        <div class="mp-top-right">
-          <span class="mp-status is-loggedout" id="mpStatusOut"><span data-i18n="mpNotLoggedIn">未登录</span></span>
-          <span class="mp-status is-days" id="mpStatusDays" hidden>30 DAYS</span>
-          <button type="button" class="mp-close" id="closeJoinModal" data-close-flow aria-label="关闭">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-          </button>
-        </div>
-      </header>
+  <!-- Icons and coin marks used by the dialogs -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+    <symbol id="c-usdc" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#2775ca"/><path d="M12.6 6.4a10.2 10.2 0 0 0 0 19.2M19.4 6.4a10.2 10.2 0 0 1 0 19.2" fill="none" stroke="#fff" stroke-width="2"/><path d="M19.6 13c-.3-1.7-1.6-2.6-3.6-2.6-2.200 0-3.600 1-3.600 2.700 0 1.600 1.100 2.300 3.600 2.800 2.600.5 3.900 1.200 3.900 3 0 1.800-1.600 2.900-3.900 2.900-2.300 0-3.800-1-4-2.900M16 8.400v15.200" fill="none" stroke="#fff" stroke-width="2"/></symbol>
+    <symbol id="c-usdt" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#26a17b"/><path d="M9 8.500h14v3.600h-5.100v11.700h-3.800V12.100H9z" fill="#fff"/><ellipse cx="16" cy="15.800" rx="8.200" ry="2" fill="none" stroke="#fff" stroke-width="1.300"/></symbol>
+    <symbol id="c-solana" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#0c0a12"/><path d="M11 9.500h13l-3 3H8zM8 14.500h13l3 3H11zM11 19.500h13l-3 3H8z" fill="url(#g-sol)"/></symbol>
+    <symbol id="c-base" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#0052ff"/><path d="M15.900 25.500a9.500 9.500 0 1 0-9.450-10.400h12.500v1.800H6.450a9.500 9.500 0 0 0 9.450 8.600z" fill="#fff"/></symbol>
+    <symbol id="c-arbitrum" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#213147"/><path d="m16 6 8.700 5v10L16 26l-8.700-5V11z" fill="none" stroke="#9dcced" stroke-width="1.600"/><path d="m11.500 21 4.500-11 4.500 11M14 21l2-5.200" fill="none" stroke="#fff" stroke-width="2"/></symbol>
+    <symbol id="c-ethereum" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#627eea"/><path d="m16 5.500 6.500 10.700L16 20z" fill="#fff" opacity=".65"/><path d="M16 5.500 9.500 16.200 16 20zM16 21.600v5l6.500-9z" fill="#fff"/><path d="M16 21.600v5l-6.500-9z" fill="#fff" opacity=".75"/></symbol>
+    <defs><linearGradient id="g-sol" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#9945ff"/><stop offset="1" stop-color="#14f195"/></linearGradient></defs>
+  </svg>
 
-      <div class="mp-stage" id="joinStage">
-        <!-- Step 0: 未登录 (Centered Jewel Layout) -->
-        <section class="mp-pane mp-pane-login" id="mpPane0" data-mp="0">
-          <div class="mp-emblem" aria-hidden="true">
-            <img src="./assets/d0-logomark-white.svg" width="24" height="24" alt="" />
-          </div>
-          <h3 class="mp-title" id="joinStepLabel" data-i18n="mpLoginTitle">登录确认资格</h3>
-          <p class="mp-sub" data-i18n="mpLoginSub">仅限活动期新用户，已参加将自动查看订单。</p>
-          <div class="mp-perks" aria-hidden="true">
-            <span data-i18n="mpPerk1">至少 5 USDC / USDT</span>
-            <span data-i18n="mpPerk2">$1 用 30 天</span>
-            <span data-i18n="mpPerk3">不自动续费</span>
-          </div>
-          <button type="button" class="mp-btn mp-btn-white" id="mpGoogleBtn">
-            <span class="mp-btn-idle"><span data-i18n="mpGoogle">登录（演示）</span></span>
-            <span class="mp-btn-busy"><span class="mp-spinner mp-spinner-dark" aria-hidden="true"></span><span data-i18n="mpSigningIn">正在登录…</span></span>
-          </button>
-          <button type="button" class="mp-link mp-link-coral mp-back" id="mpBackToPage" data-i18n="mpBackToPage">返回</button>
-        </section>
+  <!-- Join: sign in, deposit, wallet address, pay, Infini checkout, confirming, active -->
+  <div class="dlg-scrim" id="joinModal" hidden>
+    <div class="dlg-stack">
+      <span class="dlg-pet" aria-hidden="true"></span>
+      <div class="dlg" id="joinDialog" role="dialog" aria-modal="true" tabindex="-1">
+        <header class="dlg-head">
+          <div class="dlg-rail" id="joinRail"><span class="dlg-rail-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="dlg-rail-label" id="joinRailLabel"></span></div>
+          <button type="button" class="dlg-x" data-dlg-close data-dlg-aria="close"><svg class="dlg-i" aria-hidden="true"><use href="#i-x"/></svg></button>
+        </header>
+        <div class="dlg-view" id="joinView" aria-live="polite">
 
-        <!-- Step 1: 钱包入金 (Split Header + 2-Col Bento Metrics + Compact Utility Bar) -->
-        <section class="mp-pane" id="mpPane1" data-mp="1" hidden>
-          <ol class="mp-stepper" id="mpStepper1" aria-label="steps">
-            <li class="is-active"><span class="mp-step-num">1</span><span data-i18n="mpStep1">钱包入金</span></li>
-            <li><span class="mp-step-num">2</span><span data-i18n="mpStep2">支付 $1</span></li>
-            <li><span class="mp-step-num">3</span><span data-i18n="mpStep3">开通 D0</span></li>
-          </ol>
-          <div class="mp-head-row">
-            <h3 class="mp-title" id="mpDepTitle" data-i18n="mpDepTitle">转入至少 5 USDC 或 USDT</h3>
-            <p class="mp-sub" id="mpDepSub" data-i18n="mpDepSub">资金留在本人钱包，不扣款。</p>
-          </div>
-          <dl class="mp-rows mp-rows-bento">
-            <div class="mp-row"><dt data-i18n="mpRowDepositK">外部单笔转入</dt><dd data-i18n="mpRowDepositV">至少 5 USDC / USDT</dd></div>
-            <div class="mp-row"><dt data-i18n="mpRowFeeK">另付活动费</dt><dd>$1.00</dd></div>
-          </dl>
-          <p class="mp-deadline" data-i18n="mpDeadline"></p>
-          <button type="button" class="mp-btn mp-btn-cream" id="mpGoDeposit"><span data-i18n="mpGoDeposit">去钱包入金</span></button>
-          <div class="mp-util-bar">
-            <button type="button" class="mp-util-pill" id="mpAlreadyDeposited" data-i18n="mpAlready">我已入金</button>
-            <button type="button" class="mp-inline-link" id="mpWhichBtn" aria-expanded="false" data-i18n="mpWhich">哪些算入金？</button>
-          </div>
-          <p class="mp-hint" id="mpWhichHint" hidden data-i18n="mpWhichHint">外部单笔转入至少 5 USDC 或 USDT 且网络一致；多笔累计和站内划转不计入。</p>
-        </section>
-
-        <!-- Step 2: 支付 $1 (Stripe / Apple Pay Price Hero + Infini Checkout) -->
-        <section class="mp-pane" id="mpPane2" data-mp="2" hidden>
-          <ol class="mp-stepper" aria-label="steps">
-            <li class="is-done"><span class="mp-step-num">✓</span><span data-i18n="mpStep1">钱包入金</span></li>
-            <li class="is-active"><span class="mp-step-num">2</span><span data-i18n="mpStep2">支付 $1</span></li>
-            <li><span class="mp-step-num">3</span><span data-i18n="mpStep3">开通 D0</span></li>
-          </ol>
-          <div id="mpPayMain">
-            <div class="mp-price-hero">
-              <div class="mp-price-main"><span class="mp-price-amt">$1.00</span><span class="mp-price-unit" data-i18n="mpPayRow2K">30 天 D0</span></div>
-              <p class="mp-sub" id="mpPaySub">已到账 5 USDC，去 Infini 付 $1 即可开通。</p>
-            </div>
-            <dl class="mp-rows">
-              <div class="mp-row"><dt data-i18n="mpPayRow1K">已到账</dt><dd class="mp-val-ok">✓ <span id="mpPayArrived">5.00 USDC</span></dd></div>
-              <div class="mp-row"><dt data-i18n="mpPayChannelK">收银台</dt><dd>Infini</dd></div>
-              <div class="mp-row"><dt data-i18n="mpPayRow3K">自动续费</dt><dd data-i18n="mpPayRow3V">关闭</dd></div>
-            </dl>
-            <p class="mp-deadline" data-i18n="mpDeadline"></p>
-            <button type="button" class="mp-btn mp-btn-cream" id="mpPayBtn">
-              <span class="mp-btn-idle"><span data-i18n="mpPayBtn">前往 Infini 支付 $1</span></span>
-              <span class="mp-btn-busy"><span class="mp-spinner" aria-hidden="true"></span><span data-i18n="mpPaying">正在打开 Infini…</span></span>
-            </button>
-            <button type="button" class="mp-link mp-link-coral mp-back mp-back-subtle" data-close-flow data-i18n="mpBackToPage">返回</button>
-          </div>
-
-          <!-- Infini checkout handoff + returning confirming/activating progress -->
-          <div id="mpPayStage" class="mp-infini-stage" hidden>
-            <div id="mpInfiniCheckout" class="mp-infini-checkout">
-              <div class="mp-infini-pill"><span class="mp-infini-dot" aria-hidden="true"></span><span data-i18n="mpInfiniBadge">Infini 收银台</span></div>
-              <div class="mp-price-main mp-price-center"><span class="mp-price-amt">$1.00</span><span class="mp-price-unit">USDC / USDT</span></div>
-              <p class="mp-sub" data-i18n="mpInfiniSub">完成付款后返回活动页，系统自动开通。</p>
-              <dl class="mp-rows">
-                <div class="mp-row"><dt data-i18n="mpInfiniOrderK">订单号</dt><dd class="mp-mono">D0-20270112-8492</dd></div>
-                <div class="mp-row"><dt data-i18n="mpInfiniAmtK">应付金额</dt><dd>$1.00 USDC / USDT</dd></div>
-              </dl>
-              <button type="button" class="mp-btn mp-btn-cream" id="mpInfiniDone"><span data-i18n="mpInfiniDone">已完成付款，返回</span></button>
-              <button type="button" class="mp-link mp-link-coral mp-back mp-back-subtle" id="mpInfiniBack" data-i18n="mpInfiniBack">返回</button>
-            </div>
-            <div id="mpInfiniProgress" class="mp-infini-progress" hidden>
-              <div class="mp-infini-orbit" aria-hidden="true"><span class="mp-infini-ring"></span><span class="mp-infini-core"></span></div>
-              <h3 class="mp-title" id="mpInfiniProgTitle">正在确认付款</h3>
-              <p class="mp-sub" id="mpInfiniProgSub">通常 1–3 分钟完成，请勿重复付款。</p>
-              <div class="mp-progress-tray">
-                <ol class="mp-infini-steps" aria-label="payment status">
-                  <li id="mpProgStep1" class="is-active"><span data-i18n="mpProgConfirm">确认付款</span></li>
-                  <li class="mp-step-conn" aria-hidden="true"></li>
-                  <li id="mpProgStep2"><span data-i18n="mpProgActivate">开通 D0</span></li>
-                </ol>
-                <div class="mp-infini-order"><span data-i18n="mpInfiniOrderK">订单号</span> <span class="mp-mono">D0-20270112-8492</span></div>
+          <section class="dlg-pane" data-pane="login">
+            <div class="dlg-body">
+              <h2 class="dlg-title" data-dlg="loginTitle"></h2>
+              <p class="dlg-lead" data-dlg="loginLead"></p>
+              <div class="dlg-box">
+                <div class="dlg-box-head"><span data-dlg="product"></span><strong>$1.00</strong></div>
+                <dl class="dlg-rows"><div class="dlg-row"><dt data-dlg="loginInK"></dt><dd><span data-dlg="loginInV"></span></dd></div><div class="dlg-row"><dt data-dlg="renew"></dt><dd><span data-dlg="off"></span></dd></div></dl>
               </div>
             </div>
-          </div>
-        </section>
+            <footer class="dlg-foot"><button type="button" class="dlg-btn" data-dlg-close><span data-dlg="back"></span></button><button type="button" class="dlg-btn is-main" id="joinLogin"><span data-dlg="loginBtn"></span><span class="dlg-busy"><i class="dlg-spin" aria-hidden="true"></i><span data-dlg="loginBusy"></span></span></button></footer>
+          </section>
 
-        <!-- Step 3: 开通 30 天 D0（成功） -->
-        <section class="mp-pane mp-pane-success" id="mpPane3" data-mp="3" hidden>
-          <ol class="mp-stepper" aria-label="steps">
-            <li class="is-done"><span class="mp-step-num">✓</span><span data-i18n="mpStep1">钱包入金</span></li>
-            <li class="is-done"><span class="mp-step-num">✓</span><span data-i18n="mpStep2">支付 $1</span></li>
-            <li class="is-done is-active"><span class="mp-step-num">✓</span><span data-i18n="mpStep3">开通 D0</span></li>
-          </ol>
-          <div class="mp-success-pass" id="mpSuccessPass" aria-hidden="true"></div>
-          <h3 class="mp-title mp-success-title" data-i18n="mpSuccessTitle">已开通 30 天 D0</h3>
-          <p class="mp-sub mp-success-sub" data-i18n="mpSuccessSub">入金仍留在你的 Donut 钱包里，可随时转出。到期不自动续费。</p>
-          <button type="button" class="mp-btn mp-btn-cream" id="joinDoneBtn" data-i18n="joinDoneBtn">完成</button>
-        </section>
+          <section class="dlg-pane" data-pane="deposit" hidden>
+            <div class="dlg-body">
+              <h2 class="dlg-title" data-dlg="depTitle"></h2>
+              <p class="dlg-lead" data-dlg="depLead"></p>
+              <div class="dlg-alert" id="joinMissing" role="status" hidden><svg class="dlg-i" aria-hidden="true"><use href="#i-info"/></svg><div><strong data-dlg="missTitle"></strong><span data-dlg="missText"></span></div></div>
+              <dl class="dlg-box dlg-rows"><div class="dlg-row"><dt data-dlg="depHowK"></dt><dd><span data-dlg="depHowV"></span></dd></div><div class="dlg-row"><dt data-dlg="fee"></dt><dd><span data-dlg="feeV"></span></dd></div><div class="dlg-row"><dt data-dlg="left"></dt><dd><span data-cd="72h"></span></dd></div></dl>
+              <button type="button" class="dlg-more" id="joinWhich" aria-expanded="false" aria-controls="joinWhichList"><span data-dlg="which"></span><svg class="dlg-i" aria-hidden="true"><use href="#i-down"/></svg></button>
+              <div class="dlg-fold" id="joinWhichList"><ul id="joinWhichItems"></ul></div>
+            </div>
+            <footer class="dlg-foot"><button type="button" class="dlg-btn" id="joinDeposited"><span data-dlg="depDone"></span><span class="dlg-busy"><i class="dlg-spin" aria-hidden="true"></i><span data-dlg="depBusy"></span></span></button><button type="button" class="dlg-btn is-main" id="joinWallet"><span data-dlg="depBtn"></span></button></footer>
+          </section>
+
+          <section class="dlg-pane" data-pane="wallet" hidden>
+            <div class="dlg-body">
+              <h2 class="dlg-title" data-dlg="walTitle"></h2>
+              <p class="dlg-lead" data-dlg="walLead"></p>
+              <div class="dlg-picks">
+                <div class="dlg-seg" id="walToken" role="radiogroup" data-at="0" data-dlg-aria="tokenAria">
+                  <button type="button" role="radio" aria-checked="true" data-token="USDC"><svg class="dlg-coin" aria-hidden="true"><use href="#c-usdc"/></svg>USDC</button>
+                  <button type="button" role="radio" aria-checked="false" data-token="USDT"><svg class="dlg-coin" aria-hidden="true"><use href="#c-usdt"/></svg>USDT</button>
+                </div>
+                <div class="dlg-net">
+                  <button type="button" class="dlg-pick" id="walNet" aria-haspopup="listbox" aria-expanded="false" data-dlg-aria="netAria"><svg class="dlg-coin" aria-hidden="true"><use id="walNetIcon" href="#c-solana"/></svg><span id="walNetLabel">Solana</span><svg class="dlg-i" aria-hidden="true"><use href="#i-down"/></svg></button>
+                  <div class="dlg-menu" id="walNetMenu" role="listbox" hidden><button type="button" role="option" data-net="Solana" aria-selected="false"><svg class="dlg-coin" aria-hidden="true"><use href="#c-solana"/></svg>Solana<svg class="dlg-i" aria-hidden="true"><use href="#i-check"/></svg></button><button type="button" role="option" data-net="Base" aria-selected="false"><svg class="dlg-coin" aria-hidden="true"><use href="#c-base"/></svg>Base<svg class="dlg-i" aria-hidden="true"><use href="#i-check"/></svg></button><button type="button" role="option" data-net="Arbitrum" aria-selected="false"><svg class="dlg-coin" aria-hidden="true"><use href="#c-arbitrum"/></svg>Arbitrum<svg class="dlg-i" aria-hidden="true"><use href="#i-check"/></svg></button><button type="button" role="option" data-net="Ethereum" aria-selected="false"><svg class="dlg-coin" aria-hidden="true"><use href="#c-ethereum"/></svg>Ethereum<svg class="dlg-i" aria-hidden="true"><use href="#i-check"/></svg></button></div>
+                </div>
+              </div>
+              <div class="dlg-recv">
+                <div class="dlg-qr" aria-hidden="true"><svg viewBox="0 0 25 25"><path fill="#14101f" d="M0 0h7v1h-7zM9 0h1v1h-1zM12 0h1v1h-1zM14 0h1v1h-1zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM10 1h4v1h-4zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h3v1h-3zM12 2h2v1h-2zM15 2h2v1h-2zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h3v1h-3zM13 3h1v1h-1zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM10 4h1v1h-1zM14 4h2v1h-2zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM15 5h2v1h-2zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM8 7h3v1h-3zM12 7h3v1h-3zM0 8h3v1h-3zM4 8h5v1h-5zM10 8h2v1h-2zM14 8h1v1h-1zM17 8h2v1h-2zM22 8h1v1h-1zM2 9h3v1h-3zM10 9h2v1h-2zM15 9h3v1h-3zM19 9h2v1h-2zM22 9h3v1h-3zM2 10h3v1h-3zM6 10h4v1h-4zM13 10h1v1h-1zM17 10h7v1h-7zM2 11h3v1h-3zM11 11h1v1h-1zM13 11h1v1h-1zM18 11h5v1h-5zM24 11h1v1h-1zM1 12h3v1h-3zM6 12h1v1h-1zM8 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM21 12h4v1h-4zM1 13h5v1h-5zM9 13h1v1h-1zM11 13h3v1h-3zM18 13h2v1h-2zM21 13h2v1h-2zM24 13h1v1h-1zM0 14h1v1h-1zM2 14h6v1h-6zM9 14h1v1h-1zM11 14h2v1h-2zM14 14h6v1h-6zM21 14h1v1h-1zM23 14h2v1h-2zM1 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM12 15h2v1h-2zM15 15h1v1h-1zM19 15h3v1h-3zM0 16h2v1h-2zM3 16h1v1h-1zM5 16h2v1h-2zM8 16h2v1h-2zM11 16h1v1h-1zM14 16h1v1h-1zM16 16h5v1h-5zM23 16h2v1h-2zM8 17h2v1h-2zM11 17h1v1h-1zM15 17h2v1h-2zM20 17h2v1h-2zM23 17h2v1h-2zM0 18h7v1h-7zM8 18h1v1h-1zM13 18h1v1h-1zM15 18h2v1h-2zM18 18h1v1h-1zM20 18h3v1h-3zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h4v1h-4zM16 19h1v1h-1zM20 19h2v1h-2zM23 19h2v1h-2zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM8 20h1v1h-1zM12 20h1v1h-1zM15 20h6v1h-6zM22 20h2v1h-2zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM9 21h5v1h-5zM15 21h1v1h-1zM18 21h3v1h-3zM23 21h1v1h-1zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM8 22h2v1h-2zM11 22h2v1h-2zM14 22h2v1h-2zM18 22h2v1h-2zM24 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM12 23h3v1h-3zM19 23h3v1h-3zM23 23h2v1h-2zM0 24h7v1h-7zM8 24h1v1h-1zM11 24h1v1h-1zM14 24h6v1h-6zM21 24h2v1h-2zM24 24h1v1h-1z"/></svg><svg class="dlg-coin"><use id="walQrIcon" href="#c-usdc"/></svg></div>
+                <div class="dlg-recv-info">
+                  <span class="dlg-recv-k" data-dlg="addrK"></span>
+                  <p class="dlg-addr" id="walAddr"></p>
+                  <button type="button" class="dlg-mini" id="walCopy"><svg class="dlg-i" aria-hidden="true"><use href="#i-copy"/></svg><span data-dlg="addrCopy"></span></button>
+                </div>
+              </div>
+              <p class="dlg-live" id="walLive" data-at="wait" role="status"><span class="dlg-live-mark" aria-hidden="true"></span><span id="walLiveText"></span></p>
+              <p class="dlg-note" data-dlg="walNote"></p>
+            </div>
+            <footer class="dlg-foot"><button type="button" class="dlg-btn" id="walBack"><span data-dlg="back"></span></button><button type="button" class="dlg-btn is-main" id="walSend"><span data-dlg="walBtn"></span><span class="dlg-busy"><i class="dlg-spin" aria-hidden="true"></i><span data-dlg="liveBusy"></span></span></button></footer>
+          </section>
+
+          <section class="dlg-pane" data-pane="pay" hidden>
+            <div class="dlg-body">
+              <h2 class="dlg-title" data-dlg="payTitle"></h2>
+              <p class="dlg-lead" data-dlg="payLead"></p>
+              <div class="dlg-box">
+                <div class="dlg-box-head"><span data-dlg="product"></span><strong>$1.00</strong></div>
+                <dl class="dlg-rows"><div class="dlg-row"><dt data-dlg="payIn"></dt><dd><svg class="dlg-coin" aria-hidden="true"><use id="payInIcon" href="#c-usdc"/></svg><span id="payInVal"></span></dd></div><div class="dlg-row"><dt data-dlg="renew"></dt><dd><span data-dlg="off"></span></dd></div><div class="dlg-row"><dt data-dlg="left"></dt><dd><span data-cd="72h"></span></dd></div></dl>
+              </div>
+            </div>
+            <footer class="dlg-foot"><button type="button" class="dlg-btn" data-dlg-close><span data-dlg="back"></span></button><button type="button" class="dlg-btn is-main" id="joinPay"><span data-dlg="payBtn"></span><span class="dlg-busy"><i class="dlg-spin" aria-hidden="true"></i><span data-dlg="payBusy"></span></span></button></footer>
+          </section>
+
+          <section class="dlg-pane" data-pane="infini" hidden>
+            <div class="dlg-body">
+              <h2 class="dlg-title" data-dlg="infTitle"></h2>
+              <p class="dlg-lead" data-dlg="infLead"></p>
+              <div class="dlg-box">
+                <div class="dlg-box-head"><span data-dlg="infDue"></span><strong>$1.00</strong></div>
+                <dl class="dlg-rows"><div class="dlg-row"><dt data-dlg="infWith"></dt><dd>USDC / USDT</dd></div><div class="dlg-row"><dt data-dlg="orderNo"></dt><dd>D0-20270112-8492</dd></div><div class="dlg-row"><dt data-dlg="infLeft"></dt><dd><span data-cd="30m"></span></dd></div></dl>
+              </div>
+              <p class="dlg-note" data-dlg="infNote"></p>
+            </div>
+            <footer class="dlg-foot"><button type="button" class="dlg-btn" id="infBack"><span data-dlg="back"></span></button><button type="button" class="dlg-btn is-main" id="infPaid"><span data-dlg="infBtn"></span></button></footer>
+          </section>
+
+          <section class="dlg-pane" data-pane="confirm" hidden>
+            <div class="dlg-body" style="padding-bottom:32px">
+              <h2 class="dlg-title" id="cfTitle"></h2>
+              <p class="dlg-lead" id="cfLead"></p>
+              <ol class="dlg-track" id="cfTrack">
+                <li class="is-done"><span class="dlg-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span data-dlg="tkIn"></span><span data-tk></span></li>
+                <li><span class="dlg-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span data-dlg="tkPay"></span><span data-tk></span></li>
+                <li><span class="dlg-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span data-dlg="tkOn"></span><span data-tk></span></li>
+              </ol>
+              <dl class="dlg-box dlg-rows" style="margin-top:12px"><div class="dlg-row"><dt data-dlg="orderNo"></dt><dd>D0-20270112-8492</dd></div></dl>
+            </div>
+          </section>
+
+          <section class="dlg-pane" data-pane="done" hidden>
+            <div class="dlg-body">
+              <div class="dlg-pass" id="joinPass" aria-hidden="true"></div>
+              <h2 class="dlg-title" data-dlg="okTitle"></h2>
+              <p class="dlg-lead" data-dlg="okLead"></p>
+            </div>
+            <footer class="dlg-foot"><button type="button" class="dlg-btn" data-dlg-close><span data-dlg="okClose"></span></button><button type="button" class="dlg-btn is-main" id="joinStart"><span data-dlg="okBtn"></span></button></footer>
+          </section>
+
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- CENTERED 480px MODAL STAGE: Campaign Status Card (All 20 Non-Intro States) -->
-  <div class="hero-status-wrap v89-stage-overlay" id="heroStatusView" hidden>
-    <div class="status-card v89-stage-card v89-demo-tag" id="statusCard" role="dialog" aria-modal="true" aria-live="polite" aria-label="活动状态"></div>
-  </div>
-
-  <!-- Full Rules Modal -->
-  <div class="modal-backdrop" id="rulesModal" hidden>
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
-      <div class="modal-head">
-        <div>
-          <h2 id="rulesTitle" data-i18n="rulesModalTitle">完整活动规则</h2>
-        </div>
-        <button type="button" class="modal-close" id="closeRules" aria-label="关闭">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-        </button>
-      </div>
-      <div class="modal-body" id="fullRules"></div>
-      <footer class="modal-foot">
-        <span class="modal-footnote" data-i18n="rulesFootnote">单笔转入至少 5 USDC 或 USDT，另付 $1，到期不自动续费</span>
-        <div class="modal-foot-btns">
-          <button type="button" class="btn-secondary btn-sm" id="okRules" data-i18n="rulesOk">关闭</button>
-          <button type="button" class="btn-primary btn-sm" id="goRules" data-i18n="rulesGo">去开通</button>
-        </div>
-      </footer>
+  <!-- Order and eligibility status -->
+  <div class="dlg-scrim" id="statusModal" hidden>
+    <div class="dlg-stack">
+      <span class="dlg-pet" aria-hidden="true"></span>
+      <div class="dlg" id="statusCard" role="dialog" aria-modal="true" tabindex="-1"></div>
     </div>
   </div>
 
-  <!-- Centered D0 · 钱包入金 Overlay -->
-  <div class="dep-overlay" id="depositOverlay" hidden>
-    <div class="dep-sheet v89-demo-tag" id="depositSheet" role="dialog" aria-modal="true" aria-labelledby="depSheetTitle" hidden>
-      <header class="dep-top">
-        <div class="mp-top-brand">
-          <img class="mp-mark" src="./assets/d0-logomark-white.svg" width="18" height="18" alt="" />
-          <h3 class="dep-title" id="depSheetTitle" data-i18n="depTitle">D0 · 钱包入金</h3>
-        </div>
-        <button type="button" class="mp-close" id="depClose" aria-label="关闭"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
-      </header>
-      <div class="dep-banner">
-        <span class="dep-banner-text"><i class="dep-banner-mark" aria-hidden="true">1</i><span data-i18n="depBanner">1 美元活动：入金到账后，回活动页下单</span></span>
-        <button type="button" class="mp-link-coral dep-back" id="depBack" data-i18n="depBack">回活动页</button>
+  <!-- Full rules -->
+  <div class="dlg-scrim" id="rulesModal" hidden>
+    <div class="dlg-stack is-wide">
+      <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="rulesTitle" tabindex="-1">
+        <header class="dlg-head"><h2 class="dlg-title" id="rulesTitle" data-dlg="rulesTitle"></h2><button type="button" class="dlg-x" data-dlg-close data-dlg-aria="close"><svg class="dlg-i" aria-hidden="true"><use href="#i-x"/></svg></button></header>
+        <div class="dlg-body" id="fullRules" tabindex="0"></div>
+        <footer class="dlg-foot"><button type="button" class="dlg-btn" data-dlg-close><span data-dlg="rulesClose"></span></button><button type="button" class="dlg-btn is-main" id="goRules"><span data-dlg="rulesBtn"></span></button></footer>
       </div>
-      <div class="dep-controls-bar">
-        <div class="dep-tokens" role="radiogroup" aria-label="token">
-          <button type="button" class="dep-token is-active" data-token="USDC" role="radio" aria-checked="true">
-            <span class="dep-token-ico dep-ico-usdc" aria-hidden="true">$</span><span>USDC</span><span class="dep-token-check" aria-hidden="true">✓</span>
-          </button>
-          <button type="button" class="dep-token" data-token="USDT" role="radio" aria-checked="false">
-            <span class="dep-token-ico dep-ico-usdt" aria-hidden="true">₮</span><span>USDT</span><span class="dep-token-check" aria-hidden="true">✓</span>
-          </button>
-        </div>
-        <div class="dep-net" id="depNet">
-          <button type="button" class="dep-net-btn" id="depNetBtn" aria-haspopup="listbox" aria-expanded="false">
-            <i class="dep-net-dot" id="depNetDot" aria-hidden="true"></i><span id="depNetLabel">Solana</span>
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <div class="dep-net-menu" id="depNetMenu" role="listbox" hidden>
-            <button type="button" role="option" data-net="Solana" aria-selected="true"><i class="dep-net-dot" style="--net:#14f195"></i>Solana</button>
-            <button type="button" role="option" data-net="Base" aria-selected="false"><i class="dep-net-dot" style="--net:#3b82f6"></i>Base</button>
-            <button type="button" role="option" data-net="Arbitrum" aria-selected="false"><i class="dep-net-dot" style="--net:#5aa7e8"></i>Arbitrum</button>
-            <button type="button" role="option" data-net="Ethereum" aria-selected="false"><i class="dep-net-dot" style="--net:#9aa3c7"></i>Ethereum</button>
-          </div>
-        </div>
-      </div>
-      <div class="dep-box dep-box-split">
-        <div class="dep-qr-mock" aria-hidden="true">
-          <svg viewBox="0 0 48 48" width="60" height="60" fill="none">
-            <rect x="3" y="3" width="14" height="14" rx="2.5" stroke="rgba(255,255,255,0.78)" stroke-width="2.2"/>
-            <rect x="7" y="7" width="6" height="6" rx="1" fill="rgba(196,181,255,0.9)"/>
-            <rect x="31" y="3" width="14" height="14" rx="2.5" stroke="rgba(255,255,255,0.78)" stroke-width="2.2"/>
-            <rect x="35" y="7" width="6" height="6" rx="1" fill="rgba(196,181,255,0.9)"/>
-            <rect x="3" y="31" width="14" height="14" rx="2.5" stroke="rgba(255,255,255,0.78)" stroke-width="2.2"/>
-            <rect x="7" y="35" width="6" height="6" rx="1" fill="rgba(196,181,255,0.9)"/>
-            <rect x="22" y="6" width="4" height="4" rx="1" fill="rgba(255,255,255,0.5)"/>
-            <rect x="22" y="14" width="4" height="8" rx="1" fill="rgba(255,255,255,0.7)"/>
-            <rect x="6" y="22" width="10" height="4" rx="1" fill="rgba(255,255,255,0.6)"/>
-            <rect x="21" y="26" width="6" height="6" rx="1.5" fill="rgba(167,139,250,0.95)"/>
-            <rect x="31" y="22" width="6" height="4" rx="1" fill="rgba(255,255,255,0.65)"/>
-            <rect x="40" y="22" width="5" height="9" rx="1" fill="rgba(255,255,255,0.55)"/>
-            <rect x="22" y="36" width="5" height="9" rx="1" fill="rgba(255,255,255,0.65)"/>
-            <rect x="31" y="31" width="6" height="6" rx="1" fill="rgba(255,255,255,0.75)"/>
-            <rect x="31" y="40" width="14" height="5" rx="1" fill="rgba(255,255,255,0.6)"/>
-            <rect x="40" y="34" width="5" height="4" rx="1" fill="rgba(196,181,255,0.85)"/>
-          </svg>
-        </div>
-        <div class="dep-box-info">
-          <span class="dep-wallet-chip" data-i18n="depWalletV">我的 Donut 钱包</span>
-          <strong class="dep-box-title" id="depBoxTitle">Solana · USDC</strong>
-          <button type="button" class="dep-addr-pill" id="depAddrCopy" data-addr="7xK9vN2rQ8pL5mT3wF6yH1cB4mPq">
-            <span>7xK9…4mPq</span>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          </button>
-          <span class="dep-box-note" id="depHelper">外部单笔转入 ≥5 USDC</span>
-        </div>
-      </div>
-      <button type="button" class="mp-btn mp-btn-cream" id="depSimulate">
-        <span class="mp-btn-idle" id="depSimulateLabel">模拟转入 5 USDC</span>
-        <span class="mp-btn-busy"><span class="mp-spinner" aria-hidden="true"></span><span data-i18n="depArriving">到账确认中…</span></span>
-      </button>
     </div>
   </div>
 
   <div class="toast" id="copyToast" role="status" aria-live="polite" hidden>已复制到剪贴板</div>
 
   <script src="./retro-fx.js?v=91s"></script>
-  <script src="./particles.js?v=92g"></script>
-  <script src="./i18n.js?v=92f"></script>
-  <script src="./campaign.js?v=92e"></script>
-<script src="./v89b.js?v=92d"></script>
+  <script src="./particles.js?v=93a"></script>
+  <script src="./i18n.js?v=93a"></script>
+  <script src="./i18n-dialogs.js?v=93a"></script>
+  <script src="./audio.js?v=93a"></script>
+  <script src="./dialog.js?v=93a"></script>
+  <script src="./campaign.js?v=93a"></script>
+<script src="./v89b.js?v=93a"></script>
 <script src="./orbit.js?v=92f"></script>
-<script src="./particle-mask.js?v=91b"></script>
+<script src="./orb.js?v=93a"></script>
+<script src="./particle-mask.js?v=93a"></script>
 <script src="./fx-look.js?v=91s"></script>
 <script src="./fx-card.js?v=92c"></script>
 <script src="./fx-motion.js?v=91c"></script>

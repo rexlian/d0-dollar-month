@@ -1,0 +1,145 @@
+/* Dialog behaviour shared by every dialog on the page: eased open and close, one focus trap, one Escape stack,
+   scroll lock, the pet that leans out from behind the card, and the height change between panes. */
+(() => {
+  "use strict";
+  const CLOSE_MS = 200;
+  const reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
+  // Safari plays VP9 without its alpha channel, which would show the pet on a black square
+  const alphaVideo = !/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);
+  const FOCUSABLE = 'button:not([disabled]),a[href],input:not([disabled]),[tabindex]:not([tabindex="-1"])';
+  const stack = [];
+
+  const card = (scrim) => scrim.querySelector(".dlg");
+  const visible = (el) => el.offsetParent !== null || el.getClientRects().length > 0;
+
+  /* ---- pet ---- */
+  function clip(name, loop) {
+    const v = document.createElement("video");
+    v.muted = true; v.loop = loop; v.playsInline = true; v.preload = "auto";
+    v.src = `./assets/pet/${name}.webm`;
+    return v;
+  }
+  function petOf(scrim) { return scrim.querySelector(".dlg-pet"); }
+  function wakePet(scrim) {
+    const el = petOf(scrim);
+    if (!el) return;
+    if (!el.firstChild) {
+      if (alphaVideo && !reduceMQ.matches) el.append(clip("idle", true));
+      else { const i = new Image(); i.src = "./assets/d0-pet-light.png"; i.alt = ""; el.append(i); }
+    }
+    el.querySelector("video")?.play().catch(() => {});
+  }
+  function mood(scrim, name) {
+    const el = petOf(scrim);
+    const idle = el && el.querySelector("video");
+    if (!idle || el.querySelector(".is-mood")) return;
+    const v = clip(name, false);
+    v.className = "is-mood";
+    const done = () => { idle.style.opacity = ""; v.remove(); };
+    v.addEventListener("playing", () => { v.style.opacity = "1"; idle.style.opacity = "0"; }, { once: true });
+    v.addEventListener("ended", done, { once: true });
+    v.addEventListener("error", done, { once: true });
+    el.append(v);
+    v.play().catch(done);
+  }
+
+  /* ---- scroll lock: keeps the page from jumping sideways when the scrollbar goes ---- */
+  function lock(on) {
+    const root = document.documentElement;
+    if (on) {
+      const gap = window.innerWidth - root.clientWidth;
+      root.style.setProperty("--dlg-gap", gap + "px");
+    }
+    root.classList.toggle("dlg-lock", on);
+  }
+
+  function open(scrim, opts = {}) {
+    if (!scrim) return;
+    clearTimeout(scrim._t);
+    scrim.removeAttribute("data-closing");
+    const known = stack.find((s) => s.el === scrim);
+    if (!known) stack.push({ el: scrim, back: document.activeElement, onEscape: opts.onEscape });
+    else known.onEscape = opts.onEscape;
+    scrim.style.zIndex = String(200 + stack.findIndex((s) => s.el === scrim) * 10);
+    if (scrim.hidden) scrim.hidden = false;
+    lock(true);
+    wakePet(scrim);
+    // the card takes focus, not the main button: a stray Enter must never start a payment
+    requestAnimationFrame(() => card(scrim).focus({ preventScroll: true }));
+  }
+
+  function close(scrim) {
+    if (!scrim || scrim.hidden || scrim.hasAttribute("data-closing")) return;
+    const i = stack.findIndex((s) => s.el === scrim);
+    const entry = i >= 0 ? stack.splice(i, 1)[0] : null;
+    scrim.setAttribute("data-closing", "");
+    if (!stack.length) lock(false);
+    const back = entry && entry.back;
+    if (back && back.isConnected && visible(back)) back.focus({ preventScroll: true });
+    scrim._t = setTimeout(() => {
+      scrim.hidden = true;
+      scrim.removeAttribute("data-closing");
+      petOf(scrim)?.querySelectorAll("video").forEach((v) => v.pause());
+    }, reduceMQ.matches ? 0 : CLOSE_MS);
+  }
+
+  const isOpen = (scrim) => !!scrim && !scrim.hidden && !scrim.hasAttribute("data-closing");
+
+  /* Runs `change` and eases the element from its old height to its new one, so a pane never snaps into place. */
+  function morph(el, change, { swap = null, dir = 1 } = {}) {
+    if (!el || reduceMQ.matches || !el.getClientRects().length) { change(); return; }
+    const from = el.getBoundingClientRect().height;
+    const settle = () => {
+      change();
+      el._h?.cancel();
+      const to = el.getBoundingClientRect().height;
+      if (Math.abs(to - from) > 1) {
+        el.style.overflow = "hidden";
+        el._h = el.animate([{ height: from + "px" }, { height: to + "px" }], { duration: 340, easing: "cubic-bezier(.2,.8,.2,1)" });
+        el._h.onfinish = el._h.oncancel = () => { el.style.overflow = ""; };
+      }
+      if (swap) {
+        const next = swap();
+        next?.animate(
+          [{ opacity: 0, transform: `translateX(${14 * dir}px)` }, { opacity: 1, transform: "none" }],
+          { duration: 280, easing: "cubic-bezier(.2,.8,.2,1)" }
+        );
+      }
+    };
+    const prev = swap && swap();
+    if (!prev) { settle(); return; }
+    clearTimeout(el._s);
+    const out = prev.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 110, easing: "ease", fill: "forwards" });
+    el._s = setTimeout(() => { out.cancel(); settle(); }, 110);
+  }
+
+  document.addEventListener("keydown", (e) => {
+    const top = stack[stack.length - 1];
+    if (!top) return;
+    if (e.key === "Escape") {
+      const menu = top.el.querySelector(".dlg-menu:not([hidden])");
+      e.stopImmediatePropagation();
+      if (menu) { menu.dispatchEvent(new CustomEvent("dlg:dismiss")); return; }
+      (top.onEscape || (() => close(top.el)))();
+      return;
+    }
+    if (e.key !== "Tab") return;
+    const box = card(top.el);
+    const items = Array.from(box.querySelectorAll(FOCUSABLE)).filter(visible);
+    if (!items.length) { e.preventDefault(); return; }
+    const first = items[0], last = items[items.length - 1], at = document.activeElement;
+    if (!box.contains(at)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && (at === first || at === box)) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && at === last) { e.preventDefault(); first.focus(); }
+  }, true);
+
+  // a press that starts on the card and ends on the scrim (selecting an address, say) must not close the dialog
+  document.addEventListener("pointerdown", (e) => { document._dlgDown = e.target; }, true);
+  document.addEventListener("click", (e) => {
+    const top = stack[stack.length - 1];
+    if (!top || document._dlgDown !== e.target) return;
+    if (e.target === top.el || e.target === top.el.querySelector(".dlg-stack")) (top.onEscape || (() => close(top.el)))();
+  });
+
+  window.D0Dialog = { open, close, isOpen, morph, mood };
+})();

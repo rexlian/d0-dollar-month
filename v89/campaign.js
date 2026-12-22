@@ -218,7 +218,6 @@
   const fullRulesEl = document.getElementById("fullRules");
   const rulesModal = document.getElementById("rulesModal");
   const heroIntroView = document.getElementById("heroIntroView");
-  const heroStatusView = document.getElementById("heroStatusView");
   const statusCard = document.getElementById("statusCard");
   const howSection = document.getElementById("how");
   // v86ar: state preview switcher is visible by default; pass ?preview=0 to hide for production embed
@@ -293,15 +292,7 @@
   function renderFullRules() {
     if (!fullRulesEl) return;
     const t = T();
-    fullRulesEl.innerHTML = t.fullRules.map(([k, v], i) => `
-      <div class="rule-block">
-        <span class="rule-idx" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
-        <div class="rule-text">
-        <h4>${k}</h4>
-        <p>${v}</p>
-        </div>
-      </div>
-    `).join("");
+    fullRulesEl.innerHTML = `<dl class="dlg-rules">${t.fullRules.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
   }
 
   /* ---- Apply Locale to 100% of Visible UI ---- */
@@ -400,18 +391,7 @@
     // Refresh sound toggle label
     syncSoundUi();
 
-    // Aria labels on modal close & wallet copy
-    document.getElementById("closeJoinModal")?.setAttribute("aria-label", t.close);
-    document.getElementById("closeRules")?.setAttribute("aria-label", t.close);
-    const copyW = document.getElementById("copyWalletBtn");
-    if (copyW) {
-      copyW.setAttribute("aria-label", t.joinCopyAddrAria);
-      copyW.setAttribute("title", t.joinCopyAddrAria);
-    }
-    if (statusCard) statusCard.setAttribute("aria-label", t.statusRegionAria);
-
-    // Update dynamic Join Modal header label if open
-    updateJoinStepLabel();
+    syncJoin();
 
     // Re-render FAQ, Full Rules, State Preview drawer & active status card
     renderFaq();
@@ -421,9 +401,8 @@
       statePillLabel.textContent = (t.statePillLabels && t.statePillLabels[currentState]) || currentState;
     }
     syncCampaignChrome();
-    if (currentState !== "intro") {
-      renderStatusCard();
-    }
+    renderReasonPicker();
+    renderStatusCard();
   }
 
   /* ---- Language Switcher Interaction ---- */
@@ -455,38 +434,20 @@
     }
   });
 
-  /* ---- Join Flow (reference GIF): 0 未登录 → 1 钱包入金 (+ nested D0 · 钱包入金 sheet) → 2 支付 $1 → 3 开通会员 ---- */
-  const joinModal = document.getElementById("joinModal");
-  const joinDialog = document.getElementById("joinDialog");
-  const joinDoneBtn = document.getElementById("joinDoneBtn");
-  const closeJoinModalBtn = document.getElementById("closeJoinModal");
-  const mpPanes = [0, 1, 2, 3].map((n) => document.getElementById("mpPane" + n));
-  const mpStatusOut = document.getElementById("mpStatusOut");
-  const mpStatusDays = document.getElementById("mpStatusDays");
-  const mpGoogleBtn = document.getElementById("mpGoogleBtn");
-  const mpDepTitle = document.getElementById("mpDepTitle");
-  const mpDepSub = document.getElementById("mpDepSub");
-  const mpPaySub = document.getElementById("mpPaySub");
-  const mpPayArrived = document.getElementById("mpPayArrived");
-  const mpPayBtn = document.getElementById("mpPayBtn");
-  const mpWhichBtn = document.getElementById("mpWhichBtn");
-  const mpWhichHint = document.getElementById("mpWhichHint");
-  const depositSheet = document.getElementById("depositSheet");
-  const depositOverlay = document.getElementById("depositOverlay");
-  const heroSection = document.getElementById("hero");
-  const heroVisualEl = document.getElementById("heroVisual");
-  const depNetBtn = document.getElementById("depNetBtn");
-  const depNetMenu = document.getElementById("depNetMenu");
-  const depNetLabel = document.getElementById("depNetLabel");
-  const depNetDot = document.getElementById("depNetDot");
-  const depBoxTitle = document.getElementById("depBoxTitle");
-  const depHelper = document.getElementById("depHelper");
-  const depSimulate = document.getElementById("depSimulate");
-  const depSimulateLabel = document.getElementById("depSimulateLabel");
-  const depTokens = Array.from(document.querySelectorAll(".dep-token"));
+  /* ---- Join: login, deposit, wallet, pay, infini, confirm, done. One dialog; only the pane inside it changes. ---- */
+  const DLG = window.D0Dialog;
+  const $ = (id) => document.getElementById(id);
+  const joinModal = $("joinModal");
+  const joinDialog = $("joinDialog");
+  const joinView = $("joinView");
+  const statusModal = $("statusModal");
+  const panes = new Map(Array.from(joinModal.querySelectorAll("[data-pane]")).map((p) => [p.dataset.pane, p]));
+  const PANES = ["login", "deposit", "wallet", "pay", "infini", "confirm", "done"];
+  const RAIL_AT = { login: 0, deposit: 1, wallet: 1, pay: 2, infini: 2, confirm: 2, done: 3 };
+  // demo addresses: the wrong length on purpose, so no wallet will accept them
+  const ADDR = { sol: "7xK9vN2rQ8pL5mT3wF6yH1cB4mPq", evm: "0x71C7dE90aB4f2c86E3b5D1f04A9e67" };
 
-  const NET_COLORS = { Solana: "#14f195", Base: "#3b82f6", Arbitrum: "#5aa7e8", Ethereum: "#9aa3c7" };
-  const joinState = { loggedIn: false, deposited: false, notFound: false, token: "USDC", network: "Solana", step: 0 };
+  const joinState = { loggedIn: false, deposited: false, token: "USDC", network: "Solana", pane: "login", phase: "confirm" };
   const ORDER_PROGRESS_STATES = new Set([
     "deposit", "wallet-preparing", "deposit-not-found", "deposit-confirming", "deposit-invalid",
     "ready-to-pay", "pending-payment", "confirming-payment", "payment-still-confirming",
@@ -494,7 +455,9 @@
   ]);
   let lastOrderState = null;
   let pendingExternalReturn = null;
-  let joinBusy = false;
+  let timers = [];
+  const later = (ms, fn) => { const id = setTimeout(fn, ms); timers.push(id); return id; };
+  const stopTimers = () => { timers.forEach(clearTimeout); timers = []; };
 
   function hasUserProgress() {
     return joinState.loggedIn || !!lastOrderState || ORDER_PROGRESS_STATES.has(currentState);
@@ -515,349 +478,273 @@
     return src;
   }
 
-  function syncDepositSheetText() {
-    const t = T();
-    const tk = joinState.token;
-    if (depBoxTitle) depBoxTitle.textContent = tk + " (" + joinState.network + ")";
-    if (depNetLabel) depNetLabel.textContent = joinState.network;
-    if (depNetDot) depNetDot.style.setProperty("--net", NET_COLORS[joinState.network] || "#14f195");
-    if (depHelper) depHelper.textContent = (t.depHelperTpl || "从外部钱包或交易所单笔转入至少 5 {token}。").replace("{token}", tk);
-    if (depSimulateLabel) depSimulateLabel.textContent = (t.depSimulateTpl || "模拟转入 5 {token}").replace("{token}", tk);
-    depTokens.forEach((b) => {
-      const on = b.dataset.token === tk;
-      b.classList.toggle("is-active", on);
-      b.setAttribute("aria-checked", on ? "true" : "false");
+  function syncCountdowns() {
+    document.querySelectorAll("[data-cd]").forEach((el) => {
+      el.textContent = el.dataset.cd === "30m" ? fmtSec(cd30Sec) : sub24hOn ? fmtSec(cd72Sec) : T().countdown72Long;
     });
-    depNetMenu?.querySelectorAll("[data-net]").forEach((o) => o.setAttribute("aria-selected", o.dataset.net === joinState.network ? "true" : "false"));
   }
 
-  function syncJoinDynamicText() {
-    const t = T();
-    if (mpDepTitle) mpDepTitle.textContent = joinState.notFound ? t.mpNotFoundTitle : t.mpDepTitle;
-    if (mpDepSub) mpDepSub.textContent = joinState.notFound ? t.mpNotFoundSub : t.mpDepSub;
-    if (mpPaySub) mpPaySub.textContent = (t.mpPaySubTpl || "").replace("{token}", joinState.token);
-    if (mpPayArrived) mpPayArrived.textContent = "5.00 " + joinState.token;
-    syncDepositSheetText();
+  function setLive(at) {
+    const L = T().dlg;
+    const live = $("walLive");
+    live.dataset.at = at;
+    live.querySelector(".dlg-live-mark").innerHTML =
+      at === "busy" ? '<i class="dlg-spin"></i>' : at === "done" ? '<svg class="dlg-i"><use href="#i-check"/></svg>' : "";
+    $("walLiveText").textContent = (at === "busy" ? L.liveBusy : at === "done" ? L.liveDone : L.liveWait).replace("{token}", joinState.token);
   }
 
-  // Success: the member pass itself lands in the dialog, cloned from the hero card
-  function mountSuccessPass() {
-    const slot = document.getElementById("mpSuccessPass");
-    const src = document.getElementById("passCard");
+  function setPhase(phase) {
+    const L = T().dlg;
+    joinState.phase = phase;
+    $("cfTitle").textContent = phase === "confirm" ? L.cfTitle : L.acTitle;
+    $("cfLead").textContent = phase === "confirm" ? L.cfLead : L.acLead;
+    const at = phase === "confirm" ? 1 : 2;
+    Array.from($("cfTrack").children).forEach((li, i) => {
+      li.classList.toggle("is-done", i < at);
+      li.classList.toggle("is-on", i === at);
+      li.querySelector("[data-tk]").textContent = i < at ? L.tkOk : i === at ? L.tkNow : "";
+    });
+  }
+
+  function syncJoin() {
+    const L = T().dlg;
+    const fill = (s) => s.replace("{token}", joinState.token).replace("{net}", joinState.network);
+    document.querySelectorAll("[data-dlg]").forEach((el) => { el.textContent = fill(L[el.dataset.dlg] || ""); });
+    document.querySelectorAll("[data-dlg-aria]").forEach((el) => el.setAttribute("aria-label", L[el.dataset.dlgAria] || ""));
+    $("joinWhichItems").innerHTML =
+      L.whichYes.map((s) => `<li class="is-yes"><svg class="dlg-i" aria-hidden="true"><use href="#i-check"/></svg>${s}</li>`).join("") +
+      L.whichNo.map((s) => `<li class="is-no"><svg class="dlg-i" aria-hidden="true"><use href="#i-x"/></svg>${s}</li>`).join("");
+
+    const coin = "#c-" + joinState.token.toLowerCase();
+    $("walQrIcon").setAttribute("href", coin);
+    $("payInIcon").setAttribute("href", coin);
+    $("payInVal").textContent = "5.00 " + joinState.token;
+    $("walToken").dataset.at = joinState.token === "USDT" ? "1" : "0";
+    $("walToken").querySelectorAll("[data-token]").forEach((b) => {
+      const on = b.dataset.token === joinState.token;
+      b.setAttribute("aria-checked", on ? "true" : "false");
+      b.tabIndex = on ? 0 : -1;
+    });
+    $("walNetLabel").textContent = joinState.network;
+    $("walNetIcon").setAttribute("href", "#c-" + joinState.network.toLowerCase());
+    $("walNet").setAttribute("aria-label", `${L.netAria}, ${joinState.network}`);
+    $("walNetMenu").querySelectorAll("[data-net]").forEach((o) => o.setAttribute("aria-selected", o.dataset.net === joinState.network ? "true" : "false"));
+    const a = joinState.network === "Solana" ? ADDR.sol : ADDR.evm;
+    $("walAddr").innerHTML = `<b>${a.slice(0, 5)}</b>${a.slice(5, -4)}<b>${a.slice(-4)}</b>`;
+    setLive($("walLive").dataset.at);
+    setPhase(joinState.phase);
+    syncRail();
+    syncCountdowns();
+  }
+
+  function syncRail() {
+    const at = RAIL_AT[joinState.pane];
+    $("joinRailLabel").textContent = T().dlg.rail[at];
+    $("joinRail").querySelectorAll("i").forEach((bar, i) => {
+      bar.classList.toggle("is-done", i < at);
+      bar.classList.toggle("is-now", i === at - 1 && at < 3);
+      if (i === at - 1 && at < 3) bar.classList.remove("is-done");
+    });
+    joinDialog.setAttribute("aria-label", T().dlg.rail[at]);
+  }
+
+  // The member pass itself lands in the dialog, cloned from the hero
+  function mountPass() {
+    const slot = $("joinPass");
+    const src = $("passCard");
     if (!slot || !src) return;
     const card = src.cloneNode(true);
-    card.removeAttribute("id");
-    card.removeAttribute("role");
-    card.removeAttribute("tabindex");
-    card.removeAttribute("aria-pressed");
-    card.classList.remove("is-flipped");
-    card.querySelectorAll("[id]").forEach((el) => {
-      if (el.closest("svg")) return;
-      el.removeAttribute("id");
-    });
-    card.querySelectorAll("video").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); });
-    slot.replaceChildren(card);
+    ["id", "role", "tabindex", "aria-pressed"].forEach((a) => card.removeAttribute(a));
+    card.classList.remove("is-flipped", "is-hovered");
+    card.querySelectorAll("[id]").forEach((el) => { if (!el.closest("svg")) el.removeAttribute("id"); });
+    card.querySelectorAll("video").forEach((v) => v.remove());
+    const fit = document.createElement("div");
+    fit.className = "dlg-pass-fit";
+    fit.append(card);
+    slot.replaceChildren(fit);
     slot.classList.remove("is-in");
     void slot.offsetWidth;
     slot.classList.add("is-in");
-    setTimeout(() => {
-      if (typeof window.__fxCelebrate === "function" && !slot.closest("[hidden]")) {
-        window.__fxCelebrate(slot);
-      }
-    }, 320);
-  }
-  function setJoinStep(step) {
-    const prevStep = joinState.step;
-    joinState.step = step;
-    joinBusy = false;
-    if (typeof resetInfiniPayStage === "function") resetInfiniPayStage();
-    [mpGoogleBtn, mpPayBtn, depSimulate].forEach((b) => b && b.classList.remove("is-loading"));
-    depositSheet?.classList.remove("is-confirming");
-    mpPanes.forEach((pane, i) => {
-      if (!pane) return;
-      pane.hidden = i !== step;
-      pane.classList.toggle("is-active", i === step);
-    });
-    if (mpStatusOut) mpStatusOut.hidden = step !== 0;
-    if (mpStatusDays) mpStatusDays.hidden = step === 0;
-    if (joinDialog) {
-      joinDialog.dataset.step = String(step);
-      if (prevStep !== step) {
-        joinDialog.classList.remove("is-step-flash");
-        void joinDialog.offsetWidth;
-        joinDialog.classList.add("is-step-flash");
-      }
-    }
-    if (step === 3) mountSuccessPass();
-    syncJoinDynamicText();
-  }
-  const updateJoinStepLabel = syncJoinDynamicText;
-
-  function setNetMenu(open) {
-    if (!depNetMenu || !depNetBtn) return;
-    depNetMenu.hidden = !open;
-    depNetBtn.setAttribute("aria-expanded", open ? "true" : "false");
   }
 
-  function openDepositSheet() {
-    if (!depositSheet) return;
-    syncDepositSheetText();
-    if (depositOverlay) { depositOverlay.hidden = false; depositOverlay.offsetHeight; depositOverlay.classList.add("is-open"); }
-    depositSheet.hidden = false;
-    depositSheet.offsetHeight;
-    depositSheet.classList.add("is-open");
-    joinDialog?.classList.add("is-dimmed");
-    document.body.style.overflow = "hidden";
-    document.getElementById("depClose")?.focus({ preventScroll: true });
-  }
-
-  function closeDepositSheet() {
-    if (!depositSheet || depositSheet.hidden) return;
-    depositSheet.classList.remove("is-open");
-    depositSheet.hidden = true;
-    if (depositOverlay) { depositOverlay.classList.remove("is-open"); depositOverlay.hidden = true; }
-    joinDialog?.classList.remove("is-dimmed");
-    document.body.style.overflow = "";
+  function showPane(name) {
+    const shown = joinState.pane;
+    stopTimers();
+    [$("joinLogin"), $("joinDeposited"), $("joinPay"), $("walSend")].forEach((b) => b.classList.remove("is-loading"));
     setNetMenu(false);
-    depSimulate?.classList.remove("is-loading");
+    if (name === "wallet") setLive("wait");
+    const dir = PANES.indexOf(name) >= PANES.indexOf(shown) ? 1 : -1;
+    const had = joinView.contains(document.activeElement);
+    const change = () => {
+      panes.forEach((p, key) => { p.hidden = key !== name; });
+      if (name === "done") mountPass();
+      if (had) joinDialog.focus({ preventScroll: true });
+    };
+    joinState.pane = name;
+    syncRail();
+    if (DLG.isOpen(joinModal) && shown !== name) {
+      let first = true;
+      DLG.morph(joinView, change, { dir, swap: () => { const p = panes.get(first ? shown : name); first = false; return p; } });
+    } else change();
+    if (name === "done") later(700, () => DLG.mood(joinModal, "opportunity"));
   }
 
-  function openJoinModal(startStep) {
-    if (!joinModal) return;
-    let step;
-    if (typeof startStep === "number" && startStep >= 1 && startStep <= 3) {
-      if (startStep >= 2) { joinState.loggedIn = true; joinState.deposited = true; step = 2; }
-      else if (joinState.deposited) step = 2;
-      else if (joinState.loggedIn) step = 1;
-      else step = 0;
-    } else if (joinState.deposited) step = 2;
-    else if (joinState.loggedIn) step = 1;
-    else step = 0;
-    if (step === 1 && joinState.deposited) step = 2;
-    joinState.notFound = false;
-    if (mpWhichHint) mpWhichHint.hidden = true;
-    mpWhichBtn?.setAttribute("aria-expanded", "false");
-    closeDepositSheet();
-    setJoinStep(step);
-    joinModal.hidden = false;
-    joinModal.offsetHeight;
-    joinModal.classList.add("is-open");
-    heroVisualEl?.classList.add("is-flow");
-    heroSection?.classList.add("is-flow");
-    // If the user is below the hero, glide back to the top first.
-    if (window.scrollY > 4) window.scrollTo({ top: 0, behavior: "smooth" });
-    const focusTarget = step === 0 ? mpGoogleBtn : joinDialog;
-    setTimeout(() => focusTarget?.focus({ preventScroll: true }), window.scrollY > 4 ? 520 : 60);
+  function setNetMenu(open, focusBack) {
+    const menu = $("walNetMenu"), btn = $("walNet");
+    if (menu.hidden === !open) return;
+    menu.hidden = !open;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) menu.querySelector('[aria-selected="true"]')?.focus({ preventScroll: true });
+    else if (focusBack) btn.focus({ preventScroll: true });
+  }
+
+  function openJoinModal(at) {
+    if (at === "pay") { joinState.loggedIn = true; joinState.deposited = true; }
+    if (at === "wallet") joinState.loggedIn = true;
+    const name = at === "login" ? "login" : !joinState.loggedIn ? "login" : joinState.deposited ? "pay" : at === "wallet" ? "wallet" : "deposit";
+    $("joinMissing").hidden = true;
+    setWhich(false);
+    showPane(name);
+    syncJoin();
+    DLG.open(joinModal, { onEscape: closeJoinModal });
   }
 
   function closeJoinModal() {
-    if (!joinModal) return;
-    closeDepositSheet();
-    joinModal.classList.remove("is-open");
-    heroVisualEl?.classList.remove("is-flow");
-    heroSection?.classList.remove("is-flow");
-    joinBusy = false;
-    const jm = joinModal;
-    setTimeout(() => { if (!jm.classList.contains("is-open")) jm.hidden = true; }, 420);
+    stopTimers();
+    DLG.close(joinModal);
+  }
+
+  function setWhich(open) {
+    $("joinWhich").setAttribute("aria-expanded", open ? "true" : "false");
+    $("joinWhichList").classList.toggle("is-open", open);
   }
 
   // Topbar right button: "登录" (or "我的进度" once signed in / has order)
-  document.getElementById("topCta")?.addEventListener("click", () => {
-    if (currentState === "ended" || currentState === "sold-out") {
-      openCheckOrder();
-      return;
-    }
-    if (lastOrderState && currentState === "intro" && !joinState.loggedIn) {
-      applyState(lastOrderState);
-      return;
-    }
-    if (currentState !== "intro") {
-      applyState("intro");
-    }
-    openJoinModal(joinState.loggedIn ? undefined : 0);
+  $("topCta")?.addEventListener("click", () => {
+    if (currentState === "ended" || currentState === "sold-out") { openCheckOrder(); return; }
+    if (lastOrderState && currentState === "intro" && !joinState.loggedIn) { applyState(lastOrderState); return; }
+    if (currentState !== "intro") applyState("intro");
+    openJoinModal(joinState.loggedIn ? undefined : "login");
   });
 
   document.querySelectorAll("[data-open-join]").forEach((btn) => {
     btn.addEventListener("click", () => {
       if (currentState === "not-started") {
-        if (btn.id === "finaleCta") {
-          showToast(T().toastReminderSet);
-        } else {
-          openRulesModal();
-        }
+        if (btn.id === "finaleCta") showToast(T().toastReminderSet);
+        else openRulesModal();
         return;
       }
-      if (currentState === "ended" || currentState === "sold-out") {
-        openCheckOrder();
-        return;
-      }
-      if (lastOrderState && currentState === "intro" && !joinState.loggedIn) {
-        applyState(lastOrderState);
-        return;
-      }
-      if (currentState !== "intro") {
-        applyState("intro");
-      }
+      if (currentState === "ended" || currentState === "sold-out") { openCheckOrder(); return; }
+      if (lastOrderState && currentState === "intro" && !joinState.loggedIn) { applyState(lastOrderState); return; }
+      if (currentState !== "intro") applyState("intro");
       openJoinModal();
     });
   });
 
-  closeJoinModalBtn?.addEventListener("click", closeJoinModal);
-  document.querySelectorAll("[data-close-flow]").forEach((b) => b.addEventListener("click", closeJoinModal));
-  depositOverlay?.addEventListener("click", (e) => { if (e.target === depositOverlay) closeDepositSheet(); });
-  joinDoneBtn?.addEventListener("click", closeJoinModal);
-  document.getElementById("mpBackToPage")?.addEventListener("click", closeJoinModal);
+  joinModal.querySelectorAll("[data-dlg-close]").forEach((b) => b.addEventListener("click", closeJoinModal));
 
+  const busy = (btn, ms, done) => {
+    if (btn.classList.contains("is-loading")) return;
+    btn.classList.add("is-loading");
+    later(ms, () => { btn.classList.remove("is-loading"); done(); });
+  };
 
-  // Step 0 → sign-in (demo) → Step 1
-  mpGoogleBtn?.addEventListener("click", () => {
-    if (joinBusy) return;
-    joinBusy = true;
-    mpGoogleBtn.classList.add("is-loading");
-    setTimeout(() => {
-      joinState.loggedIn = true;
-      setJoinStep(1);
-      syncCampaignChrome();
-    }, 350);
-  });
-
-  // Step 1: "我已入金" before depositing → "还没查到入金"
-  document.getElementById("mpAlreadyDeposited")?.addEventListener("click", () => {
-    if (joinState.deposited) { setJoinStep(2); return; }
-    joinState.notFound = true;
-    syncJoinDynamicText();
-    mpDepTitle?.classList.remove("is-swap");
-    void mpDepTitle?.offsetWidth;
-    mpDepTitle?.classList.add("is-swap");
-  });
-
-  document.getElementById("mpGoDeposit")?.addEventListener("click", () => {
-    markExternalReturn("wallet");
-    openDepositSheet();
-  });
-
-  mpWhichBtn?.addEventListener("click", () => {
-    if (!mpWhichHint) return;
-    const open = mpWhichHint.hidden;
-    mpWhichHint.hidden = !open;
-    mpWhichBtn.setAttribute("aria-expanded", open ? "true" : "false");
-  });
-
-  // Nested deposit sheet
-  document.getElementById("depClose")?.addEventListener("click", closeDepositSheet);
-  document.getElementById("depBack")?.addEventListener("click", closeDepositSheet);
-  depTokens.forEach((b) => b.addEventListener("click", () => {
-    joinState.token = b.dataset.token || "USDC";
-    syncJoinDynamicText();
+  $("joinLogin").addEventListener("click", (e) => busy(e.currentTarget, 700, () => {
+    joinState.loggedIn = true;
+    showPane("deposit");
+    syncCampaignChrome();
   }));
-  depNetBtn?.addEventListener("click", (e) => {
-    e.stopPropagation();
-    setNetMenu(depNetMenu ? depNetMenu.hidden : false);
-  });
-  depNetMenu?.querySelectorAll("[data-net]").forEach((o) => o.addEventListener("click", () => {
-    joinState.network = o.dataset.net || "Solana";
-    setNetMenu(false);
-    syncDepositSheetText();
-  }));
-  document.addEventListener("click", (e) => {
-    if (depNetMenu && !depNetMenu.hidden && !document.getElementById("depNet")?.contains(e.target)) setNetMenu(false);
-  });
-  const depAddrCopy = document.getElementById("depAddrCopy");
-  depAddrCopy?.addEventListener("click", () => {
-    const addr = depAddrCopy.getAttribute("data-addr") || "7xK9vN2rQ8pL5mT3wF6yH1cB4mPq";
-    try { navigator.clipboard?.writeText(addr); } catch {}
-    showToast(currentLocale === "en" ? "Wallet address copied" : currentLocale === "zh-TW" ? "已複製錢包地址" : "已复制钱包地址");
-  });
 
-  depSimulate?.addEventListener("click", () => {
-    if (joinBusy) return;
-    joinBusy = true;
-    depSimulate.classList.add("is-loading");
-    depositSheet?.classList.add("is-confirming");
-    setTimeout(() => {
-      depositSheet?.classList.remove("is-confirming");
+  $("joinDeposited").addEventListener("click", (e) => busy(e.currentTarget, 900, () => {
+    if (joinState.deposited) { showPane("pay"); return; }
+    DLG.morph(joinView, () => { $("joinMissing").hidden = false; });
+  }));
+  $("joinWhich").addEventListener("click", (e) => setWhich(e.currentTarget.getAttribute("aria-expanded") !== "true"));
+  $("joinWallet").addEventListener("click", () => { markExternalReturn("wallet"); showPane("wallet"); });
+
+  // Wallet: token, network, address, arrival
+  $("walBack").addEventListener("click", () => showPane("deposit"));
+  $("walToken").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-token]");
+    if (!b || $("walSend").classList.contains("is-loading")) return;
+    joinState.token = b.dataset.token;
+    syncJoin();
+  });
+  $("walToken").addEventListener("keydown", (e) => {
+    if (!/^Arrow/.test(e.key)) return;
+    e.preventDefault();
+    const other = $("walToken").querySelector('[aria-checked="false"]');
+    other.click();
+    other.focus();
+  });
+  $("walNet").addEventListener("click", () => { if (!$("walSend").classList.contains("is-loading")) setNetMenu($("walNetMenu").hidden); });
+  $("walNetMenu").addEventListener("click", (e) => {
+    const o = e.target.closest("[data-net]");
+    if (!o) return;
+    joinState.network = o.dataset.net;
+    setNetMenu(false, true);
+    syncJoin();
+  });
+  $("walNetMenu").addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    e.preventDefault();
+    const list = Array.from(e.currentTarget.children);
+    list[(list.indexOf(document.activeElement) + (e.key === "ArrowDown" ? 1 : -1) + list.length) % list.length].focus();
+  });
+  $("walNetMenu").addEventListener("dlg:dismiss", () => setNetMenu(false, true));
+  document.addEventListener("click", (e) => { if (!e.target.closest?.(".dlg-net")) setNetMenu(false); });
+
+  function flashCopied(btn, text) {
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).catch(() => {});
+    const label = btn.querySelector("span"), use = btn.querySelector("use");
+    const L = T().dlg;
+    if (!btn._label) btn._label = label.textContent;
+    clearTimeout(btn._t);
+    label.textContent = L.copied;
+    use?.setAttribute("href", "#i-check");
+    btn.classList.add("is-ok");
+    btn._t = setTimeout(() => {
+      label.textContent = btn._label;
+      btn._label = null;
+      use?.setAttribute("href", "#i-copy");
+      btn.classList.remove("is-ok");
+    }, 1600);
+  }
+  $("walCopy").addEventListener("click", (e) => flashCopied(e.currentTarget, joinState.network === "Solana" ? ADDR.sol : ADDR.evm));
+
+  $("walSend").addEventListener("click", (e) => {
+    const btn = e.currentTarget;
+    if (btn.classList.contains("is-loading")) return;
+    btn.classList.add("is-loading");
+    setLive("busy");
+    later(1300, () => {
+      setLive("done");
+      btn.classList.add("is-ok");
+      btn.querySelector(".dlg-busy > span").textContent = T().dlg.payIn;
       joinState.deposited = true;
-      joinState.notFound = false;
-      closeDepositSheet();
-      setJoinStep(2);
-    }, 680);
+      DLG.mood(joinModal, "admiring");
+      later(850, () => { btn.classList.remove("is-ok"); syncJoin(); showPane("pay"); });
+    });
   });
 
-  // Step 2: Infini checkout handoff → returning "正在确认付款" → "开通中" → Step 3
-  const mpPayMain = document.getElementById("mpPayMain");
-  const mpPayStage = document.getElementById("mpPayStage");
-  const mpInfiniCheckout = document.getElementById("mpInfiniCheckout");
-  const mpInfiniProgress = document.getElementById("mpInfiniProgress");
-  const mpInfiniDone = document.getElementById("mpInfiniDone");
-  const mpInfiniBack = document.getElementById("mpInfiniBack");
-  const mpInfiniProgTitle = document.getElementById("mpInfiniProgTitle");
-  const mpInfiniProgSub = document.getElementById("mpInfiniProgSub");
-  const mpProgStep1 = document.getElementById("mpProgStep1");
-  const mpProgStep2 = document.getElementById("mpProgStep2");
-  let payTimers = [];
+  // Infini: hand off, come back, confirm, activate
+  $("joinPay").addEventListener("click", (e) => busy(e.currentTarget, 700, () => { markExternalReturn("infini"); showPane("infini"); }));
+  $("infBack").addEventListener("click", () => showPane("pay"));
+  $("infPaid").addEventListener("click", startConfirm);
 
-  function resetInfiniPayStage() {
-    payTimers.forEach((id) => clearTimeout(id));
-    payTimers = [];
-    if (mpPayMain) mpPayMain.hidden = false;
-    if (mpPayStage) mpPayStage.hidden = true;
-    if (mpInfiniCheckout) mpInfiniCheckout.hidden = false;
-    if (mpInfiniProgress) mpInfiniProgress.hidden = true;
-    if (mpProgStep1) { mpProgStep1.classList.add("is-active"); mpProgStep1.classList.remove("is-done"); }
-    if (mpProgStep2) { mpProgStep2.classList.remove("is-active", "is-done"); }
+  function startConfirm() {
+    pendingExternalReturn = null;
+    setPhase("confirm");
+    showPane("confirm");
+    later(2200, () => {
+      DLG.morph(joinView, () => setPhase("activate"));
+      later(1700, () => { showPane("done"); syncCampaignChrome(); });
+    });
   }
 
-  mpPayBtn?.addEventListener("click", () => {
-    if (joinBusy) return;
-    joinBusy = true;
-    markExternalReturn("infini");
-    mpPayBtn.classList.add("is-loading");
-    payTimers.push(setTimeout(() => {
-      joinBusy = false;
-      mpPayBtn.classList.remove("is-loading");
-      if (mpPayMain) mpPayMain.hidden = true;
-      if (mpPayStage) mpPayStage.hidden = false;
-      if (mpInfiniCheckout) mpInfiniCheckout.hidden = false;
-      if (mpInfiniProgress) mpInfiniProgress.hidden = true;
-    }, 360));
-  });
+  $("joinStart").addEventListener("click", () => showToast(T().dlg.okToast));
 
-  mpInfiniBack?.addEventListener("click", () => {
-    if (joinBusy) return;
-    resetInfiniPayStage();
-  });
-
-  function startInfiniConfirmFlow() {
-    if (joinBusy) return;
-    joinBusy = true;
-    const t = T();
-    if (mpPayMain) mpPayMain.hidden = true;
-    if (mpPayStage) mpPayStage.hidden = false;
-    if (mpInfiniCheckout) mpInfiniCheckout.hidden = true;
-    if (mpInfiniProgress) mpInfiniProgress.hidden = false;
-    if (mpInfiniProgTitle) mpInfiniProgTitle.textContent = t.mpProgConfirmTitle || "正在确认付款";
-    if (mpInfiniProgSub) mpInfiniProgSub.textContent = t.mpProgConfirmSub || "已收到你的付款，正在确认中，通常 1–3 分钟完成。请勿重复付款。";
-    if (mpProgStep1) { mpProgStep1.classList.add("is-active"); mpProgStep1.classList.remove("is-done"); }
-    if (mpProgStep2) { mpProgStep2.classList.remove("is-active", "is-done"); }
-
-    payTimers.push(setTimeout(() => {
-      const t2 = T();
-      if (mpInfiniProgTitle) mpInfiniProgTitle.textContent = t2.mpProgActivateTitle || "正在开通 30 天 D0";
-      if (mpInfiniProgSub) mpInfiniProgSub.textContent = t2.mpProgActivateSub || "付款已确认，正在为你开通 30 天 D0，预计几秒内完成。";
-      if (mpProgStep1) { mpProgStep1.classList.remove("is-active"); mpProgStep1.classList.add("is-done"); }
-      if (mpProgStep2) { mpProgStep2.classList.add("is-active"); }
-    }, 1050));
-
-    payTimers.push(setTimeout(() => {
-      resetInfiniPayStage();
-      setJoinStep(3);
-      syncCampaignChrome();
-    }, 2050));
-  }
-
-  mpInfiniDone?.addEventListener("click", startInfiniConfirmFlow);
-
-  /* ---- Auto-open order & countdown modal when returning from Wallet or Infini ---- */
+  /* ---- Reopen the order when the person comes back from the wallet or Infini ---- */
   function handleExternalReturn(forcedSource) {
     const src = forcedSource || consumeExternalReturn();
     if (!src) return;
@@ -865,24 +752,16 @@
     joinState.loggedIn = true;
     if (src === "infini") {
       joinState.deposited = true;
-      openJoinModal(2);
-      startInfiniConfirmFlow();
-    } else {
-      openJoinModal(joinState.deposited ? 2 : 1);
-    }
+      openJoinModal("pay");
+      startConfirm();
+    } else openJoinModal();
     syncCampaignChrome();
   }
 
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible" && pendingExternalReturn) {
-      if (joinModal && joinModal.hidden) handleExternalReturn();
-    }
+    if (document.visibilityState === "visible" && pendingExternalReturn && joinModal.hidden) handleExternalReturn();
   });
-  window.addEventListener("focus", () => {
-    if (pendingExternalReturn && joinModal && joinModal.hidden) {
-      handleExternalReturn();
-    }
-  });
+  window.addEventListener("focus", () => { if (pendingExternalReturn && joinModal.hidden) handleExternalReturn(); });
 
   /* ---- Hero Member Pass: Frosted Smoked Obsidian Glass Plate + Spring 3D Hover FX + 180° Flip ---- */
   (() => {
@@ -966,49 +845,28 @@
     if (!reduce) requestAnimationFrame(tick);
   })();
 
-  /* ---- Full Rules Modal ---- */
-  function openRulesModal() {
-    if (!rulesModal) return;
-    rulesModal.hidden = false;
-    document.body.style.overflow = "hidden";
-  }
+  /* ---- Full Rules ---- */
+  const openRulesModal = () => DLG.open(rulesModal);
+  const closeRulesModal = () => DLG.close(rulesModal);
 
-  function closeRulesModal() {
-    if (!rulesModal) return;
-    rulesModal.hidden = true;
-    document.body.style.overflow = "";
-  }
-
-  document.getElementById("openRules")?.addEventListener("click", openRulesModal);
+  $("openRules")?.addEventListener("click", openRulesModal);
   document.querySelectorAll("[data-open-rules]").forEach((btn) => btn.addEventListener("click", openRulesModal));
-  document.getElementById("closeRules")?.addEventListener("click", closeRulesModal);
-  document.getElementById("okRules")?.addEventListener("click", closeRulesModal);
-  document.getElementById("goRules")?.addEventListener("click", () => {
+  rulesModal.querySelectorAll("[data-dlg-close]").forEach((b) => b.addEventListener("click", closeRulesModal));
+  $("goRules").addEventListener("click", () => {
     closeRulesModal();
-    openJoinModal(1);
-  });
-  rulesModal?.addEventListener("click", (e) => {
-    if (e.target === rulesModal) closeRulesModal();
+    if (currentState !== "intro") applyState("intro");
+    openJoinModal();
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      if (langMenu && !langMenu.hidden) toggleLangMenu(false);
-      if (joinModal && !joinModal.hidden) {
-        const ds = document.getElementById("depositSheet");
-        if (ds && !ds.hidden) { document.getElementById("depClose")?.click(); }
-        else closeJoinModal();
-      }
-      if (rulesModal && !rulesModal.hidden) closeRulesModal();
-      if (stateDrawer && !stateDrawer.hidden) toggleStateDrawer(false);
-    }
+    if (e.key !== "Escape") return;
+    if (langMenu && !langMenu.hidden) toggleLangMenu(false);
+    if (stateDrawer && !stateDrawer.hidden) toggleStateDrawer(false);
   });
 
   /* ---- Check Order (PRD Lookup Flow) ---- */
   function openCheckOrder() {
     applyState("lookup");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    showToast(T().toastCheckOrder);
   }
   document.getElementById("heroCheckOrder")?.addEventListener("click", openCheckOrder);
   document.getElementById("finaleCheckOrder")?.addEventListener("click", () => {
@@ -1203,176 +1061,111 @@
     } catch {}
   }
 
-  function renderStatusCard() {
-    if (!statusCard || currentState === "intro") return;
-    const t = T();
+  function currentReason() {
     const meta = STATUS_META[currentState] || {};
-    const copy = t.statusDefs && t.statusDefs[currentState];
-    if (!copy) return;
+    const reasons = T().dlg.status[currentState]?.reasons;
+    if (!meta.reasonKind || !reasons) return null;
+    const id = reasons[reasonSelection[meta.reasonKind]] ? reasonSelection[meta.reasonKind] : Object.keys(reasons)[0];
+    reasonSelection[meta.reasonKind] = id;
+    return { id, ...reasons[id] };
+  }
 
-    let title = copy.title;
-    let desc = copy.desc;
-    let activeReason = null;
-    let reasonChipsHtml = "";
+  // States before the offer opens and after it ends live in the hero itself (v89b.js), not in a dialog
+  const LIFECYCLE = new Set(["not-started", "ended", "sold-out"]);
 
-    if (meta.reasonKind && Array.isArray(copy.reasons) && copy.reasons.length) {
-      const curId = reasonSelection[meta.reasonKind];
-      activeReason = copy.reasons.find((r) => r.id === curId) || copy.reasons[0];
-      reasonSelection[meta.reasonKind] = activeReason.id;
-      title = activeReason.title || title;
-      desc = activeReason.desc || desc;
-      reasonChipsHtml = `
-        <div class="status-reasons" role="tablist" aria-label="${copy.badge}">
-          ${copy.reasons.map((r) => `
-            <button type="button" role="tab" aria-selected="${r.id === activeReason.id ? "true" : "false"}" class="status-reason-chip${r.id === activeReason.id ? " is-active" : ""}" data-reason-id="${r.id}">${r.label}</button>
-          `).join("")}
-        </div>
-      `;
-    }
+  function renderStatusCard() {
+    const copy = T().dlg.status[currentState];
+    if (!copy || LIFECYCLE.has(currentState)) return;
+    const L = T().dlg;
+    const meta = STATUS_META[currentState] || {};
+    const reason = currentReason();
+    const title = reason?.title || copy.title;
+    const row = (k, v) => `<div class="dlg-row"><dt>${k}</dt><dd>${v}</dd></div>`;
+    const alert = (a, tone) => `<div class="dlg-alert" data-tone="${tone}"><svg class="dlg-i" aria-hidden="true"><use href="#i-info"/></svg><div><strong>${a[0]}</strong>${a[1]}</div></div>`;
 
-    // Contextual banners (signup closed still eligible / low stock)
-    const banners = [];
-    if (meta.allowSignupClosed && signupClosedOn && t.signupClosedBanner) {
-      banners.push(`<div class="status-banner status-banner-accent">${t.signupClosedBanner}</div>`);
-    }
-    if (meta.allowLowStock && lowStockOn && t.lowStockBanner) {
-      banners.push(`<div class="status-banner status-banner-warm">${t.lowStockBanner}</div>`);
-    }
-    const bannersHtml = banners.join("");
+    const alerts =
+      (meta.allowSignupClosed && signupClosedOn ? alert(L.signupClosed, "accent") : "") +
+      (meta.allowLowStock && lowStockOn ? alert(L.lowStock, "warm") : "");
 
-    // Meta rows (schedule, countdown, reason detail, orderNo)
-    const metaRows = [];
-    if (meta.schedule === "start") {
-      metaRows.push(`<div class="status-meta-row"><span>${t.scheduleStartLabel}</span><strong class="status-val-warm">${t.scheduleStartVal}</strong></div>`);
-    } else if (meta.schedule === "end") {
-      metaRows.push(`<div class="status-meta-row"><span>${t.scheduleEndLabel}</span><strong>${t.scheduleEndVal}</strong></div>`);
-    } else if (meta.schedule === "sold-out") {
-      metaRows.push(`<div class="status-meta-row"><span>${t.quotaStatusLabel}</span><strong>${t.quotaStatusVal}</strong></div>`);
-    }
+    const rows = (reason?.rows || []).map(([k, v]) => row(k, v));
+    if (meta.countdown === "72h" && reason?.id !== "late-deposit") rows.push(row(L.left, '<span data-cd="72h"></span>'));
+    if (meta.countdown === "30m") rows.push(row(L.infLeft, '<span data-cd="30m"></span>'));
+    if (meta.orderNo) rows.push(row(L.orderNo, `<span>${meta.orderNo}</span><button type="button" class="dlg-mini" data-copy-order="${meta.orderNo}"><span>${L.copy}</span></button>`));
+    const head = meta.orderNo ? `<div class="dlg-box-head"><span>${L.product}</span><strong>$1.00</strong></div>` : "";
+    const box = rows.length ? `<div class="dlg-box">${head}<dl class="dlg-rows">${rows.join("")}</dl></div>` : "";
 
-    const hideCountdown = currentState === "deposit-invalid" && activeReason && activeReason.id === "late-deposit";
-    if (!hideCountdown && meta.countdown === "72h") {
-      const val = sub24hOn ? fmtSec(cd72Sec) : t.countdown72Long;
-      metaRows.push(`<div class="status-meta-row"><span>${t.countdown72Label}</span><strong class="status-val-warm" data-cd-value="72h">${val}</strong></div>`);
-    } else if (meta.countdown === "30m") {
-      metaRows.push(`<div class="status-meta-row"><span>${t.countdown30Label}</span><strong class="status-val-warm" data-cd-value="30m">${fmtSec(cd30Sec)}</strong></div>`);
-    }
+    const acts = (meta.actions || []).map((a, i) => ({
+      primary: a.primary,
+      action: (i === 0 && reason && REASON_ACTION[reason.id]) || a.action || "",
+      label: (i === 0 && reason?.act) || copy.act[i] || "",
+      fb: (i === 0 && reason?.fb) || copy.fb || ""
+    }));
+    if (acts.length === 1) acts.push({ primary: false, action: "goto:intro", label: L.back, fb: "" });
+    const foot = acts.sort((a, b) => a.primary - b.primary).map((a) =>
+      `<button type="button" class="dlg-btn${a.primary ? " is-main" : ""}" data-st-action="${a.action}" data-st-fb="${a.fb}"><span>${a.label}</span><span class="dlg-busy" aria-hidden="true"><i class="dlg-spin"></i></span></button>`).join("");
 
-    if (activeReason && activeReason.detail) {
-      metaRows.push(`<div class="status-meta-row"><span>${t.issueDetailLabel}</span><strong>${activeReason.detail}</strong></div>`);
-    }
-
-    if (meta.orderNo) {
-      metaRows.push(`
-        <div class="status-meta-row">
-          <span>${t.orderNoLabel}</span>
-          <div class="status-order-wrap">
-            <strong class="status-order-no">${meta.orderNo}</strong>
-            <button type="button" class="status-mini-copy" data-copy-order="${meta.orderNo}">${t.orderCopyBtn}</button>
-          </div>
-        </div>
-      `);
-    }
-
-    const metaHtml = metaRows.length ? `<div class="status-meta">${metaRows.join("")}</div>` : "";
-
-    // Actions (reason-specific primary action override supported)
-    const actionsList = (meta.actions || []).map((aMeta, i) => {
-      const aCopy = (copy.actions && copy.actions[i]) || { label: "" };
-      if (i === 0 && activeReason && activeReason.primaryAction) {
-        return {
-          primary: aMeta.primary,
-          action: activeReason.primaryAction.action || aMeta.action || "",
-          label: activeReason.primaryAction.label || aCopy.label,
-          feedback: activeReason.primaryAction.feedback || aCopy.feedback || ""
-        };
-      }
-      return {
-        primary: aMeta.primary,
-        action: aMeta.action || "",
-        label: aCopy.label,
-        feedback: aCopy.feedback || ""
-      };
-    });
-
-    const actionsHtml = actionsList.map((a) => `
-      <button type="button" class="${a.primary ? "btn-primary" : "btn-secondary"}" data-st-action="${a.action}" data-st-fb="${a.feedback}">
-        <span>${a.label}</span>
-      </button>
-    `).join("");
-
+    statusCard.setAttribute("aria-label", title);
     statusCard.innerHTML = `
-      <div class="status-top">
-        <div class="status-eyebrow status-tone-${meta.tone || "neutral"}">
-          <span class="status-eyebrow-dot" aria-hidden="true"></span>
-          <span>${copy.badge}</span>
-          ${meta.allowLowStock && lowStockOn ? `<span class="status-eyebrow-tag">· ${t.lowStockBadge}</span>` : ""}
-        </div>
-        <button type="button" class="mp-close status-close" id="statusBackBtn" aria-label="${t.backToIntroBtn}">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-        </button>
-      </div>
-      ${reasonChipsHtml}
-      <h2 class="status-title">${title}</h2>
-      <p class="status-desc">${desc}</p>
-      ${bannersHtml}
-      ${metaHtml}
-      <div class="status-actions">${actionsHtml}</div>
-    `;
+      <header class="dlg-head">
+        <span class="dlg-tags"><span class="dlg-tag" data-tone="${meta.tone || "neutral"}">${copy.tag}</span>${meta.allowLowStock && lowStockOn ? `<span class="dlg-tag" data-tone="warm">${L.low}</span>` : ""}</span>
+        <button type="button" class="dlg-x" id="statusBackBtn" aria-label="${L.close}"><svg class="dlg-i" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </header>
+      <div class="dlg-view"><div class="dlg-pane">
+        <div class="dlg-body"><h2 class="dlg-title">${title}</h2><p class="dlg-lead">${reason?.desc || copy.desc}</p>${alerts}${box}</div>
+        <footer class="dlg-foot">${foot}</footer>
+      </div></div>`;
+    syncCountdowns();
 
-    statusCard.querySelector("#statusBackBtn")?.addEventListener("click", () => {
-      applyState("intro");
-      showToast(T().toastBackIntro);
-    });
+    $("statusBackBtn").addEventListener("click", () => applyState("intro"));
+    statusCard.querySelectorAll("[data-copy-order]").forEach((b) => b.addEventListener("click", () => flashCopied(b, b.dataset.copyOrder)));
+    statusCard.querySelectorAll("[data-st-action]").forEach((b) => b.addEventListener("click", () => runStatusAction(b, meta)));
+  }
 
-    statusCard.querySelectorAll("[data-reason-id]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (meta.reasonKind) {
-          reasonSelection[meta.reasonKind] = btn.dataset.reasonId;
-          syncUrlState();
-          renderStatusCard();
-        }
-      });
-    });
+  const REASON_ACTION = {
+    "already-purchased": "goto:activated",
+    "account-restricted": "say",
+    "late-deposit": "open-rules"
+  };
 
-    statusCard.querySelectorAll("[data-copy-order]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const no = btn.dataset.copyOrder;
-        if (navigator.clipboard?.writeText) navigator.clipboard.writeText(no).catch(() => {});
-        showToast(T().toastCopiedOrder + ": " + no);
-      });
-    });
+  function runStatusAction(btn, meta) {
+    const act = btn.dataset.stAction;
+    const fb = btn.dataset.stFb;
+    if (btn.classList.contains("is-loading")) return;
+    const from = currentState;
+    // these ask the server again, so they take a moment
+    const wait = (done) => {
+      btn.classList.add("is-loading");
+      setTimeout(() => { btn.classList.remove("is-loading"); if (currentState === from) done(); }, 900);
+    };
+    if (act === "open-join") { applyState("intro"); openJoinModal("wallet"); }
+    else if (act === "open-join-pay") { applyState("intro"); openJoinModal("pay"); }
+    else if (act === "open-rules") openRulesModal();
+    else if (act === "goto:intro" || act === "goto:lookup" || act === "goto:activated" && !meta.orderNo) applyState(act.slice(5));
+    else if (act === "lookup-signin") wait(() => applyState("ready-to-pay"));
+    else if (act.startsWith("goto:")) wait(() => applyState(act.slice(5)));
+    else if (act === "support-order") {
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(meta.orderNo).catch(() => {});
+      showToast(fb);
+    } else if (act === "say" || currentState === "activated") showToast(fb);
+    else wait(() => showToast(fb));
+  }
 
-    statusCard.querySelectorAll("[data-st-action]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const act = btn.dataset.stAction;
-        const fb = btn.dataset.stFb;
-        if (act === "open-join") {
-          applyState("intro");
-          openJoinModal(1);
-        } else if (act === "open-join-pay") {
-          applyState("intro");
-          openJoinModal(2);
-        } else if (act === "open-rules") {
-          openRulesModal();
-        } else if (act === "reminder") {
-          showToast(fb || T().toastReminderSet);
-        } else if (act === "lookup-signin") {
-          applyState("ready-to-pay");
-          showToast(T().toastLookupSignedIn);
-        } else if (act === "support-order") {
-          const no = meta.orderNo || "D0-20270112-8941";
-          if (navigator.clipboard?.writeText) navigator.clipboard.writeText(no).catch(() => {});
-          showToast(fb || T().toastSupportCopied);
-        } else if (act === "support") {
-          showToast(fb || T().toastSupportCopied);
-        } else if (act && act.startsWith("goto:")) {
-          applyState(act.slice(5));
-        } else if (fb) {
-          showToast(fb);
-        }
-      });
-    });
+  function renderReasonPicker() {
+    const host = $("stateReasons");
+    const meta = STATUS_META[currentState] || {};
+    const reasons = meta.reasonKind && T().statusDefs[currentState]?.reasons;
+    if (!host) return;
+    host.hidden = !reasons;
+    if (!reasons) return;
+    const at = currentReason()?.id;
+    host.innerHTML = `<div class="state-group-title">${T().dlg.variant}</div><div class="state-group-grid">${reasons.map((r) =>
+      `<button type="button" class="state-chip${r.id === at ? " is-active" : ""}" data-reason-id="${r.id}">${r.label}</button>`).join("")}</div>`;
+    host.querySelectorAll("[data-reason-id]").forEach((b) => b.addEventListener("click", () => {
+      reasonSelection[meta.reasonKind] = b.dataset.reasonId;
+      syncUrlState();
+      renderReasonPicker();
+      renderStatusCard();
+    }));
   }
 
   function renderStateGroups() {
@@ -1420,14 +1213,10 @@
     }
 
     const isIntro = currentState === "intro";
-    // Status cards live in the hero right slot (same as the pass card / join flow card);
-    // the hero left column (eyebrow, title, copy) always stays visible.
     if (heroIntroView) heroIntroView.hidden = false;
-    if (!isIntro && joinModal && !joinModal.hidden) closeJoinModal();
-    if (heroStatusView) heroStatusView.hidden = isIntro;
-    heroSection?.classList.toggle("is-status", !isIntro);
-    heroVisualEl?.classList.toggle("is-status", !isIntro);
-    if (howSection) howSection.hidden = !isIntro;
+    const inDialog = !isIntro && !LIFECYCLE.has(currentState);
+    if (!isIntro && DLG.isOpen(joinModal)) closeJoinModal();
+    if (howSection) howSection.hidden = LIFECYCLE.has(currentState);
 
     const t = T();
     if (statePillLabel) {
@@ -1436,7 +1225,17 @@
 
     syncCampaignChrome();
     renderStateGroups();
-    if (!isIntro) renderStatusCard();
+    renderReasonPicker();
+    if (inDialog) {
+      const wasOpen = DLG.isOpen(statusModal);
+      const paint = () => {
+        renderStatusCard();
+        DLG.open(statusModal, { onEscape: () => applyState("intro") });
+      };
+      if (wasOpen) DLG.morph(statusCard, paint);
+      else paint();
+      if (currentState === "activated") setTimeout(() => DLG.mood(statusModal, "opportunity"), 700);
+    } else if (DLG.isOpen(statusModal)) DLG.close(statusModal);
     if (opts.syncUrl !== false) syncUrlState();
     updateScroll();
   }
@@ -1478,16 +1277,11 @@
   setInterval(() => {
     if (cd72Sec > 0) cd72Sec--;
     if (cd30Sec > 0) cd30Sec--;
-    if (currentState === "intro" || !statusCard) return;
-    const el72 = statusCard.querySelector('[data-cd-value="72h"]');
-    if (el72) el72.textContent = sub24hOn ? fmtSec(cd72Sec) : T().countdown72Long;
-    const el30 = statusCard.querySelector('[data-cd-value="30m"]');
-    if (el30) el30.textContent = fmtSec(cd30Sec);
+    syncCountdowns();
   }, 1000);
 
   /* ---- Topbar Background Music Toggle (Web Audio API) ---- */
   const soundToggle = document.getElementById("soundToggle");
-  const soundLabel = document.getElementById("soundLabel");
 
   function syncSoundUi() {
     if (!soundToggle) return;
@@ -1498,6 +1292,20 @@
     const lbl = playing ? (t.soundAriaOn || t.soundAria || "Turn music off") : (t.soundAriaOff || t.soundAria || "Turn music on");
     soundToggle.setAttribute("aria-label", lbl);
     soundToggle.setAttribute("title", lbl);
+    if (playing && !barsRaf) barsRaf = requestAnimationFrame(drawBars);
+  }
+
+  // the bars follow what is actually playing
+  const bars = soundToggle ? Array.from(soundToggle.querySelectorAll(".music-bars i")) : [];
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let barsRaf = 0;
+  function drawBars() {
+    barsRaf = 0;
+    const audio = window.__v86Audio;
+    if (!audio || !audio.isPlaying()) return;
+    const lv = still.matches ? [0.4, 0.8, 0.6, 0.45] : audio.levels();
+    bars.forEach((b, i) => b.style.setProperty("--lv", (0.18 + 0.82 * lv[i] ** 1.6).toFixed(3)));
+    if (!still.matches) barsRaf = requestAnimationFrame(drawBars);
   }
 
   soundToggle?.addEventListener("click", () => {
@@ -1603,35 +1411,4 @@
     window.__v86Pet = { idle, expr, expressions };
   })();
 
-})();
-
-
-/* ==========================================================================
-   v89 Modal-Stage Backdrop + Step Card Interaction
-   ========================================================================== */
-(function () {
-  var jm = document.getElementById("joinModal");
-  if (jm) {
-    jm.addEventListener("click", function (e) {
-      if (e.target === jm) {
-        var backBtn = jm.querySelector("[data-close-flow], #mpBackToPage, #closeJoinModal");
-        if (backBtn) backBtn.click();
-      }
-    });
-  }
-  var hsv = document.getElementById("heroStatusView");
-  if (hsv) {
-    hsv.addEventListener("click", function (e) {
-      if (e.target === hsv) {
-        var sb = document.getElementById("statusBackBtn");
-        if (sb) sb.click();
-      }
-    });
-  }
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && hsv && !hsv.hidden) {
-      var sb = document.getElementById("statusBackBtn");
-      if (sb) sb.click();
-    }
-  });
 })();

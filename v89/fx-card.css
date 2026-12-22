@@ -351,7 +351,7 @@ html body.v89-body .pass-card .pass-front .fxc-term-sub {
   top: 0;
   width: 0;
   height: 0;
-  z-index: 2147483000;
+  z-index: 150; /* under the dialogs: coins never fly over a payment */
   pointer-events: none;
   contain: layout style;
 }

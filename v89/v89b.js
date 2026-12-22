@@ -5,13 +5,11 @@
    ========================================================================== */
 (function () {
   "use strict";
-  var LIFECYCLE = { "not-started": 1, "ended": 1, "sold-out": 1 };
   // Campaign opens 2027/1/8 00:00 (UTC+8) — the start time already used by the site's own copy.
   var START_AT = Date.parse("2027-01-08T00:00:00+08:00");
 
   var $ = function (id) { return document.getElementById(id); };
   var hero = $("hero");
-  var statusView = $("heroStatusView");
   var phase = $("v89HeroPhase");
   var countdown = $("v89Countdown");
   var active = $("v89HeroActive");
@@ -51,9 +49,6 @@
     var defs = t.statusDefs || {};
     var mode = state === "not-started" ? "before" : (state === "ended" || state === "sold-out") ? "ended" : "active";
     if (hero) hero.setAttribute("data-hero-phase", mode);
-
-    // Lifecycle states live inline in the hero center (no modal card).
-    if (LIFECYCLE[state] && statusView && !statusView.hidden) statusView.hidden = true;
 
     setHidden(countdown, mode !== "before");
     setHidden(active, mode !== "active");

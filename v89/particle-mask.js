@@ -8,7 +8,7 @@
     ".topbar .brand", ".topbar .top-actions", ".topbar .top-scroll-hint",
     ".chapter h1", ".chapter h2", ".chapter h3", ".v89-metric-figure", ".v89-metric-tag", ".faq-q", ".v89-faq-q", ".chapter p", ".chapter li", ".chapter dt", ".chapter dd",
     ".chapter button", ".chapter a", ".chapter summary", ".chapter .hl-action",
-    ".hero-status-wrap", ".bottombar .state-switcher", ".bottombar .bottom-right", ".curved-index"
+    ".bottombar .state-switcher", ".bottombar .bottom-right", ".curved-index"
   ].join(",");
 
   // clip a rect to every ancestor that clips overflow; returns null if (mostly) clipped away
@@ -44,7 +44,7 @@
       let pEl = el.parentElement;
       while (pEl && op > 0.02) { op *= parseFloat(getComputedStyle(pEl).opacity); pEl = pEl.parentElement; }
       if (op < 0.05) return;
-      const control = el.matches("button,a,.hl-action,.hero-status-wrap,.state-switcher,.bottom-right,.top-actions,.brand") && !el.matches(".hl-row,.prompt-row,.faq-q") && r.width < W * 0.45;
+      const control = el.matches("button,a,.hl-action,.state-switcher,.bottom-right,.top-actions,.brand") && !el.matches(".hl-row,.prompt-row,.faq-q") && r.width < W * 0.45;
       if (control) {
         const mx = mobile ? 40 : 64, my = mobile ? 34 : 48;
         out.push([r.left - mx, r.top - my, r.right + mx, r.bottom + my]);

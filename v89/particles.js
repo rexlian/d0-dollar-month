@@ -643,7 +643,7 @@
     "  float s05 = smoothstep(4.30, 4.9, s);",
     "  float donutScale = mix(0.86, 1.0, clamp(uDonutIn, 0.0, 1.0));",
     "  float secScale = 1.16 * mix(1.0, 1.08, s02) * mix(1.0, 1.10, s03) * mix(1.0, 0.98, s04) * mix(1.0, 0.52 * donutScale, s05);",
-    "  pos *= mix(secScale, secScale * 0.40, uIsMobile);", // mobile: keep the whole ring inside a narrow screen
+    "  pos *= mix(secScale, secScale * 0.64, uIsMobile);", // mobile: keep the whole ring inside a narrow screen
     "  // Graceful 3D orbital rotation; v92g: closing donut is 100% autonomous and never wobbles with pointer movement",
     "  pos.xz = rot2((uTime * (0.22 * (1.0 - s04) + 0.16 * s04) + uMouse.x * 0.32 * (1.0 - uIsMobile)) * (1.0 - s05)) * pos.xz;",
     "  // v86ai: tip the closing torus so its axis faces the camera -> one continuous round hole",

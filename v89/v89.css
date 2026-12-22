@@ -113,7 +113,6 @@ body.v89-body .retro-bg-vignette {
   gap: 12px;
 }
 
-body.v89-body .sound-btn,
 body.v89-body .lang-btn {
   height: 36px;
   min-width: 36px;
@@ -129,15 +128,6 @@ body.v89-body .lang-btn {
   transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
 }
 
-body.v89-body .sound-btn {
-  padding: 0;
-  width: 36px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-body.v89-body .sound-btn:hover,
 body.v89-body .lang-btn:hover,
 .v89-top-rules:hover {
   border-color: rgba(255, 255, 255, 0.36) !important;
@@ -1024,79 +1014,14 @@ body.v89-body .state-pill {
    6. CENTERED 480px MODAL-STAGE OVERLAYS (Flow Card + All 20 Status Cards)
    ========================================================================== */
 
-body.v89-body .v89-stage-overlay[hidden] {
-  display: none !important;
-}
-
-body.v89-body .v89-stage-overlay {
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 80 !important;
-  width: 100vw !important;
-  height: 100svh !important;
-  max-width: none !important;
-  margin: 0 !important;
-  padding: 20px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  background: rgba(4, 4, 10, 0.78) !important;
-  backdrop-filter: blur(20px) !important;
-  -webkit-backdrop-filter: blur(20px) !important;
-  overflow-y: auto;
-  animation: v89FadeIn 0.22s ease both;
-}
-
 @keyframes v89FadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
-body.v89-body .v89-stage-card {
-  position: relative !important;
-  width: 100% !important;
-  max-width: 480px !important;
-  margin: auto !important;
-  background: rgba(9, 9, 16, 0.96) !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
-  border-radius: 14px !important;
-  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.05) inset !important;
-  color: #ffffff !important;
-}
-
 /* Strip any lavender tint inside mp-dialog & status-card typography */
-body.v89-body .mp-title,
-body.v89-body .status-title,
-body.v89-body .mp-row dd,
-body.v89-body .status-kv dd {
-  color: #ffffff !important;
-  font-weight: 500 !important;
-}
-
-body.v89-body .mp-sub,
-body.v89-body .status-sub,
-body.v89-body .mp-row dt,
-body.v89-body .status-kv dt,
-body.v89-body .mp-foot,
-body.v89-body .mp-hint {
-  color: rgba(255, 255, 255, 0.68) !important;
-  font-weight: 400 !important;
-}
-
-body.v89-body .mp-deadline {
-  color: #f3ddb4 !important;
-  font-weight: 500 !important;
-}
-
-body.v89-body .mp-close {
-  display: inline-flex !important;
-}
 
 /* Ensure deposit overlay sits above stage overlay */
-body.v89-body .dep-overlay,
-body.v89-body .modal-backdrop {
-  z-index: 100 !important;
-}
 
 /* ==========================================================================
    7. RESPONSIVE (Mobile <= 768px & Compact 390px)
@@ -1124,16 +1049,10 @@ body.v89-body .modal-backdrop {
     height: 32px;
   }
 
-  body.v89-body .sound-btn,
   body.v89-body .lang-btn {
     height: 32px;
     font-size: 12px;
     line-height: 19px;
-  }
-
-  body.v89-body .sound-btn {
-    width: 32px;
-    min-width: 32px;
   }
 
   .v89-hero {
@@ -1892,49 +1811,10 @@ html.v89-intro-reveal .v89-footer { animation: v89lReveal 0.6s cubic-bezier(0.16
 }
 
 /* d0-ui dialog LAYOUT only (widths 480 / 680 / 880, 16px outer inset, 24px seams, 32px close) — v89 surfaces kept */
-body.v89-body .mp-dialog.v89-stage-card,
-body.v89-body .status-card.v89-stage-card,
-body.v89-body .dep-overlay .dep-sheet {
-  width: min(480px, calc(100vw - 32px)) !important;
-  max-width: 480px !important;
-  box-sizing: border-box;
-}
-body.v89-body .mp-dialog.v89-stage-card { padding: 0 !important; display: flex; flex-direction: column; }
-body.v89-body .mp-dialog .mp-top {
-  padding: 16px 16px 8px !important;
-  margin: 0 !important;
-  gap: 8px !important;
-  align-items: center !important;
-}
-body.v89-body .mp-dialog .mp-stage,
-body.v89-body .mp-dialog .mp-pane { box-sizing: border-box; }
-body.v89-body .mp-dialog .mp-stage { padding: 16px !important; }
-body.v89-body .mp-dialog .mp-foot { margin: 8px 0 0 !important; padding: 0 0 0 !important; font-size: 12px; line-height: 19px; }
-body.v89-body .mp-dialog .mp-title { line-height: 29px; }
-body.v89-body .mp-dialog .mp-sub { line-height: 22px; }
-body.v89-body .status-card.v89-stage-card { padding: 16px !important; }
-body.v89-body .mp-close {
-  width: 32px !important;
-  height: 32px !important;
-  flex: 0 0 32px;
-  border-radius: 10px;
-}
-body.v89-body .dep-overlay .dep-sheet { padding: 0 !important; }
-body.v89-body .dep-sheet .dep-top { padding: 16px 16px 8px !important; margin: 0 !important; gap: 8px; }
-body.v89-body .dep-sheet > :not(.dep-top) { margin-left: 16px !important; margin-right: 16px !important; }
-body.v89-body .dep-sheet > :last-child { margin-bottom: 16px !important; }
 body.v89-body .modal {
   width: min(680px, calc(100vw - 32px)) !important;
   max-height: min(84vh, calc(100dvh - 32px)) !important;
 }
-body.v89-body .modal-head { padding: 16px 16px 8px !important; gap: 8px !important; align-items: flex-start !important; }
-body.v89-body .modal-head h2 { font-size: 18px !important; line-height: 29px !important; font-weight: 500 !important; }
-body.v89-body .modal-close { width: 32px !important; height: 32px !important; flex: 0 0 32px; border-radius: 10px; }
-body.v89-body .modal-body { padding: 16px !important; gap: 16px !important; }
-body.v89-body .modal-body .m-rule h3 { line-height: 22px; }
-body.v89-body .modal-body .m-rule p { line-height: 22px !important; }
-body.v89-body .modal-foot { padding: 8px 16px 16px !important; gap: 8px !important; }
-body.v89-body .modal-footnote { line-height: 19px; }
 
 
 /* ==========================================================================
@@ -2325,7 +2205,6 @@ body.v89-body .retro-bg-layer::after {
 /* ---- 4. d0-ui button specs ---- */
 body.v89-body .v89-btn,
 body.v89-body .v89-top-join,
-body.v89-body .mp-btn,
 body.v89-body .btn-primary,
 body.v89-body .btn-secondary,
 body.v89-body .v89-step-link {
@@ -2351,8 +2230,6 @@ body.v89-body .v89-step-link {
 /* primary (d0-ui primary, D0 brand violet) */
 body.v89-body .v89-btn-primary,
 body.v89-body .v89-top-join,
-body.v89-body .mp-btn-cream,
-body.v89-body .mp-btn-white,
 body.v89-body .btn-primary,
 body.v89-body .v89-step-link.is-highlight {
   background: linear-gradient(180deg, color-mix(in srgb, #fff 14%, #7361ff), #7361ff) !important;
@@ -2361,8 +2238,6 @@ body.v89-body .v89-step-link.is-highlight {
 }
 body.v89-body .v89-btn-primary:hover,
 body.v89-body .v89-top-join:hover,
-body.v89-body .mp-btn-cream:hover,
-body.v89-body .mp-btn-white:hover,
 body.v89-body .btn-primary:hover,
 body.v89-body .v89-step-link.is-highlight:hover {
   transform: none !important;
@@ -2373,7 +2248,6 @@ body.v89-body .v89-step-link.is-highlight:hover {
 }
 body.v89-body .v89-btn-primary:active,
 body.v89-body .v89-top-join:active,
-body.v89-body .mp-btn:active,
 body.v89-body .btn-primary:active,
 body.v89-body .v89-step-link.is-highlight:active {
   background: linear-gradient(180deg, #7361ff, color-mix(in srgb, #fff 14%, #7361ff)) !important;
@@ -2411,34 +2285,29 @@ body.v89-body .v89-top-join { height: 40px !important; }
 /* press (d0-ui 0.97) */
 body.v89-body .v89-btn:active,
 body.v89-body .v89-top-join:active,
-body.v89-body .mp-btn:active,
 body.v89-body .btn-primary:active,
 body.v89-body .btn-secondary:active,
 body.v89-body .v89-step-link:active { transform: scale(0.97) !important; }
-body.v89-body .v89-btn:disabled, body.v89-body .mp-btn:disabled, body.v89-body .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+body.v89-body .v89-btn:disabled,
+body.v89-body .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
 /* text-style inline link button */
 body.v89-body .v89-inline-cta { border-radius: 8px; transition: color 200ms var(--v89-ease), background-color 200ms var(--v89-ease) !important; }
 body.v89-body .v89-inline-cta:hover { color: #ffffff !important; background: rgba(255, 255, 255, 0.06); }
 /* icon / close buttons (d0-ui close: 32px, radius 8, wash hover) */
-body.v89-body .mp-close,
-body.v89-body .modal-close,
 body.v89-body .state-drawer-close {
   border-radius: 8px !important;
   background: transparent !important;
   border-color: transparent !important;
   transition: background-color 200ms var(--v89-ease), color 200ms var(--v89-ease), transform 160ms var(--v89-ease) !important;
 }
-body.v89-body .mp-close:hover,
-body.v89-body .modal-close:hover,
 body.v89-body .state-drawer-close:hover { background: rgba(255, 255, 255, 0.08) !important; color: #ffffff !important; }
-body.v89-body .mp-close:active, body.v89-body .modal-close:active { transform: scale(0.96); }
 /* language switcher + sound */
-body.v89-body .lang-btn, body.v89-body .sound-btn {
+body.v89-body .lang-btn {
   height: 40px !important;
   border-radius: 8px !important;
   transition: background-color 200ms var(--v89-ease), color 200ms var(--v89-ease), border-color 200ms var(--v89-ease) !important;
 }
-body.v89-body .lang-btn:hover, body.v89-body .sound-btn:hover { background: rgba(255, 255, 255, 0.08) !important; color: #ffffff !important; }
+body.v89-body .lang-btn:hover { background: rgba(255, 255, 255, 0.08) !important; color: #ffffff !important; }
 body.v89-body .lang-opt { transition: background-color 200ms var(--v89-ease), color 200ms var(--v89-ease) !important; }
 body.v89-body .lang-opt:hover { background: rgba(255, 255, 255, 0.08) !important; color: #ffffff !important; }
 /* site-wide hover transitions */
@@ -2455,10 +2324,6 @@ body.v89-body .faq-icon,
 body.v89-body .v89-card,
 body.v89-body .v89-step-card,
 body.v89-body .v89-prompt-item,
-body.v89-body .mp-link,
-body.v89-body .mp-inline-link,
-body.v89-body .dep-token,
-body.v89-body .dep-net-btn,
 body.v89-body .state-pill {
   transition-property: color, background-color, background, border-color, opacity, box-shadow, filter, transform;
   transition-duration: 200ms;
@@ -2474,91 +2339,20 @@ body.v89-body :focus-visible { outline: 2px solid rgba(167, 139, 250, 0.85); out
 }
 
 /* ---- 6. full rules modal polish (680px d0-ui layout kept) ---- */
-body.v89-body #rulesModal .modal {
-  background:
-    radial-gradient(120% 60% at 50% 0%, rgba(115, 97, 255, 0.10) 0%, transparent 60%),
-    linear-gradient(180deg, rgba(20, 18, 32, 0.96) 0%, rgba(10, 9, 18, 0.97) 100%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.10) !important;
-  border-radius: 14px !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 32px 80px -24px rgba(0, 0, 0, 0.8) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(1.2);
-  backdrop-filter: blur(24px) saturate(1.2);
-  overflow: hidden;
-}
-body.v89-body #rulesModal .modal-head { padding: 16px 16px 16px 24px !important; border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important; align-items: center !important; }
-body.v89-body #rulesModal .modal-head h2 { font-family: var(--font-body) !important; font-size: 18px !important; line-height: 29px !important; font-weight: 500 !important; letter-spacing: -0.01em; }
-body.v89-body #rulesModal .modal-body {
-  padding: 4px 24px 16px !important;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
-}
-body.v89-body #rulesModal .modal-body::-webkit-scrollbar { width: 6px; }
-body.v89-body #rulesModal .modal-body::-webkit-scrollbar-track { background: transparent; }
-body.v89-body #rulesModal .modal-body::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 999px; }
-body.v89-body #rulesModal .modal-body::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.30); }
-body.v89-body #rulesModal .rule-block { grid-template-columns: 28px 1fr !important; gap: 12px !important; padding: 16px 0 !important; border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important; }
-body.v89-body #rulesModal .rule-block:last-child { border-bottom: 0 !important; }
-body.v89-body #rulesModal .rule-idx {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 24px; height: 22px; border-radius: 6px;
-  background: rgba(115, 97, 255, 0.14);
-  color: #c4b5fd !important; font-size: 12px !important; line-height: 19px !important; font-weight: 500;
-}
-body.v89-body #rulesModal .rule-block h4 { margin: 0 0 4px !important; font-size: 16px !important; line-height: 26px !important; font-weight: 500 !important; color: #ffffff !important; }
-body.v89-body #rulesModal .rule-block p { font-size: 14px !important; line-height: 22px !important; color: rgba(255, 255, 255, 0.74) !important; }
-body.v89-body #rulesModal .modal-foot { padding: 12px 16px 16px 24px !important; border-top: 1px solid rgba(255, 255, 255, 0.08) !important; background: rgba(255, 255, 255, 0.02) !important; }
-body.v89-body #rulesModal .modal-footnote { font-size: 12px !important; line-height: 19px !important; color: rgba(255, 255, 255, 0.56) !important; }
-body.v89-body #rulesModal .modal-foot-btns { gap: 8px; }
-@media (max-width: 560px) {
-  body.v89-body #rulesModal .modal-head { padding-left: 16px !important; }
-  body.v89-body #rulesModal .modal-body { padding-left: 16px !important; padding-right: 16px !important; }
-  body.v89-body #rulesModal .modal-foot { padding-left: 16px !important; }
-}
 
 /* ---- 9. status modal action buttons evenly fill the full content width ---- */
-body.v89-body .status-card .status-actions,
-body.v89-body .status-actions {
-  display: flex !important;
-  flex-direction: row !important;
-  flex-wrap: nowrap !important;
-  align-items: stretch !important;
-  width: 100% !important;
-  gap: 12px !important;
-}
-body.v89-body .status-actions > button,
-body.v89-body .status-actions > a,
-body.v89-body .status-card .status-actions .btn-primary,
-body.v89-body .status-card .status-actions .btn-secondary {
-  flex: 1 1 0 !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  justify-content: center !important;
-}
 /* v89q: drop legacy top-bar inner margins so logo / right actions sit on the unified container edges */
 body.v89-body .v89-topbar > .brand,
 body.v89-body .v89-topbar > .top-actions { margin-left: 0 !important; margin-right: 0 !important; }
 /* v89q: modal primary buttons (join / status / deposit) -> d0-ui primary, overriding pearl rules in styles.css */
-body.v89-body .hero-flow .mp-btn.mp-btn-white,
-body.v89-body .hero-flow .mp-btn.mp-btn-cream,
-body.v89-body .status-card .status-actions .btn-primary,
-body.v89-body .dep-overlay .dep-sheet .mp-btn {
-  border: 0 !important;
-  background: linear-gradient(180deg, color-mix(in srgb, #fff 14%, #7361ff), #7361ff) !important;
-  color: #ffffff !important;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 22%) !important;
-}
-body.v89-body .hero-flow .mp-btn.mp-btn-white:hover,
-body.v89-body .hero-flow .mp-btn.mp-btn-cream:hover,
-body.v89-body .status-card .status-actions .btn-primary:hover,
-body.v89-body .dep-overlay .dep-sheet .mp-btn:hover,
-body.v89-body .btn-primary:hover, body.v89-body .mp-btn:hover {
+body.v89-body .btn-primary:hover {
   border-color: transparent !important;
   background: linear-gradient(180deg, color-mix(in srgb, #fff 14%, #7361ff), #7361ff) !important;
   color: #ffffff !important;
   filter: brightness(1.05) !important;
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 22%) !important;
 }
-body.v89-body .btn-secondary:hover, body.v89-body .status-card .status-actions .btn-secondary:hover { filter: none !important; }
+body.v89-body .btn-secondary:hover { filter: none !important; }
 
 /* ==========================================================================
    v89v: type scale for the lower modules (even steps; titles Timeless, words Geist) · footer without the hairline
@@ -2684,13 +2478,7 @@ body.v89-body .rule-v strong,
 body.v89-body .faq-a strong { color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; font-weight: 500 !important; }
 
 /* titles Timeless */
-body.v89-body .v89-step-title,
-body.v89-body .modal-head h2,
-body.v89-body .modal-head h3,
-body.v89-body .status-card h2,
-body.v89-body .status-card h3,
-body.v89-body .dep-sheet h2,
-body.v89-body .dep-sheet h3 { font-family: var(--font-display) !important; font-weight: 400 !important; }
+body.v89-body .v89-step-title { font-family: var(--font-display) !important; font-weight: 400 !important; }
 body.v89-body .v89-step-title { font-size: 24px !important; line-height: 32px !important; }
 
 /* one badge style for 01 · 02 · 03 · Q1 */
@@ -2748,15 +2536,13 @@ body.v89-body button,
 body.v89-body a,
 body.v89-body .v89-btn,
 body.v89-body .v89-top-join,
-body.v89-body .mp-btn,
 body.v89-body .btn-primary,
 body.v89-body .btn-secondary,
 body.v89-body .v89-step-link,
 body.v89-body .v89-footer-link,
 body.v89-body .v89-prompt-copy,
 body.v89-body .faq-q,
-body.v89-body .faq-icon,
-body.v89-body .modal-close {
+body.v89-body .faq-icon {
   transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, box-shadow 220ms ease, filter 160ms ease, opacity 160ms ease, transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1) !important;
 }
 body.v89-body .v89-card,
@@ -2766,7 +2552,6 @@ body.v89-body .v89-pass-showcase {
   transition: background-color 220ms ease, border-color 220ms ease, box-shadow 280ms ease, transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1) !important;
 }
 body.v89-body .v89-btn:active,
-body.v89-body .mp-btn:active,
 body.v89-body .v89-top-join:active { transform: translateY(1px) scale(0.99); }
 @media (prefers-reduced-motion: reduce) {
   body.v89-body * { transition-duration: 0ms !important; }
@@ -2781,90 +2566,16 @@ body.v89-body .v89-bg-video { transform: scale(0.92); transform-origin: 100% 100
 /* ==========================================================================
    v89y: one dialog skin for join · status · rules · deposit
    ========================================================================== */
-body.v89-body #joinModal,
-body.v89-body #heroStatusView,
-body.v89-body #rulesModal,
-body.v89-body #depositOverlay {
-  background: rgba(4, 3, 10, 0.58) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(1.05) !important;
-  backdrop-filter: blur(14px) saturate(1.05) !important;
-}
-body.v89-body .hero-flow .mp-dialog,
-body.v89-body .status-card,
-body.v89-body #rulesModal .modal,
-body.v89-body .dep-overlay .dep-sheet {
-  width: min(480px, calc(100vw - 32px)) !important;
-  max-width: none !important;
-  box-sizing: border-box;
-  border-radius: 16px !important;
-  border: 1px solid rgba(255, 255, 255, 0.10) !important;
-  background: radial-gradient(120% 56% at 50% 0%, rgba(115, 97, 255, 0.12) 0%, rgba(115, 97, 255, 0) 62%), #0b0a14 !important;
-  background-image: radial-gradient(120% 56% at 50% 0%, rgba(115, 97, 255, 0.12) 0%, rgba(115, 97, 255, 0) 62%) !important;
-  background-color: #0b0a14 !important;
-  box-shadow: 0 32px 96px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
-}
-body.v89-body #rulesModal .modal { width: min(640px, calc(100vw - 32px)) !important; }
-body.v89-body .hero-flow .mp-dialog::before,
-body.v89-body .status-card::before,
-body.v89-body .dep-sheet::before,
 body.v89-body .modal::before {
   background: linear-gradient(90deg, rgba(115, 97, 255, 0) 0%, rgba(115, 97, 255, 0.75) 50%, rgba(115, 97, 255, 0) 100%) !important;
 }
 
 /* header row */
-body.v89-body .mp-top,
-body.v89-body .status-top,
-body.v89-body #rulesModal .modal-head,
-body.v89-body .dep-sheet .dep-top {
-  min-height: 56px;
-  box-sizing: border-box;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-}
-body.v89-body .mp-top-name,
-body.v89-body .status-eyebrow,
-body.v89-body .mp-status {
-  font-family: var(--font-body) !important;
-  font-size: 12px !important;
-  line-height: 16px !important;
-  font-weight: 500 !important;
-  letter-spacing: 0.04em !important;
-  color: rgba(255, 255, 255, 0.64) !important;
-}
-body.v89-body .mp-status-dot,
-body.v89-body .status-eyebrow-dot,
-body.v89-body .status-dot,
-body.v89-body .status-card[data-tone] .status-dot {
-  background: #7361ff !important;
-  border-color: rgba(115, 97, 255, 0.5) !important;
-  box-shadow: 0 0 0 3px rgba(115, 97, 255, 0.22) !important;
-}
-body.v89-body .status-back,
-body.v89-body .mp-link,
-body.v89-body .mp-link-coral,
-body.v89-body .hero-flow .mp-link-coral { color: rgba(255, 255, 255, 0.68) !important; }
-body.v89-body .status-back:hover,
-body.v89-body .mp-link:hover,
-body.v89-body .mp-link-coral:hover { color: #ffffff !important; }
 
 /* close */
-body.v89-body .mp-close,
-body.v89-body .modal-close {
-  width: 32px !important;
-  height: 32px !important;
-  border-radius: 8px !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
-  background: rgba(255, 255, 255, 0.04) !important;
-  color: rgba(255, 255, 255, 0.72) !important;
-  box-shadow: none !important;
-}
-body.v89-body .mp-close:hover,
-body.v89-body .modal-close:hover { background: rgba(255, 255, 255, 0.10) !important; color: #ffffff !important; }
 
 /* title + copy */
-body.v89-body .mp-title,
-body.v89-body .status-title,
-body.v89-body #rulesTitle,
-body.v89-body .dep-title {
+body.v89-body #rulesTitle {
   font-family: var(--font-display) !important;
   font-weight: 400 !important;
   font-size: 24px !important;
@@ -2872,61 +2583,10 @@ body.v89-body .dep-title {
   letter-spacing: 0 !important;
   color: #ffffff !important;
 }
-body.v89-body .mp-sub,
-body.v89-body .status-desc {
-  font-size: 14px !important;
-  line-height: 22px !important;
-  color: rgba(255, 255, 255, 0.68) !important;
-}
 
 /* buttons */
-body.v89-body .hero-flow .mp-btn,
-body.v89-body .status-card .btn-primary,
-body.v89-body .status-card .btn-secondary,
-body.v89-body #rulesModal .btn-primary,
-body.v89-body #rulesModal .btn-secondary,
-body.v89-body .dep-sheet .mp-btn {
-  min-height: 44px !important;
-  height: 44px !important;
-  border-radius: 10px !important;
-  font-family: var(--font-body) !important;
-  font-size: 14px !important;
-  font-weight: 500 !important;
-  box-sizing: border-box;
-}
-body.v89-body .hero-flow .mp-btn-white,
-body.v89-body .hero-flow .mp-btn-cream,
-body.v89-body .dep-sheet .mp-btn-cream,
-body.v89-body .status-card .btn-primary,
-body.v89-body #rulesModal .btn-primary {
-  background: linear-gradient(180deg, #8576ff 0%, #7361ff 100%) !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  box-shadow: 0 8px 24px rgba(115, 97, 255, 0.28) !important;
-}
-body.v89-body .hero-flow .mp-btn-white:hover,
-body.v89-body .hero-flow .mp-btn-cream:hover,
-body.v89-body .dep-sheet .mp-btn-cream:hover,
-body.v89-body .status-card .btn-primary:hover,
-body.v89-body #rulesModal .btn-primary:hover { filter: brightness(1.08); box-shadow: 0 10px 30px rgba(115, 97, 255, 0.38) !important; }
-body.v89-body .status-card .btn-secondary,
-body.v89-body #rulesModal .btn-secondary {
-  background: rgba(255, 255, 255, 0.06) !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
-  color: #ffffff !important;
-}
-body.v89-body .status-card .btn-secondary:hover,
-body.v89-body #rulesModal .btn-secondary:hover { background: rgba(255, 255, 255, 0.10) !important; }
-body.v89-body #depSimulate { width: calc(100% - 32px) !important; margin: 0 16px 16px !important; }
 
 /* leftover warm accents → purple / neutral */
-body.v89-body .mp-deadline { color: #c4b5fd !important; }
-body.v89-body .mp-stepper li.is-done .mp-step-num { background: #7361ff !important; color: #ffffff !important; }
-body.v89-body .mp-stepper li.is-done::after { background: rgba(115, 97, 255, 0.6) !important; }
-body.v89-body .dep-overlay .dep-sheet .dep-token.is-active,
-body.v89-body .dep-token.is-active { border-color: rgba(115, 97, 255, 0.6) !important; background: rgba(115, 97, 255, 0.12) !important; box-shadow: none !important; }
-body.v89-body .dep-token-check { color: #c4b5fd !important; }
-body.v89-body .dep-banner-mark { background: rgba(115, 97, 255, 0.2) !important; color: #ffffff !important; border-color: rgba(115, 97, 255, 0.4) !important; }
 
 /* v89z: pass card in brand purple + neutrals only */
 body.v89-body .pass-card .pass-front,
@@ -2989,14 +2649,12 @@ html.v89-intro-reveal .v89-state-dock { animation: v89zFade 0.8s 0.6s ease both 
 /* v90b: web interface guideline pass */
 html { color-scheme: dark; -webkit-tap-highlight-color: transparent; }
 body.v89-body button, body.v89-body a { touch-action: manipulation; }
-body.v89-body h1, body.v89-body h2, body.v89-body h3,
-body.v89-body .mp-title, body.v89-body .status-title { text-wrap: balance; }
+body.v89-body h1,
+body.v89-body h2,
+body.v89-body h3 { text-wrap: balance; }
 body.v89-body p, body.v89-body .v89-step-desc, body.v89-body .faq-a p { text-wrap: pretty; }
-body.v89-body #rulesModal .modal-body,
-body.v89-body .hero-flow .mp-dialog,
-body.v89-body .dep-overlay .dep-sheet,
-body.v89-body .status-card { overscroll-behavior: contain; }
-body.v89-body .v89-cd-num, body.v89-body .v89-metric-figure, body.v89-body .status-card dd { font-variant-numeric: tabular-nums; }
+body.v89-body .v89-cd-num,
+body.v89-body .v89-metric-figure { font-variant-numeric: tabular-nums; }
 @media (max-width: 768px) {
   body.v89-body .v89-inline-cta { min-height: 40px; }
   body.v89-body .v89-footer-link { min-height: 40px; padding: 0 8px; display: inline-flex; align-items: center; }
@@ -3144,30 +2802,6 @@ html[lang^="en"] body.v89-body .v89-hero-display .hd-line { font-size: clamp(40p
 }
 
 /* v90k: every simulated flow says so */
-body.v89-body .v89-demo-tag::after {
-  content: "演示原型：不会真实登录、收款或扣费，请勿向任何地址转账。";
-  display: block;
-  margin: 0 16px 16px;
-  padding: 8px 12px;
-  border-radius: 8px;
-  background: rgba(115, 97, 255, 0.10);
-  border: 1px solid rgba(115, 97, 255, 0.28);
-  color: rgba(255, 255, 255, 0.72);
-  font-family: var(--font-body);
-  font-size: 12px;
-  line-height: 18px;
-  font-weight: 400;
-  text-align: left;
-  position: static;
-  inset: auto;
-  width: auto;
-  height: auto;
-  opacity: 1;
-  pointer-events: none;
-}
-html[lang^="zh-TW"] body.v89-body .v89-demo-tag::after { content: "演示原型：不會真實登入、收款或扣費，請勿向任何地址轉帳。"; }
-html[lang^="en"] body.v89-body .v89-demo-tag::after { content: "Demo prototype: no real sign-in, deposit, or charge. Do not send funds to any address."; }
-body.v89-body .status-card.v89-demo-tag::after { margin: 16px 0 0; }
 
 /* v90l: FAQ as an open list — no row fills, no rules, spacing only */
 body.v89-body .v89-faq-list { border-top: 0 !important; display: flex; flex-direction: column; gap: 8px; }
