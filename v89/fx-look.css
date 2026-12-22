@@ -1,7 +1,7 @@
-/* fx-look: luminous background (no dark veils) + film stock texture */
+/* fx-look: clean luminous background (no foggy grain or dark veils) */
 
 body.v89-body .v89-bg-video { filter: brightness(1.06) contrast(1.05) saturate(1.16) !important; }
-body.v89-body .retro-bg-image { filter: brightness(1.06) contrast(1.04) saturate(1.14) !important; }
+body.v89-body .retro-bg-image { filter: brightness(1.12) contrast(1.06) saturate(1.18) !important; }
 
 body.v89-body .retro-bg-vignette,
 body.v89-body.v89-bottom-orbit .retro-bg-vignette { background: none !important; }
@@ -31,23 +31,13 @@ body.v89-body .layer-atmosphere::after {
     radial-gradient(40% 18% at 92% 0%, rgba(246, 179, 211, 0.08) 0%, transparent 100%);
 }
 
-/* animated 35mm grain; tiles are swapped by fx-look.js */
+/* v91s: remove noisy film grain completely for a crisp, unified, crystal-clear visual across all screens */
 body.v89-body .layer-grain {
-  opacity: 0.11 !important;
-  mix-blend-mode: overlay !important;
-  background-size: 256px 256px !important;
-  inset: 0 !important;
-  z-index: 60 !important;
-  pointer-events: none !important;
+  display: none !important;
+  opacity: 0 !important;
 }
 body.v89-body .fx-halation {
-  position: fixed;
-  inset: 0;
-  z-index: 59;
-  pointer-events: none;
-  mix-blend-mode: screen;
-  opacity: 0.5;
-  background: radial-gradient(120% 90% at 50% 50%, transparent 62%, rgba(115, 97, 255, 0.10) 100%);
+  display: none !important;
 }
 
 body.v89-body .v89-hero-display,
@@ -159,18 +149,42 @@ body.v89-body .layer-atmosphere {
     radial-gradient(50% 30% at 70% 0%, rgba(150, 132, 255, 0.22) 0%, transparent 85%),
     linear-gradient(180deg, rgba(115, 97, 255, 0.10) 0%, rgba(115, 97, 255, 0.06) 50%, rgba(246, 179, 211, 0.06) 100%) !important;
 }
-body.v89-body .layer-grain { opacity: 0.08 !important; }
-/* v91r: use crisp retro-bg-orbit.webp + exact canvas orbital sphere instead of wandering AI video */
+body.v89-body .layer-grain { display: none !important; opacity: 0 !important; }
+/* v91r/v91s: crisp retro-bg-orbit.webp + exact wire-locked orb + metal-to-particles transition layer */
 html body.v89-body .v89-bg-video { display: none !important; }
+html body.v89-body .retro-bg-fx {
+  z-index: 7 !important;
+  opacity: 1 !important;
+}
 html body.v89-body .v89-orbit-bg {
   display: block !important;
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 2;
+  z-index: 7 !important;
   pointer-events: none;
-  opacity: calc(1 - var(--v89-close, 0)) !important;
+  opacity: 1 !important;
+}
+
+/* v91s: sticky topbar — completely seamless at page top, solid dark obsidian backdrop once scrolled so headings never clash behind nav */
+html body.v89-body .v89-topbar,
+html body.v89-body.is-hero .v89-topbar,
+html body.v89-body:not(.is-hero) .v89-topbar {
+  background: transparent !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+  transition: background-color 220ms ease, box-shadow 220ms ease !important;
+}
+html body.v89-body .v89-topbar::before,
+html body.v89-body .v89-topbar::after {
+  display: none !important;
+}
+html body.v89-body .v89-topbar.is-scrolled,
+html body.v89-body.is-scrolled .v89-topbar {
+  background: rgba(10, 6, 22, 0.94) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  box-shadow: 0 12px 34px -10px rgba(3, 1, 10, 0.88) !important;
 }
 
 /* v91r: closing backdrop — deep royal purple (zero navy/blue cast) + luminous purple aura behind donut */

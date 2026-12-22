@@ -17,26 +17,62 @@
   var STARS = [[916 / IW, 348 / IH], [625 / IW, 565 / IH]];
 
   // Chrome mask from the background itself: bright, low-saturation pixels = liquid chrome.
+  // Also samples ~900 real metallic-ring pixels to drive the scroll-linked metal -> particles transition.
   var mask = document.createElement("canvas");
   mask.width = IW; mask.height = IH;
   var mctx = mask.getContext("2d");
   var maskReady = false;
+  var metalPts = [];
   var src = new Image();
   src.onload = function () {
     mctx.drawImage(src, 0, 0, IW, IH);
     var d;
     try { d = mctx.getImageData(0, 0, IW, IH); } catch (e) { return; }
     var p = d.data;
-    for (var i = 0; i < p.length; i += 4) {
-      var r = p[i], g = p[i + 1], b = p[i + 2];
-      var lum = 0.3 * r + 0.55 * g + 0.15 * b;
-      var sat = Math.max(r, g, b) - Math.min(r, g, b);
-      var a = (lum - 110) / 110; a = a < 0 ? 0 : a > 1 ? 1 : a;
-      var s = 1 - (sat - 40) / 70; s = s < 0 ? 0 : s > 1 ? 1 : s;
-      p[i] = 255; p[i + 1] = 255; p[i + 2] = 255;
-      p[i + 3] = Math.round(255 * a * s);
+    var cands = [];
+    for (var y = 0; y < IH; y++) {
+      for (var x = 0; x < IW; x++) {
+        var i = (y * IW + x) * 4;
+        var r = p[i], g = p[i + 1], b = p[i + 2];
+        var lum = 0.3 * r + 0.55 * g + 0.15 * b;
+        var sat = Math.max(r, g, b) - Math.min(r, g, b);
+        var a = (lum - 110) / 110; a = a < 0 ? 0 : a > 1 ? 1 : a;
+        var s = 1 - (sat - 40) / 70; s = s < 0 ? 0 : s > 1 ? 1 : s;
+        var w = a * s;
+        p[i] = 255; p[i + 1] = 255; p[i + 2] = 255;
+        p[i + 3] = Math.round(255 * w);
+        if ((x & 3) === 0 && (y & 3) === 0 && w > 0.24) {
+          cands.push([x / IW, y / IH, w]);
+        }
+      }
     }
     mctx.putImageData(d, 0, 0);
+    // Deterministic subsample of real chrome ring geometry -> closing donut torus targets
+    var Rm = rng(9108);
+    var TARGET = 880;
+    var step = Math.max(1, cands.length / TARGET);
+    metalPts = [];
+    for (var k = 0; k < cands.length && metalPts.length < TARGET; k += step) {
+      var pick = cands[Math.min(cands.length - 1, Math.floor(k + Rm() * step))];
+      // Target point on the center-screen 3D donut torus projection (matches particles.js closing torus)
+      var ang = Rm() * 6.2832;
+      var tubeAng = Rm() * 6.2832;
+      var maj = 0.20 + Math.cos(tubeAng) * 0.085;
+      var tx = 0.50 + Math.cos(ang) * maj * 0.62;
+      var ty = 0.43 + Math.sin(ang) * maj * 1.15;
+      metalPts.push({
+        u: pick[0], v: pick[1], w: pick[2],
+        tx: tx, ty: ty,
+        delay: Rm() * 0.42,
+        swirl: (Rm() - 0.5) * 2.1,
+        liftX: (Rm() - 0.5) * 44 - 16,
+        liftY: -(18 + Rm() * 64),
+        r: 0.9 + Rm() * 1.9,
+        ph: Rm() * 6.2832,
+        sp: 1.4 + Rm() * 2.6,
+        tint: Rm()
+      });
+    }
     maskReady = true;
   };
   src.src = "./assets/retro-bg-orbit.webp?v=89b";
@@ -45,22 +81,6 @@
   var sweep = document.createElement("canvas");
   sweep.width = IW; sweep.height = IH;
   var sctx = sweep.getContext("2d");
-
-  // Grain tiles
-  var grains = [];
-  for (var gi = 0; gi < 6; gi++) {
-    var gc = document.createElement("canvas"); gc.width = 192; gc.height = 192;
-    var g = gc.getContext("2d");
-    var gd = g.createImageData(192, 192);
-    for (var k = 0; k < gd.data.length; k += 4) {
-      var v = Math.random();
-      var c = v > 0.5 ? 255 : 0;
-      gd.data[k] = gd.data[k + 1] = gd.data[k + 2] = c;
-      gd.data[k + 3] = Math.round(Math.abs(v - 0.5) * 2 * 255 * (Math.random() < 0.35 ? 1 : 0.45));
-    }
-    g.putImageData(gd, 0, 0);
-    grains.push(gc);
-  }
 
   // Micro stars: two depths
   function rng(seed) { return function () { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }; }
@@ -300,36 +320,96 @@
     ctx.restore();
   }
 
-  var grainTick = 0;
-  function drawGrain(t) {
-    grainTick++;
-    var gc = grains[(grainTick >> 1) % grains.length];
-    if (!grainPats) grainPats = grains.map(function (g) { return ctx.createPattern(g, "repeat"); });
-    var pat = grainPats[(grainTick >> 1) % grains.length];
-    ctx.save();
-    ctx.globalCompositeOperation = "lighter";
-    ctx.globalAlpha = 0.065;
-    ctx.translate(-Math.random() * 192, -Math.random() * 192);
-    ctx.fillStyle = pat;
-    ctx.fillRect(0, 0, W + 192, H + 192);
-    ctx.restore();
-  }
-
-  // Pre-rendered star sprites (avoid per-star gradients every frame)
-  function makeStarSprite(depth) {
+  // Pre-rendered luminous sprites (silver chrome, violet, orchid) for crisp 60fps metal -> particle morph
+  function makeParticleSprite(rgbCore, rgbHalo) {
     var c = document.createElement("canvas"); c.width = c.height = 32;
     var g = c.getContext("2d");
     var rg = g.createRadialGradient(16, 16, 0, 16, 16, 16);
-    var tint = depth ? "236,228,255" : "214,204,255";
-    rg.addColorStop(0, "rgba(255,255,255,1)");
-    rg.addColorStop(0.35, "rgba(" + tint + ",0.45)");
-    rg.addColorStop(1, "rgba(" + tint + ",0)");
+    rg.addColorStop(0, "rgba(" + rgbCore + ",1)");
+    rg.addColorStop(0.32, "rgba(" + rgbHalo + ",0.55)");
+    rg.addColorStop(1, "rgba(" + rgbHalo + ",0)");
     g.fillStyle = rg; g.fillRect(0, 0, 32, 32);
     return c;
   }
-  var spriteFar = makeStarSprite(0), spriteNear = makeStarSprite(1);
-  var grainPats = null;
-  var scrollFadeVal = 1, fadeTick = 0;
+  var spriteFar = makeParticleSprite("255,255,255", "214,204,255");
+  var spriteNear = makeParticleSprite("255,255,255", "236,228,255");
+  var spriteViolet = makeParticleSprite("240,224,255", "168,116,255");
+  var spriteOrchid = makeParticleSprite("255,232,248", "226,126,240");
+
+  function smooth01(a, b, x) {
+    var v = (x - a) / (b - a);
+    v = v < 0 ? 0 : v > 1 ? 1 : v;
+    return v * v * (3 - 2 * v);
+  }
+
+  var forcedDissolve = null;
+  window.__retroSetDissolve = function (val) { forcedDissolve = typeof val === "number" ? val : null; };
+
+  function drawMetalParticles(t, pageP, closeP) {
+    if (!maskReady || !metalPts.length) return;
+    // Two-stage continuous dispersion:
+    // 1) Mid-page scroll (pageP 0.10 -> 0.78): fine silver sparks gently lift off the chrome rings
+    // 2) Closing approach (closeP 0.0 -> 1.0): full metallic rings atomize and spiral into the center donut
+    var midEmit = smooth01(0.10, 0.72, pageP) * (1 - smooth01(0.75, 1.0, closeP));
+    var morph = forcedDissolve !== null ? forcedDissolve : closeP;
+    if (midEmit < 0.01 && morph < 0.01) return;
+
+    var scale = Math.max(0.75, map.sw / IW);
+    var endFade = 1 - smooth01(0.84, 1.0, morph);
+    if (endFade <= 0.005) return;
+
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    var minDim = Math.min(W, H);
+    for (var i = 0; i < metalPts.length; i++) {
+      var pt = metalPts[i];
+      var ox = ix(pt.u), oy = iy(pt.v);
+
+      // Local morph progress staggered per particle so rings peel apart organically
+      var lp = smooth01(pt.delay * 0.55, 0.52 + pt.delay * 0.48, morph);
+      var show = morph > 0.01 ? smooth01(0.0, 0.18, lp + morph * 0.45) : (i % 3 === 0 ? midEmit : 0);
+      if (show <= 0.01) continue;
+
+      var x, y, alpha, rr, spr;
+      var tw = 0.55 + 0.45 * Math.sin(t * pt.sp + pt.ph);
+
+      if (morph > 0.01) {
+        // Curved swirling trajectory from exact chrome ring pixel -> center donut torus silhouette
+        var tx = pt.tx * W;
+        var ty = pt.ty * H;
+        var ease = lp * lp * (3 - 2 * lp);
+        var mx = ox + (tx - ox) * ease;
+        var my = oy + (ty - oy) * ease;
+        // Swirl offset peaks mid-flight (4 * e * (1-e)) so particles curve gracefully like stardust
+        var arc = 4 * ease * (1 - ease);
+        var dx = tx - ox, dy = ty - oy;
+        var len = Math.hypot(dx, dy) || 1;
+        var px = -dy / len, py = dx / len;
+        var drift = arc * pt.swirl * minDim * 0.14;
+        x = mx + px * drift + Math.cos(t * 0.9 + pt.ph) * 5 * arc;
+        y = my + py * drift + Math.sin(t * 0.8 + pt.ph) * 5 * arc;
+        rr = pt.r * (1.55 + 0.85 * arc) * scale;
+        alpha = Math.min(1, (0.36 + 0.54 * pt.w) * show * tw * endFade);
+        spr = ease < 0.35 ? spriteNear : (pt.tint < 0.62 ? spriteViolet : spriteOrchid);
+      } else {
+        // Gentle mid-page metallic dust peeling off chrome rings as you scroll down
+        var cyc = (t * 0.16 + pt.ph / 6.2832) % 1;
+        var env = Math.sin(cyc * Math.PI);
+        x = ox + pt.liftX * cyc * midEmit;
+        y = oy + pt.liftY * cyc * midEmit;
+        rr = pt.r * 1.45 * scale;
+        alpha = Math.min(0.75, 0.42 * env * midEmit * tw);
+        spr = pt.tint < 0.5 ? spriteNear : spriteViolet;
+      }
+
+      if (x < -20 || x > W + 20 || y < -20 || y > H + 20 || alpha <= 0.01) continue;
+      ctx.globalAlpha = alpha;
+      ctx.drawImage(spr, x - rr * 2.2, y - rr * 2.2, rr * 4.4, rr * 4.4);
+    }
+    ctx.restore();
+  }
+
+  var scrollFadeVal = 1, closeVal = 0, pageProg = 0, fadeTick = 0;
 
   var start = performance.now();
   var hiddenCheck = 0, isHidden = false;
@@ -337,21 +417,28 @@
     if ((hiddenCheck++ % 60) === 0) isHidden = getComputedStyle(canvas).display === "none";
     if (isHidden) { if (!reduce) requestAnimationFrame(frame); return; }
     var t = reduce ? 4.0 : (now - start) / 1000;
-    if ((fadeTick++ & 3) === 0) scrollFadeVal = scrollFade();
-    var fade = scrollFadeVal;
+    if ((fadeTick++ & 1) === 0) {
+      closeVal = parseFloat(getComputedStyle(document.body).getPropertyValue("--v89-close")) || 0;
+      var maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      pageProg = Math.max(0, Math.min(1, window.scrollY / maxS));
+      scrollFadeVal = Math.max(0, 1 - closeVal * 1.15);
+    }
+    var solidFade = forcedDissolve !== null ? Math.max(0, 1 - forcedDissolve) : scrollFadeVal;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    if (fade > 0.005 && W > 0) {
-      ctx.save();
-      ctx.globalAlpha = fade;
-      drawStars(t, starsFar, 0, 0.0045);
-      drawStars(t, starsNear, 1, 0.011);
-      drawSweep(t);
-      drawDust(t);
-      drawStarDiffraction(t, 0);
-      drawStarDiffraction(t, 1);
-      if (!reduce) drawGrain(t);
-      ctx.restore();
+    if (W > 0) {
+      if (solidFade > 0.005) {
+        ctx.save();
+        ctx.globalAlpha = solidFade;
+        drawStars(t, starsFar, 0, 0.0045);
+        drawStars(t, starsNear, 1, 0.011);
+        drawSweep(t);
+        drawDust(t);
+        drawStarDiffraction(t, 0);
+        drawStarDiffraction(t, 1);
+        ctx.restore();
+      }
+      drawMetalParticles(t, pageProg, closeVal);
     }
     if (!reduce) requestAnimationFrame(frame);
   }

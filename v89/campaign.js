@@ -1429,12 +1429,4 @@
       if (sb) sb.click();
     }
   });
-  var stepCards = document.querySelectorAll(".v89-step-card");
-  stepCards.forEach(function (card) {
-    card.addEventListener("click", function (e) {
-      if (e.target.closest("button, a")) return;
-      stepCards.forEach(function (c) { c.classList.remove("is-active"); });
-      card.classList.add("is-active");
-    });
-  });
 })();

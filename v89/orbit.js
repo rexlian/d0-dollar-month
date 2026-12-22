@@ -99,18 +99,24 @@
     reveal(1600);
   }
 
-  // Closing progress drives --v89-close (fades orbital backdrop into purple donut field)
+  // Closing progress drives --v89-close + sticky topbar scrolled backdrop state
+  const topbar = document.querySelector(".v89-topbar");
   function closingProgress() {
     const cta = document.getElementById("cta");
     if (!cta) return 0;
     const top = cta.getBoundingClientRect().top;
     const vh = window.innerHeight;
-    const x = Math.max(0, Math.min(1, (vh * 0.85 - top) / (vh * 0.55)));
+    const x = Math.max(0, Math.min(1, (vh * 0.92 - top) / (vh * 0.62)));
     return x * x * (3 - 2 * x);
   }
   let shownClose = -1, closeQueued = false;
   function updateClose() {
     closeQueued = false;
+    if (topbar) {
+      const scrolled = window.scrollY > 24;
+      topbar.classList.toggle("is-scrolled", scrolled);
+      document.body.classList.toggle("is-scrolled", scrolled);
+    }
     const c = closingProgress();
     if (Math.abs(c - shownClose) > 0.002) {
       shownClose = c;
@@ -272,6 +278,43 @@
     ctx.restore();
   }
 
+  // Deterministic orb-dissolve sparks that scatter gracefully from the chrome orb as closing begins
+  const orbSparks = Array.from({ length: 34 }, (_, idx) => {
+    const a = (idx / 34) * TAU + (idx % 5) * 0.19;
+    return {
+      a,
+      rad: 0.3 + ((idx * 37) % 100) / 100 * 0.9,
+      spread: 0.5 + ((idx * 53) % 100) / 100 * 1.1,
+      sz: 1.4 + ((idx * 29) % 100) / 100 * 2.2,
+      violet: idx % 3 !== 0,
+    };
+  });
+
+  function drawOrbDissolve(x, y, r, dissolve, alpha) {
+    if (dissolve <= 0.01 || alpha <= 0.01) return;
+    const endFade = 1 - Math.max(0, Math.min(1, (dissolve - 0.72) / 0.28));
+    if (endFade <= 0.01) return;
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    const tx = W * 0.50, ty = H * 0.43;
+    for (let i = 0; i < orbSparks.length; i++) {
+      const s = orbSparks[i];
+      const e = dissolve * dissolve * (3 - 2 * dissolve);
+      const px = x + Math.cos(s.a) * r * (s.rad + e * 4.2 * s.spread) + (tx - x) * e * 0.42;
+      const py = y + Math.sin(s.a) * r * (s.rad + e * 4.2 * s.spread) + (ty - y) * e * 0.42;
+      const al = Math.min(1, alpha * Math.sin(Math.min(1, dissolve) * Math.PI) * endFade * 0.9);
+      const gr = ctx.createRadialGradient(px, py, 0, px, py, s.sz * 2.6);
+      gr.addColorStop(0, "rgba(255,255,255," + al.toFixed(3) + ")");
+      gr.addColorStop(0.45, (s.violet ? "rgba(182,148,255," : "rgba(246,210,158,") + (al * 0.55).toFixed(3) + ")");
+      gr.addColorStop(1, "rgba(162,74,255,0)");
+      ctx.fillStyle = gr;
+      ctx.beginPath();
+      ctx.arc(px, py, s.sz * 2.6, 0, TAU);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
   let forcedU = null;
   window.__orbitSetU = (val) => { forcedU = typeof val === "number" ? val : null; };
 
@@ -281,6 +324,8 @@
 
   function frame(now) {
     if (document.hidden || shownClose > 0.995) {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
       requestAnimationFrame(frame);
       return;
     }
@@ -298,7 +343,6 @@
         requestAnimationFrame(frame);
         return;
       }
-      // Subtle gravitational ease: slightly slower at far left apex, smooth sweep across foreground
       u = cyc;
       const fadeIn = Math.min(1, u / 0.07);
       const fadeOut = Math.min(1, (1 - u) / 0.06);
@@ -306,13 +350,21 @@
     }
 
     const mobile = window.innerWidth <= 860;
-    // Perspective breathing: slightly smaller emerging from behind upper ring, fuller in lower foreground
     const persp = 0.84 + 0.30 * Math.sin(u * Math.PI * 0.85);
     const R = Math.max(9, (mobile ? 0.019 : 0.0165) * map.sw * persp);
 
-    drawWake(u, R, edgeAlpha);
+    const dissolve = Math.max(0, shownClose);
+    const solidMul = Math.max(0, 1 - dissolve * 1.35);
     const [pu, pv] = at(u);
-    drawChromeSphere(sx(pu), sy(pv), R, edgeAlpha);
+    const ox = sx(pu), oy = sy(pv);
+
+    if (solidMul > 0.01) {
+      drawWake(u, R, edgeAlpha * solidMul);
+      drawChromeSphere(ox, oy, R, edgeAlpha * solidMul);
+    }
+    if (dissolve > 0.02) {
+      drawOrbDissolve(ox, oy, R, dissolve, edgeAlpha);
+    }
 
     requestAnimationFrame(frame);
   }

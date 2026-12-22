@@ -1278,7 +1278,7 @@
       const lastTarget = (() => {
         if (!ctaEl) return 0;
         const vh = window.innerHeight || 1;
-        const x = Math.max(0, Math.min(1, (vh - ctaEl.getBoundingClientRect().top) / (vh * 0.7)));
+        const x = Math.max(0, Math.min(1, (vh * 1.15 - ctaEl.getBoundingClientRect().top) / (vh * 0.85)));
         return x * x * (3 - 2 * x);
       })();
       const introHidden = rootEl.classList.contains("v89-intro-active");

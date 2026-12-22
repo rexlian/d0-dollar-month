@@ -2524,7 +2524,7 @@ window.V86_I18N = {
       s1Status: "STEP 01 · 资格确认",
       s2Title: "另付 $1 开通 30 天会员",
       s2Desc: "确认入金到账后，在活动页另付 $1.00 会员费，即刻解锁完整 30 天 D0 正式会员权益。",
-      s2Status: "ACTIVE STEP · 核心步骤",
+      s2Status: "STEP 02 · 付费开通",
       s3Title: "自动激活 · 到期不自动续费",
       s3Desc: "付款确认后自动生效，无任何隐性扣费或自动续订；原有 ≥5U 入金始终留在你自己的钱包里。",
       s3Status: "STEP 03 · 安心使用",
@@ -2562,7 +2562,7 @@ window.V86_I18N = {
       s1Status: "STEP 01 · 資格確認",
       s2Title: "另付 $1 開通 30 天會員",
       s2Desc: "確認入金到帳後，在活動頁另付 $1.00 會員費，即刻解鎖完整 30 天 D0 正式會員權益。",
-      s2Status: "ACTIVE STEP · 核心步驟",
+      s2Status: "STEP 02 · 付費開通",
       s3Title: "自動啟用 · 到期不自動續費",
       s3Desc: "付款確認後自動生效，無任何隱性扣費或自動續訂；原有 ≥5U 入金始終留在你自己的錢包裡。",
       s3Status: "STEP 03 · 安心使用",
@@ -2579,7 +2579,7 @@ window.V86_I18N = {
       v89CdDay: "Days", v89CdHour: "Hours", v89CdMin: "Min", v89CdSec: "Sec",
       v89CdWhen: "Opens Jan 8, 2027, 00:00 UTC+8",
       heroBarText: "New users only · 72 hrs to finish · Ends Jan 22",
-      heroLeadHtml: "Keep <strong>5U+</strong> in your wallet. Pay <strong>$1</strong> to unlock.",
+      heroLeadHtml: "Deposit <strong>≥5 USDC/USDT</strong> in one transfer (stays in your wallet), pay <strong>$1</strong> to activate.",
       heroSublead: "Withdraw anytime · No auto-renew",
       bentoTitle: "Your $1 month with D0",
       b1Title: "≥5U stays in your wallet",
@@ -2600,7 +2600,7 @@ window.V86_I18N = {
       s1Status: "STEP 01 · ELIGIBILITY",
       s2Title: "Pay $1 for 30-day membership",
       s2Desc: "Once your deposit lands, pay $1.00 separately on the campaign page to activate 30 days of full D0 access.",
-      s2Status: "ACTIVE STEP · CORE ACTION",
+      s2Status: "STEP 02 · ACTIVATE",
       s3Title: "Auto-activates · No auto-renew",
       s3Desc: "Activates automatically on confirmation with zero recurring charges. Your ≥5U remains untouched in your wallet.",
       s3Status: "STEP 03 · ALL SET",
@@ -2721,7 +2721,7 @@ window.V86_I18N = {
         ["Paid but not activated?", "Check your order on this page. If it says action needed, contact support with your order ID. Don't pay again."],
         ["Will I be charged when it ends?", "No. One charge, one per account. Buying it replaces the 7-day trial."]
       ],
-      ctaLead: "Keep 5U+ in your wallet and pay $1 for 30 days. Withdraw anytime. No auto-renew.",
+      ctaLead: "Deposit ≥5 USDC or USDT in one transfer (stays in your wallet), then pay $1 separately for 30 days. Withdraw anytime. No auto-renew.",
       ctaMicro: "Sign-ups close Jan 22, 00:00 (UTC+8)"
     }
   };

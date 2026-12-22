@@ -1,26 +1,28 @@
-/* fx-layout: editorial module layout — quiet dark surfaces, hairlines, left-aligned type, one hero figure per card */
+/* fx-layout: clean obsidian dark surfaces (no frosted haze), minimal hairlines, crisp readable typography */
 
 html body.v89-body {
-  --lx-surface: rgba(16, 13, 30, 0.56);
-  --lx-line: rgba(255, 255, 255, 0.10);
-  --lx-line-strong: rgba(255, 255, 255, 0.16);
-  --lx-muted: rgba(244, 241, 255, 0.56);
-  --lx-faint: rgba(244, 241, 255, 0.38);
+  --lx-surface: rgba(13, 9, 26, 0.76);
+  --lx-surface-hover: rgba(17, 12, 34, 0.84);
+  --lx-line: rgba(255, 255, 255, 0.075);
+  --lx-line-inner: rgba(255, 255, 255, 0.06);
+  --lx-line-strong: rgba(255, 255, 255, 0.15);
+  --lx-muted: rgba(244, 241, 255, 0.82);
+  --lx-faint: rgba(224, 216, 255, 0.68);
   --lx-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
 
-/* section headers: left-aligned, with a hairline rule */
+/* section headers: left-aligned, clean without redundant bottom hairline */
 html body.v89-body .v89-bento-section .v89-section-title,
 html body.v89-body .v89-steps-section .v89-section-title,
 html body.v89-body .v89-faq-section .v89-section-title {
   text-align: left !important;
-  margin: 0 0 56px !important;
-  padding-bottom: 32px;
-  border-bottom: 1px solid var(--lx-line);
+  margin: 0 0 40px !important;
+  padding-bottom: 0 !important;
+  border-bottom: 0 !important;
   max-width: none;
 }
 
-/* one material for every card: near-solid, hairline, no tints or glows */
+/* one crisp translucent dark material for every card — zero milky frosted backdrop blur */
 html body.v89-body .v89-card,
 html body.v89-body .v89-step-card,
 html body.v89-body .v89-step-card.is-active,
@@ -29,9 +31,9 @@ html body.v89-body .v89-faq-list .faq-item.is-open {
   border-radius: 24px !important;
   border: 1px solid var(--lx-line) !important;
   background: var(--lx-surface) !important;
-  -webkit-backdrop-filter: blur(36px) saturate(1.5) brightness(1.06) !important;
-  backdrop-filter: blur(36px) saturate(1.5) brightness(1.06) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: 0 20px 52px -28px rgba(0, 0, 0, 0.65) !important;
   text-align: left !important;
   align-items: stretch !important;
 }
@@ -40,15 +42,19 @@ html body.v89-body .v89-step-card::before,
 html body.v89-body .v89-faq-list .faq-item::before { display: none !important; }
 @media (hover: hover) {
   html body.v89-body .v89-card:hover,
-  html body.v89-body .v89-step-card:hover,
   html body.v89-body .v89-faq-list .faq-item:hover {
     border: 1px solid var(--lx-line-strong) !important;
+    background: var(--lx-surface-hover) !important;
+    box-shadow: 0 24px 56px -28px rgba(0, 0, 0, 0.72) !important;
+  }
+  html body.v89-body .v89-step-card:hover {
+    border: 1px solid var(--lx-line) !important;
     background: var(--lx-surface) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+    box-shadow: 0 20px 52px -28px rgba(0, 0, 0, 0.65) !important;
   }
 }
 
-/* index numbers: plain mono text with a short rule, not pills */
+/* index numbers: clean mono labels without extra trailing hairline dashes */
 html body.v89-body .v89-card > .v89-card-badge,
 html body.v89-body .v89-step-card > .v89-card-badge {
   position: static !important;
@@ -59,15 +65,15 @@ html body.v89-body .v89-step-card > .v89-card-badge {
   gap: 12px;
   min-width: 0;
   height: auto !important;
-  margin: 0 0 40px !important;
+  margin: 0 0 32px !important;
   padding: 0 !important;
   border: 0 !important;
   border-radius: 0 !important;
   background: none !important;
   box-shadow: none !important;
   font-family: var(--lx-mono) !important;
-  font-size: 12px !important;
-  line-height: 16px !important;
+  font-size: 13px !important;
+  line-height: 18px !important;
   font-weight: 500 !important;
   letter-spacing: 0.14em;
   color: var(--lx-faint) !important;
@@ -75,10 +81,8 @@ html body.v89-body .v89-step-card > .v89-card-badge {
 }
 html body.v89-body .v89-card > .v89-card-badge::after,
 html body.v89-body .v89-step-card > .v89-card-badge::after {
-  content: "";
-  width: 32px;
-  height: 1px;
-  background: var(--lx-line-strong);
+  display: none !important;
+  content: none !important;
 }
 
 /* card type */
@@ -141,22 +145,23 @@ html body.v89-body .v89-metric-sep { margin: 0 0.04em !important; }
   }
 }
 
-/* prompts: hairline rows instead of boxes inside boxes */
-html body.v89-body .v89-prompt-list { gap: 0 !important; border-top: 1px solid var(--lx-line); }
+/* prompts: clean subtle inner dividers only between items (no top/last hairlines) */
+html body.v89-body .v89-prompt-list { gap: 0 !important; border-top: 0 !important; }
 html body.v89-body .v89-prompt-item {
   display: grid !important;
   grid-template-columns: 32px 1fr auto;
   align-items: center;
   gap: 16px;
-  padding: 20px 0 !important;
+  padding: 18px 0 !important;
   margin: 0 !important;
   border: 0 !important;
-  border-bottom: 1px solid var(--lx-line) !important;
+  border-bottom: 1px solid var(--lx-line-inner) !important;
   border-radius: 0 !important;
   background: none !important;
   box-shadow: none !important;
   text-align: left !important;
 }
+html body.v89-body .v89-prompt-item:last-child { border-bottom: 0 !important; padding-bottom: 4px !important; }
 html body.v89-body .v89-prompt-item .v89-prompt-num {
   min-width: 0 !important;
   height: auto !important;
@@ -164,30 +169,35 @@ html body.v89-body .v89-prompt-item .v89-prompt-num {
   border: 0 !important;
   background: none !important;
   font-family: var(--lx-mono) !important;
-  font-size: 12px !important;
+  font-size: 13px !important;
   letter-spacing: 0.1em;
   color: var(--lx-faint) !important;
   -webkit-text-fill-color: var(--lx-faint) !important;
   justify-content: flex-start !important;
 }
-html body.v89-body .v89-prompt-item .v89-prompt-text { font-size: 16px !important; line-height: 24px !important; color: #f4f1ff !important; }
+html body.v89-body .v89-prompt-item .v89-prompt-text { font-size: 16px !important; line-height: 26px !important; color: #f6f4ff !important; }
 html body.v89-body .v89-prompt-item .v89-prompt-copy {
   padding: 0 !important;
   border: 0 !important;
   background: none !important;
-  font-size: 13px !important;
-  color: var(--lx-muted) !important;
+  font-size: 14px !important;
+  color: rgba(212, 202, 255, 0.86) !important;
   white-space: nowrap;
   transition: color 200ms ease;
 }
 @media (hover: hover) {
   html body.v89-body .v89-prompt-item:hover { background: none !important; }
-  html body.v89-body .v89-prompt-item:hover .v89-prompt-copy { color: #b9adff !important; }
+  html body.v89-body .v89-prompt-item:hover .v89-prompt-copy { color: #ffffff !important; }
 }
-html body.v89-body .v89-rule-list { border-top: 1px solid var(--lx-line); }
+html body.v89-body .v89-rule-list { border-top: 0 !important; }
+html body.v89-body .v89-rule-row { border-bottom: 1px solid var(--lx-line-inner) !important; padding: 14px 0 !important; grid-template-columns: 76px 1fr !important; }
+html body.v89-body .v89-rule-row:last-child { border-bottom: 0 !important; }
+html body.v89-body .v89-rule-k { color: rgba(210, 198, 255, 0.90) !important; font-weight: 500 !important; }
+html body.v89-body .v89-rule-v { color: rgba(246, 243, 255, 0.88) !important; }
 html body.v89-body .v89-card-foot { justify-content: flex-start !important; }
+html body.v89-body .v89-inline-cta { padding-left: 0 !important; color: #e2dbff !important; }
 
-/* steps: three columns on desktop, oversized serif numerals */
+/* steps: three equal sequential columns on desktop — non-clickable cards, only action buttons interactive */
 @media (min-width: 1024px) {
   html body.v89-body .v89-step-stack {
     display: grid !important;
@@ -200,6 +210,7 @@ html body.v89-body .v89-step-card {
   flex-direction: column !important;
   min-height: 340px;
   padding: 32px !important;
+  cursor: default !important;
 }
 html body.v89-body .v89-step-card > .v89-step-badge {
   font-family: var(--font-display) !important;
@@ -207,27 +218,25 @@ html body.v89-body .v89-step-card > .v89-step-badge {
   line-height: 64px !important;
   font-weight: 700 !important;
   letter-spacing: -0.02em;
-  color: rgba(244, 241, 255, 0.16) !important;
-  -webkit-text-fill-color: rgba(244, 241, 255, 0.16) !important;
+  color: rgba(198, 186, 255, 0.88) !important;
+  -webkit-text-fill-color: rgba(198, 186, 255, 0.88) !important;
   width: auto !important;
   min-width: 0 !important;
   height: auto !important;
-  margin: 0 0 56px !important;
+  margin: 0 0 44px !important;
   padding: 0 !important;
 }
-html body.v89-body .v89-step-card > .v89-step-badge::after { display: none; }
-html body.v89-body .v89-step-card.is-active > .v89-step-badge {
-  color: rgba(185, 173, 255, 0.9) !important;
-  -webkit-text-fill-color: rgba(185, 173, 255, 0.9) !important;
-}
-html body.v89-body .v89-step-card.is-active { border-color: rgba(115, 97, 255, 0.45) !important; }
-html body.v89-body .v89-step-title { font-size: 24px !important; line-height: 32px !important; margin: 0 0 8px !important; text-align: left !important; }
-html body.v89-body .v89-step-desc { font-size: 15px !important; line-height: 24px !important; color: var(--lx-muted) !important; text-align: left !important; }
-html body.v89-body .v89-step-meta { margin-top: auto !important; padding-top: 24px; justify-content: flex-start !important; }
+html body.v89-body .v89-step-card > .v89-step-badge::after { display: none !important; }
+html body.v89-body .v89-step-card.is-active { border-color: var(--lx-line) !important; }
+html body.v89-body .v89-step-title { font-size: 24px !important; line-height: 34px !important; margin: 0 0 12px !important; text-align: left !important; color: #ffffff !important; }
+html body.v89-body .v89-step-desc { font-size: 17px !important; line-height: 28px !important; color: rgba(244, 241, 255, 0.86) !important; text-align: left !important; }
+html body.v89-body .v89-step-meta { margin-top: auto !important; padding-top: 28px; justify-content: space-between !important; gap: 12px; }
+html body.v89-body .v89-step-status { color: rgba(224, 216, 255, 0.82) !important; }
+html body.v89-body .v89-step-link { cursor: pointer !important; }
 
-/* FAQ: same surface, serif questions */
+/* FAQ: clean surface, serif questions */
 html body.v89-body .v89-faq-list .faq-q { font-size: 18px !important; line-height: 28px !important; }
-html body.v89-body .v89-faq-list .faq-a { color: var(--lx-muted) !important; }
+html body.v89-body .v89-faq-list .faq-a { color: rgba(244, 241, 255, 0.82) !important; }
 
 @media (max-width: 768px) {
   html body.v89-body .v89-bento-section .v89-section-title,

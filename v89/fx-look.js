@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var grain = document.querySelector(".layer-grain");
-  if (!grain) return;
+  if (!grain || getComputedStyle(grain).display === "none") return;
   var halo = document.createElement("div");
   halo.className = "fx-halation";
   halo.setAttribute("aria-hidden", "true");
