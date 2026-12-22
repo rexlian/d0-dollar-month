@@ -7,15 +7,15 @@
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Pixel-verified centerline of the main thick liquid-chrome orbital ring in retro-bg-orbit.webp (1280x720),
-  // extended cleanly past the right viewport margin on both entry and exit so the orb rolls in from
-  // off-screen and glides off-screen without ever popping or snapping in mid-air.
+  // extended well past the right viewport margin on both entry and exit so the solid 100%-opaque orb
+  // physically rolls in from off-screen and rolls straight off-screen with zero opacity fade.
   const RAW = [
-    [1396, 152], [1342, 136],
+    [1465, 180], [1402, 152], [1342, 136],
     [1288, 128], [1236, 126], [1180, 130], [1118, 144], [1048, 168],
     [974, 200], [900, 240], [830, 288], [766, 344], [714, 404],
     [684, 456], [682, 496], [706, 530], [754, 558], [822, 580],
     [904, 594], [998, 602], [1096, 603], [1192, 598], [1288, 584],
-    [1346, 570], [1408, 548],
+    [1346, 570], [1412, 548], [1480, 520],
   ];
   const CTRL = RAW.map(([x, y]) => [x / IW, y / IH]);
 
@@ -399,14 +399,10 @@
   let forcedU = null;
   window.__orbitSetU = (val) => { forcedU = typeof val === "number" ? val : null; };
 
-  const PERIOD = 8.2;       // brisk, silky orbital pass across the chrome ring
-  const TAIL_OVERRUN = 0.26; // stardust tail keeps flowing smoothly after the orb clears the right edge
-  const PAUSE = 0.09;       // brief cosmic breath between passes
+  const PERIOD = 8.4;       // brisk, silky orbital pass across the chrome ring
+  const TAIL_OVERRUN = 0.28; // stardust tail finishes rolling cleanly off-screen after the orb clears the right edge
+  const PAUSE = 0.08;       // brief pause off-screen between passes
   const t0 = performance.now();
-  const smoother = (t) => {
-    const x = Math.max(0, Math.min(1, t));
-    return x * x * x * (x * (x * 6 - 15) + 10);
-  };
 
   function frame(now) {
     if (document.hidden || shownClose > 0.995) {
@@ -418,7 +414,7 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
 
-    let u, orbAlpha = 1, wakeAlpha = 1;
+    let u;
     if (forcedU !== null) {
       u = Math.max(0, Math.min(1, forcedU));
     } else if (reduce) {
@@ -431,19 +427,13 @@
         return;
       }
       u = cyc;
-      // Velvety 1.8s quintic fade-in & fade-out on the orb; stardust wake lingers gently past exit
-      const fadeIn = smoother(u / 0.22);
-      const orbFadeOut = smoother((1 - u) / 0.22);
-      const wakeFadeOut = smoother((1 + TAIL_OVERRUN - u) / (TAIL_OVERRUN + 0.14));
-      orbAlpha = fadeIn * orbFadeOut;
-      wakeAlpha = fadeIn * wakeFadeOut;
     }
 
     const mobile = window.innerWidth <= 860;
     const uClamped = Math.max(0, Math.min(1, u));
-    // Perspective scaling + subtle emergence breath on entry/exit
+    // Perspective scaling along the tilted thick chrome ring (always 100% opaque, zero entry/exit fade)
     const persp = 0.82 + 0.34 * uClamped;
-    const R = Math.max(18, (mobile ? 0.042 : 0.036) * map.sw * persp * (0.88 + 0.12 * orbAlpha));
+    const R = Math.max(18, (mobile ? 0.042 : 0.036) * map.sw * persp);
 
     const dissolve = Math.max(0, shownClose);
     const solidMul = Math.max(0, 1 - dissolve * 1.35);
@@ -454,13 +444,13 @@
       // Physical rolling rotation strictly proportional to arc distance traveled (s / R)
       const distPx = u * PATH.len * map.sw;
       const rollRad = -distPx / Math.max(18, R * 1.02);
-      drawWake(u, R, wakeAlpha * solidMul, now);
-      if (orbAlpha > 0.005 && u <= 1.0) {
-        drawChromeSphere(ox, oy, R, orbAlpha * solidMul, rollRad);
+      drawWake(u, R, solidMul, now);
+      if (u <= 1.0) {
+        drawChromeSphere(ox, oy, R, solidMul, rollRad);
       }
     }
-    if (dissolve > 0.02 && orbAlpha > 0.005) {
-      drawOrbDissolve(ox, oy, R, dissolve, orbAlpha);
+    if (dissolve > 0.02 && u <= 1.0) {
+      drawOrbDissolve(ox, oy, R, dissolve, 1);
     }
 
     requestAnimationFrame(frame);
