@@ -64,7 +64,7 @@
     setHidden(rulesBtn, mode !== "before");
     setHidden(reminderBtn, mode !== "before");
     setHidden(endedRules, mode !== "ended");
-    setHidden(winLine, mode !== "active");
+    setHidden(winLine, false);
 
     if (mode === "before") {
       var ns = defs["not-started"] || {};

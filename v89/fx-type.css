@@ -49,16 +49,46 @@ html body.v89-body .v89-hero-window {
   font-weight: 500 !important;
   letter-spacing: 0.01em !important;
   color: rgba(235, 232, 255, 0.72) !important;
-  margin-bottom: 20px !important;
+  margin: 0 auto 20px !important;
 }
 html body.v89-body .v89-hero-display {
-  margin-bottom: 20px !important;
+  margin: 0 0 20px !important;
 }
-html body.v89-body .v89-hero-active {
+html body.v89-body .v89-hero-active,
+html body.v89-body .v89-hero-ended {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
+  margin: 0 !important;
+}
+html body.v89-body .v89-countdown {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: 0 !important;
+}
+html body.v89-body .v89-cd-kicker {
+  margin: 0 !important;
+}
+html body.v89-body .v89-cd-when {
+  margin: 0 !important;
+  font-size: 14px !important;
+  line-height: 22px !important;
+}
+html body.v89-body .v89-ended-title {
+  display: none !important;
+}
+html body.v89-body .v89-ended-desc {
+  font-family: var(--font-body) !important;
+  font-size: 18px !important;
+  line-height: 28px !important;
+  font-weight: 400 !important;
+  color: rgba(248, 246, 255, 0.86) !important;
+  max-width: 600px !important;
+  margin: 0 !important;
+  text-wrap: balance;
 }
 html body.v89-body .v89-hero-lead {
   font-family: var(--font-body) !important;
@@ -79,7 +109,7 @@ html body.v89-body .v89-hero-sublead {
   margin: 0 !important;
 }
 html body.v89-body .v89-hero-actions {
-  margin-top: 28px !important;
+  margin: 28px 0 0 !important;
 }
 
 /* Cards & steps: strictly even steps (24 title, 16 body, 14 meta) */
@@ -201,12 +231,19 @@ html body.v89-body .v89-faq-section {
   html body.v89-body .v89-hero-window {
     font-size: 13px !important;
     line-height: 20px !important;
+    margin: 0 auto 16px !important;
     padding: 0 !important;
     border-radius: 0 !important;
     overflow: visible !important;
     text-align: center !important;
     text-wrap: balance;
   }
+  html body.v89-body .v89-hero-display { margin: 0 0 16px !important; }
+  html body.v89-body .v89-hero-active,
+  html body.v89-body .v89-hero-ended,
+  html body.v89-body .v89-countdown { margin: 0 !important; }
+  html body.v89-body .v89-hero-actions { margin: 24px 0 0 !important; }
+  html body.v89-body .v89-ended-desc { font-size: 15px !important; line-height: 24px !important; }
   html body.v89-body .v89-hero-lead { font-size: 16px !important; line-height: 26px !important; }
   html body.v89-body .v89-hero-sublead { font-size: 14px !important; line-height: 22px !important; }
   html body.v89-body .v89-faq-list .faq-q,
