@@ -642,17 +642,16 @@
     "  float s04 = smoothstep(3.35, 3.9, s) * (1.0 - smoothstep(4.1, 4.65, s));",
     "  float s05 = smoothstep(4.30, 4.9, s);",
     "  float donutScale = mix(0.86, 1.0, clamp(uDonutIn, 0.0, 1.0));",
-    "  float secScale = 1.16 * mix(1.0, 1.08, s02) * mix(1.0, 1.10, s03) * mix(1.0, 0.98, s04) * mix(1.0, 0.56 * donutScale, s05);",
+    "  float secScale = 1.16 * mix(1.0, 1.08, s02) * mix(1.0, 1.10, s03) * mix(1.0, 0.98, s04) * mix(1.0, 0.52 * donutScale, s05);",
     "  pos *= mix(secScale, secScale * 0.40, uIsMobile);", // mobile: keep the whole ring inside a narrow screen
-    "  // Graceful 3D orbital rotation + responsive desktop pointer tilt",
-    "  // v92f: keep closing donut strictly centered around its own axis with minimal pointer tilt",
-    "  pos.xz = rot2((uTime * (0.22 * (1.0 - s04) + 0.16 * s04) + uMouse.x * 0.32 * (1.0 - uIsMobile)) * (1.0 - s05) + uMouse.x * 0.04 * s05 * (1.0 - uIsMobile)) * pos.xz;",
+    "  // Graceful 3D orbital rotation; v92g: closing donut is 100% autonomous and never wobbles with pointer movement",
+    "  pos.xz = rot2((uTime * (0.22 * (1.0 - s04) + 0.16 * s04) + uMouse.x * 0.32 * (1.0 - uIsMobile)) * (1.0 - s05)) * pos.xz;",
     "  // v86ai: tip the closing torus so its axis faces the camera -> one continuous round hole",
-    "  pos.yz = rot2((sin(uTime * 0.34) * 0.14 + 0.20 * s01 - uMouse.y * 0.22 * (1.0 - uIsMobile)) * (1.0 - s05) + (1.38 + sin(uTime * 0.30) * 0.04 - uMouse.y * 0.03 * (1.0 - uIsMobile)) * s05) * pos.yz;",
+    "  pos.yz = rot2((sin(uTime * 0.34) * 0.14 + 0.20 * s01 - uMouse.y * 0.22 * (1.0 - uIsMobile)) * (1.0 - s05) + (1.38 + sin(uTime * 0.28) * 0.03) * s05) * pos.yz;",
     "  pos.xy = rot2(sin(uTime * 0.24) * 0.10 + uTime * 0.08 * s02 + uTime * 0.09 * s05) * pos.xy;",
     "  pos.y += sin(uTime * 0.90 + ph) * 0.032;",
     "  // Monumental composition placement (commanding breathing space while keeping copy crisp)",
-    "  float donutLift = (1.0 - clamp(uDonutIn, 0.0, 1.0)) * 0.22;",
+    "  float donutLift = (1.0 - clamp(uDonutIn, 0.0, 1.0)) * 0.20;",
     "  vec3 centerOffset = vec3(0.0);",
     "  if (uIsMobile < 0.5) {",
     "    vec3 off0 = vec3(1.55, 2.05, 0.10);",
@@ -660,7 +659,7 @@
     "    vec3 off2 = vec3(1.60, 1.50, 0.36);",
     "    vec3 off3 = vec3(1.62, 1.82, 0.36);",
     "    vec3 off4 = vec3(-1.55, 0.45, 0.24);",
-    "    vec3 off5 = vec3(0.00, 2.50 + donutLift, 0.45);",
+    "    vec3 off5 = vec3(0.00, 2.58 + donutLift, 0.45);",
     "    vec3 oA = i0 == 0 ? off0 : (i0 == 1 ? off1 : (i0 == 2 ? off2 : (i0 == 3 ? off3 : (i0 == 4 ? off4 : off5))));",
     "    vec3 oB = i1 == 0 ? off0 : (i1 == 1 ? off1 : (i1 == 2 ? off2 : (i1 == 3 ? off3 : (i1 == 4 ? off4 : off5))));",
     "    centerOffset = mix(oA, oB, tMorph);",
@@ -670,7 +669,7 @@
     "    vec3 m2 = vec3(0.0, -1.22, 0.12);",
     "    vec3 m3 = vec3(0.0, -1.10, 0.12);",
     "    vec3 m4 = vec3(0.0, -1.20, 0.08);",
-    "    vec3 m5 = vec3(0.0, 2.90 + donutLift, 0.22);",
+    "    vec3 m5 = vec3(0.0, 2.98 + donutLift, 0.22);",
     "    vec3 oA = i0 == 0 ? m0 : (i0 == 1 ? m1 : (i0 == 2 ? m2 : (i0 == 3 ? m3 : (i0 == 4 ? m4 : m5))));",
     "    vec3 oB = i1 == 0 ? m0 : (i1 == 1 ? m1 : (i1 == 2 ? m2 : (i1 == 3 ? m3 : (i1 == 4 ? m4 : m5))));",
     "    centerOffset = mix(oA, oB, tMorph);",
@@ -1298,12 +1297,16 @@
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.enable(gl.BLEND);
 
+      // v92g: lock pointer uniforms to (0,0) on the closing Donut so mouse movement never causes wobble
+      const mx = sEff >= 4.99 ? 0.0 : state.mouseX;
+      const my = sEff >= 4.99 ? 0.0 : state.mouseY;
+
       // PASS 1: 6 overlapping translucent volumetric silk sheets (additive optical caustics underneath particles)
       gl.blendFunc(gl.ONE, gl.ONE);
       gl.useProgram(terrainProg);
       gl.uniform1f(tLoc.uTime, state.time);
       gl.uniform1f(tLoc.uScroll, sEff);
-      gl.uniform2f(tLoc.uMouse, state.mouseX, state.mouseY);
+      gl.uniform2f(tLoc.uMouse, mx, my);
       gl.uniform1f(tLoc.uAspect, aspect);
       gl.uniform1f(tLoc.uIsMobile, isMobile);
       gl.uniform1f(tLoc.uIntro, state.intro);
@@ -1335,7 +1338,7 @@
       gl.useProgram(terrainPtsProg);
       gl.uniform1f(tpLoc.uTime, state.time);
       gl.uniform1f(tpLoc.uScroll, sEff);
-      gl.uniform2f(tpLoc.uMouse, state.mouseX, state.mouseY);
+      gl.uniform2f(tpLoc.uMouse, mx, my);
       gl.uniform1f(tpLoc.uAspect, aspect);
       gl.uniform1f(tpLoc.uDpr, state.dpr);
       gl.uniform1f(tpLoc.uIsMobile, isMobile);
@@ -1379,7 +1382,7 @@
       gl.useProgram(particleProg);
       gl.uniform1f(pLoc.uTime, state.time);
       gl.uniform1f(pLoc.uScroll, sEff);
-      gl.uniform2f(pLoc.uMouse, state.mouseX, state.mouseY);
+      gl.uniform2f(pLoc.uMouse, mx, my);
       gl.uniform1f(pLoc.uAspect, aspect);
       gl.uniform1f(pLoc.uDpr, state.dpr);
       gl.uniform1f(pLoc.uIsMobile, isMobile);

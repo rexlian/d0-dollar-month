@@ -2633,3 +2633,1002 @@ html body.v89-body .btn-copy-order {
   }
 }
 
+/* ==========================================================================
+   v92g: @d0-ui Design System Alignment & Launch-Grade Modal Choreography
+   Aligned to d0-desktop-ui/docs/design-values.md & src/ui.tsx & PayModal.css:
+   - Dialog radius: 16px, width: 460px (Rules: 640px)
+   - Controls inside dialogs: 6px corners (small-corner square close 32x32, never circle)
+   - Type ladder: strict even steps (12 / 14 / 16 / 18 / 20 / 24 / 32), weights 400 / 500 / 600
+   - Spacing ladder: strict even steps (4 / 8 / 12 / 16 / 20 / 24 / 28 / 32)
+   - Semantic tones: #7361ff brand, #1db954 up, #ea3943 down, #e8a33c amber on 13% tint
+   - Signature GPU-composited motion across open, step switches, telemetry, QR & activation
+   ========================================================================== */
+
+@keyframes d0BackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes d0CardIn {
+  from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.975); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes d0TopGlint {
+  0% { opacity: 0; transform: translateX(-60%); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(160%); }
+}
+@keyframes d0PaneIn {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes d0StepSweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(240%); }
+}
+@keyframes d0EmblemHalo {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes d0PulseSoft {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+@keyframes d0BeamFlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+@keyframes d0QrScan {
+  0%, 100% { transform: translateY(6px); opacity: 0; }
+  15%, 85% { opacity: 0.85; }
+  50% { transform: translateY(64px); }
+}
+@keyframes d0PassReveal {
+  0% { opacity: 0; transform: perspective(900px) translate3d(0, 16px, 0) rotateX(8deg) scale(0.93); }
+  100% { opacity: 1; transform: perspective(900px) translate3d(0, 0, 0) rotateX(0deg) scale(1); }
+}
+@keyframes d0PassRing {
+  0% { opacity: 0.65; transform: scale(0.84); }
+  100% { opacity: 0; transform: scale(1.22); }
+}
+@keyframes d0PassSheen {
+  0% { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
+  20% { opacity: 0.7; }
+  100% { transform: translateX(240%) skewX(-18deg); opacity: 0; }
+}
+
+/* 1. Backdrops — calm atmospheric scrim with smooth fade */
+html body.v89-body .v89-stage-overlay:not([hidden]),
+html body.v89-body .modal-backdrop:not([hidden]),
+html body.v89-body .dep-overlay:not([hidden]) {
+  animation: d0BackdropIn 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  background:
+    radial-gradient(52% 44% at 50% 42%, rgba(115, 97, 255, 0.12) 0%, transparent 72%),
+    rgba(5, 4, 11, 0.76) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.12) !important;
+  backdrop-filter: blur(20px) saturate(1.12) !important;
+}
+
+/* 2. Dialog Surfaces — @d0-ui 16px radius, 460px width (Rules 640px), hairline edge + specular glint */
+html body.v89-body .hero-flow .mp-dialog,
+html body.v89-body .status-card,
+html body.v89-body .dep-sheet,
+html body.v89-body #rulesModal .modal {
+  position: relative !important;
+  width: min(460px, calc(100vw - 32px)) !important;
+  max-width: none !important;
+  border-radius: 16px !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  background:
+    radial-gradient(90% 45% at 50% 0%, rgba(115, 97, 255, 0.08) 0%, transparent 70%),
+    #0e0c18 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 0 0 1px rgba(0, 0, 0, 0.45),
+    0 28px 72px -16px rgba(0, 0, 0, 0.82),
+    0 0 64px -24px rgba(115, 97, 255, 0.22) !important;
+  overflow: hidden !important;
+  animation: d0CardIn 340ms cubic-bezier(0.2, 0.8, 0.2, 1) both !important;
+}
+html body.v89-body #rulesModal .modal {
+  width: min(640px, calc(100vw - 32px)) !important;
+}
+/* Traveling specular light glint along the top hairline on open */
+html body.v89-body .hero-flow .mp-dialog::before,
+html body.v89-body .status-card::before,
+html body.v89-body .dep-sheet::before,
+html body.v89-body #rulesModal .modal::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 46% !important;
+  height: 1px !important;
+  background: linear-gradient(90deg, transparent 0%, rgba(196, 184, 255, 0.72) 50%, transparent 100%) !important;
+  pointer-events: none !important;
+  z-index: 4 !important;
+  animation: d0TopGlint 1100ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both !important;
+}
+
+/* 3. Dialog Headers & Small-Corner Square Close Buttons (32x32, 6px radius — @d0-ui exact rule) */
+html body.v89-body .mp-top,
+html body.v89-body .status-top,
+html body.v89-body .dep-sheet .dep-top,
+html body.v89-body #rulesModal .modal-head {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  min-height: 0 !important;
+  padding: 20px 24px 0 !important;
+  border-bottom: 0 !important;
+  background: none !important;
+}
+html body.v89-body .mp-top-brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+html body.v89-body .mp-mark {
+  width: 16px !important;
+  height: 16px !important;
+  opacity: 0.78 !important;
+}
+html body.v89-body .mp-top-name {
+  font-family: var(--font-body) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 16px !important;
+  letter-spacing: 0.04em !important;
+  color: rgba(244, 241, 255, 0.62) !important;
+}
+html body.v89-body .mp-status {
+  font-family: var(--font-body) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 16px !important;
+  letter-spacing: 0.02em !important;
+  color: rgba(244, 241, 255, 0.48) !important;
+}
+html body.v89-body .mp-close,
+html body.v89-body .modal-close,
+html body.v89-body .status-close {
+  width: 32px !important;
+  height: 32px !important;
+  padding: 0 !important;
+  border-radius: 6px !important;
+  border: 1px solid transparent !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: rgba(244, 241, 255, 0.62) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease !important;
+}
+@media (hover: hover) {
+  html body.v89-body .mp-close:hover,
+  html body.v89-body .modal-close:hover,
+  html body.v89-body .status-close:hover {
+    background: rgba(255, 255, 255, 0.10) !important;
+    border-color: rgba(255, 255, 255, 0.10) !important;
+    color: #ffffff !important;
+  }
+}
+
+/* 4. Strict Even Typography & Spacing Rhythm Inside Dialogs */
+html body.v89-body .mp-pane {
+  padding: 20px 24px 24px !important;
+}
+html body.v89-body .mp-pane:not([hidden]) {
+  animation: d0PaneIn 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+html body.v89-body .mp-pane:not([hidden]) > * {
+  animation: d0PaneIn 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+html body.v89-body .mp-pane:not([hidden]) > *:nth-child(2) { animation-delay: 30ms; }
+html body.v89-body .mp-pane:not([hidden]) > *:nth-child(3) { animation-delay: 60ms; }
+html body.v89-body .mp-pane:not([hidden]) > *:nth-child(4) { animation-delay: 90ms; }
+html body.v89-body .mp-pane:not([hidden]) > *:nth-child(5) { animation-delay: 120ms; }
+html body.v89-body .mp-pane:not([hidden]) > *:nth-child(6) { animation-delay: 150ms; }
+
+html body.v89-body .mp-title,
+html body.v89-body .status-title {
+  font-family: var(--font-body) !important;
+  font-size: 24px !important;
+  line-height: 30px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+  color: #f6f4ff !important;
+  margin: 0 0 6px !important;
+}
+html body.v89-body .mp-sub,
+html body.v89-body .status-desc {
+  font-family: var(--font-body) !important;
+  font-size: 14px !important;
+  line-height: 22px !important;
+  font-weight: 400 !important;
+  color: rgba(244, 241, 255, 0.62) !important;
+  margin: 0 0 20px !important;
+}
+html body.v89-body .mp-deadline {
+  font-family: var(--font-body) !important;
+  font-size: 12px !important;
+  line-height: 18px !important;
+  font-weight: 500 !important;
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: 0 !important;
+  color: rgba(244, 241, 255, 0.62) !important;
+  margin: 0 0 16px !important;
+}
+
+/* 5. Buttons Inside Dialogs — @d0-ui 6px corners, 44px primary / 40px secondary, 14/500 */
+html body.v89-body .mp-btn,
+html body.v89-body #joinDialog .mp-btn,
+html body.v89-body #depositSheet .mp-btn,
+html body.v89-body #statusCard .status-actions button,
+html body.v89-body #rulesModal .btn-primary,
+html body.v89-body .status-actions .btn-primary {
+  height: 44px !important;
+  min-height: 44px !important;
+  padding: 0 16px !important;
+  border-radius: 6px !important;
+  border: 0 !important;
+  background: linear-gradient(180deg, #8b7bff 0%, #7361ff 100%) !important;
+  color: #ffffff !important;
+  font-family: var(--font-body) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 20px !important;
+  letter-spacing: 0 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 8px 20px -8px rgba(115, 97, 255, 0.62) !important;
+  transition: filter 140ms ease, box-shadow 160ms ease, transform 120ms ease !important;
+}
+html body.v89-body #rulesModal .btn-primary {
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 0 20px !important;
+}
+@media (hover: hover) {
+  html body.v89-body .mp-btn:hover,
+  html body.v89-body #rulesModal .btn-primary:hover,
+  html body.v89-body .status-actions .btn-primary:hover {
+    filter: brightness(1.06) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      0 12px 28px -8px rgba(115, 97, 255, 0.76) !important;
+  }
+}
+html body.v89-body .mp-btn:active,
+html body.v89-body #mpAlreadyDeposited:active,
+html body.v89-body #rulesModal .btn-primary:active,
+html body.v89-body #rulesModal .btn-secondary:active {
+  transform: scale(0.985) !important;
+}
+html body.v89-body #mpAlreadyDeposited,
+html body.v89-body #rulesModal .btn-secondary,
+html body.v89-body .status-actions .btn-secondary {
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 0 16px !important;
+  border-radius: 6px !important;
+  border: 1px solid rgba(255, 255, 255, 0.11) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: rgba(244, 241, 255, 0.90) !important;
+  font-family: var(--font-body) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 20px !important;
+  box-shadow: none !important;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 120ms ease !important;
+}
+html body.v89-body #mpAlreadyDeposited {
+  width: 100% !important;
+  margin-top: 8px !important;
+}
+@media (hover: hover) {
+  html body.v89-body #mpAlreadyDeposited:hover,
+  html body.v89-body #rulesModal .btn-secondary:hover,
+  html body.v89-body .status-actions .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.09) !important;
+    border-color: rgba(255, 255, 255, 0.18) !important;
+    color: #ffffff !important;
+  }
+}
+html body.v89-body .mp-link,
+html body.v89-body .mp-back,
+html body.v89-body .mp-inline-link,
+html body.v89-body .dep-back {
+  font-family: var(--font-body) !important;
+  font-size: 12px !important;
+  line-height: 18px !important;
+  font-weight: 500 !important;
+  color: rgba(244, 241, 255, 0.54) !important;
+  transition: color 120ms ease !important;
+}
+html body.v89-body .mp-link:hover,
+html body.v89-body .mp-back:hover,
+html body.v89-body .mp-inline-link:hover,
+html body.v89-body .dep-back:hover {
+  color: #f6f4ff !important;
+}
+
+/* 6. Stepper Rail — 3px rounded animated bars + subtle luminous active sweep */
+html body.v89-body .mp-stepper {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 8px !important;
+  margin: 0 0 24px !important;
+  padding: 0 !important;
+}
+html body.v89-body .mp-stepper li {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+  padding: 10px 0 0 !important;
+  border-top: 0 !important;
+  font-family: var(--font-body) !important;
+  font-size: 12px !important;
+  line-height: 16px !important;
+  font-weight: 500 !important;
+  color: rgba(244, 241, 255, 0.38) !important;
+  overflow: hidden !important;
+}
+html body.v89-body .mp-stepper li::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 3px !important;
+  border-radius: 3px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  transition: background-color 240ms ease !important;
+}
+html body.v89-body .mp-stepper li.is-done {
+  color: rgba(244, 241, 255, 0.64) !important;
+}
+html body.v89-body .mp-stepper li.is-done::before {
+  background: rgba(139, 123, 255, 0.52) !important;
+}
+html body.v89-body .mp-stepper li.is-active {
+  color: #f6f4ff !important;
+}
+html body.v89-body .mp-stepper li.is-active::before {
+  background: linear-gradient(90deg, #7361ff 0%, #a594ff 100%) !important;
+}
+html body.v89-body .mp-stepper li.is-active::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 45% !important;
+  height: 3px !important;
+  border-radius: 3px !important;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent) !important;
+  animation: d0StepSweep 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
+}
+
+/* 7. Step 0 Login — Orbiting Donut Jewel Emblem + Crisp 3-Col Perks Well */
+html body.v89-body .mp-pane-login {
+  text-align: center !important;
+  padding-top: 24px !important;
+}
+html body.v89-body .mp-pane-login .mp-title,
+html body.v89-body .mp-pane-login .mp-sub {
+  text-align: center !important;
+}
+html body.v89-body .mp-emblem {
+  position: relative !important;
+  width: 52px !important;
+  height: 52px !important;
+  margin: 0 auto 16px !important;
+  border-radius: 12px !important;
+  background: rgba(115, 97, 255, 0.12) !important;
+  border: 1px solid rgba(139, 123, 255, 0.28) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: visible !important;
+  box-shadow: 0 12px 28px -8px rgba(115, 97, 255, 0.42) !important;
+}
+html body.v89-body .mp-emblem::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: -6px !important;
+  border-radius: 16px !important;
+  border: 1px solid rgba(139, 123, 255, 0.22) !important;
+  animation: d0PulseSoft 3.2s ease-in-out infinite !important;
+  pointer-events: none !important;
+}
+html body.v89-body .mp-emblem img {
+  width: 24px !important;
+  height: 24px !important;
+  animation: d0EmblemHalo 24s linear infinite !important;
+}
+html body.v89-body .mp-perks {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 0 !important;
+  margin: 0 0 24px !important;
+  padding: 10px 4px !important;
+  border-radius: 8px !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+}
+html body.v89-body .mp-perks span {
+  font-family: var(--font-body) !important;
+  font-size: 12px !important;
+  line-height: 18px !important;
+  font-weight: 500 !important;
+  color: rgba(244, 241, 255, 0.78) !important;
+  padding: 0 8px !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+  white-space: nowrap !important;
+  text-align: center !important;
+}
+html body.v89-body .mp-perks span:last-child {
+  border-right: 0 !important;
+}
+
+/* 8. Step 1 & Step 2 Receipt / Metric Wells — @d0-ui 12px surface sandwich */
+html body.v89-body .mp-rows.mp-rows-bento {
+  display: grid !important;
+  grid-template-columns: 1.45fr 0.85fr !important;
+  gap: 8px !important;
+  margin: 0 0 16px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+}
+html body.v89-body .mp-rows.mp-rows-bento .mp-row {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 4px !important;
+  padding: 12px 14px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background: rgba(255, 255, 255, 0.035) !important;
+}
+html body.v89-body .mp-rows.mp-rows-bento .mp-row dt {
+  font-size: 12px !important;
+  line-height: 16px !important;
+  font-weight: 400 !important;
+  color: rgba(244, 241, 255, 0.56) !important;
+}
+html body.v89-body .mp-rows.mp-rows-bento .mp-row dd {
+  font-family: var(--font-body) !important;
+  font-size: 16px !important;
+  line-height: 22px !important;
+  font-weight: 600 !important;
+  font-variant-numeric: tabular-nums !important;
+  color: #f6f4ff !important;
+  text-align: left !important;
+}
+
+html body.v89-body .mp-rows:not(.mp-rows-bento) {
+  margin: 0 0 16px !important;
+  padding: 4px 16px !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background: rgba(255, 255, 255, 0.035) !important;
+}
+html body.v89-body .mp-rows:not(.mp-rows-bento) .mp-row {
+  padding: 12px 0 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+  align-items: center !important;
+}
+html body.v89-body .mp-rows:not(.mp-rows-bento) .mp-row:last-child {
+  border-bottom: 0 !important;
+}
+html body.v89-body .mp-rows:not(.mp-rows-bento) .mp-row dt {
+  font-size: 14px !important;
+  line-height: 20px !important;
+  font-weight: 400 !important;
+  color: rgba(244, 241, 255, 0.58) !important;
+}
+html body.v89-body .mp-rows:not(.mp-rows-bento) .mp-row dd {
+  font-family: var(--font-body) !important;
+  font-size: 14px !important;
+  line-height: 20px !important;
+  font-weight: 600 !important;
+  font-variant-numeric: tabular-nums !important;
+  color: #f6f4ff !important;
+}
+html body.v89-body .mp-rows .mp-row dd.mp-val-ok,
+html body.v89-body .mp-val-ok {
+  color: #1db954 !important;
+}
+
+/* Price Hero on Step 2 / Infini */
+html body.v89-body .mp-price-main {
+  display: inline-flex !important;
+  align-items: baseline !important;
+  gap: 8px !important;
+  margin-bottom: 6px !important;
+}
+html body.v89-body .mp-price-amt {
+  font-family: var(--font-body) !important;
+  font-size: 32px !important;
+  line-height: 36px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+  font-variant-numeric: tabular-nums !important;
+  color: #ffffff !important;
+}
+html body.v89-body .mp-price-unit {
+  font-family: var(--font-body) !important;
+  font-size: 14px !important;
+  line-height: 20px !important;
+  font-weight: 500 !important;
+  color: rgba(244, 241, 255, 0.56) !important;
+}
+html body.v89-body .mp-infini-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  height: 24px !important;
+  padding: 0 10px !important;
+  border-radius: 6px !important;
+  background: rgba(115, 97, 255, 0.14) !important;
+  border: 0 !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: #b7adff !important;
+  margin-bottom: 12px !important;
+}
+
+/* 9. Confirming / Activating Telemetry Animation */
+html body.v89-body .mp-infini-orbit {
+  position: relative !important;
+  width: 52px !important;
+  height: 52px !important;
+  margin: 4px auto 16px !important;
+}
+html body.v89-body .mp-infini-ring {
+  position: absolute !important;
+  inset: 0 !important;
+  border-radius: 50% !important;
+  border: 2px solid rgba(115, 97, 255, 0.18) !important;
+  border-top-color: #8b7bff !important;
+  border-right-color: rgba(185, 173, 255, 0.55) !important;
+  animation: d0EmblemHalo 1.15s linear infinite !important;
+}
+html body.v89-body .mp-infini-core {
+  position: absolute !important;
+  inset: 12px !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle, rgba(139, 123, 255, 0.45) 0%, rgba(115, 97, 255, 0.08) 70%, transparent 100%) !important;
+  border: 1px solid rgba(167, 152, 255, 0.35) !important;
+  animation: d0PulseSoft 1.8s ease-in-out infinite !important;
+}
+html body.v89-body .mp-progress-tray {
+  border-radius: 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background: rgba(255, 255, 255, 0.035) !important;
+  padding: 16px !important;
+}
+html body.v89-body .mp-infini-steps {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  margin-bottom: 14px !important;
+}
+html body.v89-body .mp-infini-steps li:not(.mp-step-conn) {
+  height: 28px !important;
+  padding: 0 12px !important;
+  border-radius: 6px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: rgba(244, 241, 255, 0.48) !important;
+  transition: background-color 220ms ease, color 220ms ease !important;
+}
+html body.v89-body .mp-infini-steps li.is-active {
+  background: rgba(115, 97, 255, 0.22) !important;
+  color: #e6e0ff !important;
+  box-shadow: inset 0 0 0 1px rgba(139, 123, 255, 0.42) !important;
+}
+html body.v89-body .mp-infini-steps li.is-done {
+  background: rgba(29, 185, 84, 0.14) !important;
+  color: #5ee694 !important;
+}
+html body.v89-body .mp-infini-steps .mp-step-conn {
+  width: 36px !important;
+  height: 2px !important;
+  border-radius: 2px !important;
+  background: linear-gradient(90deg, rgba(115, 97, 255, 0.2), #a594ff, rgba(115, 97, 255, 0.2)) !important;
+  background-size: 200% 100% !important;
+  animation: d0BeamFlow 1.6s linear infinite !important;
+}
+html body.v89-body .mp-infini-order {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding-top: 12px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.07) !important;
+  font-size: 12px !important;
+  color: rgba(244, 241, 255, 0.56) !important;
+}
+html body.v89-body .mp-mono {
+  font-family: var(--font-body) !important;
+  font-variant-numeric: tabular-nums !important;
+  font-weight: 500 !important;
+  color: #f4f1ff !important;
+}
+
+/* 10. Step 3 Activated — Signature 3D Holographic Pass Entrance & Celebratory Ring */
+html body.v89-body .mp-success-pass {
+  position: relative !important;
+  margin: 0 auto 20px !important;
+  animation: d0PassReveal 480ms cubic-bezier(0.2, 0.85, 0.25, 1) both !important;
+}
+html body.v89-body .mp-success-pass::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: -10px !important;
+  border-radius: 20px !important;
+  border: 1.5px solid rgba(139, 123, 255, 0.55) !important;
+  pointer-events: none !important;
+  animation: d0PassRing 950ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both !important;
+}
+html body.v89-body .mp-success-pass::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 48% !important;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent) !important;
+  pointer-events: none !important;
+  animation: d0PassSheen 1050ms cubic-bezier(0.22, 1, 0.36, 1) 280ms both !important;
+}
+
+/* 11. Deposit Sheet — @d0-ui Strip, Capsule Token Picker, 8px Network Picker & Live QR Scan */
+html body.v89-body .dep-sheet {
+  padding-bottom: 0 !important;
+}
+html body.v89-body .dep-sheet .dep-title {
+  font-family: var(--font-body) !important;
+  font-size: 16px !important;
+  line-height: 22px !important;
+  font-weight: 600 !important;
+  color: #f6f4ff !important;
+}
+html body.v89-body .dep-banner {
+  margin: 16px 24px 12px !important;
+  padding: 10px 12px !important;
+  border-radius: 8px !important;
+  background: rgba(115, 97, 255, 0.12) !important;
+  border: 1px solid rgba(139, 123, 255, 0.22) !important;
+  font-size: 12px !important;
+  line-height: 18px !important;
+  font-weight: 500 !important;
+  color: #d6ceff !important;
+}
+html body.v89-body .dep-controls-bar {
+  margin: 0 24px 12px !important;
+  gap: 8px !important;
+}
+/* Official @d0-ui Capsule Segmented Control */
+html body.v89-body .dep-tokens {
+  padding: 4px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  gap: 4px !important;
+}
+html body.v89-body .dep-token {
+  height: 32px !important;
+  border-radius: 999px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  border: 0 !important;
+  transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease !important;
+}
+html body.v89-body .dep-token.is-active {
+  background: rgba(115, 97, 255, 0.24) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 0 0 1px rgba(139, 123, 255, 0.44), 0 2px 6px rgba(0, 0, 0, 0.22) !important;
+}
+html body.v89-body .dep-net-btn {
+  height: 40px !important;
+  padding: 0 12px !important;
+  border-radius: 8px !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+}
+html body.v89-body .dep-net-menu {
+  padding: 4px !important;
+  border-radius: 8px !important;
+  background: #151226 !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.56) !important;
+  animation: d0MenuPop 140ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+html body.v89-body .dep-net-menu button {
+  height: 32px !important;
+  border-radius: 6px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+html body.v89-body .dep-box {
+  margin: 0 24px 16px !important;
+  padding: 16px !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.035) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  gap: 16px !important;
+}
+html body.v89-body .dep-qr {
+  position: relative !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+}
+html body.v89-body .dep-qr::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 6px !important;
+  right: 6px !important;
+  top: 0 !important;
+  height: 1.5px !important;
+  border-radius: 2px !important;
+  background: linear-gradient(90deg, transparent, rgba(167, 152, 255, 0.9), transparent) !important;
+  box-shadow: 0 0 8px rgba(139, 123, 255, 0.75) !important;
+  animation: d0QrScan 3.4s ease-in-out infinite !important;
+  pointer-events: none !important;
+}
+html body.v89-body .dep-addr-pill {
+  height: 32px !important;
+  padding: 0 10px !important;
+  border-radius: 6px !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  font-family: var(--font-body) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  font-variant-numeric: tabular-nums !important;
+  color: #f4f1ff !important;
+  transition: background-color 140ms ease, border-color 140ms ease !important;
+}
+html body.v89-body .dep-addr-pill:hover {
+  background: rgba(115, 97, 255, 0.16) !important;
+  border-color: rgba(139, 123, 255, 0.36) !important;
+}
+html body.v89-body .dep-box-note,
+html body.v89-body .dep-wallet-chip {
+  font-size: 12px !important;
+  line-height: 18px !important;
+}
+html body.v89-body .dep-sheet > .mp-btn {
+  width: calc(100% - 48px) !important;
+  margin: 0 24px 20px !important;
+}
+
+/* 12. Full Rules Modal — 640px @d0-ui Dialog with Scroll-Edge Fade Masks */
+html body.v89-body #rulesModal .modal-head {
+  padding: 20px 24px 16px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+html body.v89-body #rulesModal .modal-head h2 {
+  font-family: var(--font-body) !important;
+  font-size: 20px !important;
+  line-height: 26px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em !important;
+  color: #f6f4ff !important;
+}
+html body.v89-body #fullRules {
+  padding: 8px 24px 12px !important;
+  max-height: min(56vh, 460px) !important;
+  background:
+    linear-gradient(#0e0c18 35%, transparent) top / 100% 24px no-repeat local,
+    linear-gradient(transparent, #0e0c18 65%) bottom / 100% 24px no-repeat local,
+    linear-gradient(rgba(0, 0, 0, 0.42), transparent) top / 100% 14px no-repeat scroll,
+    linear-gradient(transparent, rgba(0, 0, 0, 0.42)) bottom / 100% 14px no-repeat scroll !important;
+}
+html body.v89-body #rulesModal .rule-block {
+  grid-template-columns: 28px 1fr !important;
+  gap: 8px !important;
+  padding: 16px 0 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+}
+html body.v89-body #rulesModal .rule-idx {
+  font-family: var(--font-body) !important;
+  font-size: 12px !important;
+  line-height: 22px !important;
+  font-weight: 500 !important;
+  font-variant-numeric: tabular-nums !important;
+  color: rgba(167, 152, 255, 0.72) !important;
+  -webkit-text-fill-color: rgba(167, 152, 255, 0.72) !important;
+}
+html body.v89-body #rulesModal .rule-text h4 {
+  font-size: 14px !important;
+  line-height: 22px !important;
+  font-weight: 600 !important;
+  color: #f6f4ff !important;
+  margin: 0 0 4px !important;
+}
+html body.v89-body #rulesModal .rule-text p {
+  font-size: 14px !important;
+  line-height: 22px !important;
+  font-weight: 400 !important;
+  color: rgba(244, 241, 255, 0.68) !important;
+}
+html body.v89-body #rulesModal .modal-foot {
+  padding: 16px 24px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  gap: 12px !important;
+}
+html body.v89-body #rulesModal .modal-foot-btns {
+  display: flex !important;
+  gap: 8px !important;
+}
+html body.v89-body #rulesModal .modal-footnote {
+  font-size: 12px !important;
+  line-height: 18px !important;
+  color: rgba(244, 241, 255, 0.48) !important;
+}
+
+/* 13. Status Card — Official @d0-ui Semantic Tags (#1db954 / #ea3943 / #e8a33c / #7361ff) & 8px Filter Chips */
+html body.v89-body .status-card {
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+html body.v89-body .status-card > .status-reason-chips,
+html body.v89-body .status-card > .reason-chips,
+html body.v89-body .status-card > .status-title,
+html body.v89-body .status-card > .status-desc,
+html body.v89-body .status-card > .status-banners,
+html body.v89-body .status-card > .status-meta,
+html body.v89-body .status-card > .status-actions {
+  width: auto !important;
+  max-width: none !important;
+  margin-left: 24px !important;
+  margin-right: 24px !important;
+  box-sizing: border-box !important;
+}
+html body.v89-body .status-card > .status-actions {
+  margin-bottom: 24px !important;
+}
+html body.v89-body #statusCard .status-actions .btn-secondary {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.11) !important;
+  color: rgba(244, 241, 255, 0.90) !important;
+  box-shadow: none !important;
+}
+html body.v89-body .status-top {
+  margin-bottom: 16px !important;
+}
+html body.v89-body .status-eyebrow {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  height: 24px !important;
+  padding: 0 10px !important;
+  border-radius: 6px !important;
+  font-family: var(--font-body) !important;
+  font-size: 12px !important;
+  line-height: 16px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+}
+html body.v89-body .status-eyebrow.status-tone-ok,
+html body.v89-body .status-eyebrow.status-tone-success {
+  background: rgba(29, 185, 84, 0.14) !important;
+  color: #5ee694 !important;
+}
+html body.v89-body .status-eyebrow.status-tone-ok .status-eyebrow-dot,
+html body.v89-body .status-eyebrow.status-tone-success .status-eyebrow-dot {
+  background: #1db954 !important;
+}
+html body.v89-body .status-eyebrow.status-tone-warn,
+html body.v89-body .status-eyebrow.status-tone-warm {
+  background: rgba(232, 163, 60, 0.14) !important;
+  color: #f4be6a !important;
+}
+html body.v89-body .status-eyebrow.status-tone-warn .status-eyebrow-dot,
+html body.v89-body .status-eyebrow.status-tone-warm .status-eyebrow-dot {
+  background: #e8a33c !important;
+}
+html body.v89-body .status-eyebrow.status-tone-danger {
+  background: rgba(234, 57, 67, 0.14) !important;
+  color: #ff8a90 !important;
+}
+html body.v89-body .status-eyebrow.status-tone-danger .status-eyebrow-dot {
+  background: #ea3943 !important;
+}
+html body.v89-body .status-reason-chip,
+html body.v89-body .reason-chip {
+  height: 32px !important;
+  padding: 0 12px !important;
+  border-radius: 8px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+html body.v89-body .status-actions {
+  display: flex !important;
+  gap: 8px !important;
+  margin-top: 20px !important;
+}
+html body.v89-body .status-actions > button {
+  flex: 1 1 0 !important;
+}
+
+/* Demo footer disclaimer inside modals: crisp 12px hairline */
+html body.v89-body .v89-demo-tag::after {
+  font-family: var(--font-body) !important;
+  font-size: 12px !important;
+  line-height: 18px !important;
+  padding: 12px 24px 14px !important;
+  color: rgba(244, 241, 255, 0.36) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+@media (max-width: 520px) {
+  html body.v89-body .mp-top,
+  html body.v89-body .status-top,
+  html body.v89-body .dep-sheet .dep-top,
+  html body.v89-body #rulesModal .modal-head {
+    padding: 16px 20px 0 !important;
+  }
+  html body.v89-body #rulesModal .modal-head {
+    padding-bottom: 14px !important;
+  }
+  html body.v89-body .mp-pane {
+    padding: 16px 20px 20px !important;
+  }
+  html body.v89-body .mp-perks span {
+    font-size: 12px !important;
+    padding: 0 4px !important;
+  }
+  html body.v89-body .dep-banner,
+  html body.v89-body .dep-controls-bar,
+  html body.v89-body .dep-box {
+    margin-left: 20px !important;
+    margin-right: 20px !important;
+  }
+  html body.v89-body .dep-sheet > .mp-btn {
+    width: calc(100% - 40px) !important;
+    margin: 0 20px 16px !important;
+  }
+  html body.v89-body #rulesModal .modal-foot {
+    padding: 14px 20px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body.v89-body .v89-stage-overlay,
+  html body.v89-body .modal-backdrop,
+  html body.v89-body .dep-overlay,
+  html body.v89-body .hero-flow .mp-dialog,
+  html body.v89-body .status-card,
+  html body.v89-body .dep-sheet,
+  html body.v89-body #rulesModal .modal,
+  html body.v89-body .hero-flow .mp-dialog::before,
+  html body.v89-body .status-card::before,
+  html body.v89-body .dep-sheet::before,
+  html body.v89-body #rulesModal .modal::before,
+  html body.v89-body .mp-pane,
+  html body.v89-body .mp-pane > *,
+  html body.v89-body .mp-stepper li.is-active::after,
+  html body.v89-body .mp-emblem::before,
+  html body.v89-body .mp-emblem img,
+  html body.v89-body .mp-infini-ring,
+  html body.v89-body .mp-infini-core,
+  html body.v89-body .mp-infini-steps .mp-step-conn,
+  html body.v89-body .mp-success-pass,
+  html body.v89-body .mp-success-pass::before,
+  html body.v89-body .mp-success-pass::after,
+  html body.v89-body .dep-qr::after {
+    animation: none !important;
+  }
+}
+

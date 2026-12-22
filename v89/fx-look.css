@@ -184,42 +184,127 @@ html body.v89-body.is-scrolled .v89-topbar {
   box-shadow: none !important;
 }
 
-/* v91r: closing backdrop — deep royal purple (zero navy/blue cast) + luminous purple aura behind donut */
+/* v92g: closing backdrop — deep royal purple + luminous violet aura concentric with the centered donut at 50% 30% */
 html body.v89-body .retro-bg-layer::after {
   background:
-    radial-gradient(50% 44% at 50% 35%, rgba(162, 74, 255, 0.36) 0%, rgba(126, 48, 232, 0.16) 46%, rgba(84, 24, 168, 0.06) 70%, transparent 84%),
-    radial-gradient(38% 32% at 50% 34%, rgba(218, 108, 244, 0.15) 0%, transparent 72%),
-    linear-gradient(180deg, #150628 0%, #0d031b 58%, #070210 100%) !important;
+    radial-gradient(46% 40% at 50% 30%, rgba(162, 74, 255, 0.34) 0%, rgba(126, 48, 232, 0.14) 46%, rgba(84, 24, 168, 0.05) 70%, transparent 84%),
+    radial-gradient(34% 28% at 50% 30%, rgba(218, 108, 244, 0.14) 0%, transparent 72%),
+    linear-gradient(180deg, #130624 0%, #0c0318 58%, #06020e 100%) !important;
 }
 /* v91l: closing screen — plain dark field behind the copy, glow only around the donut */
 html body.v89-body .layer-atmosphere { opacity: calc(1 - var(--v89-close, 0)) !important; }
 
-/* v91r: unified topbar control height (Play/Pause + Language + Primary CTA all match) */
-html body.v89-body .v89-topbar .sound-btn,
+/* v92g: @d0-ui global control spec — 36px topbar controls, 6px corners, 14/500 labels, official brand sheen */
 html body.v89-body .v89-topbar .lang-btn,
 html body.v89-body .v89-topbar .v89-top-join {
-  height: 40px !important;
-  min-height: 40px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 14px !important;
+  border-radius: 6px !important;
+  font-family: var(--font-body) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 20px !important;
   box-sizing: border-box !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   vertical-align: middle !important;
+  transition: background-color 140ms ease, border-color 140ms ease, filter 140ms ease, transform 120ms ease !important;
 }
-html body.v89-body .v89-topbar .sound-btn {
-  width: 40px !important;
-  padding: 0 !important;
+html body.v89-body .v89-topbar .lang-btn {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  color: rgba(244, 241, 255, 0.90) !important;
 }
-html body.v89-body .v89-topbar .sound-btn .sound-ico-off { display: inline-flex !important; }
-html body.v89-body .v89-topbar .sound-btn .sound-ico-on { display: none !important; }
-html body.v89-body .v89-topbar .sound-btn.is-playing .sound-ico-off { display: none !important; }
-html body.v89-body .v89-topbar .sound-btn.is-playing .sound-ico-on { display: inline-flex !important; }
+html body.v89-body .v89-topbar .lang-btn:hover {
+  background: rgba(255, 255, 255, 0.10) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+}
+html body.v89-body .v89-topbar .v89-top-join {
+  border: 0 !important;
+  background: linear-gradient(180deg, #8b7bff 0%, #7361ff 100%) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 6px 18px -6px rgba(115, 97, 255, 0.55) !important;
+}
+html body.v89-body .v89-topbar .v89-top-join:hover { filter: brightness(1.06) !important; }
+html body.v89-body .v89-topbar .v89-top-join:active,
+html body.v89-body .v89-btn:active { transform: scale(0.985) !important; }
+
+/* @d0-ui dropdown menu spec: 8px radius, 4px pad, 32px rows with 6px radius */
+html body.v89-body .lang-menu {
+  padding: 4px !important;
+  border-radius: 8px !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  background: #141122 !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55) !important;
+  animation: d0MenuPop 140ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transform-origin: top right;
+}
+html body.v89-body .lang-opt {
+  height: 32px !important;
+  padding: 0 10px !important;
+  border-radius: 6px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  transition: background-color 120ms ease, color 120ms ease !important;
+}
+@keyframes d0MenuPop {
+  from { opacity: 0; transform: translateY(-4px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* @d0-ui page-level CTA buttons (Hero & Closing): 44px height, 8px radius, 14/500, crisp brand sheen */
+html body.v89-body .v89-btn {
+  height: 44px !important;
+  min-height: 44px !important;
+  padding: 0 24px !important;
+  border-radius: 8px !important;
+  font-family: var(--font-body) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 20px !important;
+  letter-spacing: 0 !important;
+  transition: background-color 140ms ease, border-color 140ms ease, filter 140ms ease, box-shadow 160ms ease, transform 120ms ease !important;
+}
+html body.v89-body .v89-btn-primary {
+  border: 0 !important;
+  background: linear-gradient(180deg, #8b7bff 0%, #7361ff 100%) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 26px -8px rgba(115, 97, 255, 0.62) !important;
+}
+html body.v89-body .v89-btn-primary:hover {
+  filter: brightness(1.06) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 14px 32px -8px rgba(115, 97, 255, 0.74) !important;
+}
+html body.v89-body .v89-btn-secondary {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #f4f1ff !important;
+  box-shadow: none !important;
+}
+html body.v89-body .v89-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.10) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+/* Bottom-left demo state switcher aligned to @d0-ui 6px/8px control language */
+html body.v89-body .state-pill {
+  height: 32px !important;
+  border-radius: 8px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+html body.v89-body .state-drawer {
+  border-radius: 12px !important;
+}
+
 @media (max-width: 768px) {
-  html body.v89-body .v89-topbar .sound-btn,
   html body.v89-body .v89-topbar .lang-btn,
   html body.v89-body .v89-topbar .v89-top-join {
-    height: 36px !important;
-    min-height: 36px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 12px !important;
   }
-  html body.v89-body .v89-topbar .sound-btn { width: 36px !important; }
 }

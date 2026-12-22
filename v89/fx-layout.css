@@ -255,18 +255,19 @@ html body.v89-body .v89-faq-list .faq-a { color: rgba(244, 241, 255, 0.82) !impo
 }
 
 /* ==========================================================================
-   v92a: Symmetrical centered closing CTA + clean non-overlapping footer
+   v92g: Balanced final-screen vertical cadence — Donut visual stage + closing copy + compact grounded footer
    ========================================================================== */
 html body.v89-body .v89-cta-section {
-  min-height: 92svh !important;
+  min-height: calc(100svh - 80px) !important;
   display: flex !important;
   flex-direction: column !important;
   justify-content: flex-end !important;
-  padding-top: 320px !important;
-  padding-bottom: 84px !important;
+  padding-top: clamp(360px, 46svh, 480px) !important;
+  padding-bottom: 56px !important;
+  box-sizing: border-box !important;
 }
 html body.v89-body .v89-cta-container {
-  max-width: 720px !important;
+  max-width: 680px !important;
   width: 100% !important;
   margin: 0 auto !important;
   padding: 0 24px !important;
@@ -282,7 +283,7 @@ html body.v89-body .v89-cta-display {
 }
 html body.v89-body .v89-cta-lead {
   text-align: center !important;
-  max-width: 540px !important;
+  max-width: 520px !important;
   margin: 0 0 28px !important;
 }
 html body.v89-body .v89-cta-actions {
@@ -290,17 +291,21 @@ html body.v89-body .v89-cta-actions {
   align-items: center !important;
   justify-content: center !important;
   gap: 12px !important;
-  margin: 0 0 18px !important;
+  margin: 0 0 16px !important;
 }
 html body.v89-body .v89-cta-micro {
   text-align: center !important;
   margin: 0 !important;
+  font-size: 12px !important;
+  line-height: 18px !important;
   color: rgba(226, 222, 245, 0.56) !important;
 }
 
-/* Footer: crisp single row with zero middle-dot separators & clear margin above state dock */
+/* Footer: clean grounded hairline bar with bottom clearance above the fixed demo state pill */
 html body.v89-body .v89-footer {
-  padding-bottom: 76px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+  padding: 20px 24px 64px !important;
+  min-height: 0 !important;
 }
 html body.v89-body .v89-footer-sep,
 html body.v89-body .state-pill-sep {
@@ -320,9 +325,24 @@ html body.v89-body .state-pill {
   gap: 8px !important;
   font-family: var(--font-body) !important;
 }
+@media (max-width: 1120px) {
+  html body.v89-body .v89-footer {
+    padding: 20px 20px 64px !important;
+  }
+}
 @media (max-width: 768px) {
   html body.v89-body .v89-cta-section {
-    padding-top: 240px !important;
-    padding-bottom: 64px !important;
+    min-height: calc(100svh - 108px) !important;
+    padding-top: clamp(300px, 43svh, 370px) !important;
+    padding-bottom: 40px !important;
+  }
+  html body.v89-body .v89-cta-actions {
+    width: 100% !important;
+    max-width: 340px !important;
+    gap: 10px !important;
+  }
+  html body.v89-body .v89-cta-actions .v89-btn {
+    flex: 1 1 0 !important;
+    padding: 0 16px !important;
   }
 }
