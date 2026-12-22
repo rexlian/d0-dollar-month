@@ -212,7 +212,6 @@
 .dlg-pass { position: relative; display: grid; place-items: center; margin: 4px 0 24px; perspective: 1100px; }
 .dlg-pass-fit { position: relative; z-index: 1; width: 312px; transform-style: preserve-3d; animation: dlg-pass-float 7s ease-in-out 1.8s infinite; }
 .dlg-pass-fit > * { position: relative !important; inset: auto !important; margin: 0 !important; width: 520px !important; max-width: none !important; zoom: 0.6; transform: none !important; transform-style: preserve-3d; }
-.dlg-pass .pass-term-num { font-variant-numeric: tabular-nums; }
 .dlg-light, .dlg-sparks { position: absolute; left: 50%; pointer-events: none; transform: translateX(-50%); }
 .dlg-light { z-index: 0; top: 0; }
 .dlg > :is(.dlg-head, .dlg-view) { position: relative; z-index: 1; }

@@ -1,30 +1,92 @@
-/* fx-card.js: member pass (black mirror plate with the Donut mark inlaid) and the coin burst */
+// fx-card.js: member pass (ray-traced steel plate that turns with its own light) and the coin burst
 (() => {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ---------- pass ----------
+     assets/pass/NN.webp is the front lit for a turn of -NN degrees, 02 to 20. The card swings between those two angles
+     and the canvas shows the matching frame, blending neighbours, so highlights travel the way they do on real metal. */
+  const NEAR = 2, FAR = 20, MID = (NEAR + FAR) / 2, SWING = (FAR - NEAR) / 2, PERIOD = 15000;
+  // phones hold every other frame in memory; the blend hides the difference
+  const STEP = window.matchMedia("(max-width: 768px)").matches ? 2 : 1;
   const card = document.getElementById("passCard");
+  const faces = new Set();
+  let frames = null, raf = 0, clock = 0, last = 0, held = null;
 
-  if (card && !card.dataset.fxCard) {
-    card.dataset.fxCard = "1";
-    const span = (cls, text) => {
-      const el = document.createElement("span");
-      el.className = cls;
-      el.setAttribute("aria-hidden", "true");
-      if (text) el.textContent = text;
-      return el;
-    };
-    const front = card.querySelector(".pass-front"), back = card.querySelector(".pass-back");
-
-    // the plate as it looks in the light; a moving band uncovers it
-    front.prepend(span("fxc-layer fxc-lit"));
-    front.append(span("fxc-layer fxc-rim"));
-    back.append(span("fxc-layer fxc-rim"));
-
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver((entries) => {
-        entries.forEach((en) => card.classList.toggle("fxc-offscreen", !en.isIntersecting));
-      }).observe(card);
+  function load() {
+    if (load.started || reduce) return;
+    load.started = true;
+    const list = [];
+    for (let n = NEAR; n <= FAR; n += STEP) {
+      const im = new Image();
+      im.src = `./assets/pass/${String(n).padStart(2, "0")}.webp`;
+      list.push(im.decode().then(() => im));
     }
+    // a failed frame leaves the still picture from fx-card.css in place
+    Promise.all(list).then((all) => { frames = all; wake(); }, () => {});
+  }
+
+  function paint(face, at) {
+    const i = Math.min(frames.length - 1, Math.floor(at)), mix = at - i;
+    const x = face.ctx;
+    x.globalAlpha = 1;
+    x.drawImage(frames[i], 0, 0, face.el.width, face.el.height);
+    if (mix > 0.004 && frames[i + 1]) {
+      x.globalAlpha = mix;
+      x.drawImage(frames[i + 1], 0, 0, face.el.width, face.el.height);
+    }
+  }
+
+  function tick(now) {
+    raf = 0;
+    clock += Math.min(50, now - last);
+    last = now;
+    const deg = held ?? MID + SWING * Math.sin((clock / PERIOD) * Math.PI * 2);
+    let busy = false;
+    for (const face of faces) {
+      if (!face.el.isConnected) { face.io?.disconnect(); faces.delete(face); continue; }
+      if (!face.seen || face.card.classList.contains("is-flipped")) continue;
+      busy = true;
+      face.card.style.setProperty("--yaw", (-deg).toFixed(3) + "deg");
+      paint(face, (deg - NEAR) / STEP);
+    }
+    if (busy) raf = requestAnimationFrame(tick);
+  }
+  function wake() {
+    if (raf || !frames) return;
+    last = performance.now();
+    raf = requestAnimationFrame(tick);
+  }
+
+  function mount(root) {
+    const front = root.querySelector(".pass-front");
+    if (!front) return;
+    front.querySelector(".fxc-face")?.remove();
+    const el = document.createElement("canvas");
+    el.className = "fxc-face";
+    el.width = 1080; el.height = 682;
+    el.setAttribute("aria-hidden", "true");
+    front.prepend(el);
+    const face = { el, card: root, ctx: el.getContext("2d"), seen: true };
+    faces.add(face);
+    if ("IntersectionObserver" in window) {
+      face.io = new IntersectionObserver((entries) => {
+        face.seen = entries[entries.length - 1].isIntersecting;
+        if (face.seen) { load(); wake(); }
+      }, { rootMargin: "600px 0px" });
+      face.io.observe(root);
+    } else load();
+    new MutationObserver(wake).observe(root, { attributes: true, attributeFilter: ["class"] });
+    wake();
+  }
+  // hold(deg) freezes the turn for screenshots, hold(null) lets it go
+  window.__fxPass = { mount, hold: (deg) => { held = deg; }, get ready() { return !!frames; } };
+
+  if (card) {
+    const rim = document.createElement("span");
+    rim.className = "fxc-rim";
+    rim.setAttribute("aria-hidden", "true");
+    card.querySelector(".pass-back").append(rim);
+    mount(card);
   }
 
   /* ---------- coin & celebration burst ---------- */

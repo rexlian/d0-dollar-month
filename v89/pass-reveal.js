@@ -1,4 +1,4 @@
-/* The last step of the join dialog. Light gathers along the brand orbit, the pass turns out of it, 30 days load in,
+/* The last step of the join dialog. Light gathers along the brand orbit, the pass turns out of it,
    then one bead keeps circling the card. Every frame is a pure function of time, so slow machines skip frames
    but never slow down. Test hook: D0PassReveal.seek(ms). */
 (() => {
@@ -65,7 +65,7 @@
   };
 
   function draw(t) {
-    const { back, front, rx, ry, cy, term } = run;
+    const { back, front, rx, ry, cy } = run;
     const cos = Math.cos(TILT), sin = Math.sin(TILT);
     const at = (a, r, lift = 0) => { const x = Math.cos(a) * rx * r, y = Math.sin(a) * (ry * r + lift); return [x * cos - y * sin, x * sin + y * cos]; };
     back.begin(back.w / 2, cy);
@@ -139,10 +139,6 @@
       }
     }
 
-    if (term) {
-      const n = String(Math.round(30 * outCubic(clamp((t - 1000) / 760))));
-      if (term.textContent !== n) term.textContent = n;
-    }
   }
 
   function frame(now) {
@@ -159,7 +155,6 @@
     run.anims.forEach((a) => a.cancel());
     run.back.c.remove(); run.front.c.remove();
     run.rail?.classList.remove("is-lit");
-    if (run.term) run.term.textContent = "30";
     run = null;
   }
 
@@ -183,7 +178,7 @@
 
     const ease = "cubic-bezier(.2,.8,.2,1)", still = getComputedStyle(dlg).boxShadow;
     const add = (el, frames, delay, duration, easing = ease) => el && run.anims.push(el.animate(frames, { delay, duration, easing, fill: "backwards" }));
-    run = { slot, back, front, cy: inDlg, rx: Math.min(206, width / 2 - 16), ry: 52, term: slot.querySelector(".pass-term-num"), rail: stack.querySelector(".dlg-rail"), anims: [], t0: null, raf: 0 };
+    run = { slot, back, front, cy: inDlg, rx: Math.min(206, width / 2 - 16), ry: 52, rail: stack.querySelector(".dlg-rail"), anims: [], t0: null, raf: 0 };
 
     add(fit, [
       { opacity: 0, transform: "translateY(6px) scale(.12) rotateX(24deg) rotateY(-300deg)", easing: "cubic-bezier(.16,.7,.3,1)" },

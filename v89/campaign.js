@@ -585,6 +585,7 @@
     fit.className = "dlg-pass-fit";
     fit.append(card);
     slot.replaceChildren(fit);
+    window.__fxPass?.mount(card);
   }
 
   function showPane(name) {
