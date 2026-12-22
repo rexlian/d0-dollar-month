@@ -3705,6 +3705,12 @@ window.V86_I18N = {
 
   var ext = {
     "zh-CN": {
+      heroLines: [
+        { html: '<span class="hd-accent">$1</span> 用 D0 一个月', indent: false }
+      ],
+      ctaLines: [
+        { html: '<span class="hd-accent">$1</span> 用 D0 一个月', indent: false }
+      ],
       metaDesc: "新用户限时专享：外部单笔转入至少 5 USDC 或 USDT（不会扣除，可随时转出），另付 $1 即可开通 30 天 D0。",
       topSignIn: "登录",
       topMyProgress: "我的进度",
@@ -3723,10 +3729,11 @@ window.V86_I18N = {
       bentoTitle: "用 D0 能做什么",
       b1Title: "看清涨跌背后原因",
       b1Desc: "整合资金流、链上异动、宏观快讯与衍生品数据，直接给出结构化结论。",
-      b1Badge: "实时行情归因与深度研究",
+      b1Badge: "全天候行情归因与深度研究",
       b2Title: "设好条件自动盯盘",
       b2Desc: "自定义涨跌幅预警和每日隔夜简报，触发异动第一时间同步原因与关键数据。",
-      b2Badge: "每日隔夜简报与异动提醒",
+      b2Metric: "Auto",
+      b2Badge: "触发条件即时提醒 · 每日隔夜简报",
       b3Title: "30 天完整版 D0",
       b3Desc: "实时异动预警、每日隔夜简报与全天候问答。",
       b4Title: "你可以这样问 D0",
@@ -3793,6 +3800,12 @@ window.V86_I18N = {
       depHelperTpl: "外部单笔转入至少 5 {token}"
     },
     "zh-TW": {
+      heroLines: [
+        { html: '<span class="hd-accent">$1</span> 用 D0 一個月', indent: false }
+      ],
+      ctaLines: [
+        { html: '<span class="hd-accent">$1</span> 用 D0 一個月', indent: false }
+      ],
       metaDesc: "新用戶限時專享：外部單筆轉入至少 5 USDC 或 USDT（不會扣除，可隨時轉出），另付 $1 即可開通 30 天 D0。",
       topSignIn: "登入",
       topMyProgress: "我的進度",
@@ -3811,10 +3824,11 @@ window.V86_I18N = {
       bentoTitle: "用 D0 能做什麼",
       b1Title: "看清漲跌背後原因",
       b1Desc: "整合資金流、鏈上異動、宏觀快訊與衍生品數據，直接給出結構化結論。",
-      b1Badge: "即時行情歸因與深度研究",
+      b1Badge: "全天候行情歸因與深度研究",
       b2Title: "設好條件自動盯盤",
       b2Desc: "自訂漲跌幅預警和每日隔夜簡報，觸發異動第一時間同步原因與關鍵數據。",
-      b2Badge: "每日隔夜簡報與異動提醒",
+      b2Metric: "Auto",
+      b2Badge: "觸發條件即時提醒 · 每日隔夜簡報",
       b3Title: "30 天完整版 D0",
       b3Desc: "即時異動預警、每日隔夜簡報與全天候問答。",
       b4Title: "你可以這樣問 D0",
@@ -3881,6 +3895,12 @@ window.V86_I18N = {
       depHelperTpl: "外部單筆轉入至少 5 {token}"
     },
     "en": {
+      heroLines: [
+        { html: '<span class="hd-accent">$1</span> for a month of D0', indent: false }
+      ],
+      ctaLines: [
+        { html: '<span class="hd-accent">$1</span> for a month of D0', indent: false }
+      ],
       metaDesc: "Limited-time offer for new users: deposit at least 5 USDC or USDT in one external transfer (stays in your wallet), then pay $1 separately for 30 days of D0.",
       topSignIn: "Sign in",
       topMyProgress: "Progress",
@@ -3899,10 +3919,11 @@ window.V86_I18N = {
       bentoTitle: "What you can do with D0",
       b1Title: "Understand why markets move",
       b1Desc: "Combines flows, on-chain shifts, macro headlines, and derivatives into structured takeaways in one place.",
-      b1Badge: "Market drivers & research",
+      b1Badge: "Always-on market drivers & research",
       b2Title: "Automated alerts & daily briefs",
       b2Desc: "Set price-move triggers and scheduled overnight briefs with context attached, so you never watch charts all night.",
-      b2Badge: "Overnight briefs & live alerts",
+      b2Metric: "Auto",
+      b2Badge: "Instant move alerts · Daily overnight brief",
       b3Title: "30 days of full D0",
       b3Desc: "Live market alerts, overnight briefs, and 24/7 Q&A.",
       b4Title: "Prompts you can ask D0",

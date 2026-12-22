@@ -574,6 +574,7 @@
     "uniform float uDpr;",
     "uniform float uIsMobile;",
     "uniform float uIntro;",
+    "uniform float uDonutIn;",
     "  uniform vec4 uExcl[64];",
     "  uniform float uExclN;",
     "  uniform vec2 uExclSoft;",
@@ -640,16 +641,18 @@
     "  float s03 = smoothstep(2.35, 2.9, s) * (1.0 - smoothstep(3.1, 3.65, s));",
     "  float s04 = smoothstep(3.35, 3.9, s) * (1.0 - smoothstep(4.1, 4.65, s));",
     "  float s05 = smoothstep(4.30, 4.9, s);",
-    "  float secScale = 1.16 * mix(1.0, 1.08, s02) * mix(1.0, 1.10, s03) * mix(1.0, 0.98, s04) * mix(1.0, 0.56, s05);",
+    "  float donutScale = mix(0.86, 1.0, clamp(uDonutIn, 0.0, 1.0));",
+    "  float secScale = 1.16 * mix(1.0, 1.08, s02) * mix(1.0, 1.10, s03) * mix(1.0, 0.98, s04) * mix(1.0, 0.56 * donutScale, s05);",
     "  pos *= mix(secScale, secScale * 0.40, uIsMobile);", // mobile: keep the whole ring inside a narrow screen
     "  // Graceful 3D orbital rotation + responsive desktop pointer tilt",
-    "  // v86ai: closing donut no longer yaws around Y (that turned it edge-on: two dark tube-end cavities = the split)",
-    "  pos.xz = rot2((uTime * (0.22 * (1.0 - s04) + 0.16 * s04) + uMouse.x * 0.32 * (1.0 - uIsMobile)) * (1.0 - s05) + uMouse.x * 0.12 * s05 * (1.0 - uIsMobile)) * pos.xz;",
+    "  // v92f: keep closing donut strictly centered around its own axis with minimal pointer tilt",
+    "  pos.xz = rot2((uTime * (0.22 * (1.0 - s04) + 0.16 * s04) + uMouse.x * 0.32 * (1.0 - uIsMobile)) * (1.0 - s05) + uMouse.x * 0.04 * s05 * (1.0 - uIsMobile)) * pos.xz;",
     "  // v86ai: tip the closing torus so its axis faces the camera -> one continuous round hole",
-    "  pos.yz = rot2((sin(uTime * 0.34) * 0.14 + 0.20 * s01 - uMouse.y * 0.22 * (1.0 - uIsMobile)) * (1.0 - s05) + (1.38 + sin(uTime * 0.30) * 0.04 - uMouse.y * 0.06 * (1.0 - uIsMobile)) * s05) * pos.yz;",
+    "  pos.yz = rot2((sin(uTime * 0.34) * 0.14 + 0.20 * s01 - uMouse.y * 0.22 * (1.0 - uIsMobile)) * (1.0 - s05) + (1.38 + sin(uTime * 0.30) * 0.04 - uMouse.y * 0.03 * (1.0 - uIsMobile)) * s05) * pos.yz;",
     "  pos.xy = rot2(sin(uTime * 0.24) * 0.10 + uTime * 0.08 * s02 + uTime * 0.09 * s05) * pos.xy;",
     "  pos.y += sin(uTime * 0.90 + ph) * 0.032;",
     "  // Monumental composition placement (commanding breathing space while keeping copy crisp)",
+    "  float donutLift = (1.0 - clamp(uDonutIn, 0.0, 1.0)) * 0.22;",
     "  vec3 centerOffset = vec3(0.0);",
     "  if (uIsMobile < 0.5) {",
     "    vec3 off0 = vec3(1.55, 2.05, 0.10);",
@@ -657,7 +660,7 @@
     "    vec3 off2 = vec3(1.60, 1.50, 0.36);",
     "    vec3 off3 = vec3(1.62, 1.82, 0.36);",
     "    vec3 off4 = vec3(-1.55, 0.45, 0.24);",
-    "    vec3 off5 = vec3(0.00, 2.86, 0.45);",
+    "    vec3 off5 = vec3(0.00, 2.50 + donutLift, 0.45);",
     "    vec3 oA = i0 == 0 ? off0 : (i0 == 1 ? off1 : (i0 == 2 ? off2 : (i0 == 3 ? off3 : (i0 == 4 ? off4 : off5))));",
     "    vec3 oB = i1 == 0 ? off0 : (i1 == 1 ? off1 : (i1 == 2 ? off2 : (i1 == 3 ? off3 : (i1 == 4 ? off4 : off5))));",
     "    centerOffset = mix(oA, oB, tMorph);",
@@ -667,7 +670,7 @@
     "    vec3 m2 = vec3(0.0, -1.22, 0.12);",
     "    vec3 m3 = vec3(0.0, -1.10, 0.12);",
     "    vec3 m4 = vec3(0.0, -1.20, 0.08);",
-    "    vec3 m5 = vec3(0.0, 3.05, 0.22);",
+    "    vec3 m5 = vec3(0.0, 2.90 + donutLift, 0.22);",
     "    vec3 oA = i0 == 0 ? m0 : (i0 == 1 ? m1 : (i0 == 2 ? m2 : (i0 == 3 ? m3 : (i0 == 4 ? m4 : m5))));",
     "    vec3 oB = i1 == 0 ? m0 : (i1 == 1 ? m1 : (i1 == 2 ? m2 : (i1 == 3 ? m3 : (i1 == 4 ? m4 : m5))));",
     "    centerOffset = mix(oA, oB, tMorph);",
@@ -686,8 +689,8 @@
     "  float trSeg = (i0 == 2 && i1 == 3) ? 1.0 : 0.0;",
     "  centerOffset.y += trSeg * uIsMobile * transBell * 1.1;",
     "  vec3 worldPos = pos + centerOffset;",
-    "  float camY = 0.86 + uMouse.y * 0.14 - uScroll * 0.032 + sin(uScroll * 1.15) * 0.05;",
-    "  float camX = uMouse.x * 0.30;",
+    "  float camY = 0.86 + uMouse.y * 0.14 * (1.0 - s05) - uScroll * 0.032 + sin(uScroll * 1.15) * 0.05;",
+    "  float camX = uMouse.x * 0.30 * (1.0 - s05);",
     "  float camZ = 4.55;",
     "  vec3 rel = worldPos - vec3(camX, camY, camZ);",
     "  float pitch = -0.18;",
@@ -1229,7 +1232,8 @@
       uAspect: gl.getUniformLocation(particleProg, "uAspect"),
       uDpr: gl.getUniformLocation(particleProg, "uDpr"),
       uIsMobile: gl.getUniformLocation(particleProg, "uIsMobile"),
-      uIntro: gl.getUniformLocation(particleProg, "uIntro")
+      uIntro: gl.getUniformLocation(particleProg, "uIntro"),
+      uDonutIn: gl.getUniformLocation(particleProg, "uDonutIn")
     };
 
     function resize() {
@@ -1271,24 +1275,20 @@
       // v91t: keep background image completely steady (no mouse-driven sway)
       rootEl.style.setProperty("--retro-scroll", scrollNorm.toFixed(4));
 
-      // Closing section only: the scene is pinned to its final CTA state and fades in near the page end
+      // Closing section only: frame-locked to orbit.js's unified closing curve (__v89DonutProgress)
       const sEff = 5.0;
       const ctaEl = frame.cta || (frame.cta = document.getElementById("cta"));
-      const lastTarget = (() => {
+      const fallbackTarget = () => {
         if (!ctaEl) return 0;
         const vh = window.innerHeight || 1;
-        const x = Math.max(0, Math.min(1, (vh * 1.15 - ctaEl.getBoundingClientRect().top) / (vh * 0.85)));
-        return x * x * (3 - 2 * x);
-      })();
+        const raw = Math.max(0, Math.min(1, (vh * 1.00 - ctaEl.getBoundingClientRect().top) / (vh * 0.88)));
+        const t = Math.max(0, Math.min(1, (raw - 0.24) / 0.72));
+        return t * t * (3 - 2 * t);
+      };
       const introHidden = rootEl.classList.contains("v89-intro-active");
-      const nowMs = performance.now();
-      const dtS = Math.min(0.1, (nowMs - (frame.lastMs || nowMs)) / 1000);
-      frame.lastMs = nowMs;
-      const goal = introHidden ? 0 : lastTarget;
-      frame.pa = (frame.pa || 0) + (goal - (frame.pa || 0)) * (1 - Math.exp(-dtS / (goal > (frame.pa || 0) ? 0.55 : 0.25)));
-      const pa = frame.pa < 0.004 ? 0 : frame.pa;
-      canvas.style.opacity = (pa * pa * (3 - 2 * pa)).toFixed(3);
-      if (pa < 0.01) { requestAnimationFrame(frame); return; }
+      const donutIn = introHidden ? 0 : (typeof window.__v89DonutProgress === "number" ? window.__v89DonutProgress : fallbackTarget());
+      canvas.style.opacity = donutIn.toFixed(4);
+      if (donutIn < 0.003) { requestAnimationFrame(frame); return; }
 
       const usePost = SHOW_SILK && !!(blurProg && downProg && compProg);
       if (usePost) ensureRT();
@@ -1384,6 +1384,7 @@
       gl.uniform1f(pLoc.uDpr, state.dpr);
       gl.uniform1f(pLoc.uIsMobile, isMobile);
       gl.uniform1f(pLoc.uIntro, state.intro);
+      gl.uniform1f(pLoc.uDonutIn, donutIn);
       uploadExcl(particleProg);
       bindAttr(particleGeo.pos0, pLoc.aPos0, 3);
       bindAttr(particleGeo.pos1, pLoc.aPos1, 3);

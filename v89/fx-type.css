@@ -44,12 +44,22 @@ html body.v89-body .v89-hero-center::before {
 }
 html body.v89-body .v89-hero-window {
   font-family: var(--font-body) !important;
-  font-size: 14px !important;
-  line-height: 22px !important;
+  font-size: 16px !important;
+  line-height: 24px !important;
   font-weight: 500 !important;
   letter-spacing: 0.01em !important;
-  color: rgba(235, 232, 255, 0.72) !important;
-  margin: 0 auto 20px !important;
+  color: rgba(246, 243, 255, 0.94) !important;
+  -webkit-text-fill-color: rgba(246, 243, 255, 0.94) !important;
+  background: rgba(14, 10, 30, 0.62) !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  border: 1px solid rgba(196, 184, 255, 0.24) !important;
+  border-radius: 999px !important;
+  padding: 7px 18px !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  backdrop-filter: blur(12px) !important;
+  box-shadow: 0 4px 20px rgba(4, 2, 14, 0.32) !important;
+  margin: 0 auto 22px !important;
 }
 html body.v89-body .v89-hero-display {
   margin: 0 0 20px !important;
@@ -177,7 +187,25 @@ html body.v89-body .v89-rule-k {
   line-height: 26px !important;
   color: rgba(206, 198, 255, 0.82) !important;
 }
-html body.v89-body .v89-metric-tag,
+html body.v89-body .v89-card-visual {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+}
+html body.v89-body .v89-metric-tag {
+  display: block !important;
+  font-family: var(--font-body) !important;
+  font-size: 14px !important;
+  line-height: 20px !important;
+  font-weight: 400 !important;
+  color: rgba(226, 222, 248, 0.64) !important;
+  background: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
 html body.v89-body .v89-step-status {
   font-family: var(--font-body) !important;
   font-size: 14px !important;
@@ -229,11 +257,12 @@ html body.v89-body .v89-faq-section {
 
 @media (max-width: 768px) {
   html body.v89-body .v89-hero-window {
-    font-size: 13px !important;
-    line-height: 20px !important;
-    margin: 0 auto 16px !important;
-    padding: 0 !important;
-    border-radius: 0 !important;
+    font-size: 14px !important;
+    line-height: 22px !important;
+    margin: 0 auto 18px !important;
+    padding: 6px 14px !important;
+    border-radius: 16px !important;
+    max-width: min(100%, 340px) !important;
     overflow: visible !important;
     text-align: center !important;
     text-wrap: balance;

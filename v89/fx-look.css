@@ -6,16 +6,29 @@ html body.v89-body .v89-intro {
   pointer-events: none !important;
 }
 
-/* v91t: completely lock background image & camera — zero mouse parallax sway, drift, or breathing wobble */
+/* v92f: crisp native 2560x1440 background artwork locked steady, with silky closing recede synced to --v89-close */
 html body.v89-body .retro-bg-camera,
 html body.v89-body.v89-bottom-orbit .retro-bg-camera,
-html body.v89-body .retro-bg-drift,
-html body.v89-body .retro-bg-image {
+html body.v89-body .retro-bg-drift {
   transform: none !important;
   animation: none !important;
   will-change: auto !important;
 }
-html body.v89-body .retro-bg-image { filter: brightness(1.12) contrast(1.06) saturate(1.18) !important; }
+html body.v89-body .retro-bg-image {
+  inset: 0 !important;
+  background-image: image-set(
+    url("./assets/retro-bg-orbit-2k.webp?v=92f") type("image/webp"),
+    url("./assets/retro-bg-orbit-2k.jpg?v=92f") type("image/jpeg")
+  ) !important;
+  background-size: cover !important;
+  background-position: 86% 52% !important;
+  animation: none !important;
+  filter: brightness(1.10) contrast(1.05) saturate(1.14) !important;
+  opacity: calc(1 - var(--v89-close, 0) * 0.96) !important;
+  transform: scale(calc(1 + var(--v89-close, 0) * 0.045)) !important;
+  transform-origin: 68% 54% !important;
+  will-change: transform, opacity !important;
+}
 
 body.v89-body .retro-bg-vignette,
 body.v89-body.v89-bottom-orbit .retro-bg-vignette { background: none !important; }

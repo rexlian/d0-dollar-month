@@ -312,6 +312,10 @@ html body.v89-body .v89-footer-right {
 html body.v89-body .v89-footer-left {
   gap: 10px !important;
 }
+html body.v89-body .v89-footer-brand,
+html body.v89-body .v89-footer-demo {
+  white-space: nowrap !important;
+}
 html body.v89-body .state-pill {
   gap: 8px !important;
   font-family: var(--font-body) !important;
