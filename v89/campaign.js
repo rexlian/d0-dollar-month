@@ -661,7 +661,7 @@
     $("joinHelpList").classList.toggle("is-open", open);
   }
 
-  // Topbar right button: "登录" (or "我的进度" once signed in / has order)
+  // Topbar right button: "立即参加", "我的进度" once there is an order, "登录" while sign-up is closed
   $("topCta")?.addEventListener("click", () => {
     if (currentState === "ended" || currentState === "sold-out") { openCheckOrder(); return; }
     if (lastOrderState && currentState === "intro" && !joinState.loggedIn) { applyState(lastOrderState); return; }
@@ -1050,7 +1050,7 @@
       const topSpan = topCta.querySelector("span") || topCta;
       topSpan.textContent = userHasOrder
         ? (t.topMyProgress || "我的进度")
-        : (t.topSignIn || "登录");
+        : isCampaignClosed ? (t.topSignIn || "登录") : (t.joinNow || "立即参加");
       topCta.classList.toggle("is-muted", false);
     }
     if (heroJoinSpan && !isCampaignClosed) {
