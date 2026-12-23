@@ -387,3 +387,26 @@ html body.v89-body #cta .v89-btn { height: 44px !important; min-height: 44px !im
 html body.v89-body .v89-topbar .lang-btn,
 html body.v89-body .v89-topbar .v89-top-join { height: 36px !important; min-height: 36px !important; }
 html body.v89-body .v89-top-actions { align-items: center; gap: 8px; }
+
+/* Ask D0: outbound link beside the main call to action, in every campaign state */
+html body.v89-body #hero .v89-hero-actions { flex-wrap: wrap; row-gap: 12px; }
+html body.v89-body #hero .v89-hero-actions .v89-btn-secondary { height: 44px !important; min-height: 44px !important; }
+/* solid, because the glass button disappears against the chrome ring behind it */
+html body.v89-body #hero .v89-ask {
+  gap: 6px;
+  text-decoration: none;
+  background: #f6f4ff !important;
+  border-color: #f6f4ff !important;
+  color: #14101f !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html body.v89-body #hero .v89-ask:active { background: #dcd7ee !important; border-color: #dcd7ee !important; }
+html body.v89-body #hero .v89-ask svg { flex: none; transition: transform 180ms ease; }
+html body.v89-body #hero .v89-ask:focus-visible { outline: 2px solid #8b7bff; outline-offset: 2px; }
+@media (hover: hover) {
+  html body.v89-body #hero .v89-ask:hover:not(:active) { background: #ffffff !important; border-color: #ffffff !important; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html body.v89-body #hero .v89-ask:hover svg { transform: translate(2px, -2px); }
+}
