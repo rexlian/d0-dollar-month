@@ -93,32 +93,36 @@
 
   const isOpen = (scrim) => !!scrim && !scrim.hidden && !scrim.hasAttribute("data-closing");
 
-  /* Runs `change` and eases the element from its old height to its new one, so a pane never snaps into place. */
+  /* Runs `change` and eases the element from its old height to its new one. With `swap`, the old pane leaves while the
+     new one comes in, so the dialog is never empty in between. */
+  const EASE = "cubic-bezier(.22,.8,.2,1)";
   function morph(el, change, { swap = null, dir = 1 } = {}) {
+    el?._leave?.();
     if (!el || reduceMQ.matches || !el.getClientRects().length) { change(); return; }
-    const from = el.getBoundingClientRect().height;
-    const settle = () => {
-      change();
-      el._h?.cancel();
-      const to = el.getBoundingClientRect().height;
-      if (Math.abs(to - from) > 1) {
-        el.style.overflow = "hidden";
-        el._h = el.animate([{ height: from + "px" }, { height: to + "px" }], { duration: 340, easing: "cubic-bezier(.2,.8,.2,1)" });
-        el._h.onfinish = el._h.oncancel = () => { el.style.overflow = ""; };
-      }
-      if (swap) {
-        const next = swap();
-        next?.animate(
-          [{ opacity: 0, transform: `translateX(${14 * dir}px)` }, { opacity: 1, transform: "none" }],
-          { duration: 280, easing: "cubic-bezier(.2,.8,.2,1)" }
-        );
-      }
+    const from = el.getBoundingClientRect().height, prev = swap && swap();
+    change();
+    el._h?.cancel();
+    const to = el.getBoundingClientRect().height;
+    if (Math.abs(to - from) > 1) {
+      el.style.overflow = "hidden";
+      const h = (el._h = el.animate([{ height: from + "px" }, { height: to + "px" }], { duration: 460, easing: EASE }));
+      h.onfinish = h.oncancel = () => { if (el._h === h) el.style.overflow = ""; };
+    }
+    const next = swap && swap();
+    if (!next || next === prev) return;
+    next.animate([{ opacity: 0, transform: `translateX(${28 * dir}px)` }, { opacity: 1, transform: "none" }], { duration: 420, delay: 100, easing: EASE, fill: "backwards" });
+    prev.hidden = false;
+    prev.inert = true;
+    prev.classList.add("is-leaving");
+    const out = prev.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translateX(${-28 * dir}px)` }], { duration: 140, easing: "ease-out", fill: "forwards" });
+    el._leave = () => {
+      el._leave = null;
+      prev.classList.remove("is-leaving");
+      prev.inert = false;
+      prev.hidden = true;
+      out.cancel();
     };
-    const prev = swap && swap();
-    if (!prev) { settle(); return; }
-    clearTimeout(el._s);
-    const out = prev.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 110, easing: "ease", fill: "forwards" });
-    el._s = setTimeout(() => { out.cancel(); settle(); }, 110);
+    out.onfinish = () => el._leave?.();
   }
 
   document.addEventListener("keydown", (e) => {
@@ -133,7 +137,7 @@
     }
     if (e.key !== "Tab") return;
     const face = card(top.el), box = face.parentElement;
-    const items = Array.from(box.querySelectorAll(FOCUSABLE)).filter(visible);
+    const items = Array.from(box.querySelectorAll(FOCUSABLE)).filter((n) => visible(n) && !n.closest("[inert]"));
     if (!items.length) { e.preventDefault(); return; }
     const first = items[0], last = items[items.length - 1], at = document.activeElement;
     if (!box.contains(at)) { e.preventDefault(); first.focus(); }

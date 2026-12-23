@@ -455,8 +455,8 @@
     }
   });
 
-  /* ---- Join: login, deposit, pay, done. One dialog. The pass stays on stage the whole way and lights up as the person
-     gets further, so it is the progress bar. Infini is another site: its pane only stands in for the redirect. ---- */
+  /* ---- Join: login, deposit, pay, done. One dialog. The pass stays where it is and only what is under it changes.
+     Infini is another site: a sheet over the pay screen stands in for the redirect. ---- */
   const DLG = window.D0Dialog;
   const $ = (id) => document.getElementById(id);
   const joinModal = $("joinModal");
@@ -464,10 +464,8 @@
   const joinView = $("joinView");
   const statusModal = $("statusModal");
   const panes = new Map(Array.from(joinModal.querySelectorAll("[data-pane]")).map((p) => [p.dataset.pane, p]));
-  const PANES = ["login", "wallet", "pay", "infini", "done"];
-  const STEP_AT = { login: 0, wallet: 1, pay: 2, infini: 2, done: 3 };
-  // how much of the pass is lit, 0 to 1
-  const LIT = { login: 0, wallet: 0.42, arrived: 0.62, pay: 0.62, infini: 0.62, confirm: 0.76, activate: 0.88, done: 1 };
+  const PANES = ["login", "wallet", "pay", "done"];
+  const STEP_AT = { login: 0, wallet: 1, pay: 2, done: 3 };
   // demo addresses: the wrong length on purpose, so no wallet will accept them
   const ADDR = { sol: "7xK9vN2rQ8pL5mT3wF6yH1cB4mPq", evm: "0x71C7dE90aB4f2c86E3b5D1f04A9e67" };
 
@@ -518,8 +516,6 @@
     $("walLiveText").textContent = (at === "busy" ? L.liveBusy : at === "done" ? L.liveDone : L.liveWait).replace("{token}", joinState.token);
   }
 
-  const lit = (key) => joinDialog.style.setProperty("--lit", LIT[key]);
-
   // idle, confirm, activate, active: where the $1 is. It outlives the dialog, so closing it never loses a payment.
   function setPhase(phase) {
     const L = T().dlg;
@@ -529,7 +525,6 @@
     $("payWait").hidden = !waiting;
     $("cfTitle").textContent = phase === "activate" ? L.acTitle : L.cfTitle;
     $("cfLead").textContent = phase === "activate" ? L.acLead : L.cfLead;
-    if (waiting) lit(phase);
   }
 
   function syncJoin() {
@@ -562,8 +557,8 @@
   function syncStep() {
     const L = T().dlg, at = joinState.pane;
     $("joinStep").textContent = L.step[STEP_AT[at]];
-    joinDialog.setAttribute("aria-label", { login: L.loginTitle, wallet: L.walTitle, pay: L.payTitle, infini: L.infTitle, done: L.okTitle }[at].replace("{token}", joinState.token));
-    $("joinDemoText").textContent = L.demoText[at];
+    joinDialog.setAttribute("aria-label", { login: L.loginTitle, wallet: L.walTitle, pay: L.payTitle, done: L.okTitle }[at].replace("{token}", joinState.token));
+    $("joinDemoText").textContent = L.demoText[sheetOpen() ? "infini" : at];
     const act = at === "wallet" ? L.demoIn : at === "done" ? L.demoAgain : "";
     $("joinDemoBtn").hidden = !act;
     $("joinDemoBtn").textContent = act.replace("{token}", joinState.token);
@@ -582,11 +577,23 @@
     const fit = document.createElement("div");
     fit.className = "dlg-pass-fit";
     fit.append(card);
-    const veil = document.createElement("span");
-    veil.className = "jn-veil";
-    card.querySelector(".pass-front").append(veil);
     slot.append(fit);
     window.__fxPass?.mount(card);
+  }
+
+  // the canvas gets as many pixels as the pass takes on screen: a bigger one shrunk by the browser turns the grain to noise
+  function fitPass() {
+    const card = $("joinPass").querySelector(".pass-card");
+    if (card) window.__fxPass?.fit(card, 324 * parseFloat(getComputedStyle(joinDialog).getPropertyValue("--s")));
+  }
+
+  const sheetOpen = () => $("joinSheet").classList.contains("is-open");
+  function setSheet(open) {
+    $("joinSheet").classList.toggle("is-open", open);
+    $("joinSheet").inert = !open;
+    joinView.inert = open;
+    if (open) joinDialog.focus({ preventScroll: true });
+    syncStep();
   }
 
   function showPane(name) {
@@ -601,7 +608,7 @@
     const change = () => {
       panes.forEach((p, key) => { p.hidden = key !== name; });
       joinDialog.dataset.at = name;
-      lit(name === "pay" && joinState.phase !== "idle" ? joinState.phase : name);
+      fitPass();
       syncStep();
       if (name === "done") {
         // one frame later, once the dialog has its new height
@@ -611,7 +618,8 @@
     };
     window.D0PassReveal?.stop();
     joinState.pane = name;
-    if (name === "wallet") expectArrival(6000);
+    setSheet(false);
+    if (name === "wallet") expectArrival(5000);
     if (DLG.isOpen(joinModal) && shown !== name) {
       let first = true;
       DLG.morph(joinView, change, { dir, swap: () => { const p = panes.get(first ? shown : name); first = false; return p; } });
@@ -637,7 +645,7 @@
     showPane(at === "login" || !loggedIn ? "login" : phase === "active" ? "done" : deposited ? "pay" : "wallet");
     syncJoin();
     if (joinState.pane === "pay" && phase !== "idle") runConfirm(phase);
-    DLG.open(joinModal, { onEscape: closeJoinModal });
+    DLG.open(joinModal, { onEscape: () => (sheetOpen() ? leaveInfini() : closeJoinModal()) });
   }
 
   function closeJoinModal() {
@@ -680,7 +688,7 @@
     later(ms, () => { btn.classList.remove("is-loading"); done(); });
   };
 
-  $("joinLogin").addEventListener("click", (e) => busy(e.currentTarget, 700, () => {
+  $("joinLogin").addEventListener("click", (e) => busy(e.currentTarget, 450, () => {
     joinState.loggedIn = true;
     showPane(joinState.deposited ? "pay" : "wallet");
     syncCampaignChrome();
@@ -752,13 +760,12 @@
     $("joinDemoBtn").disabled = true;
     setNetMenu(false);
     setLive("busy");
-    later(1300, () => {
+    later(1000, () => {
       joinState.deposited = true;
       clearReturn();
       setLive("done");
-      lit("arrived");
       DLG.mood(joinModal, "admiring");
-      later(1200, () => showPane("pay"));
+      later(900, () => showPane("pay"));
     });
   }
   $("joinDemoBtn").addEventListener("click", () => {
@@ -770,8 +777,9 @@
   });
 
   // Infini: hand off, come back, confirm and activate on the same screen
-  $("joinPay").addEventListener("click", (e) => busy(e.currentTarget, 700, () => { markExternalReturn("infini"); showPane("infini"); }));
-  $("infBack").addEventListener("click", () => { clearReturn(); showPane("pay"); });
+  $("joinPay").addEventListener("click", (e) => busy(e.currentTarget, 450, () => { markExternalReturn("infini"); setSheet(true); }));
+  function leaveInfini() { clearReturn(); setSheet(false); }
+  $("infBack").addEventListener("click", leaveInfini);
   $("infPaid").addEventListener("click", () => startConfirm());
 
   function startConfirm() {
@@ -783,9 +791,9 @@
   function runConfirm(from) {
     const activate = () => {
       DLG.morph(joinView, () => setPhase("activate"));
-      later(1700, () => { setPhase("active"); showPane("done"); syncCampaignChrome(); });
+      later(1300, () => { setPhase("active"); showPane("done"); syncCampaignChrome(); });
     };
-    if (from === "activate") activate(); else later(2400, activate);
+    if (from === "activate") activate(); else later(2000, activate);
   }
 
   $("joinStart").addEventListener("click", () => showToast(T().dlg.okToast));

@@ -24,9 +24,7 @@
   padding: 24px;
   box-sizing: border-box;
   overflow: hidden;
-  background: rgba(5, 3, 11, 0.68);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  background: rgba(5, 3, 11, 0.88);
   font-family: var(--font-body), system-ui, sans-serif;
   color: var(--dlg-ink);
   text-align: left;
@@ -192,27 +190,24 @@
 .dlg-glint-clip { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
 .dlg-glint { position: absolute; z-index: 5; top: -20%; bottom: -20%; left: 0; width: 42%; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(222, 214, 255, 0.28) 38%, rgba(255, 255, 255, 0.72) 50%, rgba(255, 205, 170, 0.28) 62%, transparent); mix-blend-mode: screen; transform: translateX(-160%) skewX(-20deg); }
 
-/* ---- join: the pass is the progress bar. data-at on .dlg says where it stands, --lit how much of it is lit ---- */
-@property --lit { syntax: "<number>"; inherits: true; initial-value: 0; }
-#joinDialog { --s: 0.72; --ws: 0.48; --lit: 0; transition: --lit 900ms cubic-bezier(0.3, 0, 0.2, 1); }
-#joinDialog[data-at="done"] { --s: 1; transition-delay: 640ms; }
+/* ---- join: the pass holds its place through every step, and grows once it is theirs ---- */
+#joinDialog { --s: 0.72; }
+#joinDialog[data-at="done"] { --s: 1; }
 .jn-step { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--dlg-ink-2); }
-.jn-stage { position: relative; z-index: 2; flex: none; height: 158px; pointer-events: none; transition: height 420ms var(--dlg-ease), opacity 160ms ease; }
-.jn-pass { position: absolute; top: 0; left: 0; width: 100%; height: 198px; perspective: 1100px; perspective-origin: 156px 99px; transform-origin: 0 0; transform: translate(calc(50% - 156px * var(--s)), 2px) scale(var(--s)); transition: transform 520ms var(--dlg-ease); }
-.jn-stage::before { content: ""; position: absolute; left: 50%; top: 73px; width: 340px; height: 200px; margin: -100px 0 0 -170px; background: radial-gradient(closest-side, rgba(115, 97, 255, 0.34), rgba(115, 97, 255, 0)); opacity: calc(0.35 + var(--lit)); transition: opacity 300ms ease; }
-[data-at="wallet"] > .jn-stage, [data-at="infini"] > .jn-stage { height: 0; }
-[data-at="wallet"] > .jn-stage::before { left: calc(var(--dlg-pad) + 156px * var(--ws)); top: calc(8px + 99px * var(--ws)); width: 300px; opacity: 1; background: radial-gradient(closest-side, rgba(128, 108, 255, 0.62), rgba(115, 97, 255, 0.2) 55%, rgba(115, 97, 255, 0)); margin-left: -150px; }
-.jn-pass .pass-front { filter: brightness(1.25); transition: filter 400ms ease; }
-[data-at="wallet"] .jn-pass .pass-front { filter: brightness(1.75); }
-[data-at="done"] .jn-pass .pass-front { filter: none; }
-[data-at="done"] > .jn-stage::before { opacity: 0; }
-[data-at="infini"] > .jn-stage { opacity: 0; }
-[data-at="wallet"] > .jn-stage .jn-pass { --s: var(--ws); transform: translate(var(--dlg-pad), 8px) scale(var(--s)); }
-[data-at="done"] > .jn-stage { height: 226px; }
-[data-at="done"] > .jn-stage .jn-pass { transform: translate(calc(50% - 156px * var(--s)), 0) scale(var(--s)); }
-/* the unlit part of the plate, and the violet edge where the light has got to */
-.jn-veil { --at: calc(var(--lit) * 136% - 18%); position: absolute; z-index: 4; inset: 0; border-radius: inherit; pointer-events: none;
-  background: linear-gradient(105deg, transparent calc(var(--at) - 16%), rgba(139, 123, 255, 0.2) calc(var(--at) - 0.8%), rgba(206, 198, 255, 0.72) var(--at), transparent calc(var(--at) + 0.8%)), linear-gradient(105deg, rgba(9, 7, 16, 0) var(--at), rgba(9, 7, 16, 0.5) calc(var(--at) + 0.8%)); }
+.jn-stage { position: relative; z-index: 2; flex: none; height: calc(198px * var(--s) + 26px); pointer-events: none; transition: height 460ms cubic-bezier(0.22, 0.8, 0.2, 1); }
+.jn-pass { position: absolute; top: 0; left: 0; width: 100%; height: 198px; perspective: 1100px; perspective-origin: 156px 99px; transform-origin: 0 0; transform: translate(calc(50% - 156px * var(--s)), 0) scale(var(--s)); transition: transform 460ms cubic-bezier(0.22, 0.8, 0.2, 1); }
+/* its own colours, thrown on the floor below it */
+.jn-pass::before { content: ""; position: absolute; left: 22px; top: 146px; width: 268px; height: 70px; border-radius: 50%; background: linear-gradient(90deg, #2f7bff, #7b5cff 28%, #c43df0 56%, #ff6fb0 78%, #ff9a5c); filter: blur(20px); opacity: 1; }
+html body.v89-body .jn-pass .pass-card .pass-card-inner { box-shadow: none !important; }
+.is-leaving { position: absolute; top: 0; left: 0; right: 0; pointer-events: none; }
+
+/* Infini, standing in for the redirect: it comes up over the pay screen and goes back down */
+.jn-sheet { position: absolute; z-index: 5; inset: 0; display: flex; align-items: flex-end; visibility: hidden; background: rgba(8, 6, 14, 0); transition: background-color 360ms ease, visibility 0s 420ms; }
+.jn-sheet.is-open { visibility: visible; background: rgba(8, 6, 14, 0.66); transition-delay: 0s; }
+.jn-sheet-card { display: flex; flex-direction: column; width: 100%; max-height: 100%; padding-top: 12px; border-radius: 16px 16px 0 0; border-top: 1px solid var(--dlg-line); background: #211e2c; transform: translateY(100%); transition: transform 420ms cubic-bezier(0.22, 0.8, 0.2, 1); }
+.jn-sheet.is-open .jn-sheet-card { transform: none; }
+.jn-wait { animation: jn-in 360ms ease both; }
+@keyframes jn-in { from { opacity: 0; transform: translateY(8px); } }
 
 .is-mid { text-align: center; }
 .is-mid .dlg-lead { text-wrap: balance; }
@@ -224,7 +219,7 @@
 .jn-fine { margin: 0; padding: 0 var(--dlg-pad); font-size: 12px; line-height: 18px; color: var(--dlg-ink-3); white-space: pre-line; text-wrap: balance; }
 .jn-fine:last-child { padding-bottom: 24px; }
 .jn-left b { font-weight: 500; font-variant-numeric: tabular-nums; color: var(--dlg-ink-2); }
-[data-pane="done"] .dlg-foot { padding-bottom: 28px; }
+.is-mid .dlg-foot:last-child { padding-bottom: 28px; }
 
 .jn-sum { display: grid; grid-template-columns: 1fr 1fr; margin: 20px 0 4px; }
 .jn-sum > div { min-width: 0; padding: 0 8px; }
@@ -234,8 +229,13 @@
 .jn-sum .jn-fig { display: flex; align-items: baseline; justify-content: center; gap: 8px; margin: 6px 0 8px; font-family: Timeless, var(--font-body), serif; font-size: 48px; line-height: 52px; font-weight: 700; letter-spacing: -0.02em; color: var(--dlg-ink); }
 .jn-fig small { font: 500 13px/16px var(--font-body), system-ui, sans-serif; letter-spacing: 0; color: var(--dlg-ink-2); }
 
-.jn-top { flex: none; display: flex; flex-direction: column; justify-content: center; min-height: 96px; margin: 8px var(--dlg-pad) 0; padding-left: 168px; }
-.jn-top .jn-keep { margin: 4px 0 0; font-size: 14px; line-height: 20px; }
+.jn-top { flex: none; margin: 10px var(--dlg-pad) 0; }
+[data-pane="wallet"] .dlg-body { padding-top: 0; }
+[data-pane="wallet"] .dlg-picks { margin-top: 14px; }
+[data-pane="wallet"] .dlg-qr { width: 118px; height: 118px; padding: 9px; }
+[data-pane="wallet"] .dlg-foot { padding-top: 14px; }
+.jn-top .jn-keep { justify-content: center; margin: 4px 0 0; font-size: 14px; line-height: 20px; }
+.jn-recv, #joinHelpList { text-align: left; }
 .jn-recv { margin-top: 12px; border: 1px solid var(--dlg-line); border-radius: 12px; background: var(--dlg-raise); }
 .jn-recv .dlg-recv { margin: 0; border: 0; background: none; }
 .jn-recv .dlg-live { margin: 0 14px; padding: 12px 0; border-top: 1px solid var(--dlg-line); color: var(--dlg-ink); }
@@ -260,6 +260,9 @@
 .jn-demo .dlg-mini { align-self: center; margin: 0 0 0 auto; }
 .jn-demo .dlg-mini:disabled { opacity: 0.4; cursor: default; }
 .dlg-stack:has(.jn-demo) .dlg { max-height: calc(100vh - 100px); max-height: calc(100dvh - 100px); }
+/* the top edge, and the pass with it, stays put while the steps below differ in height */
+.dlg-stack:has(.jn-demo) { min-height: min(660px, calc(100dvh - 48px)); }
+@media (max-height: 840px) { #joinDialog { --s: 0.6; } }
 
 /* ---- rules: the whole deal in one line, then one aligned list. No boxes, no icons. ---- */
 .dlg #rulesTitle { font-size: 14px; line-height: 20px; letter-spacing: 0; color: var(--dlg-ink-2); }
@@ -372,14 +375,11 @@ html body.v89-body #copyToast.is-show { opacity: 1; transform: translate(-50%, 0
   .dlg-stack:has(.jn-demo) .dlg { max-height: calc(100vh - 160px); max-height: calc(100dvh - 160px); }
   .dlg-pet { top: 0; left: 24px; animation-name: dlg-peek-up; }
   [data-closing] .dlg-pet { animation-name: dlg-peek-down; }
+  #joinDialog { --s: 0.66; }
+  .dlg-stack:has(.jn-demo) { min-height: min(720px, calc(100dvh - 32px)); }
   #joinDialog[data-at="done"] { --s: 0.84; }
-  [data-at="done"] > .jn-stage { height: 192px; }
-  .jn-stage .jn-pass { transform: translate(calc(50% - 156px * var(--s)), 6px) scale(var(--s)); }
-  #joinDialog { --ws: 0.4; }
-  .jn-top { min-height: 80px; padding-left: 138px; }
-  .dlg .jn-top .dlg-title { font-size: 22px; }
   .jn-sum > div { padding: 0 2px; }
-  .jn-sum dt, .jn-sum dd, .jn-top .jn-keep { font-size: 13px; }
+  .jn-sum dt, .jn-sum dd { font-size: 13px; }
   .jn-sum .jn-keep .dlg-i { display: none; }
   .dlg-head { margin: 14px 14px 0 var(--dlg-pad); }
   .dlg-body { padding-top: 12px; }
@@ -396,19 +396,27 @@ html body.v89-body #copyToast.is-show { opacity: 1; transform: translate(-50%, 0
   .dlg-stack:has(.dlg-pet) .dlg { max-height: calc(100dvh - 32px); }
   .dlg-stack:has(.jn-demo) .dlg { max-height: calc(100dvh - 84px); }
 }
+@media (max-width: 720px) and (max-height: 800px) {
+  #joinDialog { --s: 0.5; }
+  #joinModal .dlg-pet { display: none; }
+  #joinModal .dlg-stack { padding-top: 0; min-height: min(640px, calc(100dvh - 32px)); }
+  #joinModal .dlg { max-height: calc(100dvh - 84px); }
+}
+@media (max-width: 720px) and (max-height: 700px) {
+  #joinDialog[data-at="wallet"] { --s: 0.42; }
+  [data-pane="wallet"] .dlg-qr { width: 104px; height: 104px; padding: 8px; }
+  [data-pane="wallet"] .dlg-picks { margin-top: 10px; }
+  .jn-recv .dlg-live { padding: 8px 0; }
+  .jn-line { margin-top: 4px; }
+  [data-pane="wallet"] .dlg-foot, [data-pane="wallet"] .dlg-foot:last-child { padding-top: 10px; padding-bottom: 18px; }
+}
 @media (max-height: 540px) {
-  #joinDialog > .jn-stage { height: 0; opacity: 0; }
-  .jn-top { min-height: 0; padding-left: 0; }
+  #joinDialog > .jn-stage { height: 0; visibility: hidden; }
   #joinView > .dlg-pane { overflow-y: auto; }
   #joinView > .dlg-pane > * { flex: none; overflow: visible; }
 }
 @media (max-width: 380px) {
-  #joinDialog { --ws: 0.34; }
-  .jn-top { padding-left: 118px; }
-  .dlg .jn-top .dlg-title { font-size: 20px; }
-  .jn-top .dlg-i { display: none; }
   #joinDialog[data-at="done"] { --s: 0.76; }
-  [data-at="done"] > .jn-stage { height: 174px; }
   .dlg-recv { gap: 12px; }
   .dlg-qr { width: 108px; height: 108px; }
 }

@@ -28,6 +28,7 @@
   function paint(face, at) {
     const i = Math.min(frames.length - 1, Math.floor(at)), mix = at - i;
     const x = face.ctx;
+    x.imageSmoothingQuality = "high";
     x.globalAlpha = 1;
     x.globalCompositeOperation = "copy";
     x.drawImage(frames[i], 0, 0, face.el.width, face.el.height);
@@ -85,7 +86,18 @@
   }
   new MutationObserver(wake).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   // hold(deg) freezes the turn for screenshots, hold(null) lets it go
-  window.__fxPass = { mount, hold: (deg) => { held = deg; }, get ready() { return !!frames; } };
+  // fit(root, px): how wide the plate is on screen, so it is scaled down once, properly, and stays crisp
+  function fit(root, px) {
+    for (const face of faces) {
+      if (face.card !== root) continue;
+      const w = Math.min(1120, Math.round(px * 1.4 * Math.min(2, window.devicePixelRatio || 1)));
+      if (face.el.width === w) return;
+      face.el.width = w;
+      face.el.height = Math.round((w * 722) / 1120);
+      if (frames) paint(face, ((held ?? MID + SWING * Math.sin((clock / PERIOD) * Math.PI * 2)) - NEAR) / STEP);
+    }
+  }
+  window.__fxPass = { mount, fit, hold: (deg) => { held = deg; }, get ready() { return !!frames; } };
 
   if (card) {
     const rim = document.createElement("span");

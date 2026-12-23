@@ -1,4 +1,4 @@
-/* The last step of the join dialog. Light gathers along the brand orbit, the pass turns once and comes round lit,
+/* The last step of the join dialog. Light gathers along the brand orbit, the pass turns once in it,
    then one bead keeps circling the card. Every frame is a pure function of time, so slow machines skip frames
    but never slow down. Test hook: D0PassReveal.seek(ms). */
 (() => {
