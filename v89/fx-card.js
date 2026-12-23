@@ -18,7 +18,7 @@
     const list = [];
     for (let n = NEAR; n <= FAR; n += STEP) {
       const im = new Image();
-      im.src = `./assets/pass/${String(n).padStart(2, "0")}.webp?v=98a`;
+      im.src = `./assets/pass/${String(n).padStart(2, "0")}.webp?v=100a`;
       list.push(im.decode().then(() => im));
     }
     // a failed frame leaves the still picture from fx-card.css in place

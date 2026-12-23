@@ -1,4 +1,4 @@
-/* fx-card.css: member pass. A black sunray-brushed plate, bare steel at the edge, with the Donut mark applied in logo colours.
+/* fx-card.css: member pass. A black sunray-brushed plate, bare steel at the edge, with "$1 / 30 days" raised in metal.
    The front is ray-traced: one frame per degree of turn, so the light on the metal belongs to the angle it is seen from. */
 html body.v89-body .pass-card,
 html body.v89-body .pass-card .pass-card-inner,
@@ -21,7 +21,7 @@ html body.v89-body .pass-card .pass-card-inner {
 }
 html body.v89-body .pass-card .pass-front,
 html body.v89-body .pass-card .pass-back { overflow: hidden; box-shadow: none !important; }
-html body.v89-body .pass-card .pass-front { background: #0b0a12 url("./assets/pass/11.webp?v=98a") 50% 50% / 100% 100% no-repeat !important; }
+html body.v89-body .pass-card .pass-front { background: #0b0a12 url("./assets/pass/11.webp?v=100a") 50% 50% / 100% 100% no-repeat !important; }
 html body.v89-body .pass-card .pass-back {
   background:
     radial-gradient(60% 74% at 50% 50%, rgba(115, 97, 255, 0.20) 0%, transparent 72%),

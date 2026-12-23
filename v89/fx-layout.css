@@ -177,9 +177,8 @@ html body.v89-body .v89-prompt-go {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
   height: 36px;
-  padding: 0 10px 0 12px;
+  padding: 0 12px;
   box-sizing: border-box;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 6px;
@@ -191,13 +190,11 @@ html body.v89-body .v89-prompt-go {
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 html body.v89-body .v89-prompt-go::after { content: ""; position: absolute; inset: 0; }
-html body.v89-body .v89-prompt-go svg { flex: none; transition: transform 180ms ease; }
 html body.v89-body .v89-prompt-go:focus-visible { outline: 2px solid #8b7bff; outline-offset: 2px; }
 html body.v89-body .v89-prompt-go:active { background: rgba(255, 255, 255, 0.16); }
 @media (hover: hover) {
   html body.v89-body .v89-prompt-item:hover { background: none !important; }
   html body.v89-body .v89-prompt-item:hover .v89-prompt-go { background: rgba(115, 97, 255, 0.26); border-color: rgba(139, 123, 255, 0.60); color: #ffffff; }
-  html body.v89-body .v89-prompt-item:hover .v89-prompt-go svg { transform: translate(1px, -1px); }
 }
 html body.v89-body .v89-rule-list { border-top: 0 !important; }
 html body.v89-body .v89-rule-row { border-bottom: 1px solid var(--lx-line-inner) !important; padding: 14px 0 !important; grid-template-columns: 76px 1fr !important; }
@@ -264,9 +261,6 @@ html body.v89-body .v89-faq-list .faq-a { color: rgba(244, 241, 255, 0.82) !impo
   html body.v89-body .v89-step-card { min-height: 0; padding: 28px 24px !important; }
   html body.v89-body .v89-step-card > .v89-step-badge { font-size: 48px !important; line-height: 48px !important; margin-bottom: 32px !important; }
   html body.v89-body .v89-prompt-item { grid-template-columns: 24px 1fr auto; gap: 12px; }
-  /* the arrow is enough on a phone; the whole row is the target and the label stays in the accessible name */
-  html body.v89-body .v89-prompt-go { width: 36px; padding: 0; }
-  html body.v89-body .v89-prompt-go span { display: none; }
   html body.v89-body .v89-faq-list .faq-q { font-size: 16px !important; line-height: 24px !important; }
 }
 
