@@ -3,30 +3,37 @@
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- pass ----------
-     assets/pass/NN.webp is the front lit for a turn of -NN degrees, 02 to 20. The card swings between those two angles
-     and the canvas shows the matching frame, blending neighbours, so highlights travel the way they do on real metal. */
-  const NEAR = 2, FAR = 20, MID = (NEAR + FAR) / 2, SWING = (FAR - NEAR) / 2, PERIOD = 15000;
+     A folder of frames holds the front lit for a turn of -NN degrees. The card swings between the first and the last angle
+     and the canvas shows the matching frame, blending neighbours, so highlights travel the way they do on real metal.
+     page: the blasted black plate in the hero. dialog: brushed black titanium, lit to be read small on a dark card. */
   // phones hold every other frame in memory; the blend hides the difference
-  const STEP = window.matchMedia("(max-width: 768px)").matches ? 2 : 1;
+  const phone = window.matchMedia("(max-width: 768px)").matches;
+  const SETS = {
+    page: { path: "pass", v: "106a", near: 2, far: 20, step: phone ? 2 : 1, period: 15000 },
+    dialog: { path: "pass-dialog", v: "112a", near: 4, far: 18, step: phone ? 2 : 1, period: 10000 }
+  };
   const card = document.getElementById("passCard");
   const faces = new Set();
-  let frames = null, raf = 0, clock = 0, last = 0, held = null;
+  let raf = 0, clock = 0, last = 0, held = null;
 
-  function load() {
-    if (load.started || reduce) return;
-    load.started = true;
+  function load(set) {
+    if (set.started || reduce) return;
+    set.started = true;
     const list = [];
-    for (let n = NEAR; n <= FAR; n += STEP) {
+    for (let n = set.near; n <= set.far; n += set.step) {
       const im = new Image();
-      im.src = `./assets/pass/${String(n).padStart(2, "0")}.webp?v=106a`;
+      im.src = `./assets/${set.path}/${String(n).padStart(2, "0")}.webp?v=${set.v}`;
       list.push(im.decode().then(() => im));
     }
-    // a failed frame leaves the still picture from fx-card.css in place
-    Promise.all(list).then((all) => { frames = all; wake(); }, () => {});
+    // a failed frame leaves the still picture from the stylesheet in place
+    Promise.all(list).then((all) => { set.frames = all; wake(); }, () => {});
   }
 
-  function paint(face, at) {
-    const i = Math.min(frames.length - 1, Math.floor(at)), mix = at - i;
+  const angle = ({ near, far, period }) => held ?? (near + far) / 2 + ((far - near) / 2) * Math.sin((clock / period) * Math.PI * 2);
+
+  function paint(face, deg) {
+    const { frames, near, step } = face.set;
+    const at = Math.min(frames.length - 1, Math.max(0, (deg - near) / step)), i = Math.floor(at), mix = at - i;
     const x = face.ctx;
     x.imageSmoothingQuality = "high";
     x.globalAlpha = 1;
@@ -44,48 +51,49 @@
     raf = 0;
     clock += Math.min(50, now - last);
     last = now;
-    const deg = held ?? MID + SWING * Math.sin((clock / PERIOD) * Math.PI * 2);
+    const covered = document.documentElement.classList.contains("dlg-lock");
     let busy = false;
     for (const face of faces) {
       if (!face.el.isConnected) { face.io?.disconnect(); faces.delete(face); continue; }
-      // behind a dialog the hero pass is a blur: leave the frames to the one in front
-      if (!face.seen || (document.documentElement.classList.contains("dlg-lock") && !face.card.closest(".dlg")) || face.card.classList.contains("is-flipped")) continue;
+      // behind a dialog the hero pass is barely there: leave the frames to the one in front
+      if (!face.set.frames || !face.seen || (covered && face.set === SETS.page) || face.card.classList.contains("is-flipped")) continue;
       busy = true;
+      const deg = angle(face.set);
       face.card.style.setProperty("--yaw", (-deg).toFixed(3) + "deg");
-      paint(face, (deg - NEAR) / STEP);
+      paint(face, deg);
       face.el.parentElement.classList.add("is-live");
     }
     if (busy) raf = requestAnimationFrame(tick);
   }
   function wake() {
-    if (raf || !frames) return;
+    if (raf) return;
     last = performance.now();
     raf = requestAnimationFrame(tick);
   }
 
-  function mount(root) {
-    const front = root.querySelector(".pass-front");
+  function mount(root, name = "page") {
+    const front = root.querySelector(".pass-front"), set = SETS[name];
     if (!front) return;
     front.querySelector(".fxc-face")?.remove();
+    front.classList.remove("is-live");
     const el = document.createElement("canvas");
     el.className = "fxc-face";
     el.width = 1120; el.height = 722;
     el.setAttribute("aria-hidden", "true");
     front.prepend(el);
-    const face = { el, card: root, ctx: el.getContext("2d"), seen: true };
+    const face = { el, card: root, set, ctx: el.getContext("2d"), seen: true };
     faces.add(face);
     if ("IntersectionObserver" in window) {
       face.io = new IntersectionObserver((entries) => {
         face.seen = entries[entries.length - 1].isIntersecting;
-        if (face.seen) { load(); wake(); }
+        if (face.seen) { load(set); wake(); }
       }, { rootMargin: "600px 0px" });
       face.io.observe(root);
-    } else load();
+    } else load(set);
     new MutationObserver(wake).observe(root, { attributes: true, attributeFilter: ["class"] });
     wake();
   }
   new MutationObserver(wake).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-  // hold(deg) freezes the turn for screenshots, hold(null) lets it go
   // fit(root, px): how wide the plate is on screen, so it is scaled down once, properly, and stays crisp
   function fit(root, px) {
     for (const face of faces) {
@@ -94,10 +102,11 @@
       if (face.el.width === w) return;
       face.el.width = w;
       face.el.height = Math.round((w * 722) / 1120);
-      if (frames) paint(face, ((held ?? MID + SWING * Math.sin((clock / PERIOD) * Math.PI * 2)) - NEAR) / STEP);
+      if (face.set.frames) paint(face, angle(face.set));
     }
   }
-  window.__fxPass = { mount, fit, hold: (deg) => { held = deg; }, get ready() { return !!frames; } };
+  // preload(name) fetches a set before it is needed. hold(deg) freezes the turn for screenshots, hold(null) lets it go
+  window.__fxPass = { mount, fit, preload: (name) => load(SETS[name]), hold: (deg) => { held = deg; }, get ready() { return !!SETS.page.frames; } };
 
   if (card) {
     const rim = document.createElement("span");

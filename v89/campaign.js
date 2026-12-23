@@ -578,7 +578,7 @@
     fit.className = "dlg-pass-fit";
     fit.append(card);
     slot.append(fit);
-    window.__fxPass?.mount(card);
+    window.__fxPass?.mount(card, "dialog");
   }
 
   // the canvas gets as many pixels as the pass takes on screen: a bigger one shrunk by the browser turns the grain to noise
@@ -586,6 +586,9 @@
     const card = $("joinPass").querySelector(".pass-card");
     if (card) window.__fxPass?.fit(card, 324 * parseFloat(getComputedStyle(joinDialog).getPropertyValue("--s")));
   }
+
+  // the dialog has its own plate: fetch it once the page has settled, so it is there on the first open
+  window.addEventListener("load", () => setTimeout(() => window.__fxPass?.preload("dialog"), 2500));
 
   const sheetOpen = () => $("joinSheet").classList.contains("is-open");
   function setSheet(open) {
