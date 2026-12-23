@@ -10,7 +10,7 @@
   const phone = window.matchMedia("(max-width: 768px)").matches;
   const SETS = {
     page: { path: "pass", v: "106a", near: 2, far: 20, step: phone ? 2 : 1, period: 15000 },
-    dialog: { path: "pass-dialog", v: "112a", near: 4, far: 18, step: phone ? 2 : 1, period: 10000 }
+    dialog: { path: "pass-dialog", v: "117a", near: 4, far: 18, step: phone ? 2 : 1, period: 10000 }
   };
   const card = document.getElementById("passCard");
   const faces = new Set();

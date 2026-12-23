@@ -202,7 +202,7 @@ html body.v89-body .jn-pass .pass-card .pass-card-inner { box-shadow: none !impo
 /* the chamfer is in the frames: a CSS border on top of it reads as a second edge */
 html body.v89-body .jn-pass .pass-card .pass-front { background: none !important; border-color: transparent !important; }
 /* the still plate, until the frames are in and for people who asked for no motion */
-html body.v89-body .jn-pass .pass-card .pass-front::before { background-image: url("./assets/pass-dialog/11.webp?v=112a") !important; opacity: 1 !important; visibility: visible !important; padding: 0 !important; -webkit-mask: none !important; mask: none !important; }
+html body.v89-body .jn-pass .pass-card .pass-front::before { background-image: url("./assets/pass-dialog/11.webp?v=117a") !important; opacity: 1 !important; visibility: visible !important; padding: 0 !important; -webkit-mask: none !important; mask: none !important; }
 .is-leaving { position: absolute; top: 0; left: 0; right: 0; pointer-events: none; }
 
 /* Infini, standing in for the redirect: it comes up over the pay screen and goes back down */
