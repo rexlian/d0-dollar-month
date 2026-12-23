@@ -1142,6 +1142,18 @@
   // States before the offer opens and after it ends live in the hero itself (v89b.js), not in a dialog
   const LIFECYCLE = new Set(["not-started", "ended", "sold-out"]);
 
+  // The pet's face for each problem, by reason or by state. Anything not listed keeps the calm pet beside the card.
+  const MOODS = {
+    "login-incomplete": "canceled", "no-order": "dazed",
+    "registered-early": "no-trade", "expired-72h": "dazed", "already-purchased": "admiring", "active-pro": "admiring",
+    "active-trial": "admiring", "past-paid-or-trial": "no-trade", "account-restricted": "blocked",
+    "deposit-not-found": "thinking",
+    "under-amount": "startled", "internal-transfer": "no-trade", "wrong-token": "dazed", "late-deposit": "canceled",
+    "payment-still-confirming": "waiting-external",
+    underpaid: "startled", "paid-after-expiry": "error", "activation-failed": "error", "became-pro": "admiring",
+    "service-unavailable": "reconnecting"
+  };
+
   function renderStatusCard() {
     const copy = T().dlg.status[currentState];
     if (!copy || LIFECYCLE.has(currentState)) return;
@@ -1184,6 +1196,8 @@
         <footer class="dlg-foot">${foot}</footer>
       </div></div>`;
     syncCountdowns();
+    const problem = MOODS[reason?.id] ? reason.id : currentState;
+    DLG.sticker(statusModal, MOODS[problem], L.quips[problem]);
 
     $("statusBackBtn").addEventListener("click", () => applyState("intro"));
     statusCard.querySelectorAll("[data-copy-order]").forEach((b) => b.addEventListener("click", () => flashCopied(b, b.dataset.copyOrder)));

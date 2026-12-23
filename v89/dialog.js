@@ -23,7 +23,7 @@
   function petOf(scrim) { return scrim.querySelector(".dlg-pet"); }
   function wakePet(scrim) {
     const el = petOf(scrim);
-    if (!el) return;
+    if (!el || scrim.hasAttribute("data-sticker")) return;
     if (!el.firstChild) {
       if (alphaVideo && !reduceMQ.matches) el.append(clip("idle", true));
       else { const i = new Image(); i.src = "./assets/d0-pet-light.png"; i.alt = ""; el.append(i); }
@@ -42,6 +42,43 @@
     v.addEventListener("error", done, { once: true });
     el.append(v);
     v.play().catch(done);
+  }
+
+  /* ---- sticker: the pet sits on the card's top edge, pulls a face at the problem and says a word about it ---- */
+  const MOOD_DIR = "./assets/pet/mood/";
+  function sticker(scrim, name, quip) {
+    const el = scrim.querySelector(".dlg-sticker");
+    if (!el) return;
+    scrim.toggleAttribute("data-sticker", !!name);
+    if (!name) { el.replaceChildren(); el._name = el._quip = ""; return; }
+    if (el._name === name && el._quip === quip) return;
+    const swap = el._name && el._quip !== quip;
+    if (el._name !== name) {
+      // a still frame shows at once; the moving one covers it when it has loaded
+      const face = document.createElement("span"), still = new Image();
+      face.className = "dlg-face";
+      still.src = MOOD_DIR + name + "-still.webp";
+      still.alt = "";
+      face.append(still);
+      if (!reduceMQ.matches) {
+        const live = alphaVideo ? document.createElement("video") : new Image();
+        if (alphaVideo) { live.muted = live.loop = live.playsInline = true; live.src = MOOD_DIR + name + ".webm"; }
+        else live.src = MOOD_DIR + name + ".webp";
+        live.style.opacity = "0";
+        live.addEventListener(alphaVideo ? "playing" : "load", () => { live.style.opacity = ""; still.remove(); }, { once: true });
+        face.append(live);
+        if (alphaVideo) live.play().catch(() => {});
+      }
+      el.replaceChildren(face);
+    }
+    el.querySelector(".dlg-quip")?.remove();
+    const say = document.createElement("span");
+    say.className = "dlg-quip";
+    say.textContent = quip;
+    el.append(say);
+    if (swap && !reduceMQ.matches) el.firstChild.animate([{ transform: "scale(0.82)" }, { transform: "none" }], { duration: 420, easing: "cubic-bezier(.3,1.6,.5,1)" });
+    el._name = name;
+    el._quip = quip;
   }
 
   /* ---- scroll lock: keeps the page from jumping sideways when the scrollbar goes ---- */
@@ -75,6 +112,7 @@
     scrim.hidden = true;
     scrim.removeAttribute("data-closing");
     petOf(scrim)?.querySelectorAll("video").forEach((v) => v.pause());
+    sticker(scrim, "");
   }
   document.addEventListener("animationend", (e) => {
     if (e.animationName === "dlg-fade-out") finishClose(e.target);
@@ -153,5 +191,5 @@
     if (e.target === top.el || e.target === top.el.querySelector(".dlg-stack")) (top.onEscape || (() => close(top.el)))();
   });
 
-  window.D0Dialog = { open, close, isOpen, morph, mood };
+  window.D0Dialog = { open, close, isOpen, morph, mood, sticker };
 })();

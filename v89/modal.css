@@ -428,3 +428,65 @@ html body.v89-body #copyToast.is-show { opacity: 1; transform: translate(-50%, 0
   .dlg-scrim, .dlg-scrim *, .dlg-scrim *::before { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; transition-delay: 0ms !important; }
   .dlg-spin { animation-duration: 1.6s !important; }
 }
+
+/* ---- problem dialogs: the pet sits on the card's top edge like a sticker, with a word of its own ---- */
+.dlg-sticker { display: none; }
+[data-sticker] .dlg-pet { display: none; }
+[data-sticker] { --face: 148px; --sit: 18px; }
+[data-sticker] .dlg-stack { padding-top: calc(var(--face) - var(--sit)); }
+[data-sticker] .dlg-stack .dlg { max-height: calc(100vh - 48px - var(--face) + var(--sit)); max-height: calc(100dvh - 48px - var(--face) + var(--sit)); }
+[data-sticker] .dlg-sticker {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 20px;
+  display: flex;
+  align-items: flex-start;
+  pointer-events: none;
+}
+.dlg-face {
+  position: relative;
+  flex: none;
+  width: var(--face);
+  height: var(--face);
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.42));
+  transform-origin: 50% 88%;
+  animation: dlg-plop 560ms cubic-bezier(0.3, 1.5, 0.5, 1) 140ms both;
+}
+.dlg-face > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.dlg-quip {
+  position: relative;
+  margin: 26px 0 0 -4px;
+  padding: 8px 14px;
+  border-radius: 14px 14px 14px 4px;
+  background: #f5f3fb;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+  color: #17131f;
+  white-space: nowrap;
+  transform-origin: 0 100%;
+  animation: dlg-say 320ms cubic-bezier(0.3, 1.5, 0.5, 1) 460ms both;
+}
+@keyframes dlg-plop { from { opacity: 0; transform: translateY(28px) scale(0.7); } }
+@keyframes dlg-say { from { opacity: 0; transform: scale(0.6); } }
+@media (max-width: 720px) {
+  [data-sticker] { --face: 124px; --sit: 14px; }
+  [data-sticker] .dlg-stack .dlg { max-height: calc(100vh - 32px - var(--face) + var(--sit)); max-height: calc(100dvh - 32px - var(--face) + var(--sit)); }
+  [data-sticker] .dlg-sticker { left: 12px; }
+  /* a long label takes its own row, main action first, instead of running out of its button */
+  #statusCard .dlg-foot { flex-wrap: wrap-reverse; }
+  #statusCard .dlg-btn { min-width: max-content; }
+}
+@media (max-height: 640px) {
+  [data-sticker] { --face: 92px; --sit: 12px; }
+  .dlg-quip { margin-top: 10px; }
+}
+@media (max-height: 480px) {
+  [data-sticker] .dlg-sticker { display: none; }
+  [data-sticker] .dlg-stack { padding-top: 0; }
+  [data-sticker] .dlg-stack .dlg { max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dlg-face, .dlg-quip { animation: none; }
+}

@@ -32,6 +32,14 @@
       netCopied: "已复制收款地址", variant: "原因",
       signupClosed: ["新用户报名已截止", "你的 72 小时窗口仍有效，可以继续。"],
       lowStock: ["名额即将售罄", "如果售罄，入金仍在你的钱包里。"],
+      // what the pet says beside a problem, by reason or by state
+      quips: {
+        "login-incomplete": "差一步就进来了", "no-order": "咦，没找到", "registered-early": "你来早啦", "expired-72h": "这次没赶上",
+        "already-purchased": "你已经有啦", "active-pro": "Pro 已经很强了", "active-trial": "先把试用玩够", "past-paid-or-trial": "这次留给新朋友",
+        "account-restricted": "先别转钱", "deposit-not-found": "我再找找", "under-amount": "就差一点点", "internal-transfer": "这笔不算哦",
+        "wrong-token": "拿错币啦", "late-deposit": "晚了一步", "payment-still-confirming": "还在等，别急", "underpaid": "少付了一点",
+        "paid-after-expiry": "付晚了一点", "activation-failed": "别慌，有人管", "became-pro": "不用再付啦", "service-unavailable": "信号走丢了"
+      },
       status: {
         lookup: { tag: "订单查询", title: "登录查看订单", desc: "用参加活动的账号登录，查看入金、订单和开通状态。", act: ["登录", "返回"] },
         "no-order": { tag: "未查到订单", title: "这个账号没有活动订单", desc: "可以现在参加，或换一个账号查看。", act: ["返回活动页", "切换账号"] },
@@ -97,6 +105,14 @@
       netCopied: "已複製收款地址", variant: "原因",
       signupClosed: ["新用戶報名已截止", "你的 72 小時窗口仍有效，可以繼續。"],
       lowStock: ["名額即將售罄", "如果售罄，入金仍在你的錢包裡。"],
+      // what the pet says beside a problem, by reason or by state
+      quips: {
+        "login-incomplete": "差一步就進來了", "no-order": "咦，沒找到", "registered-early": "你來早啦", "expired-72h": "這次沒趕上",
+        "already-purchased": "你已經有啦", "active-pro": "Pro 已經很強了", "active-trial": "先把試用玩夠", "past-paid-or-trial": "這次留給新朋友",
+        "account-restricted": "先別轉錢", "deposit-not-found": "我再找找", "under-amount": "就差一點點", "internal-transfer": "這筆不算哦",
+        "wrong-token": "拿錯幣啦", "late-deposit": "晚了一步", "payment-still-confirming": "還在等，別急", "underpaid": "少付了一點",
+        "paid-after-expiry": "付晚了一點", "activation-failed": "別慌，有人管", "became-pro": "不用再付啦", "service-unavailable": "訊號走丟了"
+      },
       status: {
         lookup: { tag: "訂單查詢", title: "登入查看訂單", desc: "用參加活動的帳號登入，查看入金、訂單和開通狀態。", act: ["登入", "返回"] },
         "no-order": { tag: "未查到訂單", title: "這個帳號沒有活動訂單", desc: "可以現在參加，或換一個帳號查看。", act: ["返回活動頁", "切換帳號"] },
@@ -162,6 +178,14 @@
       netCopied: "Address copied", variant: "Reason",
       signupClosed: ["Sign-ups have closed", "Your 72-hour window is still open, so you can continue."],
       lowStock: ["Almost sold out", "If it sells out, your deposit stays in your wallet."],
+      // what the pet says beside a problem, by reason or by state
+      quips: {
+        "login-incomplete": "So close", "no-order": "Hmm, nothing here", "registered-early": "You were early", "expired-72h": "Missed it this time",
+        "already-purchased": "You already have it", "active-pro": "Pro has you covered", "active-trial": "Enjoy the trial first", "past-paid-or-trial": "This one's for newcomers",
+        "account-restricted": "Hold off for now", "deposit-not-found": "Let me look again", "under-amount": "Just a bit short", "internal-transfer": "This one doesn't count",
+        "wrong-token": "Wrong coin", "late-deposit": "A little too late", "payment-still-confirming": "Still waiting with you", "underpaid": "A little short",
+        "paid-after-expiry": "A little late", "activation-failed": "We've got this", "became-pro": "No need to pay again", "service-unavailable": "Lost the signal"
+      },
       status: {
         lookup: { tag: "Order lookup", title: "Sign in to view your order", desc: "Use the account you joined with to see your deposit, order and activation.", act: ["Sign in", "Back"] },
         "no-order": { tag: "No order", title: "No order on this account", desc: "Join now, or check with another account.", act: ["Back to the offer", "Switch account"] },
