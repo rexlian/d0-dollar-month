@@ -36,6 +36,7 @@ dl.fix dt{color:var(--hi);font-weight:600}
 .split .notes{grid-template-columns:1fr;margin:0;gap:24px}
 .flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 20px;margin-top:32px;align-items:start}
 .flow figure{margin:0}
+.flow.is-two{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px}
 .phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:32px}
 .phones figure{margin:0}
 .sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
@@ -49,7 +50,7 @@ thead th{color:var(--low);font-size:14px}
 tbody th{color:var(--hi);font-weight:600}
 @media(max-width:760px){main{padding:56px 20px 88px}h1{font-size:36px;line-height:46px}h2{font-size:26px;line-height:36px}section{margin-top:80px}
 dl.fix>div,.notes,.split{grid-template-columns:1fr}.flow,.phones,.sw{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:460px){.flow{grid-template-columns:1fr}}
+@media(max-width:560px){.flow,.flow.is-two{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -101,16 +102,21 @@ dl.fix>div,.notes,.split{grid-template-columns:1fr}.flow,.phones,.sw{grid-templa
 
 <section>
 <h2>报名流程</h2>
-<p>从登录到开通都在同一个弹窗里完成，顶部一直显示进度。每一步只有一个紫色按钮，用户不用判断该点哪个。</p>
-<div class="flow">
-<figure><img src="img/flow-login.webp" loading="lazy" alt="登录确认资格弹窗"><figcaption>登录，确认资格</figcaption></figure>
-<figure><img src="img/flow-deposit.webp" loading="lazy" alt="转入至少 5 USDC 或 USDT 弹窗"><figcaption>说明入金条件和剩余时间</figcaption></figure>
-<figure><img src="img/flow-wallet.webp" loading="lazy" alt="转入 Donut 钱包，显示二维码和地址"><figcaption>选币种和网络，扫码转入</figcaption></figure>
-<figure><img src="img/flow-pay.webp" loading="lazy" alt="支付 $1 开通弹窗"><figcaption>确认到账，再付 $1</figcaption></figure>
-<figure><img src="img/flow-infini.webp" loading="lazy" alt="Infini 收银台弹窗"><figcaption>Infini 收银台（演示）</figcaption></figure>
-<figure><img src="img/flow-confirm.webp" loading="lazy" alt="正在确认付款弹窗"><figcaption>等待确认，可以放心关掉</figcaption></figure>
+<p>用户真正要做的只有两件事：转入 5 USDC，付 $1。所以流程只有三屏，都在同一个弹窗里，每屏一个主按钮。</p>
+<div class="flow is-two">
+<figure><img src="img/flow-login.webp?v=109" loading="lazy" alt="登录弹窗，左边是至少转入 5 USDC 或 USDT，右边是另付 $1"><figcaption><strong>登录。</strong>先把账算清楚：5 USDC 还是用户自己的，$1 是费用。</figcaption></figure>
+<figure><img src="img/flow-wallet.webp?v=109" loading="lazy" alt="转入弹窗，显示二维码、收款地址和等待到账状态"><figcaption><strong>转入。</strong>直接给出二维码和地址，到账后自动进入下一步。</figcaption></figure>
+<figure><img src="img/flow-pay.webp?v=109" loading="lazy" alt="付款弹窗，会员卡亮了一半，下面是大号 $1"><figcaption><strong>付 $1。</strong>同时写明 5 USDC 已到账，还在钱包里。</figcaption></figure>
+<figure><img src="img/flow-confirm.webp?v=109" loading="lazy" alt="正在确认付款，会员卡大部分已点亮"><figcaption><strong>自动确认。</strong>从 Infini 付完回来，还在同一屏。关掉窗口再打开会接着确认，不会让人重复付款。</figcaption></figure>
 </div>
-<figure><img src="img/done.webp" width="1200" height="580" loading="lazy" alt="开通成功，会员卡出现在弹窗里"><figcaption>开通成功后，会员卡直接出现在弹窗里。</figcaption></figure>
+<div class="split">
+<figure><img src="img/flow-done.webp?v=109" loading="lazy" alt="开通成功，会员卡完全点亮"></figure>
+<div class="notes">
+<div><h3>会员卡就是进度</h3><p>卡片从第一屏就在，一开始是暗的，每完成一步亮一截，付完 $1 后全亮。</p></div>
+<div><h3>不让用户替系统做事</h3><p>没有「我已入金」「我已付款」这类按钮，到账和付款都由系统确认。</p></div>
+<div><h3>演示内容放在弹窗外</h3><p>「模拟到账」等按钮在弹窗下方的虚线框里，正式版直接去掉。Infini 页面正式版会跳转到真实收银台。</p></div>
+</div>
+</div>
 </section>
 
 <section>
@@ -145,7 +151,7 @@ dl.fix>div,.notes,.split{grid-template-columns:1fr}.flow,.phones,.sw{grid-templa
 <div class="phones">
 <figure><img src="img/m-hero.webp" loading="lazy" alt="手机端首屏"></figure>
 <figure><img src="img/m-card.webp" loading="lazy" alt="手机端会员卡"></figure>
-<figure><img src="img/m-login.webp" loading="lazy" alt="手机端登录弹窗"></figure>
+<figure><img src="img/m-login.webp?v=109" loading="lazy" alt="手机端登录弹窗"></figure>
 <figure><img src="img/m-closing.webp" loading="lazy" alt="手机端结尾屏"></figure>
 </div>
 </section>
@@ -153,7 +159,7 @@ dl.fix>div,.notes,.split{grid-template-columns:1fr}.flow,.phones,.sw{grid-templa
 <section>
 <h2>正式上线前还要做的事</h2>
 <dl class="fix">
-<div><dt>接入真实接口</dt><dd>登录、入金和付款目前都是模拟的，页脚也标着「原型演示」。接通后再去掉这个标记。</dd></div>
+<div><dt>接入真实接口</dt><dd>登录、入金和付款目前都是模拟的。到账和付款结果需要后端实时告诉页面，流程才能自动往下走。接通后再去掉页脚的「原型演示」标记和弹窗下方的演示框。</dd></div>
 <div><dt>换上正式链接</dt><dd>三个「去提问」按钮现在打开的是占位地址，需要 D0 的正式链接。</dd></div>
 <div><dt>真机检查</dt><dd>目前只在电脑的 Chrome 里检查过，手机是模拟尺寸。还需要在 iPhone、安卓和 Safari 上各过一遍。</dd></div>
 </dl>
