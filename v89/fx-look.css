@@ -236,9 +236,14 @@ html body.v89-body .v89-topbar :is(.music-btn, .lang-btn) {
 html body.v89-body .v89-topbar .music-btn.is-playing { color: #c4b9ff !important; }
 html body.v89-body .v89-topbar :is(.music-btn, .lang-btn):hover,
 html body.v89-body .v89-topbar .lang-btn[aria-expanded="true"] {
-  background: rgba(255, 255, 255, 0.10) !important;
-  border-color: rgba(255, 255, 255, 0.16) !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.20) !important;
   color: #ffffff !important;
+}
+html body.v89-body .v89-topbar :is(.music-btn, .lang-btn):active {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  transition-duration: 0ms !important;
 }
 html body.v89-body .v89-topbar .v89-top-join {
   border: 0 !important;

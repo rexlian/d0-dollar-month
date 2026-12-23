@@ -1,5 +1,5 @@
-/* fx-card.css: member pass. A black sunray-brushed plate, bare steel at the edge, with "$1 / 30 days" raised in metal.
-   The front is ray-traced: one frame per degree of turn, so the light on the metal belongs to the angle it is seen from. */
+/* fx-card.css: member pass. A black bead-blasted steel plate; "$1" is engraved in the diagonal bars of the logo, "30 days" stands on it in steel.
+   Face, chamfer and side are ray-traced: one frame per degree of turn, so the light on the metal belongs to the angle it is seen from. */
 html body.v89-body .pass-card,
 html body.v89-body .pass-card .pass-card-inner,
 html body.v89-body .pass-card .pass-face { border-radius: 18px !important; }
@@ -12,14 +12,27 @@ html body.v89-body .v89-pass-stage .pass-card {
   transform: rotateX(calc(9deg + var(--tilt-x))) rotateY(calc(var(--yaw, -11deg) + var(--tilt-y))) rotateZ(-3deg) !important;
 }
 
-/* the milled side of the plate, seen on the right and below, then the shadow */
+/* thickness and edge light are in the frames; only the shadow on the page is drawn here */
 html body.v89-body .pass-card .pass-card-inner {
-  box-shadow:
-    0.5px 1px 0 #c9c5d4, 1px 2px 0 #6f6b7b, 1.5px 3px 0 #3a3743, 2px 4px 0 #1f1d25, 2px 5px 0 #100f14,
-    4px 14px 20px -4px rgba(0, 0, 0, 0.6),
-    -6px 46px 64px -20px rgba(0, 0, 0, 0.88) !important;
+  box-shadow: 4px 14px 20px -4px rgba(0, 0, 0, 0.6), -6px 46px 64px -20px rgba(0, 0, 0, 0.88) !important;
 }
 html body.v89-body .pass-card .pass-front,
+html body.v89-body .pass-card .pass-back { box-shadow: none !important; }
+html body.v89-body .pass-card .pass-back { overflow: hidden; }
+html body.v89-body .pass-card .pass-front { overflow: visible; background: none !important; }
+/* a frame is 1120 x 722: the 1080 x 682 face with 20 px around it for the side of the plate */
+html body.v89-body .pass-card .pass-front::before,
+html body.v89-body .pass-card .fxc-face {
+  position: absolute;
+  left: calc(-100% * 20 / 1080);
+  top: calc(-100% * 20 / 682);
+  width: calc(100% * 1120 / 1080);
+  height: calc(100% * 722 / 682);
+  max-width: none;
+  pointer-events: none;
+}
+html body.v89-body .pass-card .pass-front::before { content: "" !important; display: block !important; background: url("./assets/pass/11.webp?v=101a") 50% 50% / 100% 100% no-repeat; }
+html body.v89-body .pass-card .pass-front.is-live::before { content: none !important; }
 html body.v89-body .pass-card .pass-back { overflow: hidden; box-shadow: none !important; }
 html body.v89-body .pass-card .pass-front { background: #0b0a12 url("./assets/pass/11.webp?v=100a") 50% 50% / 100% 100% no-repeat !important; }
 html body.v89-body .pass-card .pass-back {
@@ -27,16 +40,15 @@ html body.v89-body .pass-card .pass-back {
     radial-gradient(60% 74% at 50% 50%, rgba(115, 97, 255, 0.20) 0%, transparent 72%),
     radial-gradient(90% 120% at 8% 0%, #2a2930 0%, #141318 46%, #0a0a0d 100%) !important;
 }
-html body.v89-body .pass-card .fxc-face { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-/* the steel frame around the lacquered back */
+/* the lacquered back: a chamfer that catches light at two corners and is dark between them */
 html body.v89-body .pass-card .fxc-rim {
   position: absolute;
   inset: 0;
   z-index: 6;
-  padding: 2px;
+  padding: 1px;
   border-radius: inherit;
   pointer-events: none !important;
-  background: linear-gradient(128deg, #e9e6f0 0%, #8a8696 24%, #45414f 52%, #8a8696 80%, #dcd8e6 100%);
+  background: linear-gradient(128deg, rgba(226, 222, 236, 0.85) 0%, rgba(226, 222, 236, 0.1) 26%, rgba(226, 222, 236, 0.04) 62%, rgba(150, 130, 255, 0.5) 100%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);

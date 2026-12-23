@@ -174,7 +174,10 @@
     const face = slot.querySelector(".pass-front");
     const glint = document.createElement("span");
     glint.className = "dlg-glint";
-    face?.append(glint);
+    const clip = document.createElement("span");
+    clip.className = "dlg-glint-clip";
+    clip.append(glint);
+    face?.append(clip);
 
     const ease = "cubic-bezier(.2,.8,.2,1)", still = getComputedStyle(dlg).boxShadow;
     const add = (el, frames, delay, duration, easing = ease) => el && run.anims.push(el.animate(frames, { delay, duration, easing, fill: "backwards" }));

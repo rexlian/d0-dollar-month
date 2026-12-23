@@ -18,7 +18,7 @@
     const list = [];
     for (let n = NEAR; n <= FAR; n += STEP) {
       const im = new Image();
-      im.src = `./assets/pass/${String(n).padStart(2, "0")}.webp?v=100a`;
+      im.src = `./assets/pass/${String(n).padStart(2, "0")}.webp?v=101a`;
       list.push(im.decode().then(() => im));
     }
     // a failed frame leaves the still picture from fx-card.css in place
@@ -29,8 +29,11 @@
     const i = Math.min(frames.length - 1, Math.floor(at)), mix = at - i;
     const x = face.ctx;
     x.globalAlpha = 1;
+    x.globalCompositeOperation = "copy";
     x.drawImage(frames[i], 0, 0, face.el.width, face.el.height);
     if (mix > 0.004 && frames[i + 1]) {
+      // a cross-fade that keeps the plate opaque: only colour changes, the edge does not thin out
+      x.globalCompositeOperation = "source-atop";
       x.globalAlpha = mix;
       x.drawImage(frames[i + 1], 0, 0, face.el.width, face.el.height);
     }
@@ -48,6 +51,7 @@
       busy = true;
       face.card.style.setProperty("--yaw", (-deg).toFixed(3) + "deg");
       paint(face, (deg - NEAR) / STEP);
+      face.el.parentElement.classList.add("is-live");
     }
     if (busy) raf = requestAnimationFrame(tick);
   }
@@ -63,7 +67,7 @@
     front.querySelector(".fxc-face")?.remove();
     const el = document.createElement("canvas");
     el.className = "fxc-face";
-    el.width = 1080; el.height = 682;
+    el.width = 1120; el.height = 722;
     el.setAttribute("aria-hidden", "true");
     front.prepend(el);
     const face = { el, card: root, ctx: el.getContext("2d"), seen: true };

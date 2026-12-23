@@ -216,6 +216,7 @@
 .dlg-light { z-index: 0; top: 0; }
 .dlg > :is(.dlg-head, .dlg-view) { position: relative; z-index: 1; }
 .dlg-sparks { z-index: 2; }
+.dlg-glint-clip { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
 .dlg-glint { position: absolute; z-index: 5; top: -20%; bottom: -20%; left: 0; width: 42%; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(222, 214, 255, 0.28) 38%, rgba(255, 255, 255, 0.72) 50%, rgba(255, 205, 170, 0.28) 62%, transparent); mix-blend-mode: screen; transform: translateX(-160%) skewX(-20deg); }
 .dlg-rail-bars i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, #fff, transparent); transform: translateX(-101%); }
 .dlg-rail.is-lit i::after { animation: dlg-lit 520ms ease-out 640ms both; }
