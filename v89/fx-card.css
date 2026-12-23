@@ -1,4 +1,4 @@
-/* fx-card.css: member pass. A sunray-brushed steel plate with the Donut mark applied in logo colours.
+/* fx-card.css: member pass. A black sunray-brushed plate, bare steel at the edge, with the Donut mark applied in logo colours.
    The front is ray-traced: one frame per degree of turn, so the light on the metal belongs to the angle it is seen from. */
 html body.v89-body .pass-card,
 html body.v89-body .pass-card .pass-card-inner,
@@ -15,13 +15,13 @@ html body.v89-body .v89-pass-stage .pass-card {
 /* the milled side of the plate, seen on the right and below, then the shadow */
 html body.v89-body .pass-card .pass-card-inner {
   box-shadow:
-    0.5px 1px 0 #f1eff6, 1px 2px 0 #b9b5c4, 1.5px 3px 0 #85818f, 2px 4px 0 #57545f, 2px 5px 0 #2b2932,
+    0.5px 1px 0 #c9c5d4, 1px 2px 0 #6f6b7b, 1.5px 3px 0 #3a3743, 2px 4px 0 #1f1d25, 2px 5px 0 #100f14,
     4px 14px 20px -4px rgba(0, 0, 0, 0.6),
     -6px 46px 64px -20px rgba(0, 0, 0, 0.88) !important;
 }
 html body.v89-body .pass-card .pass-front,
 html body.v89-body .pass-card .pass-back { overflow: hidden; box-shadow: none !important; }
-html body.v89-body .pass-card .pass-front { background: #b7b4bf url("./assets/pass/11.webp") 50% 50% / 100% 100% no-repeat !important; }
+html body.v89-body .pass-card .pass-front { background: #0b0a12 url("./assets/pass/11.webp?v=98a") 50% 50% / 100% 100% no-repeat !important; }
 html body.v89-body .pass-card .pass-back {
   background:
     radial-gradient(60% 74% at 50% 50%, rgba(115, 97, 255, 0.20) 0%, transparent 72%),
@@ -36,7 +36,7 @@ html body.v89-body .pass-card .fxc-rim {
   padding: 2px;
   border-radius: inherit;
   pointer-events: none !important;
-  background: linear-gradient(128deg, #f4f2f8 0%, #a7a3b1 26%, #6b6775 52%, #b9b5c4 78%, #f1eff6 100%);
+  background: linear-gradient(128deg, #e9e6f0 0%, #8a8696 24%, #45414f 52%, #8a8696 80%, #dcd8e6 100%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);

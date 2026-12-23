@@ -1,4 +1,4 @@
-// fx-card.js: member pass (ray-traced steel plate that turns with its own light) and the coin burst
+// fx-card.js: member pass (ray-traced black plate that turns with its own light) and the coin burst
 (() => {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -18,7 +18,7 @@
     const list = [];
     for (let n = NEAR; n <= FAR; n += STEP) {
       const im = new Image();
-      im.src = `./assets/pass/${String(n).padStart(2, "0")}.webp`;
+      im.src = `./assets/pass/${String(n).padStart(2, "0")}.webp?v=98a`;
       list.push(im.decode().then(() => im));
     }
     // a failed frame leaves the still picture from fx-card.css in place

@@ -1,4 +1,4 @@
-/* Closing screen backdrop: a dim indigo haze turning slowly behind the Donut, two orbit lines, stars and a rare
+/* Closing screen backdrop: a dim indigo haze turning slowly behind the Donut, one orbit line, stars and a rare
    shooting star. It fades in with the Donut (window.__v89DonutProgress) and draws nothing before that.
    Without WebGL2 the plain gradient in fx-look.css stays. Test hook: __closingSky.seek(seconds | null). */
 (() => {
@@ -65,7 +65,6 @@ void main() {
 
   float open = mix(0.82, 1.0, uIn);
   col += orbit(p, 0.30, vec2(1.86, 0.66) * uR * open, 0.040, 0.10, vec3(0.66, 0.64, 1.0)) * 0.55;
-  col += orbit(p, -0.10, vec2(2.90, 1.02) * uR * open, -0.024, 0.55, vec3(0.60, 0.58, 1.0)) * 0.42;
 
   vec2 sky = rot(uT * 0.006) * p;
   col += stars(sky, 15.0, 0.82) * 0.8 + stars(sky + 4.0, 32.0, 0.88) * 0.6;

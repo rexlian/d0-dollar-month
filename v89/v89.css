@@ -2559,7 +2559,7 @@ body.v89-body .pass-card .pass-back .pass-pet-glow {
 }
 
 /* ==========================================================================
-   v89z: opening — black → orbit focuses in, then hero copy rises in sequence
+   v89z: opening — black → orbit focuses in, then the hero copy fades in as one
    ========================================================================== */
 .v89-intro::before, .v89-intro::after { content: none !important; display: none !important; }
 .v89-intro { background: transparent !important; cursor: default; }
@@ -2570,23 +2570,13 @@ html.v89-intro-boot .retro-bg-layer { animation: v89zBgIn 1.8s cubic-bezier(0.22
   35% { opacity: 0.7; }
   100% { opacity: 1; transform: none; filter: none; }
 }
-@keyframes v89zRise {
-  from { opacity: 0; transform: translate3d(0, 18px, 0); }
-  to { opacity: 1; transform: translate3d(0, 0, 0); }
-}
 @keyframes v89zFade { from { opacity: 0; } to { opacity: 1; } }
 html.v89-intro-reveal .topbar,
 html.v89-intro-reveal .v89-main,
 html.v89-intro-reveal .v89-footer,
 html.v89-intro-reveal .v89-state-dock { animation: none !important; }
-html.v89-intro-reveal .v89-hero-center > * { animation: v89zRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both !important; }
-html.v89-intro-reveal .v89-hero-window { animation-delay: 0ms !important; }
-html.v89-intro-reveal .v89-hero-display { animation-delay: 90ms !important; }
-html.v89-intro-reveal .v89-countdown,
-html.v89-intro-reveal .v89-hero-active,
-html.v89-intro-reveal .v89-hero-ended { animation-delay: 200ms !important; }
-html.v89-intro-reveal .v89-hero-actions { animation-delay: 300ms !important; }
-html.v89-intro-reveal .v89-scroll-cue { animation-delay: 560ms !important; }
+/* the hero copy stands still: one shared fade when the opening clears, no rise, no stagger */
+html.v89-intro-reveal .v89-hero-center > * { animation: v89zFade 0.5s ease both !important; }
 html.v89-intro-reveal .topbar { animation: v89zFade 0.8s 0.36s ease both !important; }
 html.v89-intro-reveal .v89-state-dock { animation: v89zFade 0.8s 0.6s ease both !important; }
 @media (prefers-reduced-motion: reduce) {

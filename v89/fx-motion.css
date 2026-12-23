@@ -85,11 +85,11 @@ html.fxm-on .fxm-head .fxm-unit {
 }
 html.fxm-on .fxm-head.fxm-play .fxm-ch {
   animation: fxmGlyph 0.9s var(--fxm-ease) both;
-  animation-delay: calc(var(--fxm-base, 0ms) + var(--i, 0) * var(--fxm-st, 30ms));
+  animation-delay: calc(var(--i, 0) * var(--fxm-st, 30ms));
 }
 html.fxm-on .fxm-head.fxm-play .fxm-unit {
   animation: fxmAccent 1.25s var(--fxm-ease) both;
-  animation-delay: calc(var(--fxm-base, 0ms) + var(--i, 0) * var(--fxm-st, 30ms));
+  animation-delay: calc(var(--i, 0) * var(--fxm-st, 30ms));
 }
 @keyframes fxmGlyph {
   0% { opacity: 0; transform: translate3d(0, 0.38em, 0); filter: blur(10px); text-shadow: 0 0 0 rgba(115, 97, 255, 0); }
@@ -110,10 +110,6 @@ html.fxm-on .fxm-head.fxm-play .fxm-unit { opacity: 1; transform: none; }
 html.fxm-on .fxm-head.fxm-settled .fxm-ch,
 html.fxm-on .fxm-head.fxm-settled .fxm-unit { animation: none !important; opacity: 1 !important; transform: none !important; }
 html.fxm-on .fxm-head.fxm-settled .fxm-ch { filter: none !important; text-shadow: none !important; }
-
-/* hero copy: glyphs carry the entrance, so the heading block itself only fades */
-html.fxm-on.v89-intro-reveal body.v89-body .v89-hero-display.fxm-head { animation: fxmFade 0.6s var(--fxm-ease) both !important; }
-@keyframes fxmFade { from { opacity: 0; } to { opacity: 1; } }
 
 /* ---- scramble labels ---- */
 html.fxm-on .fxm-scr-run { font-variant-numeric: tabular-nums; }

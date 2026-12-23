@@ -367,16 +367,14 @@ void main(){
   function maybePlayHead(host) {
     if (!host.__fxmSeen || host.classList.contains("fxm-play")) return;
     if (root.classList.contains("v89-intro-active")) return;
-    const base = host.id === "heroDisplay" && root.classList.contains("v89-intro-reveal") ? 180 : 0;
     const n = Number(host.style.getPropertyValue("--fxm-n")) || 1;
     const st = Math.min(30, SPREAD_MS / n);
-    host.style.setProperty("--fxm-base", base + "ms");
     host.style.setProperty("--fxm-st", st.toFixed(1) + "ms");
     host.classList.remove("fxm-settled");
     void host.offsetWidth;
     host.classList.add("fxm-play");
     const token = (host.__fxmToken = (host.__fxmToken || 0) + 1);
-    const total = base + (n + 3) * st + Math.max(GLYPH_MS, ACCENT_MS);
+    const total = (n + 3) * st + Math.max(GLYPH_MS, ACCENT_MS);
     setTimeout(() => { if (host.__fxmToken === token) host.classList.add("fxm-settled"); }, total + 450);
   }
 
@@ -576,8 +574,8 @@ void main(){
   /* ------------------------------------------------------------------ */
   /* Wire up                                                              */
   /* ------------------------------------------------------------------ */
-  const HEADS = "#heroDisplay, #ctaDisplay, .v89-section-title";
-  const LABELS = "#v89HeroWindow, .v89-metric-tag, .v89-step-status, .v89-cd-kicker";
+  const HEADS = "#ctaDisplay, .v89-section-title";
+  const LABELS = ".v89-metric-tag, .v89-step-status";
   const CARDS = ".v89-card, .v89-step-card, .faq-item";
 
   function scan() {
