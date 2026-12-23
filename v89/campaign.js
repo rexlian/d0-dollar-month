@@ -294,30 +294,21 @@
   function renderFullRules() {
     if (!fullRulesEl) return;
     const R = T().dlg.rules;
-    const icon = { yes: "i-check", no: "i-x" };
+    // the zone is the same for every stop, so it is said once, beside the label
+    const zone = (R.dates[0][2].match(/\(([^)]+)\)/) || [])[1] || "";
+    const dates = `<ol class="rl-dates">${R.dates.map(([name, day, hour]) => `<li><strong>${day}</strong><span>${hour.replace(/\s*\([^)]*\)/, "")}</span><span>${name}</span></li>`).join("")}</ol>`;
     fullRulesEl.innerHTML = `
-      <dl class="rl-facts">${R.facts.map(([k, v, note]) => `<div><dt>${k}</dt><dd><strong>${v}</strong><span>${note}</span></dd></div>`).join("")}</dl>
-      <section class="rl-time" aria-label="${R.timeTitle}">
-        <h3>${R.timeTitle}</h3>
-        <div class="rl-line" aria-hidden="true"><i id="rulesNow"></i></div>
-        <ol>${R.dates.map(([name, day, hour]) => `<li><span>${name}</span><strong>${day}</strong><span>${hour}</span></li>`).join("")}</ol>
-      </section>
-      <div class="rl-groups">${R.groups.map((g) => `<section class="rl-group" data-rules-group="${g.id}"><h3>${g.title}</h3><ul>${g.items.map(([kind, text]) => `<li class="is-${kind}">${icon[kind] ? `<svg class="dlg-i" aria-hidden="true"><use href="#${icon[kind]}"/></svg><span class="sr-only">${R[kind]}</span>` : ""}<span>${text}</span></li>`).join("")}</ul></section>`).join("")}</div>
-      <p class="rl-help"><svg class="dlg-i" aria-hidden="true"><use href="#i-info"/></svg><span>${R.help}</span></p>`;
+      <p class="rl-lead">${R.lead.map((s) => `<span>${s}</span>`).join("")}</p>
+      <p class="rl-sub">${R.sub}</p>
+      <div class="rl-list">${R.groups.map((g) => `<section class="rl-item" data-rules-group="${g.id}"><h3>${g.title}${g.note ? `<small>${g.note.replace("{zone}", zone)}</small>` : ""}</h3><div>${g.id === "dates" ? dates : `<p>${g.main}</p><p class="rl-more">${g.more}</p>`}</div></section>`).join("")}</div>`;
     syncRulesClock();
   }
 
-  // sign-up opens, sign-up closes, last possible order: the three stops on the rules timeline
-  const RULE_TIMES = window.__d0Time.TIMES;
-  const RULE_STOPS = [RULE_TIMES.start, RULE_TIMES.signupEnd, RULE_TIMES.lastOrder].map(Date.parse);
+  // sign-up opens, sign-up closes, last possible order
+  const RULE_STOPS = [window.__d0Time.TIMES.start, window.__d0Time.TIMES.signupEnd, window.__d0Time.TIMES.lastOrder].map(Date.parse);
   function syncRulesClock() {
-    const line = fullRulesEl?.querySelector(".rl-line");
-    if (!line) return;
-    const now = Date.now(), [open, shut, last] = RULE_STOPS;
-    const at = now <= open ? 0 : now < shut ? (now - open) / (shut - open) / 2 : now < last ? 0.5 + (now - shut) / (last - shut) / 2 : 1;
-    line.style.setProperty("--at", at.toFixed(4));
-    line.classList.toggle("is-live", at > 0 && at < 1);
-    fullRulesEl.querySelectorAll(".rl-time li").forEach((li, i) => li.classList.toggle("is-past", now >= RULE_STOPS[i]));
+    const now = Date.now();
+    fullRulesEl?.querySelectorAll(".rl-dates li").forEach((li, i) => li.classList.toggle("is-past", now >= RULE_STOPS[i]));
   }
 
   /* ---- Apply Locale to 100% of Visible UI ---- */
