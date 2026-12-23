@@ -14,7 +14,7 @@
       cfTitle: "正在确认付款", cfLead: "通常 1 到 3 分钟，请勿重复付款\n可以关掉窗口，不影响开通", acTitle: "正在开通 30 天 D0", acLead: "付款已确认，几秒内完成。",
       infTitle: "Infini 收银台", infLead: "正式版会跳转到 Infini 的付款页面。", infDue: "应付金额", infWith: "付款币种", infLeft: "付款剩余", infBtn: "模拟付款 $1",
       okTitle: "30 天 D0 已开通", okLead: "转入的钱还在你的钱包里，随时可转出。", okBtn: "开始使用 D0",
-      demo: "演示", demoText: { login: "不需要真实账号", wallet: "演示地址，请勿真实转账", pay: "不会真实扣款", infini: "演示收银台，不会真实扣款", done: "流程走完了" }, demoIn: "模拟到账 5 {token}", demoAgain: "重新走一遍",
+      demo: "演示", demoText: { login: "不需要真实账号", wallet: "几秒后自动到账，请勿真实转账", pay: "不会真实扣款", infini: "演示收银台，不会真实扣款", done: "流程走完了" }, demoIn: "立即到账", demoAgain: "重新走一遍",
       rulesTitle: "活动规则", rulesBtn: "去参加", rulesClose: "关闭",
       rules: {
         lead: ["转入至少 5 USDC 或 USDT，", "另付 <em>$1</em>，用 30 天 D0。"],
@@ -79,7 +79,7 @@
       cfTitle: "正在確認付款", cfLead: "通常 1 到 3 分鐘，請勿重複付款\n可以關掉視窗，不影響開通", acTitle: "正在開通 30 天 D0", acLead: "付款已確認，幾秒內完成。",
       infTitle: "Infini 收銀台", infLead: "正式版會跳轉到 Infini 的付款頁面。", infDue: "應付金額", infWith: "付款幣種", infLeft: "付款剩餘", infBtn: "模擬付款 $1",
       okTitle: "30 天 D0 已開通", okLead: "轉入的錢還在你的錢包裡，隨時可轉出。", okBtn: "開始使用 D0",
-      demo: "演示", demoText: { login: "不需要真實帳號", wallet: "演示地址，請勿真實轉帳", pay: "不會真實扣款", infini: "演示收銀台，不會真實扣款", done: "流程走完了" }, demoIn: "模擬到帳 5 {token}", demoAgain: "重新走一遍",
+      demo: "演示", demoText: { login: "不需要真實帳號", wallet: "幾秒後自動到帳，請勿真實轉帳", pay: "不會真實扣款", infini: "演示收銀台，不會真實扣款", done: "流程走完了" }, demoIn: "立即到帳", demoAgain: "重新走一遍",
       rulesTitle: "活動規則", rulesBtn: "去參加", rulesClose: "關閉",
       rules: {
         lead: ["轉入至少 5 USDC 或 USDT，", "另付 <em>$1</em>，用 30 天 D0。"],
@@ -144,7 +144,7 @@
       cfTitle: "Confirming your payment", cfLead: "Usually 1 to 3 minutes. Do not pay again.\nYou can close this window.", acTitle: "Activating 30 days of D0", acLead: "Payment confirmed. Ready in seconds.",
       infTitle: "Infini checkout", infLead: "The live page redirects to Infini here.", infDue: "Amount due", infWith: "Pay with", infLeft: "Expires in", infBtn: "Simulate $1 payment",
       okTitle: "30 days of D0, active", okLead: "Your deposit is still in your wallet. Withdraw it anytime.", okBtn: "Start using D0",
-      demo: "Demo", demoText: { login: "No real account needed", wallet: "Do not send real funds", pay: "Nothing is charged", infini: "Demo checkout. Nothing is charged", done: "That's the whole flow" }, demoIn: "Simulate 5 {token}", demoAgain: "Start over",
+      demo: "Demo", demoText: { login: "No real account needed", wallet: "Arrives by itself. Send no real funds", pay: "Nothing is charged", infini: "Demo checkout. Nothing is charged", done: "That's the whole flow" }, demoIn: "Skip wait", demoAgain: "Start over",
       rulesTitle: "Offer rules", rulesBtn: "Join now", rulesClose: "Close",
       rules: {
         lead: ["Deposit at least 5\u00a0USDC or\u00a0USDT,", "pay <em>$1</em>, get 30 days of D0."],

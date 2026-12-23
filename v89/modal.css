@@ -194,21 +194,25 @@
 
 /* ---- join: the pass is the progress bar. data-at on .dlg says where it stands, --lit how much of it is lit ---- */
 @property --lit { syntax: "<number>"; inherits: true; initial-value: 0; }
-#joinDialog { --s: 0.72; --lit: 0; transition: --lit 900ms cubic-bezier(0.3, 0, 0.2, 1); }
+#joinDialog { --s: 0.72; --ws: 0.48; --lit: 0; transition: --lit 900ms cubic-bezier(0.3, 0, 0.2, 1); }
 #joinDialog[data-at="done"] { --s: 1; transition-delay: 640ms; }
 .jn-step { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--dlg-ink-2); }
 .jn-stage { position: relative; z-index: 2; flex: none; height: 158px; pointer-events: none; transition: height 420ms var(--dlg-ease), opacity 160ms ease; }
 .jn-pass { position: absolute; top: 0; left: 0; width: 100%; height: 198px; perspective: 1100px; perspective-origin: 156px 99px; transform-origin: 0 0; transform: translate(calc(50% - 156px * var(--s)), 2px) scale(var(--s)); transition: transform 520ms var(--dlg-ease); }
 .jn-stage::before { content: ""; position: absolute; left: 50%; top: 73px; width: 340px; height: 200px; margin: -100px 0 0 -170px; background: radial-gradient(closest-side, rgba(115, 97, 255, 0.34), rgba(115, 97, 255, 0)); opacity: calc(0.35 + var(--lit)); transition: opacity 300ms ease; }
 [data-at="wallet"] > .jn-stage, [data-at="infini"] > .jn-stage { height: 0; }
-[data-at="wallet"] > .jn-stage::before, [data-at="done"] > .jn-stage::before { opacity: 0; }
+[data-at="wallet"] > .jn-stage::before { left: calc(var(--dlg-pad) + 156px * var(--ws)); top: calc(8px + 99px * var(--ws)); width: 300px; opacity: 1; background: radial-gradient(closest-side, rgba(128, 108, 255, 0.62), rgba(115, 97, 255, 0.2) 55%, rgba(115, 97, 255, 0)); margin-left: -150px; }
+.jn-pass .pass-front { filter: brightness(1.25); transition: filter 400ms ease; }
+[data-at="wallet"] .jn-pass .pass-front { filter: brightness(1.75); }
+[data-at="done"] .jn-pass .pass-front { filter: none; }
+[data-at="done"] > .jn-stage::before { opacity: 0; }
 [data-at="infini"] > .jn-stage { opacity: 0; }
-[data-at="wallet"] > .jn-stage .jn-pass { --s: 0.34; transform: translate(var(--dlg-pad), 14px) scale(var(--s)); }
+[data-at="wallet"] > .jn-stage .jn-pass { --s: var(--ws); transform: translate(var(--dlg-pad), 8px) scale(var(--s)); }
 [data-at="done"] > .jn-stage { height: 226px; }
 [data-at="done"] > .jn-stage .jn-pass { transform: translate(calc(50% - 156px * var(--s)), 0) scale(var(--s)); }
 /* the unlit part of the plate, and the violet edge where the light has got to */
 .jn-veil { --at: calc(var(--lit) * 136% - 18%); position: absolute; z-index: 4; inset: 0; border-radius: inherit; pointer-events: none;
-  background: linear-gradient(105deg, transparent calc(var(--at) - 16%), rgba(139, 123, 255, 0.2) calc(var(--at) - 0.8%), rgba(206, 198, 255, 0.72) var(--at), transparent calc(var(--at) + 0.8%)), linear-gradient(105deg, rgba(9, 7, 16, 0) var(--at), rgba(9, 7, 16, 0.7) calc(var(--at) + 0.8%)); }
+  background: linear-gradient(105deg, transparent calc(var(--at) - 16%), rgba(139, 123, 255, 0.2) calc(var(--at) - 0.8%), rgba(206, 198, 255, 0.72) var(--at), transparent calc(var(--at) + 0.8%)), linear-gradient(105deg, rgba(9, 7, 16, 0) var(--at), rgba(9, 7, 16, 0.5) calc(var(--at) + 0.8%)); }
 
 .is-mid { text-align: center; }
 .is-mid .dlg-lead { text-wrap: balance; }
@@ -230,7 +234,7 @@
 .jn-sum .jn-fig { display: flex; align-items: baseline; justify-content: center; gap: 8px; margin: 6px 0 8px; font-family: Timeless, var(--font-body), serif; font-size: 48px; line-height: 52px; font-weight: 700; letter-spacing: -0.02em; color: var(--dlg-ink); }
 .jn-fig small { font: 500 13px/16px var(--font-body), system-ui, sans-serif; letter-spacing: 0; color: var(--dlg-ink-2); }
 
-.jn-top { flex: none; display: flex; flex-direction: column; justify-content: center; min-height: 68px; margin: 14px var(--dlg-pad) 0; padding-left: 122px; }
+.jn-top { flex: none; display: flex; flex-direction: column; justify-content: center; min-height: 96px; margin: 8px var(--dlg-pad) 0; padding-left: 168px; }
 .jn-top .jn-keep { margin: 4px 0 0; font-size: 14px; line-height: 20px; }
 .jn-recv { margin-top: 12px; border: 1px solid var(--dlg-line); border-radius: 12px; background: var(--dlg-raise); }
 .jn-recv .dlg-recv { margin: 0; border: 0; background: none; }
@@ -371,8 +375,8 @@ html body.v89-body #copyToast.is-show { opacity: 1; transform: translate(-50%, 0
   #joinDialog[data-at="done"] { --s: 0.84; }
   [data-at="done"] > .jn-stage { height: 192px; }
   .jn-stage .jn-pass { transform: translate(calc(50% - 156px * var(--s)), 6px) scale(var(--s)); }
-  [data-at="wallet"] > .jn-stage .jn-pass { --s: 0.3; }
-  .jn-top { min-height: 60px; padding-left: 108px; }
+  #joinDialog { --ws: 0.4; }
+  .jn-top { min-height: 80px; padding-left: 138px; }
   .dlg .jn-top .dlg-title { font-size: 22px; }
   .jn-sum > div { padding: 0 2px; }
   .jn-sum dt, .jn-sum dd, .jn-top .jn-keep { font-size: 13px; }
@@ -399,6 +403,10 @@ html body.v89-body #copyToast.is-show { opacity: 1; transform: translate(-50%, 0
   #joinView > .dlg-pane > * { flex: none; overflow: visible; }
 }
 @media (max-width: 380px) {
+  #joinDialog { --ws: 0.34; }
+  .jn-top { padding-left: 118px; }
+  .dlg .jn-top .dlg-title { font-size: 20px; }
+  .jn-top .dlg-i { display: none; }
   #joinDialog[data-at="done"] { --s: 0.76; }
   [data-at="done"] > .jn-stage { height: 174px; }
   .dlg-recv { gap: 12px; }

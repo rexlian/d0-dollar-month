@@ -47,7 +47,8 @@
     let busy = false;
     for (const face of faces) {
       if (!face.el.isConnected) { face.io?.disconnect(); faces.delete(face); continue; }
-      if (!face.seen || face.card.classList.contains("is-flipped")) continue;
+      // behind a dialog the hero pass is a blur: leave the frames to the one in front
+      if (!face.seen || (document.documentElement.classList.contains("dlg-lock") && !face.card.closest(".dlg")) || face.card.classList.contains("is-flipped")) continue;
       busy = true;
       face.card.style.setProperty("--yaw", (-deg).toFixed(3) + "deg");
       paint(face, (deg - NEAR) / STEP);
@@ -82,6 +83,7 @@
     new MutationObserver(wake).observe(root, { attributes: true, attributeFilter: ["class"] });
     wake();
   }
+  new MutationObserver(wake).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   // hold(deg) freezes the turn for screenshots, hold(null) lets it go
   window.__fxPass = { mount, hold: (deg) => { held = deg; }, get ready() { return !!frames; } };
 

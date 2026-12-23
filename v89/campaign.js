@@ -467,7 +467,7 @@
   const PANES = ["login", "wallet", "pay", "infini", "done"];
   const STEP_AT = { login: 0, wallet: 1, pay: 2, infini: 2, done: 3 };
   // how much of the pass is lit, 0 to 1
-  const LIT = { login: 0, wallet: 0.18, arrived: 0.5, pay: 0.5, infini: 0.5, confirm: 0.7, activate: 0.86, done: 1 };
+  const LIT = { login: 0, wallet: 0.42, arrived: 0.62, pay: 0.62, infini: 0.62, confirm: 0.76, activate: 0.88, done: 1 };
   // demo addresses: the wrong length on purpose, so no wallet will accept them
   const ADDR = { sol: "7xK9vN2rQ8pL5mT3wF6yH1cB4mPq", evm: "0x71C7dE90aB4f2c86E3b5D1f04A9e67" };
 
@@ -611,6 +611,7 @@
     };
     window.D0PassReveal?.stop();
     joinState.pane = name;
+    if (name === "wallet") expectArrival(6000);
     if (DLG.isOpen(joinModal) && shown !== name) {
       let first = true;
       DLG.morph(joinView, change, { dir, swap: () => { const p = panes.get(first ? shown : name); first = false; return p; } });
@@ -738,8 +739,16 @@
     markExternalReturn("wallet");
   });
 
-  // the live page hears this from the chain; here the demo bar plays the transfer
+  // the live page hears this from the chain. Here the transfer plays by itself, soon after the address is copied
+  // or once the person has had time to look around, so nobody waits for money that was never sent.
+  let autoArrive = 0;
+  function expectArrival(ms) {
+    clearTimeout(autoArrive);
+    if (joinState.pane === "wallet" && $("walLive").dataset.at === "wait") autoArrive = later(ms, arrive);
+  }
+  panes.get("wallet").addEventListener("click", (e) => expectArrival(e.target.closest("#walCopy") ? 2000 : 7000));
   function arrive() {
+    if ($("walLive").dataset.at !== "wait") return;
     $("joinDemoBtn").disabled = true;
     setNetMenu(false);
     setLive("busy");
