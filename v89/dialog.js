@@ -132,12 +132,12 @@
       return;
     }
     if (e.key !== "Tab") return;
-    const box = card(top.el);
+    const face = card(top.el), box = face.parentElement;
     const items = Array.from(box.querySelectorAll(FOCUSABLE)).filter(visible);
     if (!items.length) { e.preventDefault(); return; }
     const first = items[0], last = items[items.length - 1], at = document.activeElement;
     if (!box.contains(at)) { e.preventDefault(); first.focus(); }
-    else if (e.shiftKey && (at === first || at === box)) { e.preventDefault(); last.focus(); }
+    else if (e.shiftKey && (at === first || at === face)) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && at === last) { e.preventDefault(); first.focus(); }
   }, true);
 

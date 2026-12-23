@@ -455,7 +455,8 @@
     }
   });
 
-  /* ---- Join: login, deposit, wallet, pay, infini, confirm, done. One dialog; only the pane inside it changes. ---- */
+  /* ---- Join: login, deposit, pay, done. One dialog. The pass stays on stage the whole way and lights up as the person
+     gets further, so it is the progress bar. Infini is another site: its pane only stands in for the redirect. ---- */
   const DLG = window.D0Dialog;
   const $ = (id) => document.getElementById(id);
   const joinModal = $("joinModal");
@@ -463,12 +464,14 @@
   const joinView = $("joinView");
   const statusModal = $("statusModal");
   const panes = new Map(Array.from(joinModal.querySelectorAll("[data-pane]")).map((p) => [p.dataset.pane, p]));
-  const PANES = ["login", "deposit", "wallet", "pay", "infini", "confirm", "done"];
-  const RAIL_AT = { login: 0, deposit: 1, wallet: 1, pay: 2, infini: 2, confirm: 2, done: 3 };
+  const PANES = ["login", "wallet", "pay", "infini", "done"];
+  const STEP_AT = { login: 0, wallet: 1, pay: 2, infini: 2, done: 3 };
+  // how much of the pass is lit, 0 to 1
+  const LIT = { login: 0, wallet: 0.18, arrived: 0.5, pay: 0.5, infini: 0.5, confirm: 0.7, activate: 0.86, done: 1 };
   // demo addresses: the wrong length on purpose, so no wallet will accept them
   const ADDR = { sol: "7xK9vN2rQ8pL5mT3wF6yH1cB4mPq", evm: "0x71C7dE90aB4f2c86E3b5D1f04A9e67" };
 
-  const joinState = { loggedIn: false, deposited: false, token: "USDC", network: "Solana", pane: "login", phase: "confirm" };
+  const joinState = { loggedIn: false, deposited: false, token: "USDC", network: "Solana", pane: "login", phase: "idle" };
   const ORDER_PROGRESS_STATES = new Set([
     "deposit", "wallet-preparing", "deposit-not-found", "deposit-confirming", "deposit-invalid",
     "ready-to-pay", "pending-payment", "confirming-payment", "payment-still-confirming",
@@ -498,6 +501,7 @@
     } catch {}
     return src;
   }
+  const clearReturn = () => { consumeExternalReturn(); };
 
   function syncCountdowns() {
     document.querySelectorAll("[data-cd]").forEach((el) => {
@@ -514,17 +518,18 @@
     $("walLiveText").textContent = (at === "busy" ? L.liveBusy : at === "done" ? L.liveDone : L.liveWait).replace("{token}", joinState.token);
   }
 
+  const lit = (key) => joinDialog.style.setProperty("--lit", LIT[key]);
+
+  // idle, confirm, activate, active: where the $1 is. It outlives the dialog, so closing it never loses a payment.
   function setPhase(phase) {
     const L = T().dlg;
     joinState.phase = phase;
-    $("cfTitle").textContent = phase === "confirm" ? L.cfTitle : L.acTitle;
-    $("cfLead").textContent = phase === "confirm" ? L.cfLead : L.acLead;
-    const at = phase === "confirm" ? 1 : 2;
-    Array.from($("cfTrack").children).forEach((li, i) => {
-      li.classList.toggle("is-done", i < at);
-      li.classList.toggle("is-on", i === at);
-      li.querySelector("[data-tk]").textContent = i < at ? L.tkOk : i === at ? L.tkNow : "";
-    });
+    const waiting = phase === "confirm" || phase === "activate";
+    $("payIdle").hidden = waiting;
+    $("payWait").hidden = !waiting;
+    $("cfTitle").textContent = phase === "activate" ? L.acTitle : L.cfTitle;
+    $("cfLead").textContent = phase === "activate" ? L.acLead : L.cfLead;
+    if (waiting) lit(phase);
   }
 
   function syncJoin() {
@@ -532,14 +537,10 @@
     const fill = (s) => s.replace("{token}", joinState.token).replace("{net}", joinState.network);
     document.querySelectorAll("[data-dlg]").forEach((el) => { el.textContent = fill(L[el.dataset.dlg] || ""); });
     document.querySelectorAll("[data-dlg-aria]").forEach((el) => el.setAttribute("aria-label", L[el.dataset.dlgAria] || ""));
-    $("joinWhichItems").innerHTML =
-      L.whichYes.map((s) => `<li class="is-yes"><svg class="dlg-i" aria-hidden="true"><use href="#i-check"/></svg>${s}</li>`).join("") +
-      L.whichNo.map((s) => `<li class="is-no"><svg class="dlg-i" aria-hidden="true"><use href="#i-x"/></svg>${s}</li>`).join("");
-
+    $("joinHelpItems").innerHTML = L.helpItems.map((s) => `<li>${fill(s)}</li>`).join("");
     const coin = "#c-" + joinState.token.toLowerCase();
     $("walQrIcon").setAttribute("href", coin);
     $("payInIcon").setAttribute("href", coin);
-    $("payInVal").textContent = "5.00 " + joinState.token;
     $("walToken").dataset.at = joinState.token === "USDT" ? "1" : "0";
     $("walToken").querySelectorAll("[data-token]").forEach((b) => {
       const on = b.dataset.token === joinState.token;
@@ -554,26 +555,25 @@
     $("walAddr").innerHTML = `<b>${a.slice(0, 5)}</b>${a.slice(5, -4)}<b>${a.slice(-4)}</b>`;
     setLive($("walLive").dataset.at);
     setPhase(joinState.phase);
-    syncRail();
+    syncStep();
     syncCountdowns();
   }
 
-  function syncRail() {
-    const at = RAIL_AT[joinState.pane];
-    $("joinRailLabel").textContent = T().dlg.rail[at];
-    $("joinRail").querySelectorAll("i").forEach((bar, i) => {
-      bar.classList.toggle("is-done", i < at);
-      bar.classList.toggle("is-now", i === at - 1 && at < 3);
-      if (i === at - 1 && at < 3) bar.classList.remove("is-done");
-    });
-    joinDialog.setAttribute("aria-label", T().dlg.rail[at]);
+  function syncStep() {
+    const L = T().dlg, at = joinState.pane;
+    $("joinStep").textContent = L.step[STEP_AT[at]];
+    joinDialog.setAttribute("aria-label", { login: L.loginTitle, wallet: L.walTitle, pay: L.payTitle, infini: L.infTitle, done: L.okTitle }[at].replace("{token}", joinState.token));
+    $("joinDemoText").textContent = L.demoText[at];
+    const act = at === "wallet" ? L.demoIn : at === "done" ? L.demoAgain : "";
+    $("joinDemoBtn").hidden = !act;
+    $("joinDemoBtn").textContent = act.replace("{token}", joinState.token);
   }
 
-  // The member pass itself lands in the dialog, cloned from the hero
+  // the member pass itself, cloned from the hero
   function mountPass() {
     const slot = $("joinPass");
     const src = $("passCard");
-    if (!slot || !src) return;
+    if (!slot || !src || slot.firstChild) return;
     const card = src.cloneNode(true);
     ["id", "role", "tabindex", "aria-pressed"].forEach((a) => card.removeAttribute(a));
     card.classList.remove("is-flipped", "is-hovered");
@@ -582,30 +582,35 @@
     const fit = document.createElement("div");
     fit.className = "dlg-pass-fit";
     fit.append(card);
-    slot.replaceChildren(fit);
+    const veil = document.createElement("span");
+    veil.className = "jn-veil";
+    card.querySelector(".pass-front").append(veil);
+    slot.append(fit);
     window.__fxPass?.mount(card);
   }
 
   function showPane(name) {
     const shown = joinState.pane;
     stopTimers();
-    [$("joinLogin"), $("joinDeposited"), $("joinPay"), $("walSend")].forEach((b) => b.classList.remove("is-loading"));
+    [$("joinLogin"), $("joinPay")].forEach((b) => b.classList.remove("is-loading"));
+    $("joinDemoBtn").disabled = false;
     setNetMenu(false);
     if (name === "wallet") setLive("wait");
     const dir = PANES.indexOf(name) >= PANES.indexOf(shown) ? 1 : -1;
     const had = joinView.contains(document.activeElement);
     const change = () => {
       panes.forEach((p, key) => { p.hidden = key !== name; });
+      joinDialog.dataset.at = name;
+      lit(name === "pay" && joinState.phase !== "idle" ? joinState.phase : name);
+      syncStep();
       if (name === "done") {
-        mountPass();
         // one frame later, once the dialog has its new height
-        requestAnimationFrame(() => { if (joinState.pane === "done") window.D0PassReveal?.play({ slot: $("joinPass"), stack: joinModal.querySelector(".dlg-stack") }); });
+        requestAnimationFrame(() => { if (joinState.pane === "done") window.D0PassReveal?.play({ slot: $("joinStage"), stack: joinModal.querySelector(".dlg-stack"), pane: panes.get("done") }); });
       }
       if (had) joinDialog.focus({ preventScroll: true });
     };
     window.D0PassReveal?.stop();
     joinState.pane = name;
-    syncRail();
     if (DLG.isOpen(joinModal) && shown !== name) {
       let first = true;
       DLG.morph(joinView, change, { dir, swap: () => { const p = panes.get(first ? shown : name); first = false; return p; } });
@@ -623,13 +628,14 @@
   }
 
   function openJoinModal(at) {
-    if (at === "pay") { joinState.loggedIn = true; joinState.deposited = true; }
-    if (at === "wallet") joinState.loggedIn = true;
-    const name = at === "login" ? "login" : !joinState.loggedIn ? "login" : joinState.deposited ? "pay" : at === "wallet" ? "wallet" : "deposit";
-    $("joinMissing").hidden = true;
-    setWhich(false);
-    showPane(name);
+    if (at) joinState.phase = "idle";
+    if (at === "pay" || at === "wallet") { joinState.loggedIn = true; joinState.deposited = at === "pay"; }
+    const { loggedIn, deposited, phase } = joinState;
+    mountPass();
+    setHelp(false);
+    showPane(at === "login" || !loggedIn ? "login" : phase === "active" ? "done" : deposited ? "pay" : "wallet");
     syncJoin();
+    if (joinState.pane === "pay" && phase !== "idle") runConfirm(phase);
     DLG.open(joinModal, { onEscape: closeJoinModal });
   }
 
@@ -638,9 +644,9 @@
     DLG.close(joinModal);
   }
 
-  function setWhich(open) {
-    $("joinWhich").setAttribute("aria-expanded", open ? "true" : "false");
-    $("joinWhichList").classList.toggle("is-open", open);
+  function setHelp(open) {
+    $("joinHelp").setAttribute("aria-expanded", open ? "true" : "false");
+    $("joinHelpList").classList.toggle("is-open", open);
   }
 
   // Topbar right button: "登录" (or "我的进度" once signed in / has order)
@@ -675,22 +681,15 @@
 
   $("joinLogin").addEventListener("click", (e) => busy(e.currentTarget, 700, () => {
     joinState.loggedIn = true;
-    showPane("deposit");
+    showPane(joinState.deposited ? "pay" : "wallet");
     syncCampaignChrome();
   }));
 
-  $("joinDeposited").addEventListener("click", (e) => busy(e.currentTarget, 900, () => {
-    if (joinState.deposited) { showPane("pay"); return; }
-    DLG.morph(joinView, () => { $("joinMissing").hidden = false; });
-  }));
-  $("joinWhich").addEventListener("click", (e) => setWhich(e.currentTarget.getAttribute("aria-expanded") !== "true"));
-  $("joinWallet").addEventListener("click", () => { markExternalReturn("wallet"); showPane("wallet"); });
-
   // Wallet: token, network, address, arrival
-  $("walBack").addEventListener("click", () => showPane("deposit"));
+  $("joinHelp").addEventListener("click", (e) => setHelp(e.currentTarget.getAttribute("aria-expanded") !== "true"));
   $("walToken").addEventListener("click", (e) => {
     const b = e.target.closest("[data-token]");
-    if (!b || $("walSend").classList.contains("is-loading")) return;
+    if (!b || $("walLive").dataset.at !== "wait") return;
     joinState.token = b.dataset.token;
     syncJoin();
   });
@@ -701,7 +700,7 @@
     other.click();
     other.focus();
   });
-  $("walNet").addEventListener("click", () => { if (!$("walSend").classList.contains("is-loading")) setNetMenu($("walNetMenu").hidden); });
+  $("walNet").addEventListener("click", () => { if ($("walLive").dataset.at === "wait") setNetMenu($("walNetMenu").hidden); });
   $("walNetMenu").addEventListener("click", (e) => {
     const o = e.target.closest("[data-net]");
     if (!o) return;
@@ -734,36 +733,50 @@
       btn.classList.remove("is-ok");
     }, 1600);
   }
-  $("walCopy").addEventListener("click", (e) => flashCopied(e.currentTarget, joinState.network === "Solana" ? ADDR.sol : ADDR.evm));
-
-  $("walSend").addEventListener("click", (e) => {
-    const btn = e.currentTarget;
-    if (btn.classList.contains("is-loading")) return;
-    btn.classList.add("is-loading");
-    setLive("busy");
-    later(1300, () => {
-      setLive("done");
-      btn.classList.add("is-ok");
-      btn.querySelector(".dlg-busy > span").textContent = T().dlg.payIn;
-      joinState.deposited = true;
-      DLG.mood(joinModal, "admiring");
-      later(850, () => { btn.classList.remove("is-ok"); syncJoin(); showPane("pay"); });
-    });
+  $("walCopy").addEventListener("click", (e) => {
+    flashCopied(e.currentTarget, joinState.network === "Solana" ? ADDR.sol : ADDR.evm);
+    markExternalReturn("wallet");
   });
 
-  // Infini: hand off, come back, confirm, activate
+  // the live page hears this from the chain; here the demo bar plays the transfer
+  function arrive() {
+    $("joinDemoBtn").disabled = true;
+    setNetMenu(false);
+    setLive("busy");
+    later(1300, () => {
+      joinState.deposited = true;
+      clearReturn();
+      setLive("done");
+      lit("arrived");
+      DLG.mood(joinModal, "admiring");
+      later(1200, () => showPane("pay"));
+    });
+  }
+  $("joinDemoBtn").addEventListener("click", () => {
+    if (joinState.pane === "wallet") { arrive(); return; }
+    Object.assign(joinState, { loggedIn: false, deposited: false });
+    setPhase("idle");
+    showPane("login");
+    syncCampaignChrome();
+  });
+
+  // Infini: hand off, come back, confirm and activate on the same screen
   $("joinPay").addEventListener("click", (e) => busy(e.currentTarget, 700, () => { markExternalReturn("infini"); showPane("infini"); }));
-  $("infBack").addEventListener("click", () => showPane("pay"));
-  $("infPaid").addEventListener("click", startConfirm);
+  $("infBack").addEventListener("click", () => { clearReturn(); showPane("pay"); });
+  $("infPaid").addEventListener("click", () => startConfirm());
 
   function startConfirm() {
-    pendingExternalReturn = null;
+    clearReturn();
     setPhase("confirm");
-    showPane("confirm");
-    later(2200, () => {
+    showPane("pay");
+    runConfirm("confirm");
+  }
+  function runConfirm(from) {
+    const activate = () => {
       DLG.morph(joinView, () => setPhase("activate"));
-      later(1700, () => { showPane("done"); syncCampaignChrome(); });
-    });
+      later(1700, () => { setPhase("active"); showPane("done"); syncCampaignChrome(); });
+    };
+    if (from === "activate") activate(); else later(2400, activate);
   }
 
   $("joinStart").addEventListener("click", () => showToast(T().dlg.okToast));

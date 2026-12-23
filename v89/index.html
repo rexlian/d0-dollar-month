@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="./fx-card.css?v=106a" />
 <link rel="stylesheet" href="./fx-motion.css?v=98a" />
 <link rel="stylesheet" href="./fx-layout.css?v=101a" />
-<link rel="stylesheet" href="./modal.css?v=108a" />
+<link rel="stylesheet" href="./modal.css?v=109a" />
 <link rel="stylesheet" href="./fx-type.css?v=99a" />
 </head>
 <body class="is-hero v89-body">
@@ -394,41 +394,32 @@
   <div class="dlg-scrim" id="joinModal" hidden>
     <div class="dlg-stack">
       <span class="dlg-pet" aria-hidden="true"></span>
-      <div class="dlg" id="joinDialog" role="dialog" aria-modal="true" tabindex="-1">
+      <div class="dlg" id="joinDialog" role="dialog" aria-modal="true" tabindex="-1" data-at="login">
         <header class="dlg-head">
-          <div class="dlg-rail" id="joinRail"><span class="dlg-rail-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="dlg-rail-label" id="joinRailLabel"></span></div>
+          <span class="jn-step" id="joinStep"></span>
           <button type="button" class="dlg-x" data-dlg-close data-dlg-aria="close"><svg class="dlg-i" aria-hidden="true"><use href="#i-x"/></svg></button>
         </header>
+        <div class="jn-stage" id="joinStage" aria-hidden="true"><div class="jn-pass" id="joinPass"></div></div>
         <div class="dlg-view" id="joinView" aria-live="polite">
 
-          <section class="dlg-pane" data-pane="login">
+          <section class="dlg-pane is-mid" data-pane="login">
             <div class="dlg-body">
               <h2 class="dlg-title" data-dlg="loginTitle"></h2>
-              <p class="dlg-lead" data-dlg="loginLead"></p>
-              <div class="dlg-box">
-                <div class="dlg-box-head"><span data-dlg="product"></span><strong>$1.00</strong></div>
-                <dl class="dlg-rows"><div class="dlg-row"><dt data-dlg="loginInK"></dt><dd><span data-dlg="loginInV"></span></dd></div><div class="dlg-row"><dt data-dlg="renew"></dt><dd><span data-dlg="off"></span></dd></div></dl>
-              </div>
+              <dl class="jn-sum">
+                <div><dt data-dlg="sumInK"></dt><dd class="jn-fig">5<small>USDC / USDT</small></dd><dd class="jn-keep"><svg class="dlg-i" aria-hidden="true"><use href="#i-check"/></svg><span data-dlg="sumInV"></span></dd></div>
+                <div><dt data-dlg="sumPayK"></dt><dd class="jn-fig">$1</dd><dd data-dlg="sumPayV"></dd></div>
+              </dl>
             </div>
-            <footer class="dlg-foot"><button type="button" class="dlg-btn" data-dlg-close><span data-dlg="back"></span></button><button type="button" class="dlg-btn is-main" id="joinLogin"><span data-dlg="loginBtn"></span><span class="dlg-busy"><i class="dlg-spin" aria-hidden="true"></i><span data-dlg="loginBusy"></span></span></button></footer>
-          </section>
-
-          <section class="dlg-pane" data-pane="deposit" hidden>
-            <div class="dlg-body">
-              <h2 class="dlg-title" data-dlg="depTitle"></h2>
-              <p class="dlg-lead" data-dlg="depLead"></p>
-              <div class="dlg-alert" id="joinMissing" role="status" hidden><svg class="dlg-i" aria-hidden="true"><use href="#i-info"/></svg><div><strong data-dlg="missTitle"></strong><span data-dlg="missText"></span></div></div>
-              <dl class="dlg-box dlg-rows"><div class="dlg-row"><dt data-dlg="depHowK"></dt><dd><span data-dlg="depHowV"></span></dd></div><div class="dlg-row"><dt data-dlg="fee"></dt><dd><span data-dlg="feeV"></span></dd></div><div class="dlg-row"><dt data-dlg="left"></dt><dd><span data-cd="72h"></span></dd></div></dl>
-              <button type="button" class="dlg-more" id="joinWhich" aria-expanded="false" aria-controls="joinWhichList"><span data-dlg="which"></span><svg class="dlg-i" aria-hidden="true"><use href="#i-down"/></svg></button>
-              <div class="dlg-fold" id="joinWhichList"><ul id="joinWhichItems"></ul></div>
-            </div>
-            <footer class="dlg-foot"><button type="button" class="dlg-btn" id="joinDeposited"><span data-dlg="depDone"></span><span class="dlg-busy"><i class="dlg-spin" aria-hidden="true"></i><span data-dlg="depBusy"></span></span></button><button type="button" class="dlg-btn is-main" id="joinWallet"><span data-dlg="depBtn"></span></button></footer>
+            <footer class="dlg-foot"><button type="button" class="dlg-btn is-main" id="joinLogin"><span data-dlg="loginBtn"></span><span class="dlg-busy"><i class="dlg-spin" aria-hidden="true"></i><span data-dlg="loginBusy"></span></span></button></footer>
+            <p class="jn-fine" data-dlg="loginNote"></p>
           </section>
 
           <section class="dlg-pane" data-pane="wallet" hidden>
-            <div class="dlg-body">
+            <div class="jn-top">
               <h2 class="dlg-title" data-dlg="walTitle"></h2>
-              <p class="dlg-lead" data-dlg="walLead"></p>
+              <p class="jn-keep"><svg class="dlg-i" aria-hidden="true"><use href="#i-check"/></svg><span data-dlg="walKeep"></span></p>
+            </div>
+            <div class="dlg-body">
               <div class="dlg-picks">
                 <div class="dlg-seg" id="walToken" role="radiogroup" data-at="0" data-dlg-aria="tokenAria">
                   <button type="button" role="radio" aria-checked="true" data-token="USDC"><svg class="dlg-coin" aria-hidden="true"><use href="#c-usdc"/></svg>USDC</button>
@@ -439,30 +430,42 @@
                   <div class="dlg-menu" id="walNetMenu" role="listbox" hidden><button type="button" role="option" data-net="Solana" aria-selected="false"><svg class="dlg-coin" aria-hidden="true"><use href="#c-solana"/></svg>Solana<svg class="dlg-i" aria-hidden="true"><use href="#i-check"/></svg></button><button type="button" role="option" data-net="Base" aria-selected="false"><svg class="dlg-coin" aria-hidden="true"><use href="#c-base"/></svg>Base<svg class="dlg-i" aria-hidden="true"><use href="#i-check"/></svg></button><button type="button" role="option" data-net="Arbitrum" aria-selected="false"><svg class="dlg-coin" aria-hidden="true"><use href="#c-arbitrum"/></svg>Arbitrum<svg class="dlg-i" aria-hidden="true"><use href="#i-check"/></svg></button><button type="button" role="option" data-net="Ethereum" aria-selected="false"><svg class="dlg-coin" aria-hidden="true"><use href="#c-ethereum"/></svg>Ethereum<svg class="dlg-i" aria-hidden="true"><use href="#i-check"/></svg></button></div>
                 </div>
               </div>
-              <div class="dlg-recv">
-                <div class="dlg-qr" aria-hidden="true"><svg viewBox="0 0 25 25"><path fill="#14101f" d="M0 0h7v1h-7zM9 0h1v1h-1zM12 0h1v1h-1zM14 0h1v1h-1zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM10 1h4v1h-4zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h3v1h-3zM12 2h2v1h-2zM15 2h2v1h-2zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h3v1h-3zM13 3h1v1h-1zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM10 4h1v1h-1zM14 4h2v1h-2zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM15 5h2v1h-2zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM8 7h3v1h-3zM12 7h3v1h-3zM0 8h3v1h-3zM4 8h5v1h-5zM10 8h2v1h-2zM14 8h1v1h-1zM17 8h2v1h-2zM22 8h1v1h-1zM2 9h3v1h-3zM10 9h2v1h-2zM15 9h3v1h-3zM19 9h2v1h-2zM22 9h3v1h-3zM2 10h3v1h-3zM6 10h4v1h-4zM13 10h1v1h-1zM17 10h7v1h-7zM2 11h3v1h-3zM11 11h1v1h-1zM13 11h1v1h-1zM18 11h5v1h-5zM24 11h1v1h-1zM1 12h3v1h-3zM6 12h1v1h-1zM8 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM21 12h4v1h-4zM1 13h5v1h-5zM9 13h1v1h-1zM11 13h3v1h-3zM18 13h2v1h-2zM21 13h2v1h-2zM24 13h1v1h-1zM0 14h1v1h-1zM2 14h6v1h-6zM9 14h1v1h-1zM11 14h2v1h-2zM14 14h6v1h-6zM21 14h1v1h-1zM23 14h2v1h-2zM1 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM12 15h2v1h-2zM15 15h1v1h-1zM19 15h3v1h-3zM0 16h2v1h-2zM3 16h1v1h-1zM5 16h2v1h-2zM8 16h2v1h-2zM11 16h1v1h-1zM14 16h1v1h-1zM16 16h5v1h-5zM23 16h2v1h-2zM8 17h2v1h-2zM11 17h1v1h-1zM15 17h2v1h-2zM20 17h2v1h-2zM23 17h2v1h-2zM0 18h7v1h-7zM8 18h1v1h-1zM13 18h1v1h-1zM15 18h2v1h-2zM18 18h1v1h-1zM20 18h3v1h-3zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h4v1h-4zM16 19h1v1h-1zM20 19h2v1h-2zM23 19h2v1h-2zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM8 20h1v1h-1zM12 20h1v1h-1zM15 20h6v1h-6zM22 20h2v1h-2zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM9 21h5v1h-5zM15 21h1v1h-1zM18 21h3v1h-3zM23 21h1v1h-1zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM8 22h2v1h-2zM11 22h2v1h-2zM14 22h2v1h-2zM18 22h2v1h-2zM24 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM12 23h3v1h-3zM19 23h3v1h-3zM23 23h2v1h-2zM0 24h7v1h-7zM8 24h1v1h-1zM11 24h1v1h-1zM14 24h6v1h-6zM21 24h2v1h-2zM24 24h1v1h-1z"/></svg><svg class="dlg-coin"><use id="walQrIcon" href="#c-usdc"/></svg></div>
-                <div class="dlg-recv-info">
-                  <span class="dlg-recv-k" data-dlg="addrK"></span>
-                  <p class="dlg-addr" id="walAddr"></p>
-                  <button type="button" class="dlg-mini" id="walCopy"><svg class="dlg-i" aria-hidden="true"><use href="#i-copy"/></svg><span data-dlg="addrCopy"></span></button>
+              <div class="jn-recv">
+                <div class="dlg-recv">
+                  <div class="dlg-qr" aria-hidden="true"><svg viewBox="0 0 25 25"><path fill="#14101f" d="M0 0h7v1h-7zM9 0h1v1h-1zM12 0h1v1h-1zM14 0h1v1h-1zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM10 1h4v1h-4zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h3v1h-3zM12 2h2v1h-2zM15 2h2v1h-2zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h3v1h-3zM13 3h1v1h-1zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM10 4h1v1h-1zM14 4h2v1h-2zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM15 5h2v1h-2zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM8 7h3v1h-3zM12 7h3v1h-3zM0 8h3v1h-3zM4 8h5v1h-5zM10 8h2v1h-2zM14 8h1v1h-1zM17 8h2v1h-2zM22 8h1v1h-1zM2 9h3v1h-3zM10 9h2v1h-2zM15 9h3v1h-3zM19 9h2v1h-2zM22 9h3v1h-3zM2 10h3v1h-3zM6 10h4v1h-4zM13 10h1v1h-1zM17 10h7v1h-7zM2 11h3v1h-3zM11 11h1v1h-1zM13 11h1v1h-1zM18 11h5v1h-5zM24 11h1v1h-1zM1 12h3v1h-3zM6 12h1v1h-1zM8 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM21 12h4v1h-4zM1 13h5v1h-5zM9 13h1v1h-1zM11 13h3v1h-3zM18 13h2v1h-2zM21 13h2v1h-2zM24 13h1v1h-1zM0 14h1v1h-1zM2 14h6v1h-6zM9 14h1v1h-1zM11 14h2v1h-2zM14 14h6v1h-6zM21 14h1v1h-1zM23 14h2v1h-2zM1 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM12 15h2v1h-2zM15 15h1v1h-1zM19 15h3v1h-3zM0 16h2v1h-2zM3 16h1v1h-1zM5 16h2v1h-2zM8 16h2v1h-2zM11 16h1v1h-1zM14 16h1v1h-1zM16 16h5v1h-5zM23 16h2v1h-2zM8 17h2v1h-2zM11 17h1v1h-1zM15 17h2v1h-2zM20 17h2v1h-2zM23 17h2v1h-2zM0 18h7v1h-7zM8 18h1v1h-1zM13 18h1v1h-1zM15 18h2v1h-2zM18 18h1v1h-1zM20 18h3v1h-3zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h4v1h-4zM16 19h1v1h-1zM20 19h2v1h-2zM23 19h2v1h-2zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM8 20h1v1h-1zM12 20h1v1h-1zM15 20h6v1h-6zM22 20h2v1h-2zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM9 21h5v1h-5zM15 21h1v1h-1zM18 21h3v1h-3zM23 21h1v1h-1zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM8 22h2v1h-2zM11 22h2v1h-2zM14 22h2v1h-2zM18 22h2v1h-2zM24 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM12 23h3v1h-3zM19 23h3v1h-3zM23 23h2v1h-2zM0 24h7v1h-7zM8 24h1v1h-1zM11 24h1v1h-1zM14 24h6v1h-6zM21 24h2v1h-2zM24 24h1v1h-1z"/></svg><svg class="dlg-coin"><use id="walQrIcon" href="#c-usdc"/></svg></div>
+                  <div class="dlg-recv-info">
+                    <span class="dlg-recv-k" data-dlg="addrK"></span>
+                    <p class="dlg-addr" id="walAddr"></p>
+                    <p class="jn-only" data-dlg="walOnly"></p>
+                  </div>
                 </div>
+                <p class="dlg-live" id="walLive" data-at="wait" role="status"><span class="dlg-live-mark" aria-hidden="true"></span><span id="walLiveText"></span></p>
               </div>
-              <p class="dlg-live" id="walLive" data-at="wait" role="status"><span class="dlg-live-mark" aria-hidden="true"></span><span id="walLiveText"></span></p>
-              <p class="dlg-note" data-dlg="walNote"></p>
+              <div class="jn-line">
+                <button type="button" class="dlg-more" id="joinHelp" aria-expanded="false" aria-controls="joinHelpList"><span data-dlg="help"></span><svg class="dlg-i" aria-hidden="true"><use href="#i-down"/></svg></button>
+                <span class="jn-left"><span data-dlg="left"></span> <b data-cd="72h"></b></span>
+              </div>
+              <div class="dlg-fold" id="joinHelpList"><ul id="joinHelpItems"></ul></div>
             </div>
-            <footer class="dlg-foot"><button type="button" class="dlg-btn" id="walBack"><span data-dlg="back"></span></button><button type="button" class="dlg-btn is-main" id="walSend"><span data-dlg="walBtn"></span><span class="dlg-busy"><i class="dlg-spin" aria-hidden="true"></i><span data-dlg="liveBusy"></span></span></button></footer>
+            <footer class="dlg-foot"><button type="button" class="dlg-btn is-main" id="walCopy"><svg class="dlg-i" aria-hidden="true"><use href="#i-copy"/></svg><span data-dlg="addrCopy"></span></button></footer>
           </section>
 
-          <section class="dlg-pane" data-pane="pay" hidden>
+          <section class="dlg-pane is-mid" data-pane="pay" hidden>
             <div class="dlg-body">
-              <h2 class="dlg-title" data-dlg="payTitle"></h2>
+              <h2 class="jn-price" data-dlg-aria="payTitle">$1</h2>
               <p class="dlg-lead" data-dlg="payLead"></p>
-              <div class="dlg-box">
-                <div class="dlg-box-head"><span data-dlg="product"></span><strong>$1.00</strong></div>
-                <dl class="dlg-rows"><div class="dlg-row"><dt data-dlg="payIn"></dt><dd><svg class="dlg-coin" aria-hidden="true"><use id="payInIcon" href="#c-usdc"/></svg><span id="payInVal"></span></dd></div><div class="dlg-row"><dt data-dlg="renew"></dt><dd><span data-dlg="off"></span></dd></div><div class="dlg-row"><dt data-dlg="left"></dt><dd><span data-cd="72h"></span></dd></div></dl>
-              </div>
+              <p class="jn-has"><svg class="dlg-coin" aria-hidden="true"><use id="payInIcon" href="#c-usdc"/></svg><span data-dlg="payHas"></span></p>
             </div>
-            <footer class="dlg-foot"><button type="button" class="dlg-btn" data-dlg-close><span data-dlg="back"></span></button><button type="button" class="dlg-btn is-main" id="joinPay"><span data-dlg="payBtn"></span><span class="dlg-busy"><i class="dlg-spin" aria-hidden="true"></i><span data-dlg="payBusy"></span></span></button></footer>
+            <div class="jn-idle" id="payIdle">
+              <footer class="dlg-foot"><button type="button" class="dlg-btn is-main" id="joinPay"><span data-dlg="payBtn"></span><span class="dlg-busy"><i class="dlg-spin" aria-hidden="true"></i><span data-dlg="payBusy"></span></span></button></footer>
+              <p class="jn-fine"><span data-dlg="payNote"></span></p>
+              <p class="jn-fine jn-left"><span data-dlg="left"></span> <b data-cd="72h"></b></p>
+            </div>
+            <div class="jn-wait" id="payWait" role="status" hidden>
+              <strong><i class="dlg-spin" aria-hidden="true"></i><span id="cfTitle"></span></strong>
+              <p id="cfLead"></p>
+              <p class="jn-order"><span data-dlg="orderNo"></span> D0-20270112-8492</p>
+            </div>
           </section>
 
           <section class="dlg-pane" data-pane="infini" hidden>
@@ -473,35 +476,22 @@
                 <div class="dlg-box-head"><span data-dlg="infDue"></span><strong>$1.00</strong></div>
                 <dl class="dlg-rows"><div class="dlg-row"><dt data-dlg="infWith"></dt><dd>USDC / USDT</dd></div><div class="dlg-row"><dt data-dlg="orderNo"></dt><dd>D0-20270112-8492</dd></div><div class="dlg-row"><dt data-dlg="infLeft"></dt><dd><span data-cd="30m"></span></dd></div></dl>
               </div>
-              <p class="dlg-note" data-dlg="infNote"></p>
             </div>
             <footer class="dlg-foot"><button type="button" class="dlg-btn" id="infBack"><span data-dlg="back"></span></button><button type="button" class="dlg-btn is-main" id="infPaid"><span data-dlg="infBtn"></span></button></footer>
           </section>
 
-          <section class="dlg-pane" data-pane="confirm" hidden>
-            <div class="dlg-body" style="padding-bottom:32px">
-              <h2 class="dlg-title" id="cfTitle"></h2>
-              <p class="dlg-lead" id="cfLead"></p>
-              <ol class="dlg-track" id="cfTrack">
-                <li class="is-done"><span class="dlg-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span data-dlg="tkIn"></span><span data-tk></span></li>
-                <li><span class="dlg-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span data-dlg="tkPay"></span><span data-tk></span></li>
-                <li><span class="dlg-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span data-dlg="tkOn"></span><span data-tk></span></li>
-              </ol>
-              <dl class="dlg-box dlg-rows" style="margin-top:12px"><div class="dlg-row"><dt data-dlg="orderNo"></dt><dd>D0-20270112-8492</dd></div></dl>
-            </div>
-          </section>
-
-          <section class="dlg-pane" data-pane="done" hidden>
+          <section class="dlg-pane is-mid" data-pane="done" hidden>
             <div class="dlg-body">
-              <div class="dlg-pass" id="joinPass" aria-hidden="true"></div>
               <h2 class="dlg-title" data-dlg="okTitle"></h2>
               <p class="dlg-lead" data-dlg="okLead"></p>
             </div>
-            <footer class="dlg-foot"><button type="button" class="dlg-btn" data-dlg-close><span data-dlg="okClose"></span></button><button type="button" class="dlg-btn is-main" id="joinStart"><span data-dlg="okBtn"></span></button></footer>
+            <footer class="dlg-foot"><button type="button" class="dlg-btn is-main" id="joinStart"><span data-dlg="okBtn"></span></button></footer>
           </section>
 
         </div>
       </div>
+      <!-- prototype only: the live page has none of this -->
+      <div class="jn-demo" id="joinDemo"><span class="dlg-tag" data-dlg="demo"></span><span id="joinDemoText"></span><button type="button" class="dlg-mini" id="joinDemoBtn"></button></div>
     </div>
   </div>
 
@@ -529,11 +519,11 @@
   <script src="./retro-fx.js?v=94a"></script>
   <script src="./particles.js?v=95a"></script>
   <script src="./i18n.js?v=99a"></script>
-  <script src="./i18n-dialogs.js?v=108a"></script>
+  <script src="./i18n-dialogs.js?v=109a"></script>
   <script src="./audio.js?v=93a"></script>
-  <script src="./dialog.js?v=93c"></script>
-  <script src="./pass-reveal.js?v=101a"></script>
-  <script src="./campaign.js?v=108a"></script>
+  <script src="./dialog.js?v=109a"></script>
+  <script src="./pass-reveal.js?v=109a"></script>
+  <script src="./campaign.js?v=109a"></script>
 <script src="./v89b.js?v=93a"></script>
 <script src="./orbit.js?v=92f"></script>
 <script src="./orb.js?v=93b"></script>

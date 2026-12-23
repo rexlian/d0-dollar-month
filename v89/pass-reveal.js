@@ -1,4 +1,4 @@
-/* The last step of the join dialog. Light gathers along the brand orbit, the pass turns out of it,
+/* The last step of the join dialog. Light gathers along the brand orbit, the pass turns once and comes round lit,
    then one bead keeps circling the card. Every frame is a pure function of time, so slow machines skip frames
    but never slow down. Test hook: D0PassReveal.seek(ms). */
 (() => {
@@ -154,19 +154,19 @@
     cancelAnimationFrame(run.raf);
     run.anims.forEach((a) => a.cancel());
     run.back.c.remove(); run.front.c.remove();
-    run.rail?.classList.remove("is-lit");
     run = null;
   }
 
-  /* slot: holds .dlg-pass-fit with the pass in it. stack: the dialog's outer box, so sparks may leave the card. */
-  function play({ slot, stack }) {
+  /* slot: holds .dlg-pass-fit with the pass in it. stack: the dialog's outer box, so sparks may leave the card.
+     pane: its title and lead come in after the light. */
+  function play({ slot, stack, pane }) {
     stop();
-    const fit = slot.querySelector(".dlg-pass-fit"), dlg = stack.querySelector(".dlg"), pane = slot.closest(".dlg-pane");
+    const fit = slot.querySelector(".dlg-pass-fit"), dlg = stack.querySelector(".dlg");
     if (!fit || reduceMQ.matches || !slot.animate) return;
     const box = slot.getBoundingClientRect(), outer = stack.getBoundingClientRect();
     const width = dlg.offsetWidth, cy = fit.offsetTop + fit.offsetHeight / 2;
     const inDlg = box.top - dlg.getBoundingClientRect().top + cy + 10;
-    const back = layer(dlg, "dlg-light", width, dlg.offsetHeight);
+    const back = layer(dlg, "dlg-light", width, Math.max(560, dlg.offsetHeight));
     const front = layer(stack, "dlg-sparks", Math.min(900, window.innerWidth), 640);
     front.c.style.top = box.top - outer.top + cy + 10 - 320 + "px";
     dlg.prepend(back.c);
@@ -181,14 +181,14 @@
 
     const ease = "cubic-bezier(.2,.8,.2,1)", still = getComputedStyle(dlg).boxShadow;
     const add = (el, frames, delay, duration, easing = ease) => el && run.anims.push(el.animate(frames, { delay, duration, easing, fill: "backwards" }));
-    run = { slot, back, front, cy: inDlg, rx: Math.min(206, width / 2 - 16), ry: 52, rail: stack.querySelector(".dlg-rail"), anims: [], t0: null, raf: 0 };
+    run = { slot, back, front, cy: inDlg, rx: Math.min(206, width / 2 - 16), ry: 52, anims: [], t0: null, raf: 0 };
 
     add(fit, [
-      { opacity: 0, transform: "translateY(6px) scale(.12) rotateX(24deg) rotateY(-300deg)", easing: "cubic-bezier(.16,.7,.3,1)" },
-      { opacity: 1, offset: 0.08 },
-      { transform: "translateY(-7px) scale(1.07) rotateX(-5deg) rotateY(12deg)", offset: 0.68, easing: "cubic-bezier(.4,0,.3,1)" },
-      { opacity: 1, transform: "none" }
-    ], HIT - 50, 1130, "linear");
+      { transform: "none", easing: "cubic-bezier(.5,0,.8,.4)" },
+      { transform: "translateY(4px) scale(.86) rotateX(10deg) rotateY(18deg)", offset: 0.34, easing: "cubic-bezier(.16,.7,.3,1)" },
+      { transform: "translateY(-7px) scale(1.07) rotateX(-5deg) rotateY(-348deg)", offset: 0.8, easing: "cubic-bezier(.4,0,.3,1)" },
+      { transform: "rotateY(-360deg)" }
+    ], 0, 1800, "linear");
     add(glint, [{ transform: "translateX(-160%) skewX(-20deg)" }, { transform: "translateX(320%) skewX(-20deg)" }], 1240, 860, "cubic-bezier(.4,0,.2,1)");
     add(dlg, [
       { boxShadow: still, scale: "1" },
@@ -201,7 +201,6 @@
       { translate: "0 0", easing: "cubic-bezier(.2,.7,.4,1)" }, { translate: "0 -24px", offset: 0.3, easing: "cubic-bezier(.6,0,.8,.4)" },
       { translate: "0 0", offset: 0.58, easing: "cubic-bezier(.2,.7,.4,1)" }, { translate: "0 -9px", offset: 0.78, easing: "cubic-bezier(.6,0,.8,.4)" }, { translate: "0 0" }
     ], HIT + 90, 820, "linear");
-    run.rail?.classList.add("is-lit");
     draw(0);
     run.raf = requestAnimationFrame(frame);
   }
@@ -210,7 +209,7 @@
     if (!run) return;
     cancelAnimationFrame(run.raf);
     // finished animations drop out of getAnimations(), so the reveal's own ones come from the list
-    const css = run.slot.closest(".dlg-stack").getAnimations({ subtree: true }).filter((a) => /^dlg-(pass-float|lit)$/.test(a.animationName || ""));
+    const css = run.slot.closest(".dlg-stack").getAnimations({ subtree: true }).filter((a) => /^dlg-pass-float$/.test(a.animationName || ""));
     [...run.anims, ...css].forEach((a) => { a.pause(); a.currentTime = t; });
     draw(t);
   }
