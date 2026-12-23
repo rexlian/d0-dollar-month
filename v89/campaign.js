@@ -296,11 +296,14 @@
     const R = T().dlg.rules;
     // the zone is the same for every stop, so it is said once, beside the label
     const zone = (R.dates[0][2].match(/\(([^)]+)\)/) || [])[1] || "";
-    const dates = `<ol class="rl-dates">${R.dates.map(([name, day, hour]) => `<li><strong>${day}</strong><span>${hour.replace(/\s*\([^)]*\)/, "")}</span><span>${name}</span></li>`).join("")}</ol>`;
+    const mark = (id, text) => `<li class="is-${id}"><svg class="dlg-i" aria-hidden="true"><use href="#i-${id === "yes" ? "check" : "x"}"/></svg><span>${text}</span></li>`;
+    const open = [...fullRulesEl.querySelectorAll("details[open]")].map((d) => d.dataset.rulesGroup);
     fullRulesEl.innerHTML = `
-      <p class="rl-lead">${R.lead.map((s) => `<span>${s}</span>`).join("")}</p>
-      <p class="rl-sub">${R.sub}</p>
-      <div class="rl-list">${R.groups.map((g) => `<section class="rl-item" data-rules-group="${g.id}"><h3>${g.title}${g.note ? `<small>${g.note.replace("{zone}", zone)}</small>` : ""}</h3><div>${g.id === "dates" ? dates : `<p>${g.main}</p><p class="rl-more">${g.more}</p>`}</div></section>`).join("")}</div>`;
+      <div class="rl-hero"><h3 class="rl-title">${R.title}</h3><p class="rl-sub">${R.sub.map((x) => `<span>${x}</span>`).join(" ")}</p><span class="rl-card" aria-hidden="true"><img src="./assets/pass-dialog/11.webp?v=117a" alt="" width="896" height="578" decoding="async" /></span></div>
+      <dl class="rl-keys">${R.keys.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl>
+      <section class="rl-when" data-rules-group="dates"><h4>${R.when[0]}<small>${R.when[1].replace("{zone}", zone)}</small></h4><ol class="rl-dates">${R.dates.map(([name, day, hour]) => `<li><strong>${day}<span>${hour.replace(/\s*\([^)]*\)/, "")}</span></strong><span>${name}</span></li>`).join("")}</ol></section>
+      <div class="rl-pair">${R.lists.map((g) => `<section data-rules-group="${g.id}"><h4>${g.title}</h4><ul>${g.yes.map((x) => mark("yes", x)).join("")}${g.no.map((x) => mark("no", x)).join("")}</ul>${g.note ? `<p class="rl-note">${g.note}</p>` : ""}</section>`).join("")}</div>
+      <div class="rl-asks">${R.asks.map((g) => `<details data-rules-group="${g.id}"${open.includes(g.id) ? " open" : ""}><summary>${g.q}<svg class="dlg-i" aria-hidden="true"><use href="#i-down"/></svg></summary><p>${g.a}</p></details>`).join("")}</div>`;
     syncRulesClock();
   }
 
@@ -907,10 +910,24 @@
   const syncRulesEdge = () => fullRulesEl.classList.toggle("has-more", fullRulesEl.scrollHeight - fullRulesEl.scrollTop - fullRulesEl.clientHeight > 4);
   fullRulesEl.addEventListener("scroll", syncRulesEdge, { passive: true });
   window.addEventListener("resize", syncRulesEdge, { passive: true });
+  if ("ResizeObserver" in window) new ResizeObserver(syncRulesEdge).observe(fullRulesEl);
+  // an answer opened at the bottom edge is brought into view
+  fullRulesEl.addEventListener("toggle", (e) => {
+    syncRulesEdge();
+    if (!e.target.open || rulesModal.hidden) return;
+    // the list can only scroll as far as the answer has grown, so this waits for it
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setTimeout(() => {
+      const past = e.target.getBoundingClientRect().bottom + 24 - fullRulesEl.getBoundingClientRect().bottom;
+      if (e.target.open && past > 0) fullRulesEl.scrollBy({ top: past, behavior: still ? "auto" : "smooth" });
+      syncRulesEdge();
+    }, still ? 0 : 270);
+  }, true);
 
   // `group` is the part the person asked about: it is scrolled into view and lit once
   function openRulesModal(group) {
     syncRulesClock();
+    fullRulesEl.querySelectorAll("details").forEach((d) => { d.open = d.dataset.rulesGroup === group; });
     DLG.open(rulesModal);
     fullRulesEl.scrollTop = 0;
     const target = group && fullRulesEl.querySelector(`[data-rules-group="${group}"]`);

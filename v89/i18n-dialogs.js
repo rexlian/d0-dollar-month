@@ -15,18 +15,22 @@
       infTitle: "Infini 收银台", infLead: "正式版会跳转到 Infini 的付款页面。", infDue: "应付金额", infWith: "付款币种", infLeft: "付款剩余", infBtn: "模拟付款 $1",
       okTitle: "30 天 D0 已开通", okLead: "转入的钱还在你的钱包里，随时可转出。", okBtn: "开始使用 D0",
       demo: "演示", demoText: { login: "不需要真实账号", wallet: "几秒后自动到账，请勿真实转账", pay: "不会真实扣款", infini: "演示收银台，不会真实扣款", done: "流程走完了" }, demoIn: "立即到账", demoAgain: "重新走一遍",
-      rulesTitle: "活动规则", rulesBtn: "去参加", rulesClose: "关闭",
+      rulesTitle: "活动规则", rulesBtn: "立即参加", rulesClose: "关闭",
       rules: {
-        lead: ["转入至少 5 USDC 或 USDT，", "另付 <em>$1</em>，用 30 天 D0。"],
-        sub: "转入的钱留在你自己的钱包，随时可转出。到期不自动续费。",
+        title: "<em>$1</em> 开通 30 天 D0",
+        sub: ["转入的钱留在你自己的钱包，随时可转出。", "到期不自动续费。"],
+        keys: [["单笔转入至少", "5 USDC 或 USDT"], ["另付", "$1"], ["注册后完成", "72 小时内"]],
+        when: ["活动时间", "2027 年，{zone}"],
         dates: ["开始报名", "新用户报名截止", "最晚下单"],
-        groups: [
-          { id: "who", title: "谁可以参加", main: "活动期内注册的新用户，每个账号限一次。", more: "持有 Pro、曾付费订阅或用过 7 天试用的账号不能参加。" },
-          { id: "dates", title: "活动时间", note: "2027 年，{zone}" },
-          { id: "deposit", title: "怎样算入金", main: "从外部钱包或交易所转入 Donut 钱包，单笔到账至少 5 USDC 或 USDT。", more: "多笔合并、Donut 账号之间转账都不算。转账可能产生网络费。" },
-          { id: "time", title: "下单时限", main: "注册后 72 小时内完成入金和下单。", more: "例如 {exFrom} 注册，{exDeadline} 截止。名额有限，如果入金后售罄，钱仍在你的钱包里，不会扣费。" },
-          { id: "after", title: "付款和开通", main: "在 Infini 用加密货币付 $1，确认后开通 30\u00a0天\u00a0D0。", more: "没有催款和宽限扣费。购买后不能再领取 7\u00a0天试用。" },
-          { id: "help", title: "付款后没开通", main: "回到活动页登录查看订单，不要重复付款。", more: "订单显示需要处理时，凭订单号联系支持团队。" }
+        lists: [
+          { id: "who", title: "谁可以参加", yes: ["活动期内注册的新用户", "每个账号限一次"], no: ["持有 Pro、曾付费订阅或用过 7\u00a0天试用的账号"] },
+          { id: "deposit", title: "怎样算入金", yes: ["从外部钱包或交易所转入 Donut 钱包", "单笔到账至少 5 USDC 或 USDT"], no: ["多笔合并、Donut 账号之间转账"], note: "转账可能产生网络费。" }
+        ],
+        asks: [
+          { id: "time", q: "72 小时从什么时候算？", a: "从注册时算起，入金和下单都要在 72 小时内完成。例如 {exFrom} 注册，{exDeadline} 截止。" },
+          { id: "soldout", q: "入金后名额没了怎么办？", a: "名额有限。如果入金后售罄，钱仍在你的钱包里，不会扣费。" },
+          { id: "after", q: "怎么付款，会自动扣费吗？", a: "在 Infini 用加密货币付 $1，确认后开通 30\u00a0天\u00a0D0。到期不续费，也没有催款和宽限扣费。购买后不能再领取 7\u00a0天试用。" },
+          { id: "help", q: "付款后没开通怎么办？", a: "回到活动页登录查看订单，不要重复付款。订单显示需要处理时，凭订单号联系支持团队。" }
         ]
       },
       netCopied: "已复制收款地址", variant: "原因",
@@ -88,18 +92,22 @@
       infTitle: "Infini 收銀台", infLead: "正式版會跳轉到 Infini 的付款頁面。", infDue: "應付金額", infWith: "付款幣種", infLeft: "付款剩餘", infBtn: "模擬付款 $1",
       okTitle: "30 天 D0 已開通", okLead: "轉入的錢還在你的錢包裡，隨時可轉出。", okBtn: "開始使用 D0",
       demo: "演示", demoText: { login: "不需要真實帳號", wallet: "幾秒後自動到帳，請勿真實轉帳", pay: "不會真實扣款", infini: "演示收銀台，不會真實扣款", done: "流程走完了" }, demoIn: "立即到帳", demoAgain: "重新走一遍",
-      rulesTitle: "活動規則", rulesBtn: "去參加", rulesClose: "關閉",
+      rulesTitle: "活動規則", rulesBtn: "立即參加", rulesClose: "關閉",
       rules: {
-        lead: ["轉入至少 5 USDC 或 USDT，", "另付 <em>$1</em>，用 30 天 D0。"],
-        sub: "轉入的錢留在你自己的錢包，隨時可轉出。到期不自動續費。",
+        title: "<em>$1</em> 開通 30 天 D0",
+        sub: ["轉入的錢留在你自己的錢包，隨時可轉出。", "到期不自動續費。"],
+        keys: [["單筆轉入至少", "5 USDC 或 USDT"], ["另付", "$1"], ["註冊後完成", "72 小時內"]],
+        when: ["活動時間", "2027 年，{zone}"],
         dates: ["開始報名", "新用戶報名截止", "最晚下單"],
-        groups: [
-          { id: "who", title: "誰可以參加", main: "活動期內註冊的新用戶，每個帳號限一次。", more: "持有 Pro、曾付費訂閱或用過 7 天試用的帳號不能參加。" },
-          { id: "dates", title: "活動時間", note: "2027 年，{zone}" },
-          { id: "deposit", title: "怎樣算入金", main: "從外部錢包或交易所轉入 Donut 錢包，單筆到帳至少 5 USDC 或 USDT。", more: "多筆合併、Donut 帳號之間轉帳都不算。轉帳可能產生網路費。" },
-          { id: "time", title: "下單時限", main: "註冊後 72 小時內完成入金和下單。", more: "例如 {exFrom} 註冊，{exDeadline} 截止。名額有限，如果入金後售罄，錢仍在你的錢包裡，不會扣費。" },
-          { id: "after", title: "付款和開通", main: "在 Infini 用加密貨幣付 $1，確認後開通 30\u00a0天\u00a0D0。", more: "沒有催款和寬限扣費。購買後不能再領取 7\u00a0天試用。" },
-          { id: "help", title: "付款後沒開通", main: "回到活動頁登入查看訂單，不要重複付款。", more: "訂單顯示需要處理時，憑訂單號聯繫支援團隊。" }
+        lists: [
+          { id: "who", title: "誰可以參加", yes: ["活動期內註冊的新用戶", "每個帳號限一次"], no: ["持有 Pro、曾付費訂閱或用過 7\u00a0天試用的帳號"] },
+          { id: "deposit", title: "怎樣算入金", yes: ["從外部錢包或交易所轉入 Donut 錢包", "單筆到帳至少 5 USDC 或 USDT"], no: ["多筆合併、Donut 帳號之間轉帳"], note: "轉帳可能產生網路費。" }
+        ],
+        asks: [
+          { id: "time", q: "72 小時從什麼時候算？", a: "從註冊時算起，入金和下單都要在 72 小時內完成。例如 {exFrom} 註冊，{exDeadline} 截止。" },
+          { id: "soldout", q: "入金後名額沒了怎麼辦？", a: "名額有限。如果入金後售罄，錢仍在你的錢包裡，不會扣費。" },
+          { id: "after", q: "怎麼付款，會自動扣費嗎？", a: "在 Infini 用加密貨幣付 $1，確認後開通 30\u00a0天\u00a0D0。到期不續費，也沒有催款和寬限扣費。購買後不能再領取 7\u00a0天試用。" },
+          { id: "help", q: "付款後沒開通怎麼辦？", a: "回到活動頁登入查看訂單，不要重複付款。訂單顯示需要處理時，憑訂單號聯繫支援團隊。" }
         ]
       },
       netCopied: "已複製收款地址", variant: "原因",
@@ -163,16 +171,20 @@
       demo: "Demo", demoText: { login: "No real account needed", wallet: "Arrives by itself. Send no real funds", pay: "Nothing is charged", infini: "Demo checkout. Nothing is charged", done: "That's the whole flow" }, demoIn: "Skip wait", demoAgain: "Start over",
       rulesTitle: "Offer rules", rulesBtn: "Join now", rulesClose: "Close",
       rules: {
-        lead: ["Deposit at least 5\u00a0USDC or\u00a0USDT,", "pay <em>$1</em>, get 30 days of D0."],
-        sub: "The deposit stays in your own wallet, yours to withdraw anytime. No auto-renewal.",
+        title: "30 days of D0 for <em>$1</em>",
+        sub: ["Your deposit stays in your own wallet, yours to withdraw anytime.", "No auto-renewal."],
+        keys: [["One transfer of at least", "5 USDC or USDT"], ["Then pay", "$1"], ["After sign-up, within", "72 hours"]],
+        when: ["Dates", "2027, {zone}"],
         dates: ["Sign-up opens", "Sign-up closes", "Last order"],
-        groups: [
-          { id: "who", title: "Who can join", main: "New users who register during the offer, once per account.", more: "Accounts with Pro, a past paid plan or a used 7-day trial can't join." },
-          { id: "dates", title: "Dates", note: "2027, {zone}" },
-          { id: "deposit", title: "Deposit", main: "One transfer of at least 5 USDC or USDT, from an external wallet or exchange to your Donut wallet.", more: "Several transfers added up, or transfers between Donut accounts, don't count. Network fees may apply." },
-          { id: "time", title: "Time to order", main: "Deposit and order within 72 hours of sign-up.", more: "Sign up {exFrom} and you have until {exDeadline}. Spots are limited. If they sell out after you deposit, the money stays in your wallet and nothing is charged." },
-          { id: "after", title: "Payment", main: "Pay the $1 in crypto on Infini. D0 starts once it is confirmed.", more: "No recurring charges. The 7-day trial can't be claimed after purchase." },
-          { id: "help", title: "Paid, not active?", main: "Sign in here to view your order, and don't pay again.", more: "If it needs review, contact support with your order ID." }
+        lists: [
+          { id: "who", title: "Who can join", yes: ["New users who register during the offer", "Once per account"], no: ["Accounts with Pro, a past paid plan or a used 7-day trial"] },
+          { id: "deposit", title: "What counts as a deposit", yes: ["From an external wallet or exchange to your Donut wallet", "At least 5 USDC or USDT in one transfer"], no: ["Several transfers added up, or transfers between Donut accounts"], note: "Network fees may apply." }
+        ],
+        asks: [
+          { id: "time", q: "When do the 72 hours start?", a: "When you sign up. Deposit and order within 72 hours. Sign up {exFrom} and you have until {exDeadline}." },
+          { id: "soldout", q: "What if spots sell out after I deposit?", a: "Spots are limited. If they sell out, the money stays in your wallet and nothing is charged." },
+          { id: "after", q: "How do I pay, and will I be charged again?", a: "Pay the $1 in crypto on Infini. D0 starts once it is confirmed. No renewal and no recurring charges. The 7-day trial can't be claimed after purchase." },
+          { id: "help", q: "I paid, but D0 is not active", a: "Sign in here to view your order, and don't pay again. If it needs review, contact support with your order ID." }
         ]
       },
       netCopied: "Address copied", variant: "Reason",
