@@ -212,6 +212,8 @@
   }
 
   /* ---- DOM References ---- */
+  // Placeholder: swap for the real D0 chat address. The question travels in ?q=
+  const ASK_URL = "https://example.com/";
   const chapters = Array.from(document.querySelectorAll(".chapter"));
   const navItems = Array.from(document.querySelectorAll(".curved-index .c-item"));
   const faqList = document.getElementById("faqList");
@@ -398,6 +400,11 @@
       const qEl = document.querySelector(`[data-prompt-q="${i}"]`);
       if (row) row.setAttribute("data-copy", q);
       if (qEl) qEl.textContent = q;
+      const go = document.querySelector(`[data-prompt-go="${i}"]`);
+      if (go) {
+        go.href = ASK_URL + "?q=" + encodeURIComponent(q);
+        go.setAttribute("aria-label", `${t.promptGo}: ${q}`);
+      }
     });
 
     // 03 Rules

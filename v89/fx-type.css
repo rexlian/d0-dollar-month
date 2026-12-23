@@ -282,7 +282,6 @@ html body.v89-body .v89-faq-section {
   html body.v89-body .v89-steps-section,
   html body.v89-body .v89-faq-section { padding-top: 72px !important; }
   html body.v89-body .v89-faq-section { padding-bottom: 72px !important; }
-  html body.v89-body .v89-prompt-item { row-gap: 10px; }
 }
 
 @media (max-width: 860px) {

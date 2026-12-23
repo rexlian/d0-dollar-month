@@ -3624,7 +3624,8 @@ window.V86_I18N = {
       b3Title: "30 天完整版 D0",
       b3Desc: "实时异动预警、每日隔夜简报与全天候问答。",
       b4Title: "你可以这样问 D0",
-      b4Desc: "开通后直接在对话框输入，即可让 D0 帮你查原因、盯异动、写简报。",
+      b4Desc: "开通后点一条就能直接提问，让 D0 帮你查原因、盯异动、写简报。",
+      promptGo: "去提问",
       b5Title: "透明规则",
       b5Desc: "没有隐藏费用。",
       rules: [
@@ -3708,7 +3709,8 @@ window.V86_I18N = {
       b3Title: "30 天完整版 D0",
       b3Desc: "即時異動預警、每日隔夜簡報與全天候問答。",
       b4Title: "你可以這樣問 D0",
-      b4Desc: "開通後直接在對話框輸入，即可讓 D0 幫你查原因、盯異動、寫簡報。",
+      b4Desc: "開通後點一條就能直接提問，讓 D0 幫你查原因、盯異動、寫簡報。",
+      promptGo: "去提問",
       b5Title: "透明規則",
       b5Desc: "沒有隱藏費用。",
       rules: [
@@ -3792,7 +3794,8 @@ window.V86_I18N = {
       b3Title: "30 days of full D0",
       b3Desc: "Live market alerts, overnight briefs, and 24/7 Q&A.",
       b4Title: "Prompts you can ask D0",
-      b4Desc: "Type questions like these straight into D0 once your 30-day access is active.",
+      b4Desc: "Once your 30-day access is active, tap one to ask it straight in D0.",
+      promptGo: "Ask D0",
       b5Title: "Clear terms",
       b5Desc: "No hidden fees.",
       rules: [
