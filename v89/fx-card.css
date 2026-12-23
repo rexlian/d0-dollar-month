@@ -1,4 +1,4 @@
-/* fx-card.css: member pass. A black bead-blasted steel plate; "$1" is engraved in the diagonal bars of the logo, "30 days" stands on it in steel.
+/* fx-card.css: member pass. A black bead-blasted steel plate; "$1" is engraved in the diagonal bars of the logo and kept small, one word to each corner, the rest is light on metal.
    Face, chamfer and side are ray-traced: one frame per degree of turn, so the light on the metal belongs to the angle it is seen from. */
 html body.v89-body .pass-card,
 html body.v89-body .pass-card .pass-card-inner,
@@ -31,7 +31,7 @@ html body.v89-body .pass-card .fxc-face {
   max-width: none;
   pointer-events: none;
 }
-html body.v89-body .pass-card .pass-front::before { content: "" !important; display: block !important; background: url("./assets/pass/11.webp?v=101a") 50% 50% / 100% 100% no-repeat; }
+html body.v89-body .pass-card .pass-front::before { content: "" !important; display: block !important; background: url("./assets/pass/11.webp?v=102a") 50% 50% / 100% 100% no-repeat; }
 html body.v89-body .pass-card .pass-front.is-live::before { content: none !important; }
 html body.v89-body .pass-card .pass-back { overflow: hidden; box-shadow: none !important; }
 html body.v89-body .pass-card .pass-front { background: #0b0a12 url("./assets/pass/11.webp?v=100a") 50% 50% / 100% 100% no-repeat !important; }
