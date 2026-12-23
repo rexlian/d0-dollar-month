@@ -31,7 +31,7 @@ html body.v89-body .pass-card .fxc-face {
   max-width: none;
   pointer-events: none;
 }
-html body.v89-body .pass-card .pass-front::before { content: "" !important; display: block !important; background: url("./assets/pass/11.webp?v=105a") 50% 50% / 100% 100% no-repeat; }
+html body.v89-body .pass-card .pass-front::before { content: "" !important; display: block !important; background: url("./assets/pass/11.webp?v=106a") 50% 50% / 100% 100% no-repeat; }
 html body.v89-body .pass-card .pass-front.is-live::before { content: none !important; }
 html body.v89-body .pass-card .pass-back { overflow: hidden; box-shadow: none !important; }
 html body.v89-body .pass-card .pass-front { background: #0b0a12 url("./assets/pass/11.webp?v=100a") 50% 50% / 100% 100% no-repeat !important; }
