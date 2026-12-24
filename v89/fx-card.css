@@ -111,3 +111,6 @@ html body.v89-body .pass-card .fxc-rim {
   border-radius: 50%;
   background: radial-gradient(circle, #fffaf0 0%, var(--c, #f3d9a4) 45%, rgba(0, 0, 0, 0) 72%);
 }
+
+/* the still picture is only for when the pet video cannot play; under a moving video it shows as a second pet */
+html body.v89-body .pass-back .pass-pet-wrap:not(.pet-video-failed) .pass-pet-poster { display: none; }
