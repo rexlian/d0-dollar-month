@@ -17,7 +17,7 @@
   function clip(name, loop) {
     const v = document.createElement("video");
     v.muted = true; v.loop = loop; v.playsInline = true; v.preload = "auto";
-    v.src = `./assets/pet/${name}.webm?v=121`;
+    v.src = `./assets/pet/${name}.webm?v=122`;
     return v;
   }
   function petOf(scrim) { return scrim.querySelector(".dlg-pet"); }
@@ -26,7 +26,7 @@
     if (!el || scrim.hasAttribute("data-sticker")) return;
     if (!el.firstChild) {
       if (alphaVideo && !reduceMQ.matches) el.append(clip("idle", true));
-      else { const i = new Image(); i.src = "./assets/d0-pet-light.png"; i.alt = ""; el.append(i); }
+      else { const i = new Image(); i.src = "./assets/pet/idle-still.webp?v=122"; i.alt = ""; el.append(i); }
     }
     el.querySelector("video")?.play().catch(() => {});
   }
@@ -36,8 +36,8 @@
     if (!idle || el.querySelector(".is-mood")) return;
     const v = clip(name, false);
     v.className = "is-mood";
-    const done = () => { idle.style.opacity = ""; v.remove(); };
-    v.addEventListener("playing", () => { v.style.opacity = "1"; idle.style.opacity = "0"; }, { once: true });
+    const done = () => { idle.style.visibility = ""; v.style.opacity = "0"; setTimeout(() => v.remove(), 240); };
+    v.addEventListener("playing", () => { v.style.opacity = "1"; setTimeout(() => { if (v.isConnected && !v.ended) { idle.style.visibility = "hidden"; idle.currentTime = 0; } }, 260); }, { once: true });
     v.addEventListener("ended", done, { once: true });
     v.addEventListener("error", done, { once: true });
     el.append(v);

@@ -1450,8 +1450,10 @@
     let wasFlipped = card.classList.contains("is-flipped");
 
     const safePlay = (v) => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+    let rewind = 0;
     const showIdle = () => {
       playingExpr = false;
+      clearTimeout(rewind);
       expr.classList.remove("is-active");
       idle.classList.add("is-active");
       expr.pause();
@@ -1474,6 +1476,8 @@
         if (!playingExpr || my !== token) return;
         expr.classList.add("is-active");
         idle.classList.remove("is-active");
+        // every expression ends on the first idle frame, so have that frame ready under it
+        rewind = setTimeout(() => { idle.pause(); idle.currentTime = 0; }, 400);
       };
       const start = () => {
         if (my !== token) return;
@@ -1485,7 +1489,7 @@
         else after();
       };
       expr.addEventListener("loadeddata", start, { once: true });
-      expr.src = "./assets/pet/" + id + ".webm?v=121";
+      expr.src = "./assets/pet/" + id + ".webm?v=122";
       expr.load();
     }
     expr.addEventListener("ended", showIdle);

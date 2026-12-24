@@ -114,3 +114,9 @@ html body.v89-body .pass-card .fxc-rim {
 
 /* the still picture is only for when the pet video cannot play; under a moving video it shows as a second pet */
 html body.v89-body .pass-back .pass-pet-wrap:not(.pet-video-failed) .pass-pet-poster { display: none; }
+
+/* pet clips cross-fade: the expression fades over a still opaque idle pet, so the pet never dips or changes size */
+.pass-back .pass-pet-wrap .pass-pet { width: 60%; }
+.pass-back #passPetExpr { transition: opacity 0.24s ease-in-out; }
+.pass-back #passPetIdle { transition: opacity 0s linear 0.26s; }
+.pass-back #passPetIdle.is-active { transition: none; }
