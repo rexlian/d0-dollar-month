@@ -17,7 +17,7 @@
   function clip(name, loop) {
     const v = document.createElement("video");
     v.muted = true; v.loop = loop; v.playsInline = true; v.preload = "auto";
-    v.src = `./assets/pet/${name}.webm`;
+    v.src = `./assets/pet/${name}.webm?v=121`;
     return v;
   }
   function petOf(scrim) { return scrim.querySelector(".dlg-pet"); }
@@ -57,13 +57,13 @@
       // a still frame shows at once; the moving one covers it when it has loaded
       const face = document.createElement("span"), still = new Image();
       face.className = "dlg-face";
-      still.src = MOOD_DIR + name + "-still.webp";
+      still.src = MOOD_DIR + name + "-still.webp?v=121";
       still.alt = "";
       face.append(still);
       if (!reduceMQ.matches) {
         const live = alphaVideo ? document.createElement("video") : new Image();
-        if (alphaVideo) { live.muted = live.loop = live.playsInline = true; live.src = MOOD_DIR + name + ".webm"; }
-        else live.src = MOOD_DIR + name + ".webp";
+        if (alphaVideo) { live.muted = live.loop = live.playsInline = true; live.src = MOOD_DIR + name + ".webm?v=121"; }
+        else live.src = MOOD_DIR + name + ".webp?v=121";
         live.style.opacity = "0";
         live.addEventListener(alphaVideo ? "playing" : "load", () => { live.style.opacity = ""; still.remove(); }, { once: true });
         face.append(live);

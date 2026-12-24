@@ -1459,6 +1459,8 @@
     };
     idle.querySelector("source")?.addEventListener("error", () => wrap.classList.add("pet-video-failed"));
     idle.addEventListener("error", () => wrap.classList.add("pet-video-failed"));
+    // Safari drops the alpha channel of VP9, so the pet would sit on a black square: use the still picture there
+    if (/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent)) wrap.classList.add("pet-video-failed");
 
     let token = 0;
     function playExpression() {
@@ -1483,7 +1485,7 @@
         else after();
       };
       expr.addEventListener("loadeddata", start, { once: true });
-      expr.src = "./assets/pet/" + id + ".webm";
+      expr.src = "./assets/pet/" + id + ".webm?v=121";
       expr.load();
     }
     expr.addEventListener("ended", showIdle);
